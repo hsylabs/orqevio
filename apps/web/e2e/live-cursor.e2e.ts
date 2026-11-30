@@ -101,7 +101,9 @@ test('a date chosen while an agent changed the page goes where the «/» was', a
   await expect.poll(saved).toBe('Uno\n\nEntrega el \n\nFin')
 
   await agentWritesPage(request, baseURL!, auth, pageId, (content) => `Nuevo arriba\n\n${content}`)
-  await expect(editor).toContainText('Nuevo arriba')
+  // Under the open dialog, the page is hidden from assistive technology.
+  await expect(page.getByRole('textbox', { name: 'Contenido de la página', includeHidden: true })).toContainText('Nuevo arriba')
+  await expect(dialog).toBeVisible()
   await page.keyboard.press('Enter')
   await expect(dialog).toBeHidden()
   await expect.poll(saved).toBe('Nuevo arriba\n\nUno\n\nEntrega el 5 de marzo de 2026\n\nFin')
