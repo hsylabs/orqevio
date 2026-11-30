@@ -4,6 +4,7 @@ import { useEditorState } from '@tiptap/react'
 import { type FocusEvent, type KeyboardEvent, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isConverting } from '../../../lib/ime'
+import { type Line, lineAt, placeIn } from './lines'
 import { drawMath, insertMath, mathError, mathStorage, placeAfter, setMath } from './math'
 import { changeOf } from './own-step'
 
@@ -18,8 +19,6 @@ type Doc = Transaction['doc']
  * with that source it is (`opened`, `nth`, `of`); a new one by the text of its line (`line`).
  */
 type Writing = { pos: number; display: boolean; fresh: boolean; text: string; key: number; opened: string; nth: number; of: number; line: Line | null }
-/** A line of text, which one it is among the document's, and a place in it. */
-type Line = { text: string; index: number; offset: number }
 
 const isMath = (name: string | undefined) => name === 'inlineMath' || name === 'blockMath'
 let opening = 0
@@ -31,36 +30,6 @@ function twins(doc: Doc, display: boolean, latex: string) {
     if (node.type.name === (display ? 'blockMath' : 'inlineMath') && node.attrs.latex === latex) found.push(pos)
   })
   return found
-}
-
-/** The lines of text of `doc`, in order, with where each starts. */
-function lines(doc: Doc) {
-  const found: Array<{ pos: number; node: Doc }> = []
-  doc.descendants((node, pos) => {
-    if (!node.isTextblock) return true
-    found.push({ pos, node })
-    return false
-  })
-  return found
-}
-
-/** The line `pos` is in, to find it again. */
-function lineAt(doc: Doc, pos: number): Line | null {
-  const $pos = doc.resolve(Math.min(pos, doc.content.size))
-  if (!$pos.parent.isTextblock) return null
-  const start = $pos.before()
-  return { text: $pos.parent.textContent, index: lines(doc).findIndex((line) => line.pos === start), offset: $pos.parentOffset }
-}
-
-/** The same line in `doc`, the nearest one with the same text, and the place in it; or null. */
-function placeIn(doc: Doc, line: Line) {
-  let best: { pos: number; node: Doc; distance: number } | null = null
-  lines(doc).forEach((candidate, index) => {
-    const distance = Math.abs(index - line.index)
-    if (candidate.node.textContent === line.text && (!best || distance < best.distance)) best = { ...candidate, distance }
-  })
-  const found = best as { pos: number; node: Doc } | null
-  return found ? found.pos + 1 + Math.min(line.offset, found.node.content.size) : null
 }
 
 /** The formula at `pos`, and which of those with its kind and source it is. */
