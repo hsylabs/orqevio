@@ -154,5 +154,12 @@ describe('a text read again whole', () => {
     const { from, to } = editor.state.selection
     expect(editor.state.doc.textBetween(from, to)).toBe('Dentro')
   })
+
+  it('stays on its own of two lines that say the same when the text changed above and below it', () => {
+    const editor = open('Leche\n\nPan\n\nLeche\n\nFin')
+    put(editor, at(editor, 'Leche', 2, 2))
+    reload(editor, 'Uno\n\nDos\n\nTres\n\nLeche\n\nPan\n\nLeche\n\nFin de la lista')
+    expect(typed(editor)).toBe('Uno\n\nDos\n\nTres\n\nLeche\n\nPan\n\nLe|che\n\nFin de la lista')
+  })
 })
 

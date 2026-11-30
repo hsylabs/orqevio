@@ -3,8 +3,11 @@ import { type EditorState, NodeSelection, Selection, TextSelection } from '@tipt
 
 type Doc = EditorState['doc']
 
-/** A line of text, which one it is among the document's, and a place in it. */
-export type Line = { text: string; index: number; offset: number }
+/**
+ * A line of text, which one it is among the document's, which of those with its text (`nth` of
+ * `of`), and a place in it.
+ */
+export type Line = { text: string; index: number; nth: number; of: number; offset: number }
 
 /** The lines of text of `doc`, in order, with where each starts. */
 function lines(doc: Doc) {
@@ -22,17 +25,21 @@ export function lineAt(doc: Doc, pos: number): Line | null {
   const $pos = doc.resolve(Math.min(pos, doc.content.size))
   if (!$pos.parent.isTextblock) return null
   const start = $pos.before()
-  return { text: $pos.parent.textContent, index: lines(doc).findIndex((line) => line.pos === start), offset: $pos.parentOffset }
+  const text = $pos.parent.textContent
+  const all = lines(doc)
+  const twins = all.filter((line) => line.node.textContent === text)
+  return { text, index: all.findIndex((line) => line.pos === start), nth: twins.findIndex((line) => line.pos === start), of: twins.length, offset: $pos.parentOffset }
 }
 
-/** The same line in `doc`, the nearest one with the same text, and the place in it; or null. */
+/**
+ * The same line in `doc`, and the place in it; or null. Among lines with its text, the one that was
+ * the same of as many; when there are more or fewer now, the nearest to where it was.
+ */
 export function placeIn(doc: Doc, line: Line) {
-  let best: { pos: number; node: Doc; distance: number } | null = null
-  lines(doc).forEach((candidate, index) => {
-    const distance = Math.abs(index - line.index)
-    if (candidate.node.textContent === line.text && (!best || distance < best.distance)) best = { ...candidate, distance }
-  })
-  const found = best as { pos: number; node: Doc } | null
+  const twins = lines(doc)
+    .map((candidate, index) => ({ ...candidate, index }))
+    .filter((candidate) => candidate.node.textContent === line.text)
+  const found = twins.length === line.of ? twins[line.nth] : twins.reduce<(typeof twins)[number] | undefined>((best, candidate) => (!best || Math.abs(candidate.index - line.index) < Math.abs(best.index - line.index) ? candidate : best), undefined)
   return found ? found.pos + 1 + Math.min(line.offset, found.node.content.size) : null
 }
 
