@@ -104,6 +104,14 @@
       "body": "All its boards, cards, pages and attachments go to the trash with it.",
       "confirm": "Delete project",
       "done": "Project moved to the trash"
+    },
+    "renamePage": {
+      "title": "Rename page",
+      "label": "Page title"
+    },
+    "renameBoard": {
+      "title": "Rename board",
+      "label": "Name"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "Include archived",
     "archived": "Archived"
+  },
+  "row": {
+    "actions": "Actions for {{name}}",
+    "rename": "Rename",
+    "icon": "Change icon",
+    "newSubpage": "New subpage",
+    "move": "Move to…",
+    "deletePage": "Delete page",
+    "deleteBoard": "Delete board"
   }
 }

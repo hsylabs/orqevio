@@ -12,7 +12,6 @@
     "archived": "アーカイブ済み",
     "actions": "ボードの操作",
     "rename": "ボード名を変更",
-    "nameLabel": "名前",
     "delete": "ボードを削除",
     "empty": {
       "title": "このボードには列がありません",

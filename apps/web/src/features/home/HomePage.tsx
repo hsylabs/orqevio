@@ -13,6 +13,7 @@ import { keys, useHome, useTokens } from '../../lib/queries'
 import { localPref, setLocalPref } from '../../lib/theme'
 import { DueChip } from '../boards/CardItem'
 import { PageHeader } from '../shell/PageHeader'
+import { PageRowMenu } from '../shell/RowMenus'
 import { useWorkspace } from '../shell/workspace'
 
 export function HomePage() {
@@ -117,8 +118,8 @@ export function HomePage() {
             <Panel title={t('recent.title')} delay={160} empty={home.data && home.data.recentPages.length === 0 ? t('recent.empty') : null}>
               <ul className="flex flex-col">
                 {home.data?.recentPages.map((p) => (
-                  <li key={p.id}>
-                    <Link to={`${base}/d/${p.id}`} className="flex items-center gap-3 rounded-[10px] px-2.5 py-2 transition-colors hover:bg-hover">
+                  <li key={p.id} className="group/row flex items-center rounded-[10px] pr-1 transition-colors hover:bg-hover">
+                    <Link to={`${base}/d/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-2 pl-2.5">
                       <span className="w-4 text-center text-[14px]">{p.icon ?? <FileText className="size-4 text-ink-3" />}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13.5px] font-medium">{p.title || t('untitled', { ns: 'common' })}</span>
@@ -126,6 +127,7 @@ export function HomePage() {
                       </span>
                       <span className="shrink-0 text-[11.5px] text-ink-3">{relativeTime(p.updatedAt)}</span>
                     </Link>
+                    <PageRowMenu page={p} className="ml-1" />
                   </li>
                 ))}
               </ul>

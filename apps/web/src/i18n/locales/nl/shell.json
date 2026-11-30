@@ -104,6 +104,14 @@
       "body": "Alle borden, kaarten, pagina’s en bijlagen ervan gaan mee naar de prullenbak.",
       "confirm": "Project verwijderen",
       "done": "Project naar de prullenbak verplaatst"
+    },
+    "renamePage": {
+      "title": "Naam van pagina wijzigen",
+      "label": "Paginatitel"
+    },
+    "renameBoard": {
+      "title": "Naam van bord wijzigen",
+      "label": "Naam"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "Gearchiveerde meenemen",
     "archived": "Gearchiveerd"
+  },
+  "row": {
+    "actions": "Acties voor {{name}}",
+    "rename": "Naam wijzigen",
+    "icon": "Pictogram wijzigen",
+    "newSubpage": "Nieuwe subpagina",
+    "move": "Verplaatsen naar…",
+    "deletePage": "Pagina verwijderen",
+    "deleteBoard": "Bord verwijderen"
   }
 }

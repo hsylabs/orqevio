@@ -35,7 +35,9 @@ export function MovePageDialog({ open, onOpenChange, pageId, projectName, pages,
       await post(`/pages/${pageId}/move`, { parentId, index: 100_000 })
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) }),
-        queryClient.invalidateQueries({ queryKey: keys.page(pageId) }),
+        // Its page, and the lists of subpages it left and went to.
+        queryClient.invalidateQueries({ queryKey: ['page'] }),
+        queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) }),
       ])
       onOpenChange(false)
       toast.success(t('move.moved'))

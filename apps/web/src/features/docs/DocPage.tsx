@@ -28,6 +28,7 @@ import { Editor } from './editor/Editor'
 import { IconPicker } from './IconPicker'
 import { HistoryDialog } from '../history/HistoryDialog'
 import { MovePageDialog } from './MovePageDialog'
+import { PageRowMenu } from '../shell/RowMenus'
 import { DownloadDialog, PrintView, downloadPage, picturesReady } from './PageExport'
 import { drawDiagrams } from './editor/diagram'
 import { useRestore } from '../trash/restore'
@@ -502,11 +503,11 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                     dirty.current = false
                     let deleted = false
                     try {
-                      deleted = await actions.deletePage({ id: page.id, title })
+                      deleted = await actions.deletePage({ id: page.id, title }, () => navigate(page.parentId ? `/w/${workspaceId}/d/${page.parentId}` : `/w/${workspaceId}/p/${page.projectId}`))
                     } catch (error) {
                       toast.error(errorMessage(error))
                     }
-                    if (deleted) return navigate(page.parentId ? `/w/${workspaceId}/d/${page.parentId}` : `/w/${workspaceId}/p/${page.projectId}`)
+                    if (deleted) return
                     deleting.current = false
                     dirty.current = unsaved
                     if (unsaved) void save()
@@ -713,12 +714,15 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                   <h2 className="mb-3 text-[11.5px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{t('page.subpages')}</h2>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {page.children.map((c) => (
-                      <Link key={c.id} to={`/w/${workspaceId}/d/${c.id}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface px-3 py-2.5 shadow-sm transition-all hover:-translate-y-px hover:border-line-strong hover:shadow-md">
-                        <CornerDownRight className="size-3.5 text-ink-4" />
-                        <span className="text-[15px]">{c.icon ?? <FileText className="size-4 text-ink-3" />}</span>
-                        <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium">{c.title || t('untitled', { ns: 'common' })}</span>
-                        <span className="text-[11.5px] text-ink-3">{relativeTime(c.updatedAt)}</span>
-                      </Link>
+                      <div key={c.id} className="group/row relative">
+                        <Link to={`/w/${workspaceId}/d/${c.id}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface py-2.5 pr-10 pl-3 shadow-sm transition-all group-hover/row:-translate-y-px group-hover/row:border-line-strong group-hover/row:shadow-md">
+                          <CornerDownRight className="size-3.5 text-ink-4" />
+                          <span className="text-[15px]">{c.icon ?? <FileText className="size-4 text-ink-3" />}</span>
+                          <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium">{c.title || t('untitled', { ns: 'common' })}</span>
+                          <span className="text-[11.5px] text-ink-3">{relativeTime(c.updatedAt)}</span>
+                        </Link>
+                        <PageRowMenu page={c} className="absolute top-1/2 right-1.5 -translate-y-1/2" />
+                      </div>
                     ))}
                   </div>
                 </section>

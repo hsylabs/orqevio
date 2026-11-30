@@ -104,6 +104,14 @@
       "body": "プロジェクト内のボード、カード、ページ、添付ファイルもすべてゴミ箱に移動します。",
       "confirm": "プロジェクトを削除",
       "done": "プロジェクトをゴミ箱に移動しました"
+    },
+    "renamePage": {
+      "title": "ページ名を変更",
+      "label": "ページのタイトル"
+    },
+    "renameBoard": {
+      "title": "ボード名を変更",
+      "label": "名前"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "アーカイブも含める",
     "archived": "アーカイブ済み"
+  },
+  "row": {
+    "actions": "{{name}}の操作",
+    "rename": "名前を変更",
+    "icon": "アイコンを変更",
+    "newSubpage": "新規サブページ",
+    "move": "移動…",
+    "deletePage": "ページを削除",
+    "deleteBoard": "ボードを削除"
   }
 }

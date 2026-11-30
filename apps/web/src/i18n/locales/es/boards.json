@@ -12,7 +12,6 @@
     "archived": "Archivadas",
     "actions": "Acciones del tablero",
     "rename": "Renombrar tablero",
-    "nameLabel": "Nombre",
     "delete": "Eliminar tablero",
     "empty": {
       "title": "Este tablero no tiene columnas",

@@ -104,6 +104,14 @@
       "body": "Todos sus tableros, tarjetas, páginas y adjuntos irán con él a la papelera.",
       "confirm": "Eliminar proyecto",
       "done": "Proyecto movido a la papelera"
+    },
+    "renamePage": {
+      "title": "Renombrar página",
+      "label": "Título de la página"
+    },
+    "renameBoard": {
+      "title": "Renombrar tablero",
+      "label": "Nombre"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "Incluir archivadas",
     "archived": "Archivada"
+  },
+  "row": {
+    "actions": "Acciones de {{name}}",
+    "rename": "Renombrar",
+    "icon": "Cambiar icono",
+    "newSubpage": "Nueva subpágina",
+    "move": "Mover a…",
+    "deletePage": "Eliminar página",
+    "deleteBoard": "Eliminar tablero"
   }
 }

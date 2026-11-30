@@ -41,6 +41,7 @@ import { useAgentLive } from '../../lib/realtime'
 import { applyTheme, localPref, setLocalPref } from '../../lib/theme'
 import { lockVaultEverywhere, useVaultLocked } from '../vault/session'
 import { useStructureActions } from './actions'
+import { BoardRowMenu, PageRowMenu } from './RowMenus'
 import { ProjectSettingsDialog } from './ProjectSettingsDialog'
 import { useWorkspace } from './workspace'
 
@@ -136,7 +137,7 @@ function NavItem({ to, end, icon, children, trailing }: { to: string; end?: bool
       className={({ isActive }) =>
         cn(
           'group relative flex h-8 items-center gap-2.5 rounded-[8px] px-2.5 text-[13.5px] transition-colors [&>svg]:size-[16px] [&>svg]:shrink-0',
-          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink [&>svg]:text-ink-3',
+          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
         )
       }
     >
@@ -271,7 +272,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
       {open && (
         <div className="relative ml-[13px] border-l border-line pl-1.5">
           {project.boards.map((b) => (
-            <TreeLink key={b.id} to={`${base}/b/${b.id}`} icon={<SquareKanban />} label={b.name} trailing={b.cardCount ? <span className="font-mono text-[10.5px] text-ink-3">{b.cardCount}</span> : null} />
+            <TreeLink key={b.id} to={`${base}/b/${b.id}`} icon={<SquareKanban />} label={b.name} trailing={b.cardCount ? <span className="font-mono text-[10.5px] text-ink-3">{b.cardCount}</span> : null} menu={<BoardRowMenu board={b} />} />
           ))}
           {roots.map((p) => (
             <PageItem key={p.id} page={p} all={project.pages} projectId={project.id} depth={0} />
@@ -284,15 +285,17 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
   )
 }
 
-function TreeLink({ to, icon, label, trailing, onToggle, expanded, hasChildren, extra }: { to: string; icon: ReactNode; label: string; trailing?: ReactNode; onToggle?: () => void; expanded?: boolean; hasChildren?: boolean; extra?: ReactNode }) {
+function TreeLink({ to, icon, label, trailing, onToggle, expanded, hasChildren, extra, menu }: { to: string; icon: ReactNode; label: string; trailing?: ReactNode; onToggle?: () => void; expanded?: boolean; hasChildren?: boolean; extra?: ReactNode; menu?: ReactNode }) {
   const { t } = useTranslation('shell')
-  return (
+  const link = (
     <NavLink
       to={to}
       className={({ isActive }) =>
         cn(
           'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pr-1 pl-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
-          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink [&>svg]:text-ink-3',
+          // Room for its «⋯» beside it, while it shows.
+          menu ? 'group-hover/row:pr-8 group-has-[:focus-visible]/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
+          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
         )
       }
     >
@@ -316,6 +319,13 @@ function TreeLink({ to, icon, label, trailing, onToggle, expanded, hasChildren, 
       {extra}
       {trailing}
     </NavLink>
+  )
+  if (!menu) return link
+  return (
+    <div className="group/row relative">
+      {link}
+      <div className="absolute top-1/2 right-0.5 -translate-y-1/2">{menu}</div>
+    </div>
   )
 }
 
@@ -345,6 +355,7 @@ function PageItem({ page, all, projectId, depth }: { page: PageNodeDTO; all: Pag
         hasChildren={children.length > 0}
         expanded={open}
         onToggle={() => toggle()}
+        menu={<PageRowMenu page={page} onNewSubpage={() => toggle(true)} />}
         extra={
           <span
             role="button"
@@ -357,7 +368,7 @@ function PageItem({ page, all, projectId, depth }: { page: PageNodeDTO; all: Pag
               toggle(true)
               void actions.createPage(projectId, page.id)
             }}
-            className="grid size-5 shrink-0 place-items-center rounded-[5px] text-ink-3 opacity-0 group-hover/tree:opacity-100 hover:bg-press hover:text-ink"
+            className="grid size-5 shrink-0 place-items-center rounded-[5px] text-ink-3 opacity-0 group-hover/row:opacity-100 group-hover/tree:opacity-100 hover:bg-press hover:text-ink"
           >
             <Plus className="size-[13px]" />
           </span>

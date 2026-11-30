@@ -12,7 +12,6 @@
     "archived": "Archivées",
     "actions": "Actions du tableau",
     "rename": "Renommer le tableau",
-    "nameLabel": "Nom",
     "delete": "Supprimer le tableau",
     "empty": {
       "title": "Ce tableau n’a aucune colonne",

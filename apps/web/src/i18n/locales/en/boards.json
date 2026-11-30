@@ -12,7 +12,6 @@
     "archived": "Archived",
     "actions": "Board actions",
     "rename": "Rename board",
-    "nameLabel": "Name",
     "delete": "Delete board",
     "empty": {
       "title": "This board has no columns",
