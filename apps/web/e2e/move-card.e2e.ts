@@ -35,7 +35,8 @@ test('a card goes to another board from its sheet, with the keyboard; the sheet 
   await page.getByLabel('Buscar por título').fill('Factura')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Quitar filtro' })).toBeVisible()
-  await page.getByRole('button', { name: 'Factura de luz' }).click()
+  // Filtered, a card can't be dragged and says so (aria-disabled); it opens all the same.
+  await page.getByRole('button', { name: 'Factura de luz' }).click({ force: true })
 
   const sheet = page.getByRole('dialog', { name: 'Factura de luz' })
   await expect(sheet.getByRole('textbox', { name: 'Título de la tarjeta' })).toHaveValue('Factura de luz')
