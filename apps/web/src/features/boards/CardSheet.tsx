@@ -19,6 +19,7 @@ import { relativeTime } from '../../lib/format'
 import { keys, queryClient, useCard } from '../../lib/queries'
 import { onCardEvent, useAgentHighlight } from '../../lib/realtime'
 import { Editor } from '../docs/editor/Editor'
+import { replaceKeepingCursor } from '../docs/editor/lines'
 import { showTogglesAsBefore, togglesShown } from '../docs/editor/toggle'
 import { useWorkspace } from '../shell/workspace'
 import { Attachments } from './Attachments'
@@ -207,9 +208,9 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
     clearTimeout(descTimer.current)
     const editor = editorRef.current
     if (!editor) return
-    // The toggles the reader opened or closed stay so.
+    // The toggles the reader opened or closed stay so, and the cursor where it was.
     const shown = togglesShown(editor.state.doc)
-    editor.commands.setContent(latest.description, { contentType: 'markdown', emitUpdate: false })
+    replaceKeepingCursor(editor, () => editor.commands.setContent(latest.description, { contentType: 'markdown', emitUpdate: false }))
     showTogglesAsBefore(editor, shown)
   }
 
