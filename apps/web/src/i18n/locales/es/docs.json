@@ -386,7 +386,8 @@
     },
     "media": {
       "video": "Vídeo: {{name}}",
-      "audio": "Audio: {{name}}"
+      "audio": "Audio: {{name}}",
+      "pdf": "PDF: {{name}}"
     },
     "date": {
       "title": "Insertar una fecha"

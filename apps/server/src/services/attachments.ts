@@ -64,8 +64,24 @@ function sniff(bytes: Uint8Array, declared: string): string {
   // ISO base media: `ftyp` at byte 4, then the brand (AVIF stills and sequences).
   if (hex.slice(8, 16) === '66747970' && ['61766966', '61766973'].includes(hex.slice(16, 24))) return 'image/avif'
   if (hex.startsWith('25504446')) return 'application/pdf'
-  if (INLINE_IMAGES.has(declared)) return 'application/octet-stream'
+  // Said to be a picture or a PDF but none: kept as plain bytes, never shown as one.
+  if (INLINE_IMAGES.has(declared) || declared === 'application/pdf') return 'application/octet-stream'
   return /^[\w.+-]+\/[\w.+-]+$/.test(declared) ? declared : 'application/octet-stream'
+}
+
+const PDF_MAGIC = new TextEncoder().encode('%PDF-')
+
+/**
+ * Whether a file is shown in the app's own PDF viewer: a PDF, by its type and by its first bytes
+ * (a file only said to be one is still downloaded), attached to a page or a card. It is then sent
+ * inline and may be framed by the app itself, still sandboxed (see the attachments route).
+ *
+ * Never a file of the vault: the vault keeps none on the server today, and one it ever keeps must
+ * never be shown inline nor framed, whatever it is. Hence a page or a card, and nothing else.
+ */
+export function pdfViewable(row: { pageId: string | null; cardId: string | null; mimeType: string }, head: Uint8Array) {
+  if (!row.pageId && !row.cardId) return false
+  return row.mimeType === 'application/pdf' && head.length >= PDF_MAGIC.length && PDF_MAGIC.every((byte, i) => head[i] === byte)
 }
 
 function rethrowLength(error: unknown): never {
@@ -200,16 +216,28 @@ export class AttachmentService {
   }
 
   /** The file, or the bytes of it an HTTP `Range` header asks for (`range` says which: null for the whole file). */
-  async open(actor: Actor, attachmentId: string, rangeHeader?: string) {
+  /**
+   * A file to send. `view`: asked for to be shown in the app's own viewer (a PDF in a page, see
+   * pdfViewable); answered only when it is one, with what tells it so.
+   */
+  async open(actor: Actor, attachmentId: string, rangeHeader?: string, view = false) {
     const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
     if (!row) throw notFound('Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:read' : 'tasks:read')
     await this.access.workspace(actor, row.workspaceId)
     const range = byteRange(rangeHeader, row.size)
     if (range === 'unsatisfiable') throw new AppError(416, 'range_not_satisfiable', 'The range asked for is outside the file', undefined, { 'Content-Range': `bytes */${row.size}` })
+    if (view && !pdfViewable(row, await this.head(row.storageKey))) throw new AppError(415, 'not_viewable', 'Only a PDF of a page or a card is shown in the app')
     const body = await this.deps.storage.stream(row.storageKey, range ?? undefined)
     if (!body) throw notFound('Attachment')
-    return { meta: row, inline: INLINE_IMAGES.has(row.mimeType), typed: typed(row.mimeType), range, body }
+    return { meta: row, inline: INLINE_IMAGES.has(row.mimeType), typed: typed(row.mimeType), range, body, view }
+  }
+
+  /** The first bytes of a stored file, which say what it really is. */
+  private async head(storageKey: string) {
+    const body = await this.deps.storage.stream(storageKey, { start: 0, end: PDF_MAGIC.length - 1 })
+    if (!body) throw notFound('Attachment')
+    return new Uint8Array(await new Response(body).arrayBuffer())
   }
 
   /** To the trash. Agents need write access to where it is, and to be allowed to delete and move. */

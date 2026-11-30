@@ -1,5 +1,5 @@
-import type { AttachmentDTO, MediaKind, MeDTO, SearchResultDTO } from '@orqevio/shared'
-import { cardHref, docHref, mediaKind } from '@orqevio/shared'
+import type { AttachmentDTO, MeDTO, SearchResultDTO } from '@orqevio/shared'
+import { cardHref, docHref } from '@orqevio/shared'
 import type { ChainedCommands, Range, Editor as TiptapEditor } from '@tiptap/core'
 import { Placeholder } from '@tiptap/extensions'
 import type { Node as PMNode } from '@tiptap/pm/model'
@@ -29,7 +29,7 @@ import { type Emoji, browseEmoji, byShortcode, isEmojiName, loadEmoji, rememberE
 import { MARKDOWN_SHORTCUTS } from './block-commands'
 import { opensLine } from './insert-below'
 import { documentExtensions } from './markdown'
-import { AttachmentMedia, playable, setPlayable } from './media'
+import { AttachmentMedia, type Shown, playable, setPlayable, shownAs } from './media'
 import { SuggestionMenu } from './SuggestionMenu'
 import { TableControls } from './TableControls'
 import { type MenuItem, createSuggestionStore } from './suggestion-store'
@@ -197,7 +197,7 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
   const [pickingDate, setPickingDate] = useState(false)
   const pendingUploadKind = useRef<keyof typeof PICKED>('image')
   /** The video and audio uploaded here, played before the list of attachments has them. */
-  const uploaded = useRef(new Map<string, MediaKind>())
+  const uploaded = useRef(new Map<string, Shown>())
 
   async function handleFiles(editor: TiptapEditor, files: File[], pos?: number) {
     const target = uploadRef.current
@@ -207,7 +207,7 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
       const id = toast.loading(t('editor.uploading', { name: file.name }))
       try {
         const attachment = await uploadFile(file, target)
-        const kind = mediaKind(attachment.mimeType)
+        const kind = shownAs(attachment)
         if (kind && !editor.isDestroyed) {
           uploaded.current.set(attachment.id, kind)
           setPlayable(editor.view, new Map([...playable(attachmentsRef.current ?? []), ...uploaded.current]))
