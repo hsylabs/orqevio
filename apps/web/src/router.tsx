@@ -89,7 +89,7 @@ export const router = createBrowserRouter([
       // Route-level code splitting keeps the editor, the vault crypto and the board out of the first load.
       { index: true, lazy: async () => ({ Component: (await import('./features/home/HomePage')).HomePage }) },
       { path: 'p/:projectId', lazy: async () => ({ Component: (await import('./features/projects/ProjectPage')).ProjectPage }) },
-      { path: 'b/:boardId', lazy: async () => ({ Component: (await import('./features/boards/BoardPage')).BoardPage }) },
+      { path: 'b/:boardId', lazy: async () => ({ Component: (await import('./features/boards/BoardPage')).BoardRoute }) },
       { path: 'd/:pageId', lazy: async () => ({ Component: (await import('./features/docs/DocPage')).DocPage }) },
       { path: 'vault', lazy: async () => ({ Component: (await import('./features/vault/VaultPage')).VaultPage }) },
       { path: 'agents', lazy: async () => ({ Component: (await import('./features/agents/AgentsPage')).AgentsPage }) },

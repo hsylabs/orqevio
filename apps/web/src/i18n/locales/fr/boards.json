@@ -164,7 +164,8 @@
     "deleted": "Carte placée dans la corbeille",
     "history": "Historique",
     "moveUp": "Monter",
-    "moveDown": "Descendre"
+    "moveDown": "Descendre",
+    "moveBoard": "Déplacer vers un autre tableau…"
   },
   "checklist": {
     "titleLabel": "Titre de la checklist",
@@ -227,5 +228,15 @@
     "uploading": "Envoi en cours…",
     "attach": "Joindre un fichier",
     "deleted": "« {{name}} » est dans la corbeille"
+  },
+  "moveBoard": {
+    "title": "Déplacer vers un autre tableau",
+    "pickBoard": "Choisissez le tableau. La carte ira à la fin de la colonne choisie.",
+    "pickColumn": "Choisissez la colonne. La carte ira à la fin.",
+    "back": "Un autre tableau",
+    "labels": "Ses étiquettes appartiennent à ce tableau : elles ne seront pas ajoutées sur l’autre. Annuler le déplacement les rétablit.",
+    "none": "Il n’y a pas d’autre tableau dans cet espace.",
+    "moved": "Carte déplacée vers « {{board}} »",
+    "noColumns": "Ce tableau n’a pas de colonne."
   }
 }

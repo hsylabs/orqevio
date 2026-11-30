@@ -164,7 +164,8 @@
     "deleted": "Tarjeta movida a la papelera",
     "history": "Historial",
     "moveUp": "Subir",
-    "moveDown": "Bajar"
+    "moveDown": "Bajar",
+    "moveBoard": "Mover a otro tablero…"
   },
   "checklist": {
     "titleLabel": "Título de la checklist",
@@ -227,5 +228,15 @@
     "uploading": "Subiendo…",
     "attach": "Adjuntar archivo",
     "deleted": "Se movió «{{name}}» a la papelera"
+  },
+  "moveBoard": {
+    "title": "Mover a otro tablero",
+    "pickBoard": "Elige el tablero. La tarjeta irá al final de la columna que elijas.",
+    "pickColumn": "Elige la columna. La tarjeta irá al final.",
+    "back": "Otro tablero",
+    "labels": "Sus etiquetas son de este tablero: en el otro no se pondrán. Deshacer el movimiento las devuelve.",
+    "none": "No hay otro tablero en este espacio.",
+    "moved": "Tarjeta movida a «{{board}}»",
+    "noColumns": "Este tablero no tiene columnas."
   }
 }

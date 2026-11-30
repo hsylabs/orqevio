@@ -160,7 +160,8 @@
     "deleted": "Kaart naar de prullenbak verplaatst",
     "history": "Geschiedenis",
     "moveUp": "Omhoog",
-    "moveDown": "Omlaag"
+    "moveDown": "Omlaag",
+    "moveBoard": "Naar een ander bord verplaatsen…"
   },
   "checklist": {
     "titleLabel": "Titel van de checklist",
@@ -223,5 +224,15 @@
     "uploading": "Uploaden…",
     "attach": "Bestand bijvoegen",
     "deleted": "‘{{name}}’ naar de prullenbak verplaatst"
+  },
+  "moveBoard": {
+    "title": "Naar een ander bord verplaatsen",
+    "pickBoard": "Kies het bord. De kaart komt onderaan de kolom die je kiest.",
+    "pickColumn": "Kies de kolom. De kaart komt onderaan.",
+    "back": "Ander bord",
+    "labels": "De labels horen bij dit bord: op het andere worden ze niet toegevoegd. Het verplaatsen ongedaan maken zet ze terug.",
+    "none": "Er is geen ander bord in deze werkruimte.",
+    "moved": "Kaart verplaatst naar ‘{{board}}’",
+    "noColumns": "Dit bord heeft geen kolommen."
   }
 }

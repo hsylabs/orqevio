@@ -1,6 +1,6 @@
 import type { ActorRef, BoardDTO, CardDetailDTO, CardSummaryDTO, TrashedDTO } from '@orqevio/shared'
 import type { Editor as TiptapEditor } from '@tiptap/core'
-import { Archive, ArchiveX, ArrowDown, ArrowUp, Bot, Calendar, ChevronDown, Columns3, Ellipsis, History, ListChecks, MessageSquare, Tag, Trash, TriangleAlert, X } from 'lucide-react'
+import { Archive, ArchiveX, ArrowDown, ArrowRightLeft, ArrowUp, Bot, Calendar, ChevronDown, Columns3, Ellipsis, History, ListChecks, MessageSquare, Tag, Trash, TriangleAlert, X } from 'lucide-react'
 import { type ReactNode, useEffect, useReducer, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -29,6 +29,7 @@ import { Comments } from './Comments'
 import { DuePicker } from './DuePicker'
 import { LabelPicker } from './LabelPicker'
 import { LinkedPages } from './LinkedPages'
+import { MoveCardDialog } from './MoveCardDialog'
 import { toastTrashed, trashNote } from '../../lib/trash'
 import { isConverting } from '../../lib/ime'
 
@@ -128,7 +129,7 @@ function Section({ title, icon, children, action }: { title: string; icon?: Reac
 
 function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardDTO; onClose: () => void }) {
   const { t } = useTranslation(['boards', 'common'])
-  const { workspaceId, me } = useWorkspace()
+  const { workspaceId, me, overview } = useWorkspace()
   const confirm = useConfirm()
   const agent = useAgentHighlight(card.id)
   const [title, setTitle] = useState(card.title)
@@ -139,6 +140,9 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
   cardTitle.current = card.title
   const sentTitle = useRef<string | null>(null)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [moveOpen, setMoveOpen] = useState(false)
+  // Another board of the workspace it could go to.
+  const otherBoards = (overview?.projects ?? []).some((p) => p.boards.some((b) => b.id !== card.boardId))
   const titleRef = useRef<HTMLTextAreaElement>(null)
   const phrasedTitle = usePhrasedField(title, TITLE_TYPE)
   const descTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -324,6 +328,14 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
                 {c.name}
               </MenuItem>
             ))}
+            {otherBoards && !card.archivedAt && (
+              <>
+                <MenuSeparator />
+                <MenuItem icon={<ArrowRightLeft />} onSelect={() => setMoveOpen(true)}>
+                  {t('sheet.moveBoard')}
+                </MenuItem>
+              </>
+            )}
             {/* Without dragging (on a phone, say): one place up or down in its column. */}
             {!card.archivedAt && (
               <>
@@ -569,6 +581,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
         )}
       </div>
       <HistoryDialog open={historyOpen} onOpenChange={setHistoryOpen} type="card" id={card.id} name={card.title} />
+      <MoveCardDialog open={moveOpen} onOpenChange={setMoveOpen} card={card} />
     </>
   )
 }

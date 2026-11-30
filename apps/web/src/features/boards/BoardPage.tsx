@@ -63,6 +63,16 @@ const announcementsFor = (say: (id: string | number, message: DragMessage) => st
   onDragCancel: ({ active }) => say(active.id, 'cancelled'),
 })
 
+/**
+ * A board, made anew for each board: what was set on another one (a filter by its labels, its
+ * archived cards shown) does not carry over, and a sheet open on arrival takes the focus as any
+ * sheet opened does (after a card moved to it, say).
+ */
+export function BoardRoute() {
+  const { boardId = '' } = useParams()
+  return <BoardPage key={boardId} />
+}
+
 export function BoardPage() {
   const { t } = useTranslation('boards')
   const { boardId = '' } = useParams()
