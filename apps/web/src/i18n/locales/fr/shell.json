@@ -104,6 +104,14 @@
       "body": "Tous ses tableaux, cartes, pages et pièces jointes iront avec lui dans la corbeille.",
       "confirm": "Supprimer le projet",
       "done": "Projet placé dans la corbeille"
+    },
+    "renamePage": {
+      "title": "Renommer la page",
+      "label": "Titre de la page"
+    },
+    "renameBoard": {
+      "title": "Renommer le tableau",
+      "label": "Nom"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "Inclure les archivées",
     "archived": "Archivée"
+  },
+  "row": {
+    "actions": "Actions pour {{name}}",
+    "rename": "Renommer",
+    "icon": "Changer l’icône",
+    "newSubpage": "Nouvelle sous-page",
+    "move": "Déplacer vers…",
+    "deletePage": "Supprimer la page",
+    "deleteBoard": "Supprimer le tableau"
   }
 }

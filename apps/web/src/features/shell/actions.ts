@@ -4,17 +4,20 @@ import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { useConfirm } from '../../components/ui/confirm'
 import { usePrompt } from '../../components/ui/prompt'
-import { del, errorMessage, post } from '../../lib/api'
+import { del, errorMessage, patch, post } from '../../lib/api'
 import { keys, queryClient } from '../../lib/queries'
 import { toastTrashed, trashNote } from '../../lib/trash'
 
-/** Shared creation/deletion flows used by the sidebar, project page and palette. */
+/** Shared flows to create, rename and delete, used by the sidebar, the project page, the rows of every list and the palette. */
 export function useStructureActions(workspaceId: string) {
   const { t } = useTranslation(['shell', 'common'])
   const navigate = useNavigate()
   const prompt = usePrompt()
   const confirm = useConfirm()
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) })
+  /** A page renamed or given another icon: wherever it shows, its own page and its parent's list of subpages included. */
+  const refreshPages = () =>
+    Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) }), queryClient.invalidateQueries({ queryKey: ['page'] })])
 
   return {
     async createBoard(projectId: string) {
@@ -33,6 +36,34 @@ export function useStructureActions(workspaceId: string) {
         const page = await post<PageNodeDTO>(`/projects/${projectId}/pages`, { title: '', parentId })
         await refresh()
         navigate(`/w/${workspaceId}/d/${page.id}`, { state: { focusTitle: true } })
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    async renamePage(page: { id: string; title: string }) {
+      const title = await prompt({ title: t('actions.renamePage.title'), label: t('actions.renamePage.label'), initialValue: page.title, maxLength: 200 })
+      if (!title || title === page.title) return
+      try {
+        await patch(`/pages/${page.id}`, { title })
+        await refreshPages()
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    async setPageIcon(page: { id: string }, icon: string | null) {
+      try {
+        await patch(`/pages/${page.id}`, { icon })
+        await refreshPages()
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    async renameBoard(board: { id: string; name: string }) {
+      const name = await prompt({ title: t('actions.renameBoard.title'), label: t('actions.renameBoard.label'), initialValue: board.name, maxLength: 80 })
+      if (!name || name === board.name) return
+      try {
+        await patch(`/boards/${board.id}`, { name })
+        await Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: keys.board(board.id) })])
       } catch (error) {
         toast.error(errorMessage(error))
       }

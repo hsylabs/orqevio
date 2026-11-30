@@ -104,6 +104,14 @@
       "body": "Todos os quadros, cartões, páginas e anexos deste projeto irão com ele para a lixeira.",
       "confirm": "Excluir projeto",
       "done": "Projeto movido para a lixeira"
+    },
+    "renamePage": {
+      "title": "Renomear página",
+      "label": "Título da página"
+    },
+    "renameBoard": {
+      "title": "Renomear quadro",
+      "label": "Nome"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "Incluir arquivados",
     "archived": "Arquivado"
+  },
+  "row": {
+    "actions": "Ações de {{name}}",
+    "rename": "Renomear",
+    "icon": "Mudar ícone",
+    "newSubpage": "Nova subpágina",
+    "move": "Mover para…",
+    "deletePage": "Excluir página",
+    "deleteBoard": "Excluir quadro"
   }
 }

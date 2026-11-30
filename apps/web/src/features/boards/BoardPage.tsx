@@ -30,7 +30,6 @@ import { useConfirm } from '../../components/ui/confirm'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../components/ui/Menu'
 import { Popover } from '../../components/ui/Popover'
-import { usePrompt } from '../../components/ui/prompt'
 import { del, errorMessage, patch, post } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { dueState } from '../../lib/format'
@@ -81,7 +80,6 @@ export function BoardPage() {
   const [params, setParams] = useSearchParams()
   const openCardId = params.get('card')
   const navigate = useNavigate()
-  const prompt = usePrompt()
   const confirm = useConfirm()
   const actions = useStructureActions(workspaceId)
   const [archivedOpen, setArchivedOpen] = useState(false)
@@ -362,18 +360,7 @@ export function BoardPage() {
   }
 
   async function renameBoard() {
-    if (!data) return
-    const name = await prompt({ title: t('board.rename'), label: t('board.nameLabel'), initialValue: data.name, maxLength: 80 })
-    if (!name || name === data.name) return
-    try {
-      await patch(`/boards/${boardId}`, { name })
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: keys.board(boardId) }),
-        queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) }),
-      ])
-    } catch (error) {
-      toast.error(errorMessage(error))
-    }
+    if (data) await actions.renameBoard({ id: boardId, name: data.name })
   }
 
   if (board.isError) return <NotFound />

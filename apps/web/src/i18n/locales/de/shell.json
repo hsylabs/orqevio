@@ -104,6 +104,14 @@
       "body": "Alle Boards, Karten, Seiten und Anhänge des Projekts kommen mit in den Papierkorb.",
       "confirm": "Projekt löschen",
       "done": "Projekt in den Papierkorb verschoben"
+    },
+    "renamePage": {
+      "title": "Seite umbenennen",
+      "label": "Seitentitel"
+    },
+    "renameBoard": {
+      "title": "Board umbenennen",
+      "label": "Name"
     }
   },
   "palette": {
@@ -139,5 +147,14 @@
     },
     "includeArchived": "Archivierte einbeziehen",
     "archived": "Archiviert"
+  },
+  "row": {
+    "actions": "Aktionen für {{name}}",
+    "rename": "Umbenennen",
+    "icon": "Symbol ändern",
+    "newSubpage": "Neue Unterseite",
+    "move": "Verschieben nach…",
+    "deletePage": "Seite löschen",
+    "deleteBoard": "Board löschen"
   }
 }
