@@ -234,8 +234,9 @@
     "pickBoard": "Choisissez le tableau. La carte ira à la fin de la colonne choisie.",
     "pickColumn": "Choisissez la colonne. La carte ira à la fin.",
     "back": "Un autre tableau",
-    "labels": "Ses étiquettes appartiennent à ce tableau : elles ne seront pas ajoutées sur l’autre. Annuler le déplacement les rétablit.",
+    "labels": "Ses étiquettes appartiennent à ce tableau : elles ne seront pas ajoutées sur l’autre. Annuler le déplacement les rétablit.",
     "none": "Il n’y a pas d’autre tableau dans cet espace.",
-    "moved": "Carte déplacée vers « {{board}} »"
+    "moved": "Carte déplacée vers « {{board}} »",
+    "noColumns": "Ce tableau n’a pas de colonne."
   }
 }

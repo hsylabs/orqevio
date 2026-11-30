@@ -1,7 +1,7 @@
 import type { BoardDTO } from '@orqevio/shared'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, Columns3, SquareKanban, Tag } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Phrases } from '../../components/Phrases'
@@ -21,9 +21,32 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
   const { workspaceId, overview } = useWorkspace()
   const [boardId, setBoardId] = useState<string | null>(null)
   const [moving, setMoving] = useState(false)
+  const list = useRef<HTMLDivElement>(null)
+  // Where the focus goes once the next step is shown: its first column, or the board gone back to.
+  const focusNext = useRef<{ column: true } | { board: string } | null>(null)
   const target = useQuery({ queryKey: keys.board(boardId ?? ''), queryFn: ({ signal }) => get<BoardDTO>(`/boards/${boardId}`, signal), enabled: open && boardId !== null })
   const projects = (overview?.projects ?? []).map((p) => ({ ...p, boards: p.boards.filter((b) => b.id !== card.boardId) })).filter((p) => p.boards.length > 0)
   const chosen = projects.flatMap((p) => p.boards).find((b) => b.id === boardId)
+
+  useEffect(() => {
+    const want = focusNext.current
+    if (!want || !list.current) return
+    const element =
+      'board' in want ? list.current.querySelector<HTMLElement>(`[data-board="${want.board}"]`) : (list.current.querySelector<HTMLElement>('[data-column]') ?? (target.data ? list.current.querySelector<HTMLElement>('[data-back]') : null))
+    if (!element) return
+    element.focus()
+    focusNext.current = null
+  })
+
+  function pick(id: string) {
+    focusNext.current = { column: true }
+    setBoardId(id)
+  }
+
+  function back() {
+    if (boardId) focusNext.current = { board: boardId }
+    setBoardId(null)
+  }
 
   function close(next: boolean) {
     if (!next) setBoardId(null)
@@ -58,7 +81,7 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
           {t('moveBoard.labels')}
         </p>
       )}
-      <div className="flex max-h-[50vh] flex-col gap-0.5 overflow-y-auto">
+      <div ref={list} className="flex max-h-[50vh] flex-col gap-0.5 overflow-y-auto">
         {boardId === null ? (
           projects.length === 0 ? (
             <p className="px-2.5 py-6 text-center text-[13.5px] text-ink-3">{t('moveBoard.none')}</p>
@@ -69,7 +92,7 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
                   <Phrases text={project.name} />
                 </h3>
                 {project.boards.map((board) => (
-                  <button key={board.id} type="button" className={ROW} onClick={() => setBoardId(board.id)}>
+                  <button key={board.id} type="button" data-board={board.id} className={ROW} onClick={() => pick(board.id)}>
                     <SquareKanban className="size-4 shrink-0 text-ink-3" />
                     <span className="min-w-0 truncate font-medium">{board.name}</span>
                   </button>
@@ -79,7 +102,7 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
           )
         ) : (
           <>
-            <button type="button" className={`${ROW} text-ink-2`} onClick={() => setBoardId(null)}>
+            <button type="button" data-back className={`${ROW} text-ink-2`} onClick={back}>
               <ArrowLeft className="size-4 shrink-0 text-ink-3" />
               <span className="min-w-0 truncate">{t('moveBoard.back')}</span>
             </button>
@@ -88,9 +111,11 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
               <div className="skeleton mx-2.5 my-2 h-8" aria-busy="true" />
             ) : target.isError ? (
               <p className="px-2.5 py-2 text-[13.5px] text-danger">{errorMessage(target.error)}</p>
+            ) : target.data.columns.length === 0 ? (
+              <p className="px-2.5 py-2 text-[13.5px] text-ink-3">{t('moveBoard.noColumns')}</p>
             ) : (
               target.data.columns.map((column) => (
-                <button key={column.id} type="button" className={ROW} disabled={moving} onClick={() => void move(target.data.id, column.id)}>
+                <button key={column.id} type="button" data-column className={ROW} disabled={moving} onClick={() => void move(target.data.id, column.id)}>
                   <Columns3 className="size-4 shrink-0 text-ink-3" />
                   <span className="min-w-0 truncate">{column.name}</span>
                 </button>

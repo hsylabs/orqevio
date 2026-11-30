@@ -236,6 +236,7 @@
     "back": "Un’altra bacheca",
     "labels": "Le sue etichette sono di questa bacheca: nell’altra non verranno aggiunte. Annullare lo spostamento le ripristina.",
     "none": "Non c’è un’altra bacheca in questo spazio.",
-    "moved": "Scheda spostata in «{{board}}»"
+    "moved": "Scheda spostata in «{{board}}»",
+    "noColumns": "Questa bacheca non ha colonne."
   }
 }

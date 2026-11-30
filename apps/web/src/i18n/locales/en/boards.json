@@ -232,6 +232,7 @@
     "back": "Another board",
     "labels": "Its labels belong to this board: they won’t be added on the other one. Undoing the move brings them back.",
     "none": "There is no other board in this workspace.",
-    "moved": "Card moved to “{{board}}”"
+    "moved": "Card moved to “{{board}}”",
+    "noColumns": "This board has no columns."
   }
 }

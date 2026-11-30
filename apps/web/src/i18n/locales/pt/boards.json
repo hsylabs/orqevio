@@ -236,6 +236,7 @@
     "back": "Outro quadro",
     "labels": "As etiquetas dele são deste quadro: não serão adicionadas no outro. Desfazer a mudança devolve-as.",
     "none": "Não há outro quadro neste espaço.",
-    "moved": "Cartão movido para «{{board}}»"
+    "moved": "Cartão movido para «{{board}}»",
+    "noColumns": "Este quadro não tem colunas."
   }
 }

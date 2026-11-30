@@ -232,6 +232,7 @@
     "back": "Ander bord",
     "labels": "De labels horen bij dit bord: op het andere worden ze niet toegevoegd. Het verplaatsen ongedaan maken zet ze terug.",
     "none": "Er is geen ander bord in deze werkruimte.",
-    "moved": "Kaart verplaatst naar ‘{{board}}’"
+    "moved": "Kaart verplaatst naar ‘{{board}}’",
+    "noColumns": "Dit bord heeft geen kolommen."
   }
 }

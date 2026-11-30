@@ -236,6 +236,7 @@
     "back": "Otro tablero",
     "labels": "Sus etiquetas son de este tablero: en el otro no se pondrán. Deshacer el movimiento las devuelve.",
     "none": "No hay otro tablero en este espacio.",
-    "moved": "Tarjeta movida a «{{board}}»"
+    "moved": "Tarjeta movida a «{{board}}»",
+    "noColumns": "Este tablero no tiene columnas."
   }
 }

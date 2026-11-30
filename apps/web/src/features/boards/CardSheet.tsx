@@ -328,7 +328,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
                 {c.name}
               </MenuItem>
             ))}
-            {otherBoards && (
+            {otherBoards && !card.archivedAt && (
               <>
                 <MenuSeparator />
                 <MenuItem icon={<ArrowRightLeft />} onSelect={() => setMoveOpen(true)}>

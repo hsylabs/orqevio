@@ -230,8 +230,9 @@
     "pickBoard": "Wähle das Board. Die Karte kommt ans Ende der gewählten Spalte.",
     "pickColumn": "Wähle die Spalte. Die Karte kommt an ihr Ende.",
     "back": "Anderes Board",
-    "labels": "Ihre Labels gehören zu diesem Board: Im anderen werden sie nicht gesetzt. Rückgängig machen bringt sie zurück.",
+    "labels": "Die Labels der Karte gehören zu diesem Board: Im anderen werden sie nicht gesetzt. Rückgängig machen bringt sie zurück.",
     "none": "In diesem Arbeitsbereich gibt es kein anderes Board.",
-    "moved": "Karte nach „{{board}}“ verschoben"
+    "moved": "Karte nach „{{board}}“ verschoben",
+    "noColumns": "Dieses Board hat keine Spalten."
   }
 }
