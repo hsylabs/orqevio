@@ -12,7 +12,6 @@
     "archived": "Archiv",
     "actions": "Board-Aktionen",
     "rename": "Board umbenennen",
-    "nameLabel": "Name",
     "delete": "Board löschen",
     "empty": {
       "title": "Dieses Board hat keine Spalten",

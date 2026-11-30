@@ -401,7 +401,7 @@ export function BoardPage() {
                     icon={<Trash />}
                     danger
                     onSelect={async () => {
-                      if (await actions.deleteBoard(data)) navigate(`/w/${workspaceId}/p/${data.projectId}`)
+                      await actions.deleteBoard(data, () => navigate(`/w/${workspaceId}/p/${data.projectId}`))
                     }}
                   >
                     {t('board.delete')}

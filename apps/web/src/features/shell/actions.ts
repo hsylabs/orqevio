@@ -15,9 +15,16 @@ export function useStructureActions(workspaceId: string) {
   const prompt = usePrompt()
   const confirm = useConfirm()
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) })
-  /** A page renamed or given another icon: wherever it shows, its own page and its parent's list of subpages included. */
-  const refreshPages = () =>
-    Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) }), queryClient.invalidateQueries({ queryKey: ['page'] })])
+  /**
+   * A page renamed, given another icon or deleted: wherever it shows, its own page and its parent's
+   * list of subpages included. One deleted (`gone`) is not asked for again: it isn't there.
+   */
+  const refreshPages = (gone?: string) =>
+    Promise.all([
+      refresh(),
+      queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) }),
+      queryClient.invalidateQueries({ queryKey: ['page'], predicate: (query) => query.queryKey[1] !== gone }),
+    ])
 
   return {
     async createBoard(projectId: string) {
@@ -68,7 +75,8 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
       }
     },
-    async deleteBoard(board: { id: string; name: string }) {
+    /** `leave`: where to go once it is deleted, before anything is read again (the open board, say, which is gone). */
+    async deleteBoard(board: { id: string; name: string }, leave?: () => void) {
       const ok = await confirm({
         title: t('actions.deleteBoard.title', { name: board.name }),
         description: `${t('actions.deleteBoard.body')} ${trashNote()}`,
@@ -83,11 +91,13 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
         return false
       }
+      leave?.()
       await refresh()
       toastTrashed(t('actions.deleteBoard.done'), trashed)
       return true
     },
-    async deletePage(page: { id: string; title: string }) {
+    /** `leave`: where to go once it is deleted, before anything is read again (the open page, say, which is gone). */
+    async deletePage(page: { id: string; title: string }, leave?: () => void) {
       const ok = await confirm({
         title: t('actions.deletePage.title', { name: page.title || t('common:untitled') }),
         description: `${t('actions.deletePage.body')} ${trashNote()}`,
@@ -102,7 +112,8 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
         return false
       }
-      await refresh()
+      leave?.()
+      await refreshPages(page.id)
       toastTrashed(t('actions.deletePage.done'), trashed)
       return true
     },

@@ -12,7 +12,6 @@
     "archived": "Arquivados",
     "actions": "Ações do quadro",
     "rename": "Renomear quadro",
-    "nameLabel": "Nome",
     "delete": "Excluir quadro",
     "empty": {
       "title": "Este quadro não tem colunas",

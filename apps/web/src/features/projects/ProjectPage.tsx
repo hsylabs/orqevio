@@ -72,7 +72,7 @@ export function ProjectPage() {
                   <Link
                     to={`/w/${workspaceId}/b/${b.id}`}
                     style={{ animationDelay: `${i * 40}ms` }}
-                    className="animate-rise group relative block overflow-hidden rounded-[14px] border border-line bg-surface p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-line-strong hover:shadow-md"
+                    className="animate-rise group relative block h-full overflow-hidden rounded-[14px] border border-line bg-surface p-4 shadow-sm transition-all group-hover/row:-translate-y-0.5 group-hover/row:border-line-strong group-hover/row:shadow-md"
                   >
                     <div className="mb-6 flex gap-1.5" aria-hidden="true">
                       {[0.9, 0.6, 0.35].map((o, k) => (
@@ -87,7 +87,7 @@ export function ProjectPage() {
                     </p>
                     <p className="mt-0.5 text-[12.5px] text-ink-3">{t('boards.openCards', { count: b.cardCount })}</p>
                   </Link>
-                  <BoardRowMenu board={b} className="absolute top-2.5 right-2.5" />
+                  <BoardRowMenu board={b} className="absolute right-2.5 bottom-2.5" />
                   </div>
                 ))}
               </div>

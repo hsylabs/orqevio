@@ -137,7 +137,7 @@ function NavItem({ to, end, icon, children, trailing }: { to: string; end?: bool
       className={({ isActive }) =>
         cn(
           'group relative flex h-8 items-center gap-2.5 rounded-[8px] px-2.5 text-[13.5px] transition-colors [&>svg]:size-[16px] [&>svg]:shrink-0',
-          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink [&>svg]:text-ink-3',
+          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
         )
       }
     >
@@ -294,8 +294,8 @@ function TreeLink({ to, icon, label, trailing, onToggle, expanded, hasChildren, 
         cn(
           'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pr-1 pl-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
           // Room for its «⋯» beside it, while it shows.
-          menu ? 'group-hover/row:pr-8 group-focus-within/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
-          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink [&>svg]:text-ink-3',
+          menu ? 'group-hover/row:pr-8 group-has-[:focus-visible]/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
+          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
         )
       }
     >
@@ -355,7 +355,7 @@ function PageItem({ page, all, projectId, depth }: { page: PageNodeDTO; all: Pag
         hasChildren={children.length > 0}
         expanded={open}
         onToggle={() => toggle()}
-        menu={<PageRowMenu page={page} />}
+        menu={<PageRowMenu page={page} onNewSubpage={() => toggle(true)} />}
         extra={
           <span
             role="button"
@@ -368,7 +368,7 @@ function PageItem({ page, all, projectId, depth }: { page: PageNodeDTO; all: Pag
               toggle(true)
               void actions.createPage(projectId, page.id)
             }}
-            className="grid size-5 shrink-0 place-items-center rounded-[5px] text-ink-3 opacity-0 group-hover/tree:opacity-100 hover:bg-press hover:text-ink"
+            className="grid size-5 shrink-0 place-items-center rounded-[5px] text-ink-3 opacity-0 group-hover/row:opacity-100 group-hover/tree:opacity-100 hover:bg-press hover:text-ink"
           >
             <Plus className="size-[13px]" />
           </span>
