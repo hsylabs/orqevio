@@ -63,7 +63,8 @@ function sniff(bytes: Uint8Array, declared: string): string {
   if (hex.startsWith('52494646') && hex.slice(16, 24) === '57454250') return 'image/webp'
   // ISO base media: `ftyp` at byte 4, then the brand (AVIF stills and sequences).
   if (hex.slice(8, 16) === '66747970' && ['61766966', '61766973'].includes(hex.slice(16, 24))) return 'image/avif'
-  if (hex.startsWith('25504446')) return 'application/pdf'
+  // `%PDF-`, as the viewer asks for (see pdfViewable).
+  if (hex.startsWith('255044462d')) return 'application/pdf'
   // Said to be a picture or a PDF but none: kept as plain bytes, never shown as one.
   if (INLINE_IMAGES.has(declared) || declared === 'application/pdf') return 'application/octet-stream'
   return /^[\w.+-]+\/[\w.+-]+$/.test(declared) ? declared : 'application/octet-stream'

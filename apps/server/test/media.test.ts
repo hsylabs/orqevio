@@ -152,6 +152,27 @@ describe('a PDF viewed in the app', () => {
     }
   })
 
+  it('opened in a tab (a link to it followed from anywhere) is the download it always was', async () => {
+    const { get } = await upload('informe.pdf', 'application/pdf', pdf)
+    const tab = await get({ 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Site': 'cross-site' }, '?view')
+    expect(framed(tab)).toEqual({ status: 200, type: 'application/octet-stream', disposition: 'attachment', csp: "default-src 'none'; sandbox", frame: 'DENY', nosniff: 'nosniff' })
+    // Neither answer is kept for the other.
+    expect(tab.headers.get('vary')).toContain('Sec-Fetch-Dest')
+    const framedOne = await get({ 'Sec-Fetch-Dest': 'iframe' }, '?view')
+    expect([framedOne.status, framedOne.headers.get('x-frame-options'), framedOne.headers.get('vary')]).toEqual([200, 'SAMEORIGIN', 'Sec-Fetch-Dest'])
+  })
+
+  it('is saved from the viewer as a PDF, whatever name it was uploaded with', async () => {
+    const polyglot = new TextEncoder().encode('%PDF-1.7\n<html><script>alert(1)</script></html>')
+    const { body, get } = await upload('pagina.html', 'text/html', polyglot)
+    expect(body.mimeType).toBe('application/pdf')
+    const viewed = await get({}, '?view')
+    expect(viewed.headers.get('content-type')).toBe('application/pdf')
+    expect(viewed.headers.get('content-disposition')).toContain('filename="pagina.pdf"')
+    // A download keeps the name it was given.
+    expect((await get()).headers.get('content-disposition')).toContain('filename="pagina.html"')
+  })
+
   it('is never one that belongs to neither a page nor a card, such as a file of the vault', () => {
     const head = new TextEncoder().encode('%PDF-1.7')
     expect(pdfViewable({ pageId: 'p', cardId: null, mimeType: 'application/pdf' }, head)).toBe(true)
