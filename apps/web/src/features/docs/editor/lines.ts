@@ -1,5 +1,5 @@
 import type { Editor } from '@tiptap/core'
-import { type EditorState, TextSelection } from '@tiptap/pm/state'
+import { type EditorState, NodeSelection, Selection, TextSelection } from '@tiptap/pm/state'
 
 type Doc = EditorState['doc']
 
@@ -45,20 +45,53 @@ export function placeNear(doc: Doc, line: Line) {
   return near ? near.pos + 1 + Math.min(line.offset, near.node.content.size) : null
 }
 
+/** Where the text after differs from the text before: from `start` to `endBefore` in it, and to `endAfter` in the new one. */
+function difference(before: Doc, after: Doc) {
+  const start = before.content.findDiffStart(after.content)
+  if (start === null) return null
+  let { a: endBefore, b: endAfter } = before.content.findDiffEnd(after.content)!
+  // A change that repeats what is around it is found twice: its end can't come before its start.
+  const overlap = start - Math.min(endBefore, endAfter)
+  if (overlap > 0) {
+    endBefore += overlap
+    endAfter += overlap
+  }
+  return { start, endBefore, endAfter }
+}
+
 /**
  * Replaces the whole text (read again after another tab or an agent saved it) with the cursor, or
- * what was selected, where it was: on the same line, found by its text, and at the same place in it.
- * Otherwise the editor leaves it at the end, and what a dialog opened from the «/» menu writes
- * (a date, a page's link) would go there too.
+ * what was selected, where it was. Otherwise the editor leaves it at the end, and what a dialog
+ * opened from the «/» menu writes (a date, a page's link) would go there too.
+ * - What changed above or below it moves it exactly, a selected formula or picture included.
+ * - When its own line changed, the cursor alone goes back to that line, found by its text, or to
+ *   the line now where it was: a selection there would hold other text.
  */
 export function replaceKeepingCursor(editor: Editor, replace: () => void) {
-  const { anchor, head } = editor.state.selection
-  const was = { anchor: lineAt(editor.state.doc, anchor), head: lineAt(editor.state.doc, head) }
+  const before = editor.state.doc
+  const selection = editor.state.selection
+  const headLine = lineAt(before, selection.head)
   replace()
   const { doc } = editor.state
-  const at = (line: Line | null) => (line ? placeNear(doc, line) : null)
-  const anchorAt = at(was.anchor)
-  if (anchorAt === null) return
-  const headAt = at(was.head) ?? anchorAt
-  editor.view.dispatch(editor.state.tr.setSelection(TextSelection.create(doc, anchorAt, headAt)).setMeta('addToHistory', false))
+  const changed = difference(before, doc)
+  // What is after the change moves with it, also at the place where something came in; what is
+  // before it stays; inside it, null.
+  const map = (pos: number) => (!changed ? pos : pos >= changed.endBefore ? pos - changed.endBefore + changed.endAfter : pos <= changed.start ? pos : null)
+  const anchor = map(selection.anchor)
+  const head = map(selection.head)
+  // What was selected changed: only the cursor goes back.
+  const touched = changed !== null && !selection.empty && selection.from < changed.endBefore && selection.to > changed.start
+  let next: Selection | null = null
+  if (head !== null && (touched || anchor === null)) next = selection instanceof TextSelection ? TextSelection.create(doc, head) : null
+  else if (anchor !== null && head !== null) {
+    if (selection instanceof NodeSelection) {
+      if (doc.nodeAt(anchor)?.type === selection.node.type) next = NodeSelection.create(doc, anchor)
+    } else if (selection instanceof TextSelection) next = TextSelection.create(doc, anchor, head)
+    else next = Selection.near(doc.resolve(head))
+  }
+  if (!next && headLine) {
+    const at = placeNear(doc, headLine)
+    if (at !== null) next = TextSelection.create(doc, at)
+  }
+  if (next) editor.view.dispatch(editor.state.tr.setSelection(next))
 }
