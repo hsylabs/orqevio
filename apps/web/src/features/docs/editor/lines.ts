@@ -68,17 +68,19 @@ function difference(before: Doc, after: Doc) {
  *   the line now where it was: a selection there would hold other text.
  */
 export function replaceKeepingCursor(editor: Editor, replace: () => void) {
-  const before = editor.state.doc
+  const was = editor.state.doc
   const selection = editor.state.selection
-  const headLine = lineAt(before, selection.head)
+  const headLine = lineAt(was, selection.head)
   replace()
   const { doc } = editor.state
-  const changed = difference(before, doc)
-  // What is after the change moves with it, also at the place where something came in; what is
-  // before it stays; inside it, null.
-  const map = (pos: number) => (!changed ? pos : pos >= changed.endBefore ? pos - changed.endBefore + changed.endAfter : pos <= changed.start ? pos : null)
-  const anchor = map(selection.anchor)
-  const head = map(selection.head)
+  const changed = difference(was, doc)
+  // What is after the change moves with it, what is before it stays; inside it, null. At the very
+  // place where something came in, a cursor goes after it, and a selection keeps it outside.
+  const after = (pos: number) => (!changed ? pos : pos >= changed.endBefore ? pos - changed.endBefore + changed.endAfter : pos <= changed.start ? pos : null)
+  const before = (pos: number) => (!changed ? pos : pos <= changed.start ? pos : pos >= changed.endBefore ? pos - changed.endBefore + changed.endAfter : null)
+  const forward = selection.anchor <= selection.head
+  const anchor = selection.empty || forward ? after(selection.anchor) : before(selection.anchor)
+  const head = selection.empty || !forward ? after(selection.head) : before(selection.head)
   // What was selected changed: only the cursor goes back.
   const touched = changed !== null && !selection.empty && selection.from < changed.endBefore && selection.to > changed.start
   let next: Selection | null = null

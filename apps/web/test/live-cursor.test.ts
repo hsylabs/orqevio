@@ -6,6 +6,7 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import docs from '../src/i18n/locales/es/docs.json'
 import { replaceKeepingCursor } from '../src/features/docs/editor/lines'
 import { documentExtensions } from '../src/features/docs/editor/markdown'
+import { setToggleOpen, showTogglesAsBefore, togglesShown } from '../src/features/docs/editor/toggle'
 
 // A page or a card read again whole, after another tab or an agent saved it: the cursor, or what
 // was selected, stays where it was, not at the end of the text.
@@ -41,8 +42,14 @@ function put(editor: Editor, anchor: number, head = anchor) {
   editor.view.dispatch(editor.state.tr.setSelection(TextSelection.create(editor.state.doc, anchor, head)))
 }
 
-const reload = (editor: Editor, markdown: string) =>
-  replaceKeepingCursor(editor, () => editor.commands.setContent(markdown, { contentType: 'markdown', emitUpdate: false }))
+/** As a page or a card reads its text again: the toggles as the reader left them, and the cursor. */
+function reload(editor: Editor, markdown: string) {
+  const shown = togglesShown(editor.state.doc)
+  replaceKeepingCursor(editor, () => {
+    editor.commands.setContent(markdown, { contentType: 'markdown', emitUpdate: false })
+    showTogglesAsBefore(editor, shown)
+  })
+}
 
 /** What is typed next lands here: the text with a «|» where the cursor is. */
 function typed(editor: Editor) {
@@ -125,4 +132,27 @@ describe('a text read again whole', () => {
     expect(editor.state.selection.empty).toBe(true)
     expect(editor.state.doc.textContent).toBe('CeroUnoDos')
   })
+
+  it('keeps out of a selection what came in right at its end, or right at its start', () => {
+    const editor = open('Dos tres')
+    put(editor, at(editor, 'Dos'), at(editor, 'Dos', 3))
+    reload(editor, 'DosX tres')
+    let { from, to } = editor.state.selection
+    expect(editor.state.doc.textBetween(from, to)).toBe('Dos')
+    // Selected backwards, the same.
+    put(editor, at(editor, 'tres', 4), at(editor, 'tres'))
+    reload(editor, 'DosX Ytres')
+    ;({ from, to } = editor.state.selection)
+    expect(editor.state.doc.textBetween(from, to)).toBe('tres')
+  })
+
+  it('keeps what was selected in a toggle the reader opened when the change is elsewhere', () => {
+    const editor = open('<details>\n<summary>Notas</summary>\n\nDentro del desplegable\n\n</details>\n\nFin')
+    setToggleOpen(editor, find(editor, (node) => node.type.name === 'toggle'), true)
+    put(editor, at(editor, 'Dentro'), at(editor, 'Dentro', 6))
+    reload(editor, '<details>\n<summary>Notas</summary>\n\nDentro del desplegable\n\n</details>\n\nFin y algo más')
+    const { from, to } = editor.state.selection
+    expect(editor.state.doc.textBetween(from, to)).toBe('Dentro')
+  })
 })
+
