@@ -164,7 +164,8 @@
     "deleted": "Cartão movido para a lixeira",
     "history": "Histórico",
     "moveUp": "Mover para cima",
-    "moveDown": "Mover para baixo"
+    "moveDown": "Mover para baixo",
+    "moveBoard": "Mover para outro quadro…"
   },
   "checklist": {
     "titleLabel": "Título da checklist",
@@ -227,5 +228,14 @@
     "uploading": "Enviando…",
     "attach": "Anexar arquivo",
     "deleted": "“{{name}}” foi para a lixeira"
+  },
+  "moveBoard": {
+    "title": "Mover para outro quadro",
+    "pickBoard": "Escolha o quadro. O cartão vai para o fim da coluna que escolher.",
+    "pickColumn": "Escolha a coluna. O cartão vai para o fim.",
+    "back": "Outro quadro",
+    "labels": "As etiquetas dele são deste quadro: não serão adicionadas no outro. Desfazer a mudança devolve-as.",
+    "none": "Não há outro quadro neste espaço.",
+    "moved": "Cartão movido para «{{board}}»"
   }
 }

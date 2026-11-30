@@ -164,7 +164,8 @@
     "deleted": "Scheda spostata nel cestino",
     "history": "Cronologia",
     "moveUp": "Sposta su",
-    "moveDown": "Sposta giù"
+    "moveDown": "Sposta giù",
+    "moveBoard": "Sposta in un’altra bacheca…"
   },
   "checklist": {
     "titleLabel": "Titolo della checklist",
@@ -227,5 +228,14 @@
     "uploading": "Caricamento…",
     "attach": "Allega file",
     "deleted": "«{{name}}» è nel cestino"
+  },
+  "moveBoard": {
+    "title": "Sposta in un’altra bacheca",
+    "pickBoard": "Scegli la bacheca. La scheda andrà in fondo alla colonna che scegli.",
+    "pickColumn": "Scegli la colonna. La scheda andrà in fondo.",
+    "back": "Un’altra bacheca",
+    "labels": "Le sue etichette sono di questa bacheca: nell’altra non verranno aggiunte. Annullare lo spostamento le ripristina.",
+    "none": "Non c’è un’altra bacheca in questo spazio.",
+    "moved": "Scheda spostata in «{{board}}»"
   }
 }
