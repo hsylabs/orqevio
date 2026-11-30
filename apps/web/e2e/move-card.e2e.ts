@@ -30,9 +30,9 @@ test('a card goes to another board from its sheet, with the keyboard; the sheet 
   await expect(other.getByRole('region', { name: 'Columna Hecho' })).toBeVisible()
 
   await page.goto(`/w/${workspaceId}/b/${from.id}?card=${cardId}`)
-  const sheet = page.getByRole('dialog', { name: 'Detalle de la tarjeta' })
+  const sheet = page.getByRole('dialog', { name: 'Factura de luz' })
   await expect(sheet.getByRole('textbox', { name: 'Título de la tarjeta' })).toHaveValue('Factura de luz')
-  await sheet.getByRole('button', { name: 'Por hacer', exact: true }).click()
+  await sheet.getByRole('button', { name: /^Por hacer/ }).click()
   await page.getByRole('menuitem', { name: 'Mover a otro tablero…' }).click()
 
   const dialog = page.getByRole('dialog', { name: 'Mover a otro tablero' })
@@ -50,7 +50,7 @@ test('a card goes to another board from its sheet, with the keyboard; the sheet 
   // The sheet follows it to its new board, in its new column.
   await expect(page.getByText('Tarjeta movida a «Archivo»')).toBeVisible()
   await expect(page).toHaveURL(new RegExp(`/b/${to.id}\\?card=${cardId}`))
-  await expect(page.getByRole('dialog', { name: 'Detalle de la tarjeta' }).getByRole('button', { name: 'Hecho', exact: true })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: 'Factura de luz' }).getByRole('button', { name: /^Hecho/ })).toBeVisible()
   const saved = (await (await page.request.get(`/api/cards/${cardId}`)).json()) as { boardId: string; columnId: string; labelIds: string[] }
   expect(saved).toMatchObject({ boardId: to.id, columnId: to.columns.find((c) => c.name === 'Hecho')!.id, labelIds: [] })
 
@@ -61,8 +61,8 @@ test('a card goes to another board from its sheet, with the keyboard; the sheet 
 test('going back to the boards, or closing, moves nothing', async ({ page }) => {
   const { workspaceId, from, cardId } = await twoBoards(page)
   await page.goto(`/w/${workspaceId}/b/${from.id}?card=${cardId}`)
-  const sheet = page.getByRole('dialog', { name: 'Detalle de la tarjeta' })
-  await sheet.getByRole('button', { name: 'Por hacer', exact: true }).click()
+  const sheet = page.getByRole('dialog', { name: 'Factura de luz' })
+  await sheet.getByRole('button', { name: /^Por hacer/ }).click()
   await page.getByRole('menuitem', { name: 'Mover a otro tablero…' }).click()
   const dialog = page.getByRole('dialog', { name: 'Mover a otro tablero' })
   await dialog.getByRole('button', { name: 'Archivo' }).click()
@@ -71,7 +71,7 @@ test('going back to the boards, or closing, moves nothing', async ({ page }) => 
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   // Opened again, it starts from the boards.
-  await sheet.getByRole('button', { name: 'Por hacer', exact: true }).click()
+  await sheet.getByRole('button', { name: /^Por hacer/ }).click()
   await page.getByRole('menuitem', { name: 'Mover a otro tablero…' }).click()
   await expect(dialog.getByRole('button', { name: 'Archivo' })).toBeVisible()
   await page.keyboard.press('Escape')
