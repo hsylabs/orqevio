@@ -277,5 +277,12 @@
     "none": "Il n’y a pas d’autre tableau dans cet espace.",
     "moved": "Carte déplacée vers « {{board}} »",
     "noColumns": "Ce tableau n’a pas de colonne."
+  },
+  "toProject": {
+    "menu": "Déplacer vers un autre projet…",
+    "title": "Déplacer vers un autre projet",
+    "description": "« {{name}} » est déplacé avec ses colonnes, cartes et étiquettes.",
+    "empty": "Il n’y a aucun autre projet.",
+    "moved": "Tableau déplacé vers « {{project}} »"
   }
 }

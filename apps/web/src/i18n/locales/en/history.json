@@ -29,6 +29,8 @@
       "content": "<actor>{{actor}}</actor> edited the content",
       "movedInto": "<actor>{{actor}}</actor> moved it into “{{to}}”",
       "movedTop": "<actor>{{actor}}</actor> moved it to the top of the project",
+      "movedToProject": "<actor>{{actor}}</actor> moved it to the project “{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor> moved it into “{{to}}”, in the project “{{project}}”",
       "deleted": "<actor>{{actor}}</actor> moved it to the trash",
       "restored": "<actor>{{actor}}</actor> brought it back from the trash"
     },

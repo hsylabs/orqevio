@@ -277,5 +277,12 @@
     "none": "Não há outro quadro neste espaço.",
     "moved": "Cartão movido para «{{board}}»",
     "noColumns": "Este quadro não tem colunas."
+  },
+  "toProject": {
+    "menu": "Mover para outro projeto…",
+    "title": "Mover para outro projeto",
+    "description": "“{{name}}” é movido com suas colunas, cartões e etiquetas.",
+    "empty": "Não há nenhum outro projeto.",
+    "moved": "Quadro movido para “{{project}}”"
   }
 }

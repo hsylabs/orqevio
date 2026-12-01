@@ -401,8 +401,9 @@
   },
   "move": {
     "title": "Pagina verplaatsen",
-    "description": "Kies waar de pagina in het project komt.",
+    "description": "Kies waar de pagina komt, in dit project of een ander. De subpagina’s gaan mee.",
     "root": "hoofdniveau van het project",
-    "moved": "Pagina verplaatst"
+    "moved": "Pagina verplaatst",
+    "movedToProject": "Pagina verplaatst naar ‘{{project}}’"
   }
 }

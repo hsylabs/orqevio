@@ -277,5 +277,12 @@
     "none": "Non c’è un’altra bacheca in questo spazio.",
     "moved": "Scheda spostata in «{{board}}»",
     "noColumns": "Questa bacheca non ha colonne."
+  },
+  "toProject": {
+    "menu": "Sposta in un altro progetto…",
+    "title": "Sposta in un altro progetto",
+    "description": "«{{name}}» si sposta con le sue colonne, schede ed etichette.",
+    "empty": "Non c’è nessun altro progetto.",
+    "moved": "Bacheca spostata in «{{project}}»"
   }
 }

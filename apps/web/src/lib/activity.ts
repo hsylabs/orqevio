@@ -4,9 +4,9 @@ import { t } from 'i18next'
 const ACTIONS = {
   card: ['created', 'updated', 'moved', 'reordered', 'archived', 'restored', 'deleted', 'checklist', 'linked', 'unlinked', 'commented', 'comment_edited', 'comment_deleted'],
   column: ['created', 'updated', 'moved', 'deleted'],
-  board: ['created', 'updated', 'moved', 'deleted'],
+  board: ['created', 'updated', 'moved', 'reordered', 'deleted'],
   page: ['created', 'updated', 'moved', 'deleted'],
-  project: ['created', 'updated', 'moved', 'deleted'],
+  project: ['created', 'updated', 'reordered', 'deleted'],
   label: ['created', 'updated', 'deleted'],
   trash: ['restored', 'purged'],
 } as const
@@ -37,7 +37,8 @@ export function activityTarget(a: { entityType: string; summary: string }) {
 
 export function activityDetail(a: Pick<ActivityDTO, 'action' | 'meta'>): string | null {
   const m = a.meta ?? {}
-  if (a.action === 'card.moved' && m.to) return m.from ? t('activity:detail.movedFromTo', { from: m.from, to: m.to }) : t('activity:detail.movedTo', { to: m.to })
+  // A card to another column or board; a board or a page to another project.
+  if ((a.action === 'card.moved' || a.action === 'board.moved' || a.action === 'page.moved') && m.to) return m.from ? t('activity:detail.movedFromTo', { from: m.from, to: m.to }) : t('activity:detail.movedTo', { to: m.to })
   if (a.action === 'card.created' && m.column) return t('activity:detail.createdIn', { column: m.column })
   if (a.action === 'card.linked' && 'page' in m) return t('activity:detail.linkedPage', { page: m.page || t('common:untitled') })
   return null

@@ -29,6 +29,8 @@
       "content": "<actor>{{actor}}</actor> hat den Inhalt bearbeitet",
       "movedInto": "<actor>{{actor}}</actor> hat sie nach „{{to}}“ verschoben",
       "movedTop": "<actor>{{actor}}</actor> hat sie auf die oberste Ebene des Projekts verschoben",
+      "movedToProject": "<actor>{{actor}}</actor> hat sie ins Projekt „{{project}}“ verschoben",
+      "movedIntoProject": "<actor>{{actor}}</actor> hat sie nach „{{to}}“ im Projekt „{{project}}“ verschoben",
       "deleted": "<actor>{{actor}}</actor> hat sie in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat sie aus dem Papierkorb zurückgeholt"
     },

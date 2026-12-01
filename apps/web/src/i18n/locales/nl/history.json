@@ -29,6 +29,8 @@
       "content": "<actor>{{actor}}</actor> heeft de inhoud bewerkt",
       "movedInto": "<actor>{{actor}}</actor> heeft haar verplaatst naar ‘{{to}}’",
       "movedTop": "<actor>{{actor}}</actor> heeft haar naar het hoogste niveau van het project verplaatst",
+      "movedToProject": "<actor>{{actor}}</actor> heeft haar naar het project ‘{{project}}’ verplaatst",
+      "movedIntoProject": "<actor>{{actor}}</actor> heeft haar verplaatst naar ‘{{to}}’ in het project ‘{{project}}’",
       "deleted": "<actor>{{actor}}</actor> heeft haar naar de prullenbak verplaatst",
       "restored": "<actor>{{actor}}</actor> heeft haar uit de prullenbak teruggezet"
     },

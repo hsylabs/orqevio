@@ -355,8 +355,9 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
         }
         if (deletesThis(event)) return markGone.current(event.actor)
         // Renamed, given another icon, or a subpage added, moved or deleted: the title, icon and
-        // subpages shown come with the page, and change without a new version of its text.
-        if (event.structure && (event.pageId === page.id || event.projectId === page.projectId)) refreshLive(keys.page(page.id))
+        // subpages shown come with the page, and change without a new version of its text. Also
+        // when a page above it moved (to another project, its breadcrumbs and project change with it).
+        if (event.structure && (event.pageId === page.id || event.projectId === page.projectId || page.breadcrumbs.some((b) => b.id === event.pageId))) refreshLive(keys.page(page.id))
         if (event.pageId !== page.id) return
         // Only changes to the text carry a version. Attachments and links leave it
         // alone: refresh the side lists, never the editor, or a just-pasted image
@@ -739,7 +740,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
           )}
         </article>
       </div>
-      <MovePageDialog open={moveOpen} onOpenChange={setMoveOpen} pageId={page.id} projectName={page.project.name} pages={projectPages} workspaceId={workspaceId} />
+      {moveOpen && <MovePageDialog open={moveOpen} onOpenChange={setMoveOpen} page={page} />}
       <DownloadDialog
         open={downloadAsk}
         onOpenChange={setDownloadAsk}

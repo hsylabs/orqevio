@@ -403,8 +403,9 @@
   },
   "move": {
     "title": "Déplacer la page",
-    "description": "Choisissez où la placer dans le projet.",
+    "description": "Choisissez où la placer, dans ce projet ou un autre. Ses sous-pages la suivent.",
     "root": "racine du projet",
-    "moved": "Page déplacée"
+    "moved": "Page déplacée",
+    "movedToProject": "Page déplacée vers « {{project}} »"
   }
 }

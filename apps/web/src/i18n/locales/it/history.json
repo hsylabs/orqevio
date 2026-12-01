@@ -32,6 +32,8 @@
       "content": "<actor>{{actor}}</actor> ha modificato il contenuto",
       "movedInto": "<actor>{{actor}}</actor> l’ha spostata dentro «{{to}}»",
       "movedTop": "<actor>{{actor}}</actor> l’ha spostata alla radice del progetto",
+      "movedToProject": "<actor>{{actor}}</actor> l’ha spostata nel progetto «{{project}}»",
+      "movedIntoProject": "<actor>{{actor}}</actor> l’ha spostata dentro «{{to}}», nel progetto «{{project}}»",
       "deleted": "<actor>{{actor}}</actor> l’ha spostata nel cestino",
       "restored": "<actor>{{actor}}</actor> l’ha recuperata dal cestino"
     },

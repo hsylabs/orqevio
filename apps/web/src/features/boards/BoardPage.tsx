@@ -20,7 +20,7 @@ import {
   useSensors,
 } from '@dnd-kit/core'
 import { SortableContext, arrayMove, horizontalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
-import { Archive, Ellipsis, ListFilter, Pencil, Plus, SquareKanban, Tag, Trash, X } from 'lucide-react'
+import { Archive, Ellipsis, FolderInput, ListFilter, Pencil, Plus, SquareKanban, Tag, Trash, X } from 'lucide-react'
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
@@ -40,6 +40,7 @@ import { NotFound } from '../shell/States'
 import { useWorkspace } from '../shell/workspace'
 import { ArchivedPanel } from './ArchivedPanel'
 import { BoardLabelsDialog } from './BoardLabels'
+import { MoveBoardDialog } from './MoveBoardDialog'
 import { BoardColumn } from './BoardColumn'
 import { CardView } from './CardItem'
 import { CardSheet } from './CardSheet'
@@ -85,6 +86,7 @@ export function BoardPage() {
   const actions = useStructureActions(workspaceId)
   const [archivedOpen, setArchivedOpen] = useState(false)
   const [labelsOpen, setLabelsOpen] = useState(false)
+  const [moving, setMoving] = useState(false)
   const [filter, setFilter] = useState<Filter>({ text: '', labels: [], due: 'all' })
 
   const data = board.data
@@ -401,6 +403,9 @@ export function BoardPage() {
                   <MenuItem icon={<Tag />} onSelect={() => setLabelsOpen(true)}>
                     {t('labels.manage')}
                   </MenuItem>
+                  <MenuItem icon={<FolderInput />} onSelect={() => setMoving(true)}>
+                    {t('toProject.menu')}
+                  </MenuItem>
                   <MenuSeparator />
                   <MenuItem
                     icon={<Trash />}
@@ -504,6 +509,7 @@ export function BoardPage() {
           />
           <ArchivedPanel open={archivedOpen} onOpenChange={setArchivedOpen} board={data} onOpenCard={openCard} />
           <BoardLabelsDialog open={labelsOpen} onOpenChange={setLabelsOpen} board={data} />
+          {moving && <MoveBoardDialog open={moving} onOpenChange={setMoving} board={data} />}
         </>
       )}
     </div>
