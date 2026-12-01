@@ -75,6 +75,11 @@
     "confirm": "Revoke access",
     "done": "Access revoked"
   },
+  "rename": {
+    "action": "Rename “{{name}}”",
+    "title": "Rename the access",
+    "done": "Access renamed"
+  },
   "token": {
     "oauth": {
       "plain": "Connected with OAuth · returns to {{name}}",

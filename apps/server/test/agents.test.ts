@@ -219,6 +219,34 @@ describe('agent tokens', () => {
     expect((await client.patch(`/api/tokens/${old.id}`, { organize: true })).status).toBe(404)
   })
 
+  it('renames an access, and nothing else of it changes', async () => {
+    const { client, workspaceId } = await signUp(h, 'Renombrar acceso')
+    const made = await createToken(client, workspaceId, ['tasks:read', 'tasks:write'], 'Claude')
+    const agent = new Client(h, made.token)
+    const listed = async () => ((await client.get('/api/tokens')).body as Array<Record<string, unknown>>).find((t) => t.id === made.id)!
+    const before = await listed()
+
+    const renamed = await client.patch(`/api/tokens/${made.id}`, { name: 'Claude del portátil' })
+    expect(renamed.status).toBe(200)
+    expect(renamed.body.name).toBe('Claude del portátil')
+    expect(await listed()).toEqual({ ...before, name: 'Claude del portátil' })
+    // It still works as it did.
+    expect((await agent.get(`/api/workspaces/${workspaceId}/overview`)).status).toBe(200)
+
+    // Renamed and allowed to delete and move at once; a name that isn't one, or nothing, is refused.
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'Claude', organize: true })).body).toMatchObject({ name: 'Claude', scopes: ['tasks:read', 'tasks:write', 'organize'] })
+    // Renamed alone again, it keeps deleting and moving.
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'Claude otra vez' })).body).toMatchObject({ name: 'Claude otra vez', scopes: ['tasks:read', 'tasks:write', 'organize'] })
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: '' })).status).toBe(400)
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'x'.repeat(61) })).status).toBe(400)
+    expect((await client.patch(`/api/tokens/${made.id}`, {})).status).toBe(400)
+    // Only its owner renames it, from the app, while it lasts.
+    expect((await (await signUp(h, 'Ajena')).client.patch(`/api/tokens/${made.id}`, { name: 'Mío' })).status).toBe(404)
+    expect((await agent.patch(`/api/tokens/${made.id}`, { name: 'Yo' })).status).toBe(403)
+    expect((await client.del(`/api/tokens/${made.id}`)).status).toBe(204)
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'Tarde' })).status).toBe(404)
+  })
+
   it('binds tokens to one workspace and honours revocation', async () => {
     const a = await signUp(h)
     const extra = await a.client.post('/api/workspaces', { name: 'Otro espacio' })
