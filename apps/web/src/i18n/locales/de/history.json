@@ -56,6 +56,7 @@
     "checklist": {
       "created": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ hinzugefügt",
       "title": "<actor>{{actor}}</actor> hat die Checkliste „{{before}}“ in „{{after}}“ umbenannt",
+      "moved": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ von Position {{from}} auf {{to}} verschoben",
       "deleted": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ zurückgeholt"
     },
@@ -64,6 +65,7 @@
       "text": "<actor>{{actor}}</actor> hat den Punkt „{{before}}“ in „{{after}}“ geändert",
       "done": "<actor>{{actor}}</actor> hat „{{text}}“ abgehakt",
       "undone": "<actor>{{actor}}</actor> hat den Haken bei „{{text}}“ entfernt",
+      "moved": "<actor>{{actor}}</actor> hat den Punkt „{{text}}“ von Position {{from}} auf {{to}} verschoben",
       "deleted": "<actor>{{actor}}</actor> hat den Punkt „{{text}}“ in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat den Punkt „{{text}}“ zurückgeholt"
     },

@@ -516,13 +516,13 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       'update_checklist_item',
       {
         title: 'Update checklist item',
-        description: 'Checks/unchecks or renames a checklist item.',
-        inputSchema: { item_id: uuid, done: z.boolean().optional(), text: z.string().min(1).max(500).optional() },
+        description: 'Checks/unchecks, renames or moves a checklist item within its checklist (index: 0 is first).',
+        inputSchema: { item_id: uuid, done: z.boolean().optional(), text: z.string().min(1).max(500).optional(), index: z.number().int().min(0).optional() },
         annotations: { ...WRITE, idempotentHint: true },
       },
-      ({ item_id, done, text }) =>
+      ({ item_id, done, text, index }) =>
         run(async () => {
-          const item = await services.cards.updateItem(actor, item_id, { done, text })
+          const item = await services.cards.updateItem(actor, item_id, { done, text, index })
           return { updated: true, item_id: item.id, done: item.done }
         }),
     )

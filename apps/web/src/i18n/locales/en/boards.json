@@ -37,6 +37,18 @@
       "dropped": "You dropped the column “{{title}}”. Position {{position}} of {{total}}.",
       "droppedOutside": "You dropped the column “{{title}}”.",
       "cancelled": "Moving the column “{{title}}” was canceled."
+    },
+    "item": {
+      "picked": "You picked up the item “{{title}}”. Position {{position}} of {{total}}.",
+      "over": "The item “{{title}}” is at position {{position}} of {{total}}.",
+      "dropped": "You dropped the item “{{title}}”. Position {{position}} of {{total}}.",
+      "cancelled": "Moving the item “{{title}}” was canceled."
+    },
+    "checklist": {
+      "picked": "You picked up the checklist “{{title}}”. Position {{position}} of {{total}}.",
+      "over": "The checklist “{{title}}” is at position {{position}} of {{total}}.",
+      "dropped": "You dropped the checklist “{{title}}”. Position {{position}} of {{total}}.",
+      "cancelled": "Moving the checklist “{{title}}” was canceled."
     }
   },
   "filter": {
@@ -173,7 +185,9 @@
     "newItemPlaceholder": "New item, then Enter",
     "newItem": "New item",
     "deleted": "Checklist “{{name}}” moved to the trash",
-    "itemDeleted": "“{{text}}” moved to the trash"
+    "itemDeleted": "“{{text}}” moved to the trash",
+    "move": "Move the checklist “{{title}}”",
+    "moveItem": "Move “{{text}}”"
   },
   "due": {
     "today": "Today",

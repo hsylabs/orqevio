@@ -37,6 +37,18 @@
       "dropped": "Je hebt de kolom ‘{{title}}’ neergezet. Positie {{position}} van {{total}}.",
       "droppedOutside": "Je hebt de kolom ‘{{title}}’ losgelaten.",
       "cancelled": "Het verplaatsen van de kolom ‘{{title}}’ is geannuleerd."
+    },
+    "item": {
+      "picked": "Je hebt het punt ‘{{title}}’ opgepakt. Positie {{position}} van {{total}}.",
+      "over": "Het punt ‘{{title}}’ staat op positie {{position}} van {{total}}.",
+      "dropped": "Je hebt het punt ‘{{title}}’ neergezet. Positie {{position}} van {{total}}.",
+      "cancelled": "Het verplaatsen van het punt ‘{{title}}’ is geannuleerd."
+    },
+    "checklist": {
+      "picked": "Je hebt de checklist ‘{{title}}’ opgepakt. Positie {{position}} van {{total}}.",
+      "over": "De checklist ‘{{title}}’ staat op positie {{position}} van {{total}}.",
+      "dropped": "Je hebt de checklist ‘{{title}}’ neergezet. Positie {{position}} van {{total}}.",
+      "cancelled": "Het verplaatsen van de checklist ‘{{title}}’ is geannuleerd."
     }
   },
   "filter": {
@@ -173,7 +185,9 @@
     "newItemPlaceholder": "Nieuw item, dan Enter",
     "newItem": "Nieuw item",
     "deleted": "Checklist ‘{{name}}’ naar de prullenbak verplaatst",
-    "itemDeleted": "‘{{text}}’ naar de prullenbak verplaatst"
+    "itemDeleted": "‘{{text}}’ naar de prullenbak verplaatst",
+    "move": "Checklist ‘{{title}}’ verplaatsen",
+    "moveItem": "‘{{text}}’ verplaatsen"
   },
   "due": {
     "today": "Vandaag",

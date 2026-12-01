@@ -37,6 +37,18 @@
       "dropped": "Vous avez déposé la colonne « {{title}} ». Position {{position}} sur {{total}}.",
       "droppedOutside": "Vous avez déposé la colonne « {{title}} ».",
       "cancelled": "Déplacement de la colonne « {{title}} » annulé."
+    },
+    "item": {
+      "picked": "Vous avez saisi l’élément « {{title}} ». Position {{position}} sur {{total}}.",
+      "over": "L’élément « {{title}} » est en position {{position}} sur {{total}}.",
+      "dropped": "Vous avez déposé l’élément « {{title}} ». Position {{position}} sur {{total}}.",
+      "cancelled": "Déplacement de l’élément « {{title}} » annulé."
+    },
+    "checklist": {
+      "picked": "Vous avez saisi la checklist « {{title}} ». Position {{position}} sur {{total}}.",
+      "over": "La checklist « {{title}} » est en position {{position}} sur {{total}}.",
+      "dropped": "Vous avez déposé la checklist « {{title}} ». Position {{position}} sur {{total}}.",
+      "cancelled": "Déplacement de la checklist « {{title}} » annulé."
     }
   },
   "filter": {
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Nouvel élément, puis Entrée",
     "newItem": "Nouvel élément",
     "deleted": "Checklist « {{name}} » placée dans la corbeille",
-    "itemDeleted": "« {{text}} » est dans la corbeille"
+    "itemDeleted": "« {{text}} » est dans la corbeille",
+    "move": "Déplacer la checklist « {{title}} »",
+    "moveItem": "Déplacer « {{text}} »"
   },
   "due": {
     "today": "Aujourd’hui",

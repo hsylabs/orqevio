@@ -703,6 +703,13 @@ export class UndoService {
           const list = checklist()
           return list ? value(list.title) : { status: 'impossible', reason: 'gone' }
         }
+        // A move undone puts it back in its place then, whatever moved around it since: the others'
+        // moves shift its place, so none is a conflict, and put where it already is, nothing changes
+        // (nor is recorded). One coming back from the trash first goes there once it is back.
+        case 'checklist.moved':
+          return checklist() ? { status: 'ready' } : { status: 'impossible', reason: 'gone' }
+        case 'item.moved':
+          return item() ? { status: 'ready' } : { status: 'impossible', reason: 'gone' }
         case 'item.created':
         case 'item.restored':
           return takeAway(`item:${subject}`, () => Boolean(item()) || returning(subject))
@@ -793,8 +800,12 @@ export class UndoService {
       case 'item.created':
       case 'item.restored':
         return cardService.removeItem(actor, subject)
+      case 'checklist.moved':
+        return cardService.updateChecklist(actor, subject, { index: Number(before) })
       case 'item.text':
         return cardService.updateItem(actor, subject, { text: String(before ?? '') })
+      case 'item.moved':
+        return cardService.updateItem(actor, subject, { index: Number(before) })
       case 'item.done':
         return cardService.updateItem(actor, subject, { done: before === true })
       case 'comment.created':

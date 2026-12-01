@@ -701,11 +701,13 @@ export const HISTORY_KINDS = [
   'card.unlinked',
   'checklist.created',
   'checklist.title',
+  'checklist.moved',
   'checklist.deleted',
   'checklist.restored',
   'item.created',
   'item.text',
   'item.done',
+  'item.moved',
   'item.deleted',
   'item.restored',
   'comment.created',
@@ -765,7 +767,7 @@ export interface AttachmentPlace {
   pageId: string | null
 }
 
-export type HistoryValue = string | boolean | string[] | CardPlace | PagePlace | AttachmentPlace | null
+export type HistoryValue = string | number | boolean | string[] | CardPlace | PagePlace | AttachmentPlace | null
 
 export type HistoryMeta = Record<string, string | number | boolean | null | string[]>
 

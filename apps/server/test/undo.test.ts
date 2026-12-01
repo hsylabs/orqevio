@@ -373,6 +373,74 @@ describe('undo', () => {
     expect((await client.get(`/api/cards/${card}`)).body.attachmentList).toHaveLength(1)
   })
 
+  it('moves an item in its checklist and a checklist among the card’s, in its history, and undoes it', async () => {
+    const { client, workspaceId } = await signUp(h, 'Orden')
+    const { columns } = await seedBoard(client, workspaceId)
+    const bot = await agent(client, workspaceId)
+    const card = (await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Mudanza' })).body.id as string
+    const before = (await client.post(`/api/cards/${card}/checklists`, { title: 'Antes' })).body.id as string
+    const after = (await client.post(`/api/cards/${card}/checklists`, { title: 'Después' })).body.id as string
+    const item = async (text: string) => (await client.post(`/api/checklists/${before}/items`, { text })).body.id as string
+    const [a, b, c] = [await item('Cajas'), await item('Cinta'), await item('Mantas')]
+    const lists = async () => ((await client.get(`/api/cards/${card}`)).body.checklists as Array<{ title: string; items: Array<{ text: string }> }>).map((l) => [l.title, l.items.map((i) => i.text)])
+
+    // An item to the top; where it already is, nothing is recorded.
+    expect((await client.patch(`/api/checklist-items/${c}`, { index: 0 })).status).toBe(200)
+    expect((await client.patch(`/api/checklist-items/${c}`, { index: 0 })).status).toBe(200)
+    expect(await lists()).toEqual([['Antes', ['Mantas', 'Cajas', 'Cinta']], ['Después', []]])
+    const moves = (await historyOf(client, 'cards', card)).filter((e) => e.kind === 'item.moved')
+    expect(moves).toHaveLength(1)
+    expect(moves[0]).toMatchObject({ subjectId: c, before: 2, after: 0, meta: { text: 'Mantas' } })
+
+    // A checklist before the other, by an agent.
+    expect((await bot.patch(`/api/checklists/${after}`, { index: 0 })).status).toBe(204)
+    expect((await lists()).map(([title]) => title)).toEqual(['Después', 'Antes'])
+    const listMoved = await latest(client, 'cards', card, 'checklist.moved')
+    expect(listMoved).toMatchObject({ subjectId: after, before: 1, after: 0, meta: { title: 'Después' }, actor: { kind: 'agent' } })
+    expect((await client.patch(`/api/checklists/${after}`, { index: -1 })).status).toBe(400)
+
+    // Undone, each goes back where it was.
+    expect((await undo(client, { ids: [moves[0]!.id] })).plan[0]!.status).toBe('ready')
+    expect((await undo(client, { ids: [listMoved.id] })).plan[0]!.status).toBe('ready')
+    expect(await lists()).toEqual([['Antes', ['Cajas', 'Cinta', 'Mantas']], ['Después', []]])
+    // Undone again, it is where it was: nothing changes, nor is recorded.
+    const entries = (await historyOf(client, 'cards', card)).length
+    await undo(client, { ids: [listMoved.id] })
+    expect((await lists()).map(([title]) => title)).toEqual(['Antes', 'Después'])
+    expect(await historyOf(client, 'cards', card)).toHaveLength(entries)
+
+    // Whatever moved around it since, undoing puts it back in its place then: the others' moves
+    // shift its place, and none is a conflict.
+    await bot.patch(`/api/checklist-items/${a}`, { index: 1 })
+    const agentMove = await latest(client, 'cards', card, 'item.moved')
+    await client.patch(`/api/checklist-items/${c}`, { index: 0 })
+    expect(await lists()).toEqual([['Antes', ['Mantas', 'Cinta', 'Cajas']], ['Después', []]])
+    expect((await undo(client, { ids: [agentMove.id] })).plan[0]!.status).toBe('ready')
+    expect(await lists()).toEqual([['Antes', ['Cajas', 'Mantas', 'Cinta']], ['Después', []]])
+
+    // Several moves of one's own, undone at once: none is a conflict, and the order is back.
+    await client.patch(`/api/checklist-items/${c}`, { index: 0 })
+    const since = await latest(client, 'cards', card, 'item.moved')
+    await client.patch(`/api/checklist-items/${b}`, { index: 0 })
+    const plan = (await undo(client, { since: since.id, dryRun: true })).plan
+    expect(plan.filter((p) => p.kind === 'item.moved').map((p) => p.status)).toEqual(['ready', 'ready'])
+    expect(await undo(client, { since: since.id, conflicts: 'skip' })).toMatchObject({ undone: 2, skipped: 0 })
+    expect(await lists()).toEqual([['Antes', ['Cajas', 'Mantas', 'Cinta']], ['Después', []]])
+
+    // Moved, then deleted: undoing both brings it back from the trash, then to its place.
+    const moved = await client.patch(`/api/checklist-items/${c}`, { index: 0 })
+    expect(moved.status).toBe(200)
+    const beforeMove = (await historyOf(client, 'cards', card)).find((e) => e.kind === 'item.moved')!
+    expect((await client.del(`/api/checklist-items/${c}`)).status).toBe(200)
+    const both = (await undo(client, { since: beforeMove.id, dryRun: true })).plan
+    expect(both.map((p) => [p.kind, p.status])).toEqual([
+      ['item.deleted', 'ready'],
+      ['item.moved', 'ready'],
+    ])
+    expect(await undo(client, { since: beforeMove.id })).toMatchObject({ undone: 2, failed: 0 })
+    expect(await lists()).toEqual([['Antes', ['Cajas', 'Mantas', 'Cinta']], ['Después', []]])
+  })
+
   it('renames a file, in the history of where it is, and undoing gives it back its name wherever it went', async () => {
     const { client, workspaceId } = await signUp(h, 'Nombres')
     const { projectId, columns } = await seedBoard(client, workspaceId)
