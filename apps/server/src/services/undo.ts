@@ -578,17 +578,17 @@ export class UndoService {
           return body('pages', 'content', back?.trashId)
         case 'page.moved': {
           const target = parentOf(before)
-          // Back to its old project too, when it went to another one.
+          // Back under its old parent, wherever that is now; or to the top of its old project, when it
+          // was at the top.
           const home = projectOf(before) ?? page.projectId
           return value(
             { projectId: page.projectId, parentId: page.parentId },
             samePlace,
-            // Its old parent, or the top of its old project: there, or coming back from the trash first.
+            // That place: there, or coming back from the trash first.
             () =>
               target === null || target === undefined
                 ? Boolean(one(db.select({ id: projects.id }).from(projects).where(eq(projects.id, home)))) || kept('projects', home).length > 0
-                : Boolean(one(db.select({ id: pages.id }).from(pages).where(and(eq(pages.id, target), eq(pages.projectId, home))))) ||
-                  kept('pages', target).some(({ data }) => data.project_id === home),
+                : Boolean(one(db.select({ id: pages.id }).from(pages).where(eq(pages.id, target)))) || kept('pages', target).length > 0,
             fieldKey(row),
             before,
             () => (target ? this.inTrash(row.workspaceId, 'page', target) : this.inTrash(row.workspaceId, 'project', home)),
@@ -763,8 +763,12 @@ export class UndoService {
         const page = db.select({ version: pages.version }).from(pages).where(eq(pages.id, row.entityId)).get()
         return pageService.update(actor, row.entityId, { content: String(before ?? ''), baseVersion: page?.version })
       }
-      case 'page.moved':
-        return pageService.move(actor, row.entityId, { parentId: parentOf(before) ?? null, projectId: projectOf(before), index: AT_END })
+      case 'page.moved': {
+        const parentId = parentOf(before) ?? null
+        // Under its old parent, in that parent's project now; at the top, of its old project.
+        const projectId = parentId ? (db.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, parentId)).get()?.projectId ?? projectOf(before)) : projectOf(before)
+        return pageService.move(actor, row.entityId, { parentId, projectId, index: AT_END })
+      }
       case 'page.created':
       case 'page.restored':
         return pageService.remove(actor, row.entityId)

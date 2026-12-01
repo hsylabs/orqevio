@@ -143,6 +143,14 @@ describe('a page to another project', () => {
     expect(both).toMatchObject({ applied: true, undone: 2 })
     expect(await tree(client, casa)).toEqual(['B', 'C', 'D'])
     expect(await tree(client, trabajo)).toEqual(['A'])
+
+    // Out from under «E»; then «E» goes to Trabajo: undoing that puts it back under «E», there.
+    const [e, f] = [await page('E'), await page('F')]
+    await move(f, { parentId: e })
+    await move(f, { parentId: null })
+    await move(e, { parentId: null, projectId: trabajo })
+    expect(await undo([(await moved(f)).id])).toMatchObject({ applied: true, undone: 1 })
+    expect(await tree(client, trabajo)).toEqual(['A', 'E', 'F < E'])
   })
 
   it('needs the project of the page it goes under, never its own family, never another workspace, and the right to move for agents', async () => {

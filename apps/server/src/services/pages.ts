@@ -329,6 +329,8 @@ export class PageService {
       // Read again with the move: a subpage added or moved under it meanwhile goes with it too.
       const moving = familyOf(tx, pageId)
       if (parentId && moving.includes(parentId)) throw badRequest('A page cannot be moved inside itself')
+      // Its new parent, as it is now: still there, and still in that project.
+      if (parentId && tx.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, parentId)).get()?.projectId !== to) throw badRequest('The parent page belongs to another project')
       const prev = tx.select({ parentId: pages.parentId }).from(pages).where(eq(pages.id, pageId)).get()
       const position = positionAt(tx, pages, siblingsOf(to, parentId), index, pageId)
       tx.update(pages).set({ parentId, position }).where(eq(pages.id, pageId)).run()
