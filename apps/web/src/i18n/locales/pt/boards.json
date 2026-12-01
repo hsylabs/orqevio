@@ -212,7 +212,22 @@
     "editUnnamed": "Editar etiqueta",
     "create": "Criar etiqueta",
     "deleted": "Etiqueta “{{name}}” movida para a lixeira",
-    "deletedUnnamed": "Etiqueta sem nome movida para a lixeira"
+    "deletedUnnamed": "Etiqueta sem nome movida para a lixeira",
+    "manage": "Etiquetas…",
+    "manageTitle": "Etiquetas do quadro",
+    "manageDescription": "Todos os cartões deste quadro as compartilham.",
+    "cards_one": "{{count}} cartão",
+    "cards_many": "{{count}} cartões",
+    "cards_other": "{{count}} cartões",
+    "deleteNamed": "Excluir {{name}}",
+    "deleteUnnamed": "Excluir etiqueta",
+    "deleteConfirm": "Excluir a etiqueta “{{name}}”?",
+    "deleteConfirmUnnamed": "Excluir a etiqueta sem nome?",
+    "deleteUsed_one": "Ela será removida do cartão que a tem.",
+    "deleteUsed_many": "Ela será removida dos {{count}} cartões que a têm.",
+    "deleteUsed_other": "Ela será removida dos {{count}} cartões que a têm.",
+    "changed": "Etiqueta “{{name}}” alterada",
+    "changedUnnamed": "Etiqueta sem nome alterada"
   },
   "linked": {
     "mentioned": "mencionada",

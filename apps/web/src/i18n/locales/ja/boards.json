@@ -204,7 +204,18 @@
     "editUnnamed": "ラベルを編集",
     "create": "ラベルを作成",
     "deleted": "ラベル「{{name}}」をゴミ箱に移動しました",
-    "deletedUnnamed": "名前のないラベルをゴミ箱に移動しました"
+    "deletedUnnamed": "名前のないラベルをゴミ箱に移動しました",
+    "manage": "ラベル…",
+    "manageTitle": "ボードのラベル",
+    "manageDescription": "このボードのすべてのカードで共有されます。",
+    "cards_other": "{{count}}枚",
+    "deleteNamed": "{{name}}を削除",
+    "deleteUnnamed": "ラベルを削除",
+    "deleteConfirm": "ラベル「{{name}}」を削除しますか？",
+    "deleteConfirmUnnamed": "名前のないラベルを削除しますか？",
+    "deleteUsed_other": "このラベルが付いた{{count}}枚のカードから外れます。",
+    "changed": "ラベル「{{name}}」を変更しました",
+    "changedUnnamed": "名前のないラベルを変更しました"
   },
   "linked": {
     "mentioned": "メンション",

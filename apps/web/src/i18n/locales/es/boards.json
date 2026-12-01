@@ -212,7 +212,22 @@
     "editUnnamed": "Editar etiqueta",
     "create": "Crear etiqueta",
     "deleted": "Etiqueta «{{name}}» movida a la papelera",
-    "deletedUnnamed": "Etiqueta sin nombre movida a la papelera"
+    "deletedUnnamed": "Etiqueta sin nombre movida a la papelera",
+    "manage": "Etiquetas…",
+    "manageTitle": "Etiquetas del tablero",
+    "manageDescription": "Las comparten todas las tarjetas de este tablero.",
+    "cards_one": "{{count}} tarjeta",
+    "cards_many": "{{count}} tarjetas",
+    "cards_other": "{{count}} tarjetas",
+    "deleteNamed": "Eliminar {{name}}",
+    "deleteUnnamed": "Eliminar etiqueta",
+    "deleteConfirm": "¿Eliminar la etiqueta «{{name}}»?",
+    "deleteConfirmUnnamed": "¿Eliminar la etiqueta sin nombre?",
+    "deleteUsed_one": "Se quitará de la tarjeta que la lleva.",
+    "deleteUsed_many": "Se quitará de las {{count}} tarjetas que la llevan.",
+    "deleteUsed_other": "Se quitará de las {{count}} tarjetas que la llevan.",
+    "changed": "Etiqueta «{{name}}» cambiada",
+    "changedUnnamed": "Etiqueta sin nombre cambiada"
   },
   "linked": {
     "mentioned": "mencionada",

@@ -271,6 +271,8 @@ export interface BoardDTO {
   columns: BoardColumnDTO[]
   cards: CardSummaryDTO[]
   labels: LabelDTO[]
+  /** How many cards of the board, archived ones too, have each label; one none has is left out. */
+  labelCards: Record<string, number>
 }
 
 export interface ChecklistItemDTO {
