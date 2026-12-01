@@ -46,7 +46,8 @@ const subscribe = (fn: () => void) => {
   return () => listeners.delete(fn)
 }
 export function setExpanded(id: string, open: boolean) {
-  expanded = { ...expanded, [id]: open }
+  // On top of what other tabs kept meanwhile.
+  expanded = { ...localPref<Record<string, boolean>>('expanded', {}), [id]: open }
   setLocalPref('expanded', expanded)
   for (const fn of listeners) fn()
 }
@@ -160,7 +161,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
     if (next) last.current = next
     setState(next)
   }
-  const byMouse = useRef(false)
+  const byKeyboard = useRef(false)
 
   const projectOf = (id: string) => overview.projects.find((p) => p.id === id)
   const nameOf = (row: Row) => {
@@ -171,13 +172,25 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
   }
 
   const coordinates: KeyboardCoordinateGetter = (event, args) => {
-    const kind = (args.context.active?.data.current as Row | undefined)?.kind
+    const { active, over, collisionRect, droppableRects } = args.context
+    const kind = (active?.data.current as Row | undefined)?.kind
     // Sideways, a page goes in or out one level.
     if (kind === 'page' && (event.code === 'ArrowRight' || event.code === 'ArrowLeft')) {
       event.preventDefault()
       return { x: args.currentCoordinates.x + (event.code === 'ArrowRight' ? LEVEL : -LEVEL), y: args.currentCoordinates.y }
     }
-    return sortableKeyboardCoordinates(event, args)
+    // A project goes to the next one up or down, whatever each holds open: centred on it.
+    if (kind === 'project' && active && collisionRect && (event.code === 'ArrowDown' || event.code === 'ArrowUp')) {
+      event.preventDefault()
+      const ids = overview.projects.map((p) => p.id)
+      const at = ids.indexOf(String(over?.id ?? active.id))
+      const next = ids[Math.min(Math.max(at + (event.code === 'ArrowDown' ? 1 : -1), 0), ids.length - 1)]
+      const rect = next ? droppableRects.get(next) : undefined
+      return rect ? { x: args.currentCoordinates.x, y: rect.top + rect.height / 2 - collisionRect.height / 2 } : undefined
+    }
+    const moved = sortableKeyboardCoordinates(event, args)
+    // Up or down, a page keeps the level it was taken to.
+    return moved && kind === 'page' ? { x: args.currentCoordinates.x, y: moved.y } : moved
   }
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
@@ -186,7 +199,11 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
   )
   const collision: CollisionDetection = (args) => {
     const row = args.active.data.current as Row
-    return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => same(c.data.current, row)) })
+    const droppableContainers = args.droppableContainers.filter((c) => same(c.data.current, row))
+    // Sideways, a page only goes in or out a level: which row it is over is read where it started.
+    const initial = args.active.rect.current.initial
+    const collisionRect = row.kind === 'page' && initial ? { ...args.collisionRect, left: initial.left, right: initial.left + args.collisionRect.width } : args.collisionRect
+    return closestCenter({ ...args, collisionRect, droppableContainers })
   }
 
   /** The rows of `row`'s kind, in its project or the workspace, in the order they show. */
@@ -207,7 +224,8 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
       return t('order.at', { name, position: (at < 0 ? list.indexOf(row.id) : at) + 1, total: list.length })
     }
     const goes = row.goes
-    const siblings = (row.pages ?? []).filter((p) => p.parentId === goes.parentId && p.id !== row.id).length + 1
+    // All of them, those of a closed page too.
+    const siblings = (projectOf(row.projectId)?.pages ?? []).filter((p) => p.parentId === goes.parentId && p.id !== row.id).length + 1
     const where = { name, position: goes.index + 1, total: siblings }
     return goes.parentId ? t('order.atIn', { ...where, parent: nameOf({ kind: 'page', id: goes.parentId, projectId: row.projectId }) }) : t('order.atTop', where)
   }
@@ -221,7 +239,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
 
   function start({ active, activatorEvent }: DragStartEvent) {
     const row = active.data.current as Row
-    byMouse.current = activatorEvent.type === 'mousedown'
+    byKeyboard.current = activatorEvent.type === 'keydown'
     const next: Dragging = { ...row }
     if (row.kind === 'page') {
       const project = projectOf(row.projectId)
@@ -234,6 +252,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
     setDragging(next)
   }
 
+  // On a move and on a new row under it: the move is told of the row it was over before.
   function follow({ active, over, delta }: DragMoveEvent) {
     const row = latest.current
     if (row?.kind !== 'page' || !row.pages) return
@@ -242,15 +261,24 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
     setDragging({ ...row, goes })
   }
 
-  /** A drag with the mouse ends on the row it moved: its click doesn't open it. */
+  /**
+   * A drag with a mouse or a finger ends on the row it moved: the click that may follow (a finger's
+   * comes a moment later) doesn't open it.
+   */
   function swallowClick() {
-    if (!byMouse.current) return
+    if (byKeyboard.current) return
     const stop = (e: MouseEvent) => {
       e.preventDefault()
       e.stopPropagation()
     }
     window.addEventListener('click', stop, { capture: true, once: true })
-    setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 0)
+    setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 50)
+  }
+
+  /** Dropped with the keyboard, the row keeps the focus where it is drawn now, even drawn anew. */
+  function keepFocus(id: string) {
+    if (!byKeyboard.current) return
+    setTimeout(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-row="${id}"]`)?.focus()), 0)
   }
 
   function cancel() {
@@ -271,12 +299,14 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
       const was = { parentId: page.parentId, index: (row.pages ?? []).filter((p) => p.parentId === page.parentId).findIndex((p) => p.id === row.id) }
       if (goes.parentId === was.parentId && goes.index === was.index) return
       void movePage(row, page, goes, was)
+      keepFocus(row.id)
       return
     }
     const from = list.indexOf(row.id)
     const to = list.indexOf(String(event.over.id))
     if (from < 0 || to < 0 || from === to) return
     void moveRow(row, from, to)
+    keepFocus(row.id)
   }
 
   // ── Saving, at once on screen ───────────────────────────────────────
@@ -299,18 +329,23 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
   async function moveRow(row: Row, from: number, to: number) {
     const name = nameOf(row)
     const path = row.kind === 'project' ? `/projects/${row.id}` : `/boards/${row.id}`
-    const reorder = (f: number, tt: number) =>
+    /** The row to `index`, from where it is now: the list may have changed meanwhile. */
+    const put = <T extends { id: string }>(list: T[], index: number) => {
+      const at = list.findIndex((x) => x.id === row.id)
+      return at < 0 ? list : arrayMove(list, at, Math.min(index, list.length - 1))
+    }
+    const reorder = (index: number) =>
       change((o) =>
         row.kind === 'project'
-          ? { ...o, projects: arrayMove(o.projects, f, tt) }
-          : { ...o, projects: o.projects.map((p) => (p.id === row.projectId ? { ...p, boards: arrayMove(p.boards, f, tt) } : p)) },
+          ? { ...o, projects: put(o.projects, index) }
+          : { ...o, projects: o.projects.map((p) => (p.id === row.projectId ? { ...p, boards: put(p.boards, index) } : p)) },
       )
     await save(
       name,
-      () => reorder(from, to),
+      () => reorder(to),
       () => patch(path, { index: to }),
       async () => {
-        reorder(to, from)
+        reorder(from)
         await patch(path, { index: from })
       },
     )
@@ -350,6 +385,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
         collisionDetection={collision}
         onDragStart={start}
         onDragMove={follow}
+        onDragOver={follow}
         onDragEnd={end}
         onDragCancel={cancel}
         accessibility={{ announcements, screenReaderInstructions: { draggable: t('order.instructions') } }}
@@ -362,7 +398,8 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
 
 /** How far a page's row is drawn sideways while dragged: where its level would put it. */
 export function levelShift(from: number, to: number) {
-  const step = (depth: number) => (depth < 3 ? 17 : depth < 7 ? 5 : 0)
+  // As nested() in the sidebar draws them: margin, border and padding.
+  const step = (depth: number) => (depth < 3 ? 18 : depth < 7 ? 6 : 0)
   let x = 0
   for (let d = Math.min(from, to); d < Math.max(from, to); d++) x += step(d)
   return to >= from ? x : -x

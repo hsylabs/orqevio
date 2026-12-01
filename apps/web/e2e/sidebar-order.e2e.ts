@@ -20,12 +20,13 @@ async function setUp(page: Page) {
   type Overview = { projects: Array<{ name: string; boards: Array<{ name: string }>; pages: Array<{ id: string; title: string; parentId: string | null }> }> }
   const overview = async () => ((await (await page.request.get(`/api/workspaces/${workspace.id}/overview`)).json()) as Overview).projects
   const order = async () => (await overview()).map((p) => `${p.name}: ${p.boards.map((b) => b.name).join(', ')}`)
-  const tree = async () => {
+  /** «Casa»'s pages under `parent` (its top level when null), in their order. */
+  const under = async (parent: string | null) => {
     const pages = (await overview()).find((p) => p.name === 'Casa')!.pages
-    const title = (id: string | null) => pages.find((p) => p.id === id)?.title ?? '—'
-    return pages.map((p) => `${title(p.parentId)} › ${p.title}`)
+    const id = parent && pages.find((p) => p.title === parent)!.id
+    return pages.filter((p) => p.parentId === (id ?? null)).map((p) => p.title)
   }
-  return { url: `/w/${workspace.id}`, casa, plan, notas, order, tree }
+  return { url: `/w/${workspace.id}`, casa, plan, notas, order, under }
 }
 
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Navegación principal' })
@@ -70,41 +71,51 @@ test('projects and boards put in order with the mouse, without opening them; und
   await expect(page.getByRole('main').getByRole('link', { name: /^(Compras|Obras)/ })).toHaveText([/^Compras/, /^Obras/])
 })
 
-test('a page goes into another and out of it with the keyboard, said to a screen reader, and in its history', async ({ page }) => {
-  const { url, notas, plan, tree } = await setUp(page)
+test('with the keyboard, a project below the other however much it holds open, and a page into another and out of it; said to a screen reader', async ({ page }) => {
+  const { url, notas, plan, order, under } = await setUp(page)
   await page.goto(url)
-  const said = (text: string) => expect(page.getByRole('status').filter({ hasText: text })).toBeAttached()
-  // An arrow only moves once the drag listens for it, a moment after it starts: pressed again
+  const said = (text: string, timeout?: number) => expect(page.getByRole('status').filter({ hasText: text })).toBeAttached({ timeout })
+  // An arrow only moves once the drag listens for it, a moment after it starts. Pressed again
   // where it can't go further, nothing changes.
   const arrow = (key: string, text: string) =>
     expect(async () => {
       await page.keyboard.press(key)
-      await said(text)
+      await said(text, 500)
     }).toPass()
 
-  // «Notas» into «Plan»: space, right, space.
+  // «Casa», open with its boards and pages, below «Trabajo»: the focus stays on it.
+  await row(page, 'Casa').focus()
+  await page.keyboard.press('Space')
+  await said('«Casa»: posición 1 de 2.')
+  await arrow('ArrowDown', '«Casa»: posición 2 de 2.')
+  await page.keyboard.press('Space')
+  await expect.poll(order).toEqual(['Trabajo: ', 'Casa: Obras, Compras'])
+  await expect(row(page, 'Casa')).toBeFocused()
+
+  // «Notas» into «Plan»: space, right, space. Said with all «Plan» holds, closed as it is.
   await row(page, 'Notas').focus()
   await page.keyboard.press('Space')
   await said('«Notas»: en el primer nivel, posición 2 de 2.')
-  await arrow('ArrowRight', '«Notas»: dentro de «Plan», posición 1 de 1.')
+  await arrow('ArrowRight', '«Notas»: dentro de «Plan», posición 1 de 2.')
   await page.keyboard.press('Space')
   await said('«Notas» se ha soltado.')
-  await expect.poll(tree).toContain('Plan › Notas')
-  // «Plan» opens to show it, first, above what it held.
-  await expect(row(page, 'Notas')).toBeVisible()
+  await expect.poll(() => under('Plan')).toEqual(['Notas', 'Presupuesto'])
+  // «Plan» opens to show it, first, above what it held; the focus stays on it.
   await expect(nav(page).getByRole('link').filter({ hasText: /^(Plan|Notas|Presupuesto)$/ })).toHaveText(['Plan', 'Notas', 'Presupuesto'])
+  await expect(row(page, 'Notas')).toBeFocused()
   expect(new URL(page.url()).pathname).toBe(url)
 
-  // Back out of it: space, left, space.
-  await row(page, 'Notas').focus()
+  // Back out of it, below «Plan»: space, down past «Presupuesto», left, space.
   await page.keyboard.press('Space')
   await said('«Notas»: dentro de «Plan», posición 1 de 2.')
-  await arrow('ArrowLeft', '«Notas»: en el primer nivel')
+  await arrow('ArrowDown', '«Notas»: dentro de «Plan», posición 2 de 2.')
+  await arrow('ArrowLeft', '«Notas»: en el primer nivel, posición 2 de 2.')
   await page.keyboard.press('Space')
-  await expect.poll(tree).toContain('— › Notas')
+  await expect.poll(() => under(null)).toEqual(['Plan', 'Notas'])
+  expect(await under('Plan')).toEqual(['Presupuesto'])
 
   // Its history says where it went; Enter still opens it.
-  await row(page, 'Notas').focus()
+  await expect(row(page, 'Notas')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(new RegExp(`/d/${notas}$`))
   const history = (await (await page.request.get(`/api/pages/${notas}/history`)).json()) as Array<{ kind: string; after: { parentId: string | null } }>

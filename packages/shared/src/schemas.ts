@@ -141,7 +141,9 @@ export const boardCreateInput = z.object({
   name: name(80),
   columns: z.array(name(60)).max(MAX_COLUMNS).optional(),
 })
-export const boardUpdateInput = z.object({ name: name(80).optional(), index: index.optional() })
+export const boardUpdateInput = z
+  .object({ name: name(80).optional(), index: index.optional() })
+  .refine((v) => v.name !== undefined || v.index !== undefined, { message: 'Send a name or an index' })
 export const columnCreateInput = z.object({ name: name(60), index: index.optional() })
 export const columnUpdateInput = z.object({ name: name(60).optional(), index: index.optional() })
 export const labelCreateInput = z.object({ name: optionalName(40).default(''), color })

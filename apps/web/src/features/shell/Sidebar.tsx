@@ -222,7 +222,13 @@ const dragged = (sortable: Sortable, shift = 0) => ({
     ref: sortable.setNodeRef,
     style: { transform: CSS.Translate.toString(sortable.transform && { ...sortable.transform, x: sortable.isDragging ? shift : 0 }), transition: sortable.transition },
   },
-  link: { ref: sortable.setActivatorNodeRef, ...sortable.listeners, 'aria-describedby': sortable.attributes['aria-describedby'] },
+  link: {
+    ref: sortable.setActivatorNodeRef,
+    ...sortable.listeners,
+    'aria-describedby': sortable.attributes['aria-describedby'],
+    // Which row's link it is: dropped with the keyboard, it keeps the focus.
+    'data-row': String(sortable.data.id),
+  },
 })
 
 /** Picked up, a row stands out; a finger resting on it neither selects its text nor opens a menu. */

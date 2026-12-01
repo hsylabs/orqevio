@@ -26,7 +26,7 @@ describe('order by hand', () => {
     // A project first.
     expect((await client.patch(`/api/projects/${viajes}`, { index: 0 })).status).toBe(200)
     expect(await order(client, workspaceId)).toEqual(['Viajes: ', 'Casa: Obras, Compras, Jardín', 'Trabajo: '])
-    // A board last, and one first: renaming at once is just a rename.
+    // A board last, and one first; renamed, a board or a project is just renamed.
     expect((await client.patch(`/api/boards/${obras}`, { index: 2 })).status).toBe(204)
     expect((await client.patch(`/api/boards/${jardin}`, { index: 0 })).status).toBe(204)
     expect(await order(client, workspaceId)).toEqual(['Viajes: ', 'Casa: Jardín, Compras, Obras', 'Trabajo: '])
@@ -42,6 +42,7 @@ describe('order by hand', () => {
     expect((await order(client, workspaceId)).at(-1)).toBe('Viajes: ')
     expect((await client.patch(`/api/projects/${viajes}`, { index: -1 })).status).toBe(400)
     expect((await client.patch(`/api/boards/${obras}`, { index: 1.5 })).status).toBe(400)
+    expect((await client.patch(`/api/boards/${obras}`, {})).status).toBe(400)
   })
 
   it('moves a board only with write access to tasks, and nothing of another workspace', async () => {
