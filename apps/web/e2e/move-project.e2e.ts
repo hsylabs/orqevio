@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test } from './helpers'
+import { expect, settle, test } from './helpers'
 
 // A board, or a page with its subpages, moved to another project of the workspace: from the board's
 // «⋯» menu and from «Mover a…». Another tab sees it live, and it is undone from the notice (a
@@ -13,7 +13,7 @@ async function twoProjects(page: Page, name: string) {
 
 const crumbs = (page: Page) => page.getByRole('navigation', { name: 'Ruta' })
 
-test('a board goes to another project from its menu, with its cards; another tab sees it, and the notice undoes it', async ({ page, context }, testInfo) => {
+test('a board goes to another project from its menu, with its cards; another tab sees it, and the notice undoes it', async ({ page, context, baseURL }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 })
   const { workspaceId, casa, trabajo } = await twoProjects(page, 'Mover tablero E2E')
   const board = ((await (await page.request.post(`/api/projects/${casa}/boards`, { data: { name: 'Obras' } })).json()) as { id: string }).id
@@ -23,6 +23,7 @@ test('a board goes to another project from its menu, with its cards; another tab
 
   // The other project's page, open in another tab.
   const other = await context.newPage()
+  await settle(other, baseURL!)
   await other.goto(`/w/${workspaceId}/p/${trabajo}`)
   const there = other.getByRole('main').getByRole('link', { name: /Obras/ })
   await expect(other.getByRole('main')).toContainText('Trabajo')
@@ -54,7 +55,7 @@ test('a board goes to another project from its menu, with its cards; another tab
   await expect(there).toHaveCount(0)
 })
 
-test('a page goes to another project with its subpages from «Mover a…»; an open subpage follows live, and its history undoes it', async ({ page, context }, testInfo) => {
+test('a page goes to another project with its subpages from «Mover a…»; an open subpage follows live, and its history undoes it', async ({ page, context, baseURL }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 })
   const { workspaceId, casa, trabajo } = await twoProjects(page, 'Mover página E2E')
   const create = async (projectId: string, title: string, parentId?: string) =>
@@ -66,6 +67,7 @@ test('a page goes to another project with its subpages from «Mover a…»; an o
 
   // Its subpage, open in another tab: under Casa › Plan.
   const other = await context.newPage()
+  await settle(other, baseURL!)
   await other.goto(`/w/${workspaceId}/d/${notas}`)
   await expect(crumbs(other).getByRole('link', { name: 'Casa' })).toBeVisible()
 

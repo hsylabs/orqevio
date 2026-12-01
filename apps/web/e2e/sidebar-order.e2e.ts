@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
-import { expect, slide, test } from './helpers'
+import { expect, settle, slide, test } from './helpers'
 
 // In the sidebar, projects, a project's boards and its pages are put in order by dragging their
 // row: with a mouse, a finger or the keyboard. A page also goes into another, or out of it. The
@@ -46,9 +46,10 @@ async function drag(page: Page, from: Locator, to: Locator) {
   await page.mouse.up()
 }
 
-test('projects and boards put in order with the mouse, without opening them; undone from the toast; seen in another tab and on the project page', async ({ page, context }) => {
+test('projects and boards put in order with the mouse, without opening them; undone from the toast; seen in another tab and on the project page', async ({ page, context, baseURL }) => {
   const { url, casa, order } = await setUp(page)
   const other = await context.newPage()
+  await settle(other, baseURL!)
   await other.goto(url)
   await page.goto(url)
   await expect(row(page, 'Trabajo')).toBeVisible()

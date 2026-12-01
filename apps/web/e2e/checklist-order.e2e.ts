@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
-import { expect, slide, test } from './helpers'
+import { expect, settle, slide, test } from './helpers'
 
 // A checklist's items are put in order by dragging them by their handle, and the checklists of a
 // card too: with a mouse, a finger or the keyboard. The order is saved, said in the card's history,
@@ -28,10 +28,11 @@ async function setUp(page: Page) {
   return { url: `/w/${workspace.id}/b/${board.id}?card=${card.id}`, order }
 }
 
-test('items and checklists put in order with the mouse and the keyboard, said in the history and undone', async ({ page, context }, testInfo) => {
+test('items and checklists put in order with the mouse and the keyboard, said in the history and undone', async ({ page, context, baseURL }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   const { url, order } = await setUp(page)
   const other = await context.newPage()
+  await settle(other, baseURL!)
   await other.goto(url)
   await page.goto(url)
   const sheet = page.getByRole('dialog', { name: 'Embalar' })
