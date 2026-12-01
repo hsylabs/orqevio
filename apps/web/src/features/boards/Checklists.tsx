@@ -3,6 +3,7 @@ import {
   type Announcements,
   DndContext,
   type DragEndEvent,
+  type DragStartEvent,
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
@@ -61,6 +62,13 @@ function useAnnouncements(kind: 'item' | 'checklist', ids: string[], name: (id: 
   }
 }
 
+/**
+ * The handle a drag started from takes the focus, as a key pressed on it would: Escape then
+ * cancels the drag instead of closing the sheet, also where a click doesn't focus a button (Safari,
+ * Firefox on a Mac).
+ */
+const focusHandle = ({ activatorEvent }: DragStartEvent) => ((activatorEvent.target as Element | null)?.closest('button') as HTMLElement | null)?.focus()
+
 /** Where `active` goes among `ids` when dropped on `over`, or null when it stays. */
 function dropped(ids: string[], { active, over }: DragEndEvent) {
   if (!over || active.id === over.id) return null
@@ -84,7 +92,7 @@ function Handle({ sortable, label, className }: { sortable: ReturnType<typeof us
       aria-label={label}
       data-own-escape={sortable.isDragging || undefined}
       className={cn(
-        'absolute grid size-7 cursor-grab touch-none place-items-center rounded-[6px] text-ink-3 opacity-0 select-none group-hover/drag:opacity-100 pointer-coarse:opacity-100 hover:bg-hover hover:text-ink focus-visible:opacity-100 active:cursor-grabbing',
+        'absolute grid size-7 cursor-grab place-items-center rounded-[6px] text-ink-3 opacity-0 select-none group-hover/drag:opacity-100 pointer-coarse:opacity-100 hover:bg-hover hover:text-ink focus-visible:opacity-100 active:cursor-grabbing',
         sortable.isDragging && 'opacity-100',
         className,
       )}
@@ -168,7 +176,7 @@ export function Checklists({ card }: { card: CardDetailDTO }) {
   }
 
   return (
-    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={moveList} accessibility={lists}>
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragStart={focusHandle} onDragEnd={moveList} accessibility={lists}>
       <SortableContext items={listIds} strategy={verticalListSortingStrategy}>
         <div className="flex flex-col gap-5">
           {card.checklists.map((cl) => (
@@ -246,6 +254,7 @@ function Checklist({
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
+        onDragStart={focusHandle}
         onDragEnd={(event) => {
           const move = dropped(itemIds, event)
           if (move) moveItem(move, String(event.active.id))

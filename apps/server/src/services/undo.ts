@@ -25,7 +25,6 @@ import type { CardService } from './cards'
 import type { CommentService } from './comments'
 import type { Deps } from './deps'
 import { type HistoryRow, decode } from './history'
-import { indexIn } from './ordering'
 import { MAX_TREE_DEPTH, type PageService } from './pages'
 import type { TrashService } from './trash'
 
@@ -704,17 +703,13 @@ export class UndoService {
           const list = checklist()
           return list ? value(list.title) : { status: 'impossible', reason: 'gone' }
         }
-        case 'checklist.moved': {
-          // Its place among the card's checklists, as it is now.
-          const at = indexIn(db, checklists, eq(checklists.cardId, card.id), subject)
-          return at < 0 ? { status: 'impossible', reason: 'gone' } : value(at)
-        }
-        case 'item.moved': {
-          // Its place in its checklist, as it is now.
-          const list = one(db.select({ id: checklistItems.checklistId }).from(checklistItems).where(eq(checklistItems.id, subject)))
-          const at = list ? indexIn(db, checklistItems, eq(checklistItems.checklistId, list.id), subject) : -1
-          return at < 0 ? { status: 'impossible', reason: 'gone' } : value(at)
-        }
+        // A move undone puts it back in its place then, whatever moved around it since: the others'
+        // moves shift its place, so none is a conflict, and put where it already is, nothing changes
+        // (nor is recorded). One coming back from the trash first goes there once it is back.
+        case 'checklist.moved':
+          return checklist() ? { status: 'ready' } : { status: 'impossible', reason: 'gone' }
+        case 'item.moved':
+          return item() ? { status: 'ready' } : { status: 'impossible', reason: 'gone' }
         case 'item.created':
         case 'item.restored':
           return takeAway(`item:${subject}`, () => Boolean(item()) || returning(subject))
