@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test } from './helpers'
+import { expect, settle, test } from './helpers'
 
 // A board's labels, from its «⋯» menu: each with how many of its cards have it, made, renamed,
 // recoloured and deleted there. Deleting one that cards have is asked first, and undone from the
@@ -25,10 +25,11 @@ async function boardWithLabels(page: Page) {
   return { url: `/w/${workspace.id}/b/${board.id}`, cards }
 }
 
-test('the board’s labels are made, changed and deleted from its menu, asked first when cards have one, and seen live elsewhere', async ({ page, context }, testInfo) => {
+test('the board’s labels are made, changed and deleted from its menu, asked first when cards have one, and seen live elsewhere', async ({ page, context, baseURL }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 })
   const { url } = await boardWithLabels(page)
   const other = await context.newPage()
+  await settle(other, baseURL!)
   await other.goto(url)
   await expect(other.getByRole('button', { name: 'Pintar el salón' })).toBeVisible()
   // A label by its whole name: «Urgente» is not «Muy urgente».

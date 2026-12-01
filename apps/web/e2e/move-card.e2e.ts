@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, test } from './helpers'
+import { expect, settle, test } from './helpers'
 
 // A card goes to another board of the workspace from its sheet: the board, then the column, at
 // whose end it goes. The sheet follows it there, and the other board, open elsewhere, gets it live.
@@ -21,11 +21,12 @@ async function twoBoards(page: Page) {
   return { workspaceId: workspace.id, from, to, cardId: card.id }
 }
 
-test('a card goes to another board from its sheet, with the keyboard; the sheet follows it, and the other board gets it live', async ({ page, context }, testInfo) => {
+test('a card goes to another board from its sheet, with the keyboard; the sheet follows it, and the other board gets it live', async ({ page, context, baseURL }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 })
   const { workspaceId, from, to, cardId } = await twoBoards(page)
   // The other board, open in another tab.
   const other = await context.newPage()
+  await settle(other, baseURL!)
   await other.goto(`/w/${workspaceId}/b/${to.id}`)
   await expect(other.getByRole('region', { name: 'Columna Hecho' })).toBeVisible()
 
