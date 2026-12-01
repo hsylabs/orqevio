@@ -406,6 +406,21 @@ describe('undo', () => {
     await client.patch(`/api/attachments/${file}`, { name: 'luz-marzo.pdf' })
     expect((await undo(client, { ids: [agentName.id] })).plan[0]).toMatchObject({ status: 'conflict', current: 'luz-marzo.pdf' })
 
+    // A person's renames each stay a change of its own, even one after another: undoing the last
+    // gives back the name before it, never one given elsewhere meanwhile.
+    await client.post(`/api/attachments/${file}/move`, { pageId: page })
+    await client.patch(`/api/attachments/${file}`, { name: 'a.pdf' })
+    await client.post(`/api/attachments/${file}/move`, { cardId: card })
+    await bot.patch(`/api/attachments/${file}`, { name: 'b.pdf' })
+    await client.patch(`/api/attachments/${file}`, { name: 'c.pdf' })
+    expect((await historyOf(client, 'cards', card)).filter((e) => e.kind === 'attachment.name').slice(0, 2).map((e) => [e.before, e.after])).toEqual([
+      ['b.pdf', 'c.pdf'],
+      ['a.pdf', 'b.pdf'],
+    ])
+    await undo(client, { ids: [(await latest(client, 'cards', card, 'attachment.name')).id] })
+    expect((await client.get(`/api/cards/${card}`)).body.attachmentList[0].filename).toBe('b.pdf')
+    await client.patch(`/api/attachments/${file}`, { name: 'luz-marzo.pdf' })
+
     // The card it was renamed on in the trash since, undoing still finds the file where it went.
     await bot.patch(`/api/attachments/${file}`, { name: 'final.pdf' })
     const onCard = await latest(client, 'cards', card, 'attachment.name')
