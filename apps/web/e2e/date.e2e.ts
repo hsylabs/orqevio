@@ -58,6 +58,8 @@ test('a date from the «/» menu: today with Enter, as the language writes it, a
   await snap(page, testInfo.outputPath('date-dialog.png'))
   await page.keyboard.press('Enter')
   await expect(dialog).toBeHidden()
+  // The dialog gives the focus back to the text a moment after it goes: typing waits for it.
+  await expect(editor).toBeFocused()
   await page.keyboard.type(' por la tarde')
   await expect.poll(saved).toBe('Uno\n\n5 de marzo de 2026 por la tarde')
   await snap(page, testInfo.outputPath('date-inserted.png'))
