@@ -55,7 +55,7 @@ describe('a board to another project', () => {
     await client.post(`/api/projects/${casa}/boards`, { name: 'Compras' })
     expect((await client.patch(`/api/boards/${board}`, { projectId: casa, index: 1 })).status).toBe(204)
     expect(await boardsIn(client, workspaceId)).toEqual(['Casa: Compras, Obras', 'Trabajo: Clientes, Facturas'])
-    expect((await activity(client, workspaceId)).action).toBe('board.reordered')
+    expect((await activity(client, workspaceId))?.action).toBe('board.reordered')
   })
 
   it('never leaves its workspace, and asks agents to be allowed to delete and move', async () => {
