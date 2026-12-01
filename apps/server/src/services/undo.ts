@@ -94,6 +94,11 @@ const fileAt = (value: HistoryValue) =>
   value && typeof value === 'object' && !Array.isArray(value) && 'pageId' in value ? `${(value as AttachmentPlace).cardId ?? ''}|${(value as AttachmentPlace).pageId ?? ''}` : null
 const parentOf = (value: HistoryValue) => (value && typeof value === 'object' && !Array.isArray(value) && 'projectId' in value ? (value as PagePlace).parentId : undefined)
 const projectOf = (value: HistoryValue) => (value && typeof value === 'object' && !Array.isArray(value) && 'projectId' in value ? (value as PagePlace).projectId : undefined)
+/**
+ * Two places of a page are the same: under the same page, or at the top of the same project. Under
+ * a page, its project is that page's: a parent that went to another project took it along.
+ */
+const samePlace = (a: HistoryValue, b: HistoryValue) => parentOf(a) === parentOf(b) && (parentOf(a) != null || projectOf(a) === projectOf(b))
 
 /**
  * Undoes changes from the history, as `git revert` does: each goes back to how it was before,
@@ -577,7 +582,7 @@ export class UndoService {
           const home = projectOf(before) ?? page.projectId
           return value(
             { projectId: page.projectId, parentId: page.parentId },
-            (a, b) => parentOf(a) === parentOf(b) && projectOf(a) === projectOf(b),
+            samePlace,
             // Its old parent, or the top of its old project: there, or coming back from the trash first.
             () =>
               target === null || target === undefined

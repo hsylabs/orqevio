@@ -118,6 +118,33 @@ describe('a page to another project', () => {
     expect(((await client.get(`/api/pages/${notas}`)).body as PageDTO).parentId).toBeNull()
   })
 
+  it('undoes a subpage’s own earlier move after its parent went to another project, alone or with the parent’s', async () => {
+    const { client, casa, trabajo } = await setup('Deshacer bajo un padre movido')
+    const page = async (title: string) => (await client.post(`/api/projects/${casa}/pages`, { title })).body.id as string
+    const move = async (id: string, body: Record<string, unknown>) => expect((await client.post(`/api/pages/${id}/move`, { index: 0, ...body })).status).toBeLessThan(300)
+    const moved = async (id: string) => ((await client.get(`/api/pages/${id}/history`)).body as HistoryEntryDTO[]).find((e) => e.kind === 'page.moved')!
+    const undo = async (ids: string[]) => (await client.post('/api/history/undo', { ids })).body as UndoResultDTO
+
+    // Alone: under «A» in Casa; «A» goes to Trabajo, taking it along; undoing its own move puts it
+    // back at the top of Casa, with no conflict.
+    const [a, b] = [await page('A'), await page('B')]
+    await move(b, { parentId: a })
+    await move(a, { parentId: null, projectId: trabajo })
+    const alone = await undo([(await moved(b)).id])
+    expect(alone).toMatchObject({ applied: true, undone: 1 })
+    expect(await tree(client, casa)).toEqual(['B'])
+    expect(await tree(client, trabajo)).toEqual(['A'])
+
+    // With the parent's move, newest first: both go back to Casa.
+    const [c, d] = [await page('C'), await page('D')]
+    await move(d, { parentId: c })
+    await move(c, { parentId: null, projectId: trabajo })
+    const both = await undo([(await moved(c)).id, (await moved(d)).id])
+    expect(both).toMatchObject({ applied: true, undone: 2 })
+    expect(await tree(client, casa)).toEqual(['B', 'C', 'D'])
+    expect(await tree(client, trabajo)).toEqual(['A'])
+  })
+
   it('needs the project of the page it goes under, never its own family, never another workspace, and the right to move for agents', async () => {
     const { client, casa, trabajo, token } = await setup('Página, límites')
     const page = async (projectId: string, title: string, parentId?: string) => (await client.post(`/api/projects/${projectId}/pages`, { title, ...(parentId && { parentId }) })).body.id as string

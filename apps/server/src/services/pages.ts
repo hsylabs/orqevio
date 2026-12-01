@@ -54,6 +54,16 @@ const toNode = (p: Pick<PageRow, 'id' | 'projectId' | 'parentId' | 'title' | 'ic
   updatedAt: p.updatedAt.toISOString(),
 })
 
+/** A page and every page below it, by id. */
+const familyOf = (db: DbOrTx, pageId: string) =>
+  db
+    .all<{ id: string }>(sql`
+      WITH RECURSIVE sub AS (
+        SELECT id FROM pages WHERE id = ${pageId}
+        UNION ALL SELECT p.id FROM pages p JOIN sub s ON p.parent_id = s.id
+      ) SELECT id FROM sub`)
+    .map((r) => r.id)
+
 const siblingsOf = (projectId: string, parentId: string | null) =>
   and(eq(pages.projectId, projectId), parentId ? eq(pages.parentId, parentId) : isNull(pages.parentId))
 
@@ -301,13 +311,7 @@ export class PageService {
     const to = projectId ?? page.projectId
     const otherProject = to !== page.projectId
     // The page and all below it: none of them can be its new parent, and they all go together.
-    const family = this.deps.db
-      .all<{ id: string }>(sql`
-        WITH RECURSIVE sub AS (
-          SELECT id FROM pages WHERE id = ${pageId}
-          UNION ALL SELECT p.id FROM pages p JOIN sub s ON p.parent_id = s.id
-        ) SELECT id FROM sub`)
-      .map((r) => r.id)
+    const family = familyOf(this.deps.db, pageId)
     if (parentId) {
       const parent = await this.load(actor, parentId)
       if (parent.projectId !== to) throw badRequest(projectId ? 'The parent page belongs to another project' : 'The parent page is in another project: send its projectId to move the page there')
@@ -322,10 +326,13 @@ export class PageService {
       projectNames = { from: found.find((p) => p.id === page.projectId)?.name ?? '', to: target.name }
     }
     this.deps.db.transaction((tx) => {
+      // Read again with the move: a subpage added or moved under it meanwhile goes with it too.
+      const moving = familyOf(tx, pageId)
+      if (parentId && moving.includes(parentId)) throw badRequest('A page cannot be moved inside itself')
       const prev = tx.select({ parentId: pages.parentId }).from(pages).where(eq(pages.id, pageId)).get()
       const position = positionAt(tx, pages, siblingsOf(to, parentId), index, pageId)
       tx.update(pages).set({ parentId, position }).where(eq(pages.id, pageId)).run()
-      if (otherProject) tx.update(pages).set({ projectId: to }).where(inList(pages.id, family)).run()
+      if (otherProject) tx.update(pages).set({ projectId: to }).where(inList(pages.id, moving)).run()
       if (!prev || (prev.parentId === parentId && !otherProject)) return
       // Where it hung from, by name, as it was then: null is the top of the project. In another
       // project, which one too.
