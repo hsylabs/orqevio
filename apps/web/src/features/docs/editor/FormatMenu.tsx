@@ -37,6 +37,8 @@ export function FormatMenu({ editor }: { editor: Editor }) {
       link: e.isActive('link'),
       href: (e.getAttributes('link').href as string | undefined) ?? '',
       empty: e.state.selection.empty,
+      from: e.state.selection.from,
+      to: e.state.selection.to,
       // Plain text selected in one line can become a formula.
       math: selectedSource(e) !== null,
     }),
@@ -45,6 +47,8 @@ export function FormatMenu({ editor }: { editor: Editor }) {
   useEffect(() => {
     if (!state.link) setEditingLink(false)
   }, [state.link])
+  // Left for another place in the text, a link being written is dropped: nothing puts it there later.
+  useEffect(() => setEditingLink(false), [state.from, state.to])
 
   function applyLink() {
     let value = href.trim()

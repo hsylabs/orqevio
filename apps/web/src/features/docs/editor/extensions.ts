@@ -45,8 +45,9 @@ function createMenuExtension(name: string, char: string, kind: MenuKind, pluginK
             if (!startsWord($from)) return false
             if (!inCode && inCodeAt(state.doc, range.from)) return false
             const query = state.doc.textBetween(range.from + char.length, range.to)
-            // Another menu's character starting a word ends this one: that menu opens instead, alone.
-            if (allowSpaces && /\s[/@:]/.test(query)) return false
+            // Another menu's character starting a word ends this one, where that menu can open instead,
+            // alone: a «:» only before a letter (an emoji's name), not French's « : ».
+            if (allowSpaces && /[\s(](?:[/@]|:\S)/.test(query)) return false
             return starts(query, range.from)
           },
           items: async ({ query, editor }) => {

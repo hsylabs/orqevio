@@ -191,9 +191,12 @@ function shownAs(block: HTMLElement, box: HTMLElement, drawing: Drawing) {
   block.setAttribute('data-shown', '')
 }
 
-/** The diagrams of `root` not drawn yet, or (`again`) all of them but those being drawn. */
+/**
+ * The diagrams of `root` not drawn yet, or (`again`) all of them, those being drawn too: drawn in
+ * turn, the last one asked for is what shows.
+ */
 const diagramsIn = (root: ParentNode | null, again = false) =>
-  [...(root?.querySelectorAll<HTMLElement>(`.orq-code[data-diagram]${again ? '' : ':not([data-shown])'}:not([data-drawing])`) ?? [])].flatMap((block) => {
+  [...(root?.querySelectorAll<HTMLElement>(`.orq-code[data-diagram]${again ? '' : ':not([data-shown]):not([data-drawing])'}`) ?? [])].flatMap((block) => {
     const box = block.querySelector<HTMLElement>('.orq-diagram')
     const code = block.querySelector('pre')?.textContent ?? ''
     return box && code.trim() ? [{ block, box, code }] : []

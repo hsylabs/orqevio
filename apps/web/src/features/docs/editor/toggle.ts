@@ -352,7 +352,8 @@ const decorations = (editor: Editor) =>
         const { $from, $to } = view.state.selection
         if ($from.parentOffset === 0) text = text.replace(/^ /, '')
         if ($to.parentOffset === $to.parent.content.size) text = text.replace(/ $/, '')
-        if (text) view.dispatch(view.state.tr.insertText(text).scrollIntoView())
+        // Only spaces pasted over a selection still take its place.
+        if (text || !view.state.selection.empty) view.dispatch(view.state.tr.insertText(text).scrollIntoView())
         return true
       },
     },

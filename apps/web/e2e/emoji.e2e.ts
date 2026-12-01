@@ -171,6 +171,10 @@ test('a «@» left half written ends where a «:» starts a word: only the emoji
   const mentions = page.getByRole('listbox', { name: 'Enlazar tarea o página' })
   await page.keyboard.type(' @ equipo')
   await expect(mentions).toBeVisible()
+  // A «:» as French writes it, a space before and after, is the name's: the «@» menu goes on.
+  await page.keyboard.type(' : plan')
+  await expect(mentions).toBeVisible()
+  await expect(emojiMenu(page)).toBeHidden()
   await page.keyboard.type(' :cohe')
   await expect(emojiMenu(page)).toBeVisible()
   await expect(mentions).toBeHidden()
