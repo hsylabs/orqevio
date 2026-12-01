@@ -392,6 +392,11 @@ describe('undo', () => {
     // Downloaded with its new name.
     expect((await client.get(`/api/attachments/${file}`)).headers.get('content-disposition')).toContain('luz_marzo.pdf')
     expect((await bot.patch(`/api/attachments/${file}`, { name: '   ' })).status).toBe(400)
+    // Two renames at once: the second starts from the first's name, as undoing it gives back.
+    await Promise.all([client.patch(`/api/attachments/${file}`, { name: 'uno.pdf' }), bot.patch(`/api/attachments/${file}`, { name: 'dos.pdf' })])
+    const [last, first] = (await historyOf(client, 'cards', card)).filter((e) => e.kind === 'attachment.name')
+    expect(last!.before).toBe(first!.after)
+    await client.patch(`/api/attachments/${file}`, { name: 'luz_marzo.pdf' })
 
     // Moved since, undoing still gives it back its name; and finds nothing more to do then.
     expect((await client.post(`/api/attachments/${file}/move`, { pageId: page })).status).toBe(200)
