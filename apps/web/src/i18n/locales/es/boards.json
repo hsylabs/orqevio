@@ -225,7 +225,9 @@
     "deleteConfirmUnnamed": "¿Eliminar la etiqueta sin nombre?",
     "deleteUsed_one": "Se quitará de la tarjeta que la lleva.",
     "deleteUsed_many": "Se quitará de las {{count}} tarjetas que la llevan.",
-    "deleteUsed_other": "Se quitará de las {{count}} tarjetas que la llevan."
+    "deleteUsed_other": "Se quitará de las {{count}} tarjetas que la llevan.",
+    "changed": "Etiqueta «{{name}}» cambiada",
+    "changedUnnamed": "Etiqueta sin nombre cambiada"
   },
   "linked": {
     "mentioned": "mencionada",

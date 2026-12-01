@@ -29,14 +29,15 @@ test('the board’s labels are made, changed and deleted from its menu, asked fi
   const other = await context.newPage()
   await other.goto(url)
   await expect(other.getByRole('button', { name: 'Pintar el salón' })).toBeVisible()
-  const chips = (name: string) => other.locator('.label-chip', { hasText: name })
+  // A label by its whole name: «Urgente» is not «Muy urgente».
+  const chips = (name: string) => other.locator('.label-chip').filter({ has: other.getByText(name, { exact: true }) })
   await expect(chips('Urgente')).toHaveCount(2)
 
   await page.goto(url)
   await page.getByRole('button', { name: 'Acciones del tablero' }).click()
   await page.getByRole('menuitem', { name: 'Etiquetas…' }).click()
   const dialog = page.getByRole('dialog', { name: 'Etiquetas del tablero' })
-  const row = (name: string) => dialog.getByRole('listitem').filter({ hasText: name })
+  const row = (name: string) => dialog.getByRole('listitem').filter({ has: page.locator('.label-chip').getByText(name, { exact: true }) })
   await expect(row('Urgente')).toContainText('2 tarjetas')
 
   // A new one, with its colour: it has no cards yet, and the focus goes to it.
@@ -48,7 +49,8 @@ test('the board’s labels are made, changed and deleted from its menu, asked fi
   await expect(row('Revisar').locator('.label-chip')).toHaveClass(/\bc-jade\b/)
   await expect(dialog.getByRole('button', { name: 'Editar Revisar' })).toBeFocused()
 
-  // Renamed and recoloured: the cards that have it show it so in the other tab.
+  // Renamed and recoloured: the cards that have it show it so in the other tab; the notice's
+  // «Deshacer» puts it back as it was.
   await dialog.getByRole('button', { name: 'Editar Urgente' }).click()
   await dialog.getByRole('textbox', { name: 'Nombre de la etiqueta' }).fill('Muy urgente')
   await dialog.getByRole('radio', { name: 'Caqui' }).click()
@@ -58,27 +60,32 @@ test('the board’s labels are made, changed and deleted from its menu, asked fi
   await expect(chips('Muy urgente')).toHaveCount(2)
   await expect(chips('Muy urgente').first()).toHaveClass(/\bc-tomato\b/)
   await dialog.screenshot({ path: testInfo.outputPath('1-etiquetas-del-tablero.png'), animations: 'disabled' })
+  const toast = (text: string) => page.locator('[data-sonner-toast]', { hasText: text })
+  await toast('Etiqueta «Muy urgente» cambiada').getByRole('button', { name: 'Deshacer' }).click()
+  await expect(row('Urgente')).toContainText('2 tarjetas')
+  await expect(row('Urgente').locator('.label-chip')).toHaveClass(/\bc-amber\b/)
+  await expect(chips('Urgente')).toHaveCount(2)
+  await expect(chips('Urgente').first()).toHaveClass(/\bc-amber\b/)
 
   // Deleting one that cards have is asked, saying how many; called off, it stays.
-  await dialog.getByRole('button', { name: 'Eliminar Muy urgente' }).click()
-  const confirm = page.getByRole('dialog', { name: '¿Eliminar la etiqueta «Muy urgente»?' })
+  await dialog.getByRole('button', { name: 'Eliminar Urgente' }).click()
+  const confirm = page.getByRole('dialog', { name: '¿Eliminar la etiqueta «Urgente»?' })
   await expect(confirm).toContainText('Se quitará de las 2 tarjetas que la llevan.')
   await expect(confirm).toContainText('desde la papelera')
   await page.screenshot({ path: testInfo.outputPath('2-confirmar-eliminar.png'), animations: 'disabled' })
   await confirm.getByRole('button', { name: 'Cancelar' }).click()
   await expect(confirm).toHaveCount(0)
-  await expect(row('Muy urgente')).toBeVisible()
+  await expect(row('Urgente')).toBeVisible()
 
   // Deleted: it goes from the cards, and the notice's «Deshacer» brings it back on them, with the
   // dialog still open.
-  await dialog.getByRole('button', { name: 'Eliminar Muy urgente' }).click()
+  await dialog.getByRole('button', { name: 'Eliminar Urgente' }).click()
   await confirm.getByRole('button', { name: 'Eliminar' }).click()
-  await expect(row('Muy urgente')).toHaveCount(0)
-  await expect(chips('Muy urgente')).toHaveCount(0)
-  const notice = page.locator('[data-sonner-toast]', { hasText: 'Etiqueta «Muy urgente» movida a la papelera' })
-  await notice.getByRole('button', { name: 'Deshacer' }).click()
-  await expect(row('Muy urgente')).toContainText('2 tarjetas')
-  await expect(chips('Muy urgente')).toHaveCount(2)
+  await expect(row('Urgente')).toHaveCount(0)
+  await expect(chips('Urgente')).toHaveCount(0)
+  await toast('Etiqueta «Urgente» movida a la papelera').getByRole('button', { name: 'Deshacer' }).click()
+  await expect(row('Urgente')).toContainText('2 tarjetas')
+  await expect(chips('Urgente')).toHaveCount(2)
 
   // One no card has goes without asking.
   await dialog.getByRole('button', { name: 'Eliminar Revisar' }).click()

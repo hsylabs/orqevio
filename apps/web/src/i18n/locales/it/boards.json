@@ -225,7 +225,9 @@
     "deleteConfirmUnnamed": "Eliminare l’etichetta senza nome?",
     "deleteUsed_one": "Verrà tolta dalla scheda che la porta.",
     "deleteUsed_many": "Verrà tolta dalle {{count}} schede che la portano.",
-    "deleteUsed_other": "Verrà tolta dalle {{count}} schede che la portano."
+    "deleteUsed_other": "Verrà tolta dalle {{count}} schede che la portano.",
+    "changed": "Etichetta «{{name}}» modificata",
+    "changedUnnamed": "Etichetta senza nome modificata"
   },
   "linked": {
     "mentioned": "menzionata",

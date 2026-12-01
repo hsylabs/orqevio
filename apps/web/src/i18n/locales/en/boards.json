@@ -219,7 +219,9 @@
     "deleteConfirm": "Delete the label “{{name}}”?",
     "deleteConfirmUnnamed": "Delete the unnamed label?",
     "deleteUsed_one": "It will be removed from the card that has it.",
-    "deleteUsed_other": "It will be removed from the {{count}} cards that have it."
+    "deleteUsed_other": "It will be removed from the {{count}} cards that have it.",
+    "changed": "Label “{{name}}” changed",
+    "changedUnnamed": "Unnamed label changed"
   },
   "linked": {
     "mentioned": "mentioned",

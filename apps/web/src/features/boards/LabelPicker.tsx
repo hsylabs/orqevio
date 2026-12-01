@@ -17,8 +17,8 @@ export const cardsWith = (board: BoardDTO, labelId: string) => board.cards.filte
 
 /**
  * What can be done to a board's labels, from a card's sheet or the board's own list: each saved,
- * the board read again, and what goes wrong said. A label some cards have is deleted once asked,
- * saying how many: it goes from all of them, to the trash.
+ * the board read again, and what goes wrong said. A change can be undone from its notice. A label
+ * some cards have is deleted once asked, saying how many: it goes from all of them, to the trash.
  */
 export function useLabelActions(board: BoardDTO) {
   const { t } = useTranslation('boards')
@@ -37,7 +37,18 @@ export function useLabelActions(board: BoardDTO) {
   }
   return {
     create: (name: string, color: PaletteColor) => attempt(() => post<LabelDTO>(`/boards/${board.id}/labels`, { name: name.trim(), color })),
-    update: (label: LabelDTO, name: string, color: PaletteColor) => attempt(() => patch(`/labels/${label.id}`, { name: name.trim(), color })),
+    /** Renamed or recoloured, with a notice that puts it back as it was. */
+    async update(label: LabelDTO, name: string, color: PaletteColor) {
+      const to = { name: name.trim(), color }
+      // Saved as it was: nothing to send, nor to undo.
+      if (to.name === label.name && to.color === label.color) return { value: undefined }
+      const done = await attempt(() => patch(`/labels/${label.id}`, to))
+      if (done)
+        toast.success(to.name ? t('labels.changed', { name: to.name }) : t('labels.changedUnnamed'), {
+          action: { label: t('actions.undo'), onClick: () => void attempt(() => patch(`/labels/${label.id}`, { name: label.name, color: label.color })) },
+        })
+      return done
+    },
     async remove(label: LabelDTO) {
       const count = cardsWith(board, label.id)
       if (count > 0) {

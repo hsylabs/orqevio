@@ -219,7 +219,9 @@
     "deleteConfirm": "Label ‘{{name}}’ verwijderen?",
     "deleteConfirmUnnamed": "Label zonder naam verwijderen?",
     "deleteUsed_one": "Het wordt verwijderd van de kaart die het heeft.",
-    "deleteUsed_other": "Het wordt verwijderd van de {{count}} kaarten die het hebben."
+    "deleteUsed_other": "Het wordt verwijderd van de {{count}} kaarten die het hebben.",
+    "changed": "Label ‘{{name}}’ gewijzigd",
+    "changedUnnamed": "Label zonder naam gewijzigd"
   },
   "linked": {
     "mentioned": "vermeld",
