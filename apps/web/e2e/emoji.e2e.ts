@@ -175,6 +175,10 @@ test('a «@» left half written ends where a «:» starts a word: only the emoji
   await page.keyboard.type(' : plan')
   await expect(mentions).toBeVisible()
   await expect(emojiMenu(page)).toBeHidden()
+  // Nor does a smiley, which starts no emoji's name.
+  await page.keyboard.type(' :)')
+  await expect(mentions).toBeVisible()
+  await expect(emojiMenu(page)).toBeHidden()
   await page.keyboard.type(' :cohe')
   await expect(emojiMenu(page)).toBeVisible()
   await expect(mentions).toBeHidden()
