@@ -136,7 +136,7 @@
     "atLeastOne": "Dê acesso de leitura a pelo menos uma área.",
     "organize": {
       "label": "Pode excluir e mover",
-      "hint": "O que ele excluir vai para a lixeira, de onde você pode trazê-lo de volta. Mover inclui levar cartões a outro quadro e anexos a outro cartão ou página.",
+      "hint": "O que ele excluir vai para a lixeira, de onde você pode trazê-lo de volta. Mover inclui levar quadros e páginas a outro projeto, cartões a outro quadro e anexos a outro cartão ou página.",
       "needsWrite": "Precisa de leitura e escrita em alguma área."
     }
   },

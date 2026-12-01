@@ -97,4 +97,11 @@ test('a page goes to another project with its subpages from «Mover a…»; an o
   await expect.poll(async () => read(plan)).toMatchObject({ projectId: casa, parentId: null })
   expect((await read(notas)).projectId).toBe(casa)
   await expect(crumbs(other).getByRole('link', { name: 'Casa' })).toBeVisible()
+
+  // Its subpage moved elsewhere to another project: it leaves the list of subpages shown here, live.
+  const subpage = page.getByRole('main').getByRole('link', { name: /Notas/ })
+  await page.keyboard.press('Escape')
+  await expect(subpage).toBeVisible()
+  expect((await page.request.post(`/api/pages/${notas}/move`, { data: { parentId: null, projectId: trabajo, index: 0 } })).status()).toBeLessThan(300)
+  await expect(subpage).toHaveCount(0)
 })

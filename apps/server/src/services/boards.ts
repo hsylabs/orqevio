@@ -152,6 +152,8 @@ export class BoardService {
     const board = await this.load(actor, boardId, 'tasks:write')
     const to = projectId ?? board.projectId
     const otherProject = to !== board.projectId
+    // Sent to the project it is in, with nothing else: nothing changes, and nothing is said.
+    if (name === undefined && index === undefined && !otherProject) return
     let projectNames: { from: string; to: string } | undefined
     if (otherProject) {
       this.access.requireScope(actor, 'organize')

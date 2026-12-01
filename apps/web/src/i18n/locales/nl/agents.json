@@ -134,7 +134,7 @@
     "atLeastOne": "Geef leestoegang tot minstens één onderdeel.",
     "organize": {
       "label": "Mag verwijderen en verplaatsen",
-      "hint": "Wat hij verwijdert gaat naar de prullenbak, waar je het kunt terugzetten. Verplaatsen omvat kaarten naar een ander bord en bijlagen naar een andere kaart of pagina.",
+      "hint": "Wat hij verwijdert gaat naar de prullenbak, waar je het kunt terugzetten. Verplaatsen omvat borden en pagina’s naar een ander project, kaarten naar een ander bord en bijlagen naar een andere kaart of pagina.",
       "needsWrite": "Vereist lees- en schrijftoegang tot een gebied."
     }
   },

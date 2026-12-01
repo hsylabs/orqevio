@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ProjectGlyph } from '../../components/ProjectGlyph'
@@ -26,9 +27,12 @@ export function MoveBoardDialog({ open, onOpenChange, board }: { open: boolean; 
   const { workspaceId, overview } = useWorkspace()
   const projects = overview?.projects ?? []
   const others = projects.filter((p) => p.id !== board.projectId)
+  /** Moving: a second click waits. */
+  const [busy, setBusy] = useState(false)
 
   async function move(projectId: string, name: string) {
     const index = projects.find((p) => p.id === board.projectId)?.boards.findIndex((b) => b.id === board.id) ?? -1
+    setBusy(true)
     try {
       await patch(`/boards/${board.id}`, { projectId })
       await refresh(workspaceId, board.id)
@@ -44,6 +48,8 @@ export function MoveBoardDialog({ open, onOpenChange, board }: { open: boolean; 
       })
     } catch (error) {
       toast.error(errorMessage(error))
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -54,7 +60,7 @@ export function MoveBoardDialog({ open, onOpenChange, board }: { open: boolean; 
       ) : (
         <div className="flex max-h-[50vh] flex-col gap-0.5 overflow-y-auto">
           {others.map((p) => (
-            <button key={p.id} type="button" onClick={() => void move(p.id, p.name)} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover">
+            <button key={p.id} type="button" disabled={busy} onClick={() => void move(p.id, p.name)} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover disabled:opacity-60">
               <span aria-hidden>
                 <ProjectGlyph color={p.color} className="size-[18px] text-[10.5px]">
                   {monogram(p.name)}

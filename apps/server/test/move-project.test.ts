@@ -56,6 +56,10 @@ describe('a board to another project', () => {
     expect((await client.patch(`/api/boards/${board}`, { projectId: casa, index: 1 })).status).toBe(204)
     expect(await boardsIn(client, workspaceId)).toEqual(['Casa: Compras, Obras', 'Trabajo: Clientes, Facturas'])
     expect((await activity(client, workspaceId))?.action).toBe('board.reordered')
+    // Sent where it already is, with nothing else: nothing changes, and the activity says nothing.
+    const latest = (await activity(client, workspaceId))!
+    expect((await client.patch(`/api/boards/${board}`, { projectId: casa })).status).toBe(204)
+    expect(await activity(client, workspaceId)).toEqual(latest)
   })
 
   it('never leaves its workspace, and asks agents to be allowed to delete and move', async () => {

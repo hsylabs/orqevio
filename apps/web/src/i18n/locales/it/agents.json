@@ -136,7 +136,7 @@
     "atLeastOne": "Concedi l’accesso in lettura ad almeno un’area.",
     "organize": {
       "label": "Può eliminare e spostare",
-      "hint": "Ciò che elimina va nel cestino, da dove puoi recuperarlo. Spostare include portare schede in un’altra bacheca e allegati in un’altra scheda o pagina.",
+      "hint": "Ciò che elimina va nel cestino, da dove puoi recuperarlo. Spostare include portare bacheche e pagine in un altro progetto, schede in un’altra bacheca e allegati in un’altra scheda o pagina.",
       "needsWrite": "Richiede lettura e scrittura in almeno un’area."
     }
   },
