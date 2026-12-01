@@ -75,6 +75,11 @@
     "confirm": "Zugriff widerrufen",
     "done": "Zugriff wurde widerrufen"
   },
+  "rename": {
+    "action": "„{{name}}“ umbenennen",
+    "title": "Zugriff umbenennen",
+    "done": "Zugriff wurde umbenannt"
+  },
   "token": {
     "oauth": {
       "plain": "Über OAuth verbunden · kehrt zu {{name}} zurück",

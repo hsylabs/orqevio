@@ -77,6 +77,11 @@
     "confirm": "Revoca accesso",
     "done": "Accesso revocato"
   },
+  "rename": {
+    "action": "Rinomina «{{name}}»",
+    "title": "Rinomina l’accesso",
+    "done": "Accesso rinominato"
+  },
   "token": {
     "oauth": {
       "plain": "Collegato con OAuth · torna a {{name}}",

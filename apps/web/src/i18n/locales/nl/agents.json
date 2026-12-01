@@ -75,6 +75,11 @@
     "confirm": "Toegang intrekken",
     "done": "Toegang ingetrokken"
   },
+  "rename": {
+    "action": "‘{{name}}’ hernoemen",
+    "title": "Toegang hernoemen",
+    "done": "Toegang hernoemd"
+  },
   "token": {
     "oauth": {
       "plain": "Gekoppeld via OAuth · keert terug naar {{name}}",
