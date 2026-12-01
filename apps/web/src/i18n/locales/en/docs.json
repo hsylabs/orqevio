@@ -401,8 +401,9 @@
   },
   "move": {
     "title": "Move page",
-    "description": "Choose where to put it in the project.",
+    "description": "Choose where to put it, in this project or another. Its subpages go with it.",
     "root": "project root",
-    "moved": "Page moved"
+    "moved": "Page moved",
+    "movedToProject": "Page moved to “{{project}}”"
   }
 }

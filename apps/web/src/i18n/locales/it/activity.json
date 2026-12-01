@@ -38,6 +38,7 @@
       "created": "<actor>{{actor}}</actor> ha creato la bacheca <target>«{{target}}»</target>",
       "updated": "<actor>{{actor}}</actor> ha rinominato la bacheca <target>«{{target}}»</target>",
       "moved": "<actor>{{actor}}</actor> ha spostato la bacheca <target>«{{target}}»</target>",
+      "reordered": "<actor>{{actor}}</actor> ha riordinato la bacheca <target>«{{target}}»</target>",
       "deleted": "<actor>{{actor}}</actor> ha eliminato la bacheca <target>«{{target}}»</target>"
     },
     "page": {
@@ -49,7 +50,7 @@
     "project": {
       "created": "<actor>{{actor}}</actor> ha creato il progetto <target>«{{target}}»</target>",
       "updated": "<actor>{{actor}}</actor> ha aggiornato il progetto <target>«{{target}}»</target>",
-      "moved": "<actor>{{actor}}</actor> ha spostato il progetto <target>«{{target}}»</target>",
+      "reordered": "<actor>{{actor}}</actor> ha riordinato il progetto <target>«{{target}}»</target>",
       "deleted": "<actor>{{actor}}</actor> ha eliminato il progetto <target>«{{target}}»</target>"
     },
     "label": {

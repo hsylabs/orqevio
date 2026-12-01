@@ -401,8 +401,9 @@
   },
   "move": {
     "title": "Seite verschieben",
-    "description": "Wähle aus, wo sie im Projekt liegen soll.",
+    "description": "Wähle aus, wo sie liegen soll, in diesem oder einem anderen Projekt. Ihre Unterseiten kommen mit.",
     "root": "oberste Ebene",
-    "moved": "Seite verschoben"
+    "moved": "Seite verschoben",
+    "movedToProject": "Seite nach „{{project}}“ verschoben"
   }
 }

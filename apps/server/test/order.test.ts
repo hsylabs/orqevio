@@ -35,7 +35,7 @@ describe('order by hand', () => {
     expect(await order(client, workspaceId)).toEqual(['Viajes: ', 'Hogar: Jardín, Compras, Reformas', 'Trabajo: '])
 
     // The activity says it was put in order, or renamed.
-    expect((await actions(client, workspaceId)).slice(0, 5)).toEqual(['project.updated Hogar', 'board.updated Reformas', 'board.moved Jardín', 'board.moved Obras', 'project.moved Viajes'])
+    expect((await actions(client, workspaceId)).slice(0, 5)).toEqual(['project.updated Hogar', 'board.updated Reformas', 'board.reordered Jardín', 'board.reordered Obras', 'project.reordered Viajes'])
 
     // Past the end, it goes last; a place that isn't one is refused.
     expect((await client.patch(`/api/projects/${viajes}`, { index: 50 })).status).toBe(200)

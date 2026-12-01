@@ -271,5 +271,12 @@
     "none": "There is no other board in this workspace.",
     "moved": "Card moved to “{{board}}”",
     "noColumns": "This board has no columns."
+  },
+  "toProject": {
+    "menu": "Move to another project…",
+    "title": "Move to another project",
+    "description": "“{{name}}” moves with its columns, cards and labels.",
+    "empty": "There’s no other project.",
+    "moved": "Board moved to “{{project}}”"
   }
 }

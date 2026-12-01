@@ -277,5 +277,12 @@
     "none": "No hay otro tablero en este espacio.",
     "moved": "Tarjeta movida a «{{board}}»",
     "noColumns": "Este tablero no tiene columnas."
+  },
+  "toProject": {
+    "menu": "Mover a otro proyecto…",
+    "title": "Mover a otro proyecto",
+    "description": "«{{name}}» se mueve con sus columnas, tarjetas y etiquetas.",
+    "empty": "No hay ningún otro proyecto.",
+    "moved": "Tablero movido a «{{project}}»"
   }
 }

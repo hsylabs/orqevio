@@ -222,8 +222,12 @@ function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string
   switch (kind) {
     case 'page.icon':
       return after ? { key: 'kinds.page.iconSet', values: { icon: text(after) } } : { key: 'kinds.page.iconRemoved', values: {} }
-    case 'page.moved':
-      return meta.to ? { key: 'kinds.page.movedInto', values: { to: text(meta.to) } } : { key: 'kinds.page.movedTop', values: {} }
+    case 'page.moved': {
+      // Under a page (an untitled one is still one), or at the top; to another project, which one too.
+      const into = meta.to == null ? null : text(meta.to) || t('common:untitled')
+      if (meta.toProject) return into ? { key: 'kinds.page.movedIntoProject', values: { to: into, project: text(meta.toProject) } } : { key: 'kinds.page.movedToProject', values: { project: text(meta.toProject) } }
+      return into ? { key: 'kinds.page.movedInto', values: { to: into } } : { key: 'kinds.page.movedTop', values: {} }
+    }
     case 'card.due':
       return after ? { key: 'kinds.card.dueSet', values: { date: dueLabel(text(after)) } } : { key: 'kinds.card.dueRemoved', values: {} }
     case 'card.labels': {

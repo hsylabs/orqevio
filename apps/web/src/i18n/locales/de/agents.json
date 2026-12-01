@@ -65,7 +65,7 @@
       "createProject": "Projekte anlegen",
       "deleteTasks": "Karten, Boards, Spalten, Labels, Checklisten und eigene Kommentare löschen (in den Papierkorb)",
       "deleteDocs": "Seiten, Projekte und Anhänge löschen (in den Papierkorb)",
-      "moveElsewhere": "Anhänge verschieben und Karten von Seiten lösen"
+      "moveElsewhere": "Boards und Seiten in ein anderes Projekt verschieben, Anhänge verschieben und Karten von Seiten lösen"
     }
   },
   "revoke": {
@@ -134,7 +134,7 @@
     "atLeastOne": "Gib mindestens einem Bereich Lesezugriff.",
     "organize": {
       "label": "Darf löschen und verschieben",
-      "hint": "Was er löscht, landet im Papierkorb, aus dem du es zurückholen kannst. Verschieben umfasst Karten auf ein anderes Board und Anhänge zu einer anderen Karte oder Seite.",
+      "hint": "Was er löscht, landet im Papierkorb, aus dem du es zurückholen kannst. Verschieben umfasst Boards und Seiten in ein anderes Projekt, Karten auf ein anderes Board und Anhänge zu einer anderen Karte oder Seite.",
       "needsWrite": "Braucht Lese- und Schreibzugriff auf einen Bereich."
     }
   },

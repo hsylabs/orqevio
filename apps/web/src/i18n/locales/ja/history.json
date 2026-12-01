@@ -26,6 +26,8 @@
       "content": "<actor>{{actor}}</actor>が内容を編集しました",
       "movedInto": "<actor>{{actor}}</actor>が「{{to}}」の中に移動しました",
       "movedTop": "<actor>{{actor}}</actor>がプロジェクトの最上位に移動しました",
+      "movedToProject": "<actor>{{actor}}</actor>がプロジェクト「{{project}}」に移動しました",
+      "movedIntoProject": "<actor>{{actor}}</actor>がプロジェクト「{{project}}」の「{{to}}」の中に移動しました",
       "deleted": "<actor>{{actor}}</actor>がゴミ箱に移動しました",
       "restored": "<actor>{{actor}}</actor>がゴミ箱から復元しました"
     },

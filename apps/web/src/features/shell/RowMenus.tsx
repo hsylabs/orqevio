@@ -6,6 +6,7 @@ import { Dialog } from '../../components/ui/Dialog'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../components/ui/Menu'
 import { cn } from '../../lib/cn'
 import { IconChoices } from '../docs/IconPicker'
+import { MoveBoardDialog } from '../boards/MoveBoardDialog'
 import { MovePageDialog } from '../docs/MovePageDialog'
 import { useStructureActions } from './actions'
 import { useWorkspace } from './workspace'
@@ -88,41 +89,48 @@ export function PageRowMenu({ page, className, onNewSubpage }: { page: PageRow; 
           }}
         />
       </Dialog>
-      {project && moving && <MovePageDialog open={moving} onOpenChange={setMoving} pageId={page.id} projectName={project.name} pages={project.pages} workspaceId={workspaceId} />}
+      {project && moving && <MovePageDialog open={moving} onOpenChange={setMoving} page={page} />}
     </>
   )
 }
 
 /** What can be done to a board from any list that shows it, as from the board itself; deleted while open, it leaves for its project. */
 export function BoardRowMenu({ board, className }: { board: { id: string; name: string; projectId: string }; className?: string }) {
-  const { t } = useTranslation('shell')
+  const { t } = useTranslation(['shell', 'boards'])
   const { workspaceId } = useWorkspace()
   const actions = useStructureActions(workspaceId)
   const { pathname } = useLocation()
   const navigate = useNavigate()
+  const [moving, setMoving] = useState(false)
   return (
-    <MenuRoot>
-      <MenuTrigger asChild>
-        <button type="button" aria-label={t('row.actions', { name: board.name })} className={cn(TRIGGER, className)}>
-          <Ellipsis className="size-[15px]" />
-        </button>
-      </MenuTrigger>
-      <MenuContent align="end">
-        <MenuItem icon={<Pencil />} onSelect={() => void actions.renameBoard(board)}>
-          {t('row.rename')}
-        </MenuItem>
-        <MenuSeparator />
-        <MenuItem
-          icon={<Trash />}
-          danger
-          onSelect={async () => {
-            const leave = () => navigate(`/w/${workspaceId}/p/${board.projectId}`)
-            await actions.deleteBoard(board, showing(pathname, `/b/${board.id}`) ? leave : undefined)
-          }}
-        >
-          {t('row.deleteBoard')}
-        </MenuItem>
-      </MenuContent>
-    </MenuRoot>
+    <>
+      <MenuRoot>
+        <MenuTrigger asChild>
+          <button type="button" aria-label={t('row.actions', { name: board.name })} className={cn(TRIGGER, className)}>
+            <Ellipsis className="size-[15px]" />
+          </button>
+        </MenuTrigger>
+        <MenuContent align="end">
+          <MenuItem icon={<Pencil />} onSelect={() => void actions.renameBoard(board)}>
+            {t('row.rename')}
+          </MenuItem>
+          <MenuItem icon={<FolderInput />} onSelect={() => setMoving(true)}>
+            {t('boards:toProject.menu')}
+          </MenuItem>
+          <MenuSeparator />
+          <MenuItem
+            icon={<Trash />}
+            danger
+            onSelect={async () => {
+              const leave = () => navigate(`/w/${workspaceId}/p/${board.projectId}`)
+              await actions.deleteBoard(board, showing(pathname, `/b/${board.id}`) ? leave : undefined)
+            }}
+          >
+            {t('row.deleteBoard')}
+          </MenuItem>
+        </MenuContent>
+      </MenuRoot>
+      {moving && <MoveBoardDialog open={moving} onOpenChange={setMoving} board={board} />}
+    </>
   )
 }

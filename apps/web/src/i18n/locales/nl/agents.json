@@ -65,7 +65,7 @@
       "createProject": "Projecten aanmaken",
       "deleteTasks": "Kaarten, borden, kolommen, labels, checklists en de eigen opmerkingen verwijderen (naar de prullenbak)",
       "deleteDocs": "Pagina’s, projecten en bijlagen verwijderen (naar de prullenbak)",
-      "moveElsewhere": "Bijlagen verplaatsen en kaarten van pagina’s ontkoppelen"
+      "moveElsewhere": "Borden en pagina’s naar een ander project verplaatsen, bijlagen verplaatsen en kaarten van pagina’s ontkoppelen"
     }
   },
   "revoke": {
@@ -134,7 +134,7 @@
     "atLeastOne": "Geef leestoegang tot minstens één onderdeel.",
     "organize": {
       "label": "Mag verwijderen en verplaatsen",
-      "hint": "Wat hij verwijdert gaat naar de prullenbak, waar je het kunt terugzetten. Verplaatsen omvat kaarten naar een ander bord en bijlagen naar een andere kaart of pagina.",
+      "hint": "Wat hij verwijdert gaat naar de prullenbak, waar je het kunt terugzetten. Verplaatsen omvat borden en pagina’s naar een ander project, kaarten naar een ander bord en bijlagen naar een andere kaart of pagina.",
       "needsWrite": "Vereist lees- en schrijftoegang tot een gebied."
     }
   },

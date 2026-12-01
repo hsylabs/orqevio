@@ -32,6 +32,8 @@
       "content": "<actor>{{actor}}</actor> editó el contenido",
       "movedInto": "<actor>{{actor}}</actor> la movió dentro de «{{to}}»",
       "movedTop": "<actor>{{actor}}</actor> la movió a la raíz del proyecto",
+      "movedToProject": "<actor>{{actor}}</actor> la movió al proyecto «{{project}}»",
+      "movedIntoProject": "<actor>{{actor}}</actor> la movió dentro de «{{to}}», en el proyecto «{{project}}»",
       "deleted": "<actor>{{actor}}</actor> la llevó a la papelera",
       "restored": "<actor>{{actor}}</actor> la recuperó de la papelera"
     },

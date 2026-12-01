@@ -271,5 +271,12 @@
     "none": "Er is geen ander bord in deze werkruimte.",
     "moved": "Kaart verplaatst naar ‘{{board}}’",
     "noColumns": "Dit bord heeft geen kolommen."
+  },
+  "toProject": {
+    "menu": "Naar een ander project verplaatsen…",
+    "title": "Naar een ander project verplaatsen",
+    "description": "‘{{name}}’ wordt verplaatst met zijn kolommen, kaarten en labels.",
+    "empty": "Er is geen ander project.",
+    "moved": "Bord verplaatst naar ‘{{project}}’"
   }
 }

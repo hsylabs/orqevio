@@ -271,5 +271,12 @@
     "none": "In diesem Arbeitsbereich gibt es kein anderes Board.",
     "moved": "Karte nach „{{board}}“ verschoben",
     "noColumns": "Dieses Board hat keine Spalten."
+  },
+  "toProject": {
+    "menu": "In ein anderes Projekt verschieben…",
+    "title": "In ein anderes Projekt verschieben",
+    "description": "„{{name}}“ wird mit seinen Spalten, Karten und Labels verschoben.",
+    "empty": "Es gibt kein anderes Projekt.",
+    "moved": "Board nach „{{project}}“ verschoben"
   }
 }
