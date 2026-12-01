@@ -141,9 +141,10 @@ export const boardCreateInput = z.object({
   name: name(80),
   columns: z.array(name(60)).max(MAX_COLUMNS).optional(),
 })
+/** A board renamed, put in another place among its project's (`index`), or moved to another project of its workspace. */
 export const boardUpdateInput = z
-  .object({ name: name(80).optional(), index: index.optional() })
-  .refine((v) => v.name !== undefined || v.index !== undefined, { message: 'Send a name or an index' })
+  .object({ name: name(80).optional(), index: index.optional(), projectId: id.optional() })
+  .refine((v) => v.name !== undefined || v.index !== undefined || v.projectId !== undefined, { message: 'Send a name, an index or a project' })
 export const columnCreateInput = z.object({ name: name(60), index: index.optional() })
 export const columnUpdateInput = z.object({ name: name(60).optional(), index: index.optional() })
 export const labelCreateInput = z.object({ name: optionalName(40).default(''), color })
@@ -204,7 +205,8 @@ export const pageUpdateInput = z.object({
   /** Required when `content` is sent: optimistic concurrency guard. */
   baseVersion: z.number().int().min(1).optional(),
 })
-export const pageMoveInput = z.object({ parentId: id.nullable(), index })
+/** Under another page, or at the top (`parentId` null), of its project or of another one of its workspace (`projectId`). */
+export const pageMoveInput = z.object({ parentId: id.nullable(), index, projectId: id.optional() })
 export const attachmentRenameInput = z.object({ name: name(180) })
 /** Where an attachment goes: a card or a page. */
 export const attachmentMoveInput = z

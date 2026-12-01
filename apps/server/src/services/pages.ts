@@ -290,41 +290,60 @@ export class PageService {
     return { id: page.id, version: page.version, title: page.title, icon: page.icon, updatedAt: page.updatedAt.toISOString() }
   }
 
+  /**
+   * Puts a page, with its subpages, under another page or at the top of its project; or, with
+   * `projectId`, of another project of its workspace, where its subpages go with it. Moving it to
+   * another project asks agents to be allowed to delete and move.
+   */
   async move(actor: Actor, pageId: string, input: unknown) {
-    const { parentId, index } = parse(pageMoveInput, input)
+    const { parentId, index, projectId } = parse(pageMoveInput, input)
     const page = await this.load(actor, pageId, 'docs:write')
-    if (parentId) {
-      const parent = await this.load(actor, parentId)
-      if (parent.projectId !== page.projectId) throw badRequest('Pages can only be moved within their project')
-      // Reject cycles: the new parent cannot be the page itself or one of its descendants.
-      const descendants = this.deps.db.all<{ id: string }>(sql`
+    const to = projectId ?? page.projectId
+    const otherProject = to !== page.projectId
+    // The page and all below it: none of them can be its new parent, and they all go together.
+    const family = this.deps.db
+      .all<{ id: string }>(sql`
         WITH RECURSIVE sub AS (
           SELECT id FROM pages WHERE id = ${pageId}
           UNION ALL SELECT p.id FROM pages p JOIN sub s ON p.parent_id = s.id
         ) SELECT id FROM sub`)
-      if (descendants.some((r) => r.id === parentId)) throw badRequest('A page cannot be moved inside itself')
+      .map((r) => r.id)
+    if (parentId) {
+      const parent = await this.load(actor, parentId)
+      if (parent.projectId !== to) throw badRequest(projectId ? 'The parent page belongs to another project' : 'The parent page is in another project: send its projectId to move the page there')
+      if (family.includes(parentId)) throw badRequest('A page cannot be moved inside itself')
+    }
+    let projectNames: { from: string; to: string } | undefined
+    if (otherProject) {
+      this.access.requireScope(actor, 'organize')
+      const found = await this.deps.db.select({ id: projects.id, name: projects.name, workspaceId: projects.workspaceId }).from(projects).where(inList(projects.id, [page.projectId, to]))
+      const target = found.find((p) => p.id === to)
+      if (!target || target.workspaceId !== page.workspaceId) throw badRequest('The project must belong to the same workspace')
+      projectNames = { from: found.find((p) => p.id === page.projectId)?.name ?? '', to: target.name }
     }
     this.deps.db.transaction((tx) => {
       const prev = tx.select({ parentId: pages.parentId }).from(pages).where(eq(pages.id, pageId)).get()
-      const position = positionAt(tx, pages, siblingsOf(page.projectId, parentId), index, pageId)
+      const position = positionAt(tx, pages, siblingsOf(to, parentId), index, pageId)
       tx.update(pages).set({ parentId, position }).where(eq(pages.id, pageId)).run()
-      if (!prev || prev.parentId === parentId) return
-      // Where it hung from, by name, as it was then: null is the top of the project.
+      if (otherProject) tx.update(pages).set({ projectId: to }).where(inList(pages.id, family)).run()
+      if (!prev || (prev.parentId === parentId && !otherProject)) return
+      // Where it hung from, by name, as it was then: null is the top of the project. In another
+      // project, which one too.
       const title = (id: string | null) => (id ? (tx.select({ title: pages.title }).from(pages).where(eq(pages.id, id)).get()?.title ?? '') : null)
       this.history.record(tx, actor, page.workspaceId, {
         entityType: 'page',
         entityId: pageId,
         kind: 'page.moved',
         before: { projectId: page.projectId, parentId: prev.parentId },
-        after: { projectId: page.projectId, parentId },
-        meta: { from: title(prev.parentId), to: title(parentId) },
+        after: { projectId: to, parentId },
+        meta: { from: title(prev.parentId), to: title(parentId), ...(projectNames && { fromProject: projectNames.from, toProject: projectNames.to }) },
       })
     })
     await this.activity.record(
       actor,
       page.workspaceId,
-      { action: 'page.moved', entityType: 'page', entityId: pageId, summary: page.title },
-      { pageId, projectId: page.projectId, structure: true },
+      { action: 'page.moved', entityType: 'page', entityId: pageId, summary: page.title, ...(projectNames && { meta: projectNames }) },
+      { pageId, projectId: to, structure: true },
     )
   }
 

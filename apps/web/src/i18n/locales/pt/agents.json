@@ -67,7 +67,7 @@
       "createProject": "Criar projetos",
       "deleteTasks": "Excluir cartões, quadros, colunas, etiquetas, checklists e os próprios comentários (para a lixeira)",
       "deleteDocs": "Excluir páginas, projetos e anexos (para a lixeira)",
-      "moveElsewhere": "Mover anexos e desvincular cartões de páginas"
+      "moveElsewhere": "Mover quadros e páginas para outro projeto, mover anexos e desvincular cartões de páginas"
     }
   },
   "revoke": {

@@ -65,7 +65,7 @@
       "createProject": "Projecten aanmaken",
       "deleteTasks": "Kaarten, borden, kolommen, labels, checklists en de eigen opmerkingen verwijderen (naar de prullenbak)",
       "deleteDocs": "Pagina’s, projecten en bijlagen verwijderen (naar de prullenbak)",
-      "moveElsewhere": "Bijlagen verplaatsen en kaarten van pagina’s ontkoppelen"
+      "moveElsewhere": "Borden en pagina’s naar een ander project verplaatsen, bijlagen verplaatsen en kaarten van pagina’s ontkoppelen"
     }
   },
   "revoke": {

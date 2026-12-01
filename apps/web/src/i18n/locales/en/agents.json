@@ -65,7 +65,7 @@
       "createProject": "Create projects",
       "deleteTasks": "Delete cards, boards, columns, labels, checklists and their own comments (to the trash)",
       "deleteDocs": "Delete pages, projects and attachments (to the trash)",
-      "moveElsewhere": "Move attachments and unlink cards from pages"
+      "moveElsewhere": "Move boards and pages to another project, move attachments and unlink cards from pages"
     }
   },
   "revoke": {

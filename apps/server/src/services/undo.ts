@@ -16,7 +16,7 @@ import {
 } from '@orqevio/shared'
 import { type SQL, and, desc, eq, getTableColumns, gt, inArray, lt, or, sql } from 'drizzle-orm'
 import type { Actor, UserActor } from '../auth/actor'
-import { attachments, cardComments, cardLabels, cardPageLinks, cards, checklistItems, checklists, columns, history, labels, pages, trash, trashRows } from '../db/schema'
+import { attachments, cardComments, cardLabels, cardPageLinks, cards, checklistItems, checklists, columns, history, labels, pages, projects, trash, trashRows } from '../db/schema'
 import { AppError, badRequest, notFound } from '../lib/errors'
 import { parse } from '../lib/validate'
 import type { Access } from './access'
@@ -93,6 +93,7 @@ const columnOf = (value: HistoryValue) => (value && typeof value === 'object' &&
 const fileAt = (value: HistoryValue) =>
   value && typeof value === 'object' && !Array.isArray(value) && 'pageId' in value ? `${(value as AttachmentPlace).cardId ?? ''}|${(value as AttachmentPlace).pageId ?? ''}` : null
 const parentOf = (value: HistoryValue) => (value && typeof value === 'object' && !Array.isArray(value) && 'projectId' in value ? (value as PagePlace).parentId : undefined)
+const projectOf = (value: HistoryValue) => (value && typeof value === 'object' && !Array.isArray(value) && 'projectId' in value ? (value as PagePlace).projectId : undefined)
 
 /**
  * Undoes changes from the history, as `git revert` does: each goes back to how it was before,
@@ -572,17 +573,20 @@ export class UndoService {
           return body('pages', 'content', back?.trashId)
         case 'page.moved': {
           const target = parentOf(before)
+          // Back to its old project too, when it went to another one.
+          const home = projectOf(before) ?? page.projectId
           return value(
             { projectId: page.projectId, parentId: page.parentId },
-            (a, b) => parentOf(a) === parentOf(b),
-            // Its old parent: there, or coming back from the trash first.
+            (a, b) => parentOf(a) === parentOf(b) && projectOf(a) === projectOf(b),
+            // Its old parent, or the top of its old project: there, or coming back from the trash first.
             () =>
-              target === null ||
-              Boolean(one(db.select({ id: pages.id }).from(pages).where(and(eq(pages.id, target ?? ''), eq(pages.projectId, page.projectId))))) ||
-              kept('pages', target ?? '').some(({ data }) => data.project_id === page.projectId),
+              target === null || target === undefined
+                ? Boolean(one(db.select({ id: projects.id }).from(projects).where(eq(projects.id, home)))) || kept('projects', home).length > 0
+                : Boolean(one(db.select({ id: pages.id }).from(pages).where(and(eq(pages.id, target), eq(pages.projectId, home))))) ||
+                  kept('pages', target).some(({ data }) => data.project_id === home),
             fieldKey(row),
             before,
-            () => this.inTrash(row.workspaceId, 'page', target ?? null),
+            () => (target ? this.inTrash(row.workspaceId, 'page', target) : this.inTrash(row.workspaceId, 'project', home)),
           )
         }
       }
@@ -755,7 +759,7 @@ export class UndoService {
         return pageService.update(actor, row.entityId, { content: String(before ?? ''), baseVersion: page?.version })
       }
       case 'page.moved':
-        return pageService.move(actor, row.entityId, { parentId: parentOf(before) ?? null, index: AT_END })
+        return pageService.move(actor, row.entityId, { parentId: parentOf(before) ?? null, projectId: projectOf(before), index: AT_END })
       case 'page.created':
       case 'page.restored':
         return pageService.remove(actor, row.entityId)

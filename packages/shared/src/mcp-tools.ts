@@ -29,5 +29,5 @@ export const MCP_TOOL_GROUPS = [
   { id: 'createProject', tools: ['create_project'], need: 'write' },
   { id: 'deleteTasks', tools: ['delete_card', 'delete_board', 'delete_column', 'delete_label', 'delete_checklist', 'delete_checklist_item', 'delete_comment'], need: 'organize' },
   { id: 'deleteDocs', tools: ['delete_page', 'delete_project', 'delete_attachment'], need: 'organize' },
-  { id: 'moveElsewhere', tools: ['move_attachment', 'unlink_card_from_page'], need: 'organize' },
+  { id: 'moveElsewhere', tools: ['move_board', 'move_attachment', 'unlink_card_from_page'], need: 'organize' },
 ] as const satisfies ReadonlyArray<{ id: string; tools: readonly string[]; need: McpToolNeed }>

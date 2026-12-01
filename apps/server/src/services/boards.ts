@@ -13,8 +13,9 @@ import {
 import { and, asc, count, desc, eq, isNotNull, isNull, lt, or } from 'drizzle-orm'
 import type { Actor } from '../auth/actor'
 import { inGroups } from '../db/groups'
+import { inList } from '../db/in-list'
 import { boards, cards, columns, labels, projects, users } from '../db/schema'
-import { AppError, notFound } from '../lib/errors'
+import { AppError, badRequest, notFound } from '../lib/errors'
 import { parse } from '../lib/validate'
 import type { Access } from './access'
 import type { ActivityService } from './activity'
@@ -133,22 +134,38 @@ export class BoardService {
     return this.cards.summarize(rows)
   }
 
-  /** Renames a board, or puts it in another place among its project's (`index`). */
+  /**
+   * Renames a board, puts it in another place among its project's (`index`), or moves it, with its
+   * columns, cards and labels, to another project of its workspace (`projectId`), last there unless
+   * `index` says where. Moving it to another project asks agents to be allowed to delete and move.
+   */
   async update(actor: Actor, boardId: string, input: unknown) {
-    const { name, index } = parse(boardUpdateInput, input)
+    const { name, index, projectId } = parse(boardUpdateInput, input)
     const board = await this.load(actor, boardId, 'tasks:write')
+    const to = projectId ?? board.projectId
+    const otherProject = to !== board.projectId
+    let projectNames: { from: string; to: string } | undefined
+    if (otherProject) {
+      this.access.requireScope(actor, 'organize')
+      const found = await this.deps.db.select({ id: projects.id, name: projects.name, workspaceId: projects.workspaceId }).from(projects).where(inList(projects.id, [board.projectId, to]))
+      const target = found.find((p) => p.id === to)
+      if (!target || target.workspaceId !== board.workspaceId) throw badRequest('The project must belong to the same workspace')
+      projectNames = { from: found.find((p) => p.id === board.projectId)?.name ?? '', to: target.name }
+    }
     this.deps.db.transaction((tx) => {
-      const position = index === undefined ? undefined : positionAt(tx, boards, eq(boards.projectId, board.projectId), index, boardId)
+      const position = index === undefined && !otherProject ? undefined : positionAt(tx, boards, eq(boards.projectId, to), index, boardId)
       tx.update(boards)
-        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), updatedAt: new Date() })
+        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), projectId: to, updatedAt: new Date() })
         .where(eq(boards.id, boardId))
         .run()
     })
+    // Moved to another project, or only put in order: said as such, unless it was renamed too.
+    const action = name !== undefined ? 'board.updated' : otherProject ? 'board.moved' : 'board.reordered'
     await this.activity.record(
       actor,
       board.workspaceId,
-      { action: name === undefined && index !== undefined ? 'board.moved' : 'board.updated', entityType: 'board', entityId: boardId, summary: name ?? board.name },
-      { boardId, projectId: board.projectId, structure: true },
+      { action, entityType: 'board', entityId: boardId, summary: name ?? board.name, ...(projectNames && { meta: projectNames }) },
+      { boardId, projectId: to, structure: true },
     )
   }
 

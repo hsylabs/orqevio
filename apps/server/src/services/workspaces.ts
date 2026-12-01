@@ -253,7 +253,7 @@ export class WorkspaceService {
     await this.activity.record(
       actor,
       current.workspaceId,
-      { action: moved ? 'project.moved' : 'project.updated', entityType: 'project', entityId: projectId, summary: p.name },
+      { action: moved ? 'project.reordered' : 'project.updated', entityType: 'project', entityId: projectId, summary: p.name },
       { projectId, structure: true },
     )
     return toProjectDTO(p)

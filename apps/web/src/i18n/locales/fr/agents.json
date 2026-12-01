@@ -67,7 +67,7 @@
       "createProject": "Créer des projets",
       "deleteTasks": "Supprimer cartes, tableaux, colonnes, étiquettes, checklists et ses propres commentaires (vers la corbeille)",
       "deleteDocs": "Supprimer pages, projets et pièces jointes (vers la corbeille)",
-      "moveElsewhere": "Déplacer des pièces jointes et délier cartes et pages"
+      "moveElsewhere": "Déplacer tableaux et pages vers un autre projet, déplacer des pièces jointes et délier cartes et pages"
     }
   },
   "revoke": {

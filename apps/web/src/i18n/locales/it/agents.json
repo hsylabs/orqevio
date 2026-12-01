@@ -67,7 +67,7 @@
       "createProject": "Creare progetti",
       "deleteTasks": "Eliminare schede, bacheche, colonne, etichette, checklist e i propri commenti (nel cestino)",
       "deleteDocs": "Eliminare pagine, progetti e allegati (nel cestino)",
-      "moveElsewhere": "Spostare allegati e scollegare schede dalle pagine"
+      "moveElsewhere": "Spostare bacheche e pagine in un altro progetto, spostare allegati e scollegare schede dalle pagine"
     }
   },
   "revoke": {
