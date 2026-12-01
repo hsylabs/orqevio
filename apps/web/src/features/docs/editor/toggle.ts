@@ -64,10 +64,35 @@ const titleOf = (summary: string) => collapse(summaryText(summary))
  * A summary that is a heading, as GitHub shows a toggle's title as one: `<h2>…</h2>`, with nothing
  * around it nor another heading in it. Its tags, as written, are kept around a title written anew.
  */
-const HEADING = /^(<h([1-6])(?:\s(?:[^>"']|"[^"]*"|'[^']*')*)?>)([\s\S]*)(<\/h\2\s*>)$/i
 function headingOf(summary: string) {
-  const found = HEADING.exec(summary.trim())
-  return found && !/<\/?h[1-6](?=[\s>])/i.test(found[3]!) ? { open: found[1]!, level: Number(found[2]), inner: found[3]!, close: found[4]! } : null
+  const html = summary.trim()
+  const start = /^<h([1-6])(?=[\s>])/i.exec(html)
+  const end = start && tagEnd(html)
+  const close = start && new RegExp(`</h${start[1]}\\s*>$`, 'i').exec(html)
+  if (!start || !end || !close || close.index < end) return null
+  const inner = html.slice(end, close.index)
+  return /<\/?h[1-6](?=[\s>])/i.test(inner) ? null : { open: html.slice(0, end), level: Number(start[1]), inner, close: close[0] }
+}
+
+/**
+ * Where the tag that starts `html` ends, after its `>`, as a browser reads it: a quote opens a value
+ * only right after its `=` (`class=a'b` is the value «a'b»), and a `>` in a quoted value is the value's.
+ * 0 when it doesn't end.
+ */
+function tagEnd(html: string) {
+  let afterEquals = false
+  for (let at = 1; at < html.length; at++) {
+    const char = html[at]!
+    if (afterEquals && (char === '"' || char === "'")) {
+      const quoted = html.indexOf(char, at + 1)
+      if (quoted < 0) return 0
+      at = quoted
+      afterEquals = false
+    } else if (char === '>') return at + 1
+    else if (char === '=') afterEquals = true
+    else if (!/\s/.test(char)) afterEquals = false
+  }
+  return 0
 }
 /** The level of the heading a toggle's title is (1 to 6), or 0 for a title of text. */
 export const levelOf = (summary: string) => headingOf(summary)?.level ?? 0
@@ -322,7 +347,11 @@ const decorations = (editor: Editor) =>
       },
       handlePaste(view, event, slice) {
         if (!titleToggle(view.state)) return false
-        const text = oneSpace(event.clipboardData?.getData('text/plain') || slice.content.textBetween(0, slice.content.size, ' ', ' '))
+        let text = oneSpace(event.clipboardData?.getData('text/plain') || slice.content.textBetween(0, slice.content.size, ' ', ' '))
+        // At the title's start or end, no space where its text begins or ends.
+        const { $from, $to } = view.state.selection
+        if ($from.parentOffset === 0) text = text.replace(/^ /, '')
+        if ($to.parentOffset === $to.parent.content.size) text = text.replace(/ $/, '')
         if (text) view.dispatch(view.state.tr.insertText(text).scrollIntoView())
         return true
       },

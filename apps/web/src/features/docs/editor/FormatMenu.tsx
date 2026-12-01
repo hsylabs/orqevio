@@ -13,6 +13,14 @@ import { selectedSource, selectionToMath } from './math'
 
 const SAFE = /^(https?:\/\/|mailto:|\/(?!\/))/i
 
+/** The link each editor has in its field now, being written, and how to put it in the text. */
+const beingWritten = new WeakMap<Editor, () => void>()
+/**
+ * Puts in the text the link written in `editor`'s field and not saved yet: a comment sent while
+ * the field is open (Ctrl+Enter from it, or its «Send» button) sends the link too.
+ */
+export const applyLinkBeingWritten = (editor: Editor) => beingWritten.get(editor)?.()
+
 /** Selection toolbar: inline formatting and link editing. */
 export function FormatMenu({ editor }: { editor: Editor }) {
   const { t } = useTranslation(['docs', 'common'])
@@ -38,8 +46,7 @@ export function FormatMenu({ editor }: { editor: Editor }) {
     if (!state.link) setEditingLink(false)
   }, [state.link])
 
-  function saveLink(e: FormEvent) {
-    e.preventDefault()
+  function applyLink() {
     let value = href.trim()
     if (!value) {
       editor.chain().focus().extendMarkRange('link').unsetLink().run()
@@ -49,6 +56,16 @@ export function FormatMenu({ editor }: { editor: Editor }) {
     }
     setEditingLink(false)
   }
+  function saveLink(e: FormEvent) {
+    e.preventDefault()
+    applyLink()
+  }
+  // While the field is open, what it holds can be put in the text from outside (see above).
+  useEffect(() => {
+    if (!editingLink) return
+    beingWritten.set(editor, applyLink)
+    return () => void beingWritten.delete(editor)
+  })
 
   return (
     <BubbleMenu

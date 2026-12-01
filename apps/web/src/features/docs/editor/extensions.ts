@@ -44,7 +44,10 @@ function createMenuExtension(name: string, char: string, kind: MenuKind, pluginK
             if ($from.parent.type.name === 'toggleTitle') return false
             if (!startsWord($from)) return false
             if (!inCode && inCodeAt(state.doc, range.from)) return false
-            return starts(state.doc.textBetween(range.from + char.length, range.to), range.from)
+            const query = state.doc.textBetween(range.from + char.length, range.to)
+            // Another menu's character starting a word ends this one: that menu opens instead, alone.
+            if (allowSpaces && /\s[/@:]/.test(query)) return false
+            return starts(query, range.from)
           },
           items: async ({ query, editor }) => {
             const id = ++requestId

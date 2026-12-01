@@ -16,7 +16,8 @@ import { restoreFromTrash } from '../../lib/trash'
 import { Editor } from '../docs/editor/Editor'
 import { copyCode } from '../docs/editor/code-block'
 import { useCodeColours } from '../docs/editor/code-languages'
-import { diagramHref, drawDiagrams } from '../docs/editor/diagram'
+import { diagramHref, drawDiagrams, onThemeChange } from '../docs/editor/diagram'
+import { applyLinkBeingWritten } from '../docs/editor/FormatMenu'
 import { playable, showPlayers } from '../docs/editor/media'
 import { markdownToHtml } from '../docs/editor/markdown-html'
 import { useWorkspace } from '../shell/workspace'
@@ -185,6 +186,8 @@ function Composer({ card, onSent }: { card: CardDetailDTO; onSent: () => void })
   const { empty, tooLong, over } = measure(text)
 
   async function send() {
+    // A link being written in its field goes in first, as its «Save» would put it.
+    if (editor.current) applyLinkBeingWritten(editor.current)
     const body = latest.current
     const now = measure(body)
     if (now.empty || now.tooLong || sending) return keepFocus(editor.current)
@@ -264,8 +267,11 @@ function Body({ markdown, attachments }: { markdown: string; attachments: readon
   // Written again with the code's colours once they come, and in the app's language.
   const html = useMemo(() => markdownToHtml(markdown), [markdown, colours, i18n.language])
   const shown = useRef<HTMLDivElement>(null)
-  // Its diagrams, drawn once it is shown.
-  useEffect(() => void drawDiagrams(shown.current), [html])
+  // Its diagrams, drawn once it is shown, and again in the app's light or dark when it turns.
+  useEffect(() => {
+    void drawDiagrams(shown.current)
+    return onThemeChange(() => void drawDiagrams(shown.current, { again: true }))
+  }, [html])
   const known = useMemo(() => playable(attachments), [attachments])
   useEffect(() => showPlayers(shown.current, known), [html, known])
   const follow = (event: MouseEvent) => {
@@ -437,6 +443,7 @@ function EditComment({
   const { empty, tooLong, over } = measure(text)
 
   async function save() {
+    if (editor.current) applyLinkBeingWritten(editor.current)
     const body = latest.current
     const now = measure(body)
     if (now.empty || now.tooLong || saving) return keepFocus(editor.current)

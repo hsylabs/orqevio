@@ -224,6 +224,19 @@ describe('a toggle changed in the editor', () => {
     expect(saved(editor)).toBe('<details>\n<summary>Másuno dos</summary>\n\nDentro\n\n</details>')
   })
 
+  it('takes no space where its title begins or ends from what is pasted there', () => {
+    const paste = (editor: ReturnType<typeof open>, text: string) =>
+      editor.view.someProp('handlePaste', (handle) => handle(editor.view, { clipboardData: { getData: () => text } } as unknown as ClipboardEvent, Slice.empty))
+    const editor = open('<details>\n<summary></summary>\n\nDentro\n\n</details>', 'markdown', true)
+    cursorIn(editor, 'toggleTitle')
+    paste(editor, '\n  Plan de obra \n')
+    expect(titleText(editor)).toBe('Plan de obra')
+    // Within it, the spaces around what is pasted stay, one each.
+    editor.commands.setTextSelection(editor.state.selection.from - 'obra'.length)
+    paste(editor, ' nueva ')
+    expect(titleText(editor)).toBe('Plan de  nueva obra')
+  })
+
   it('is put only where a toggle can go: not in its own title nor in a table\'s cell, and after an empty item', () => {
     const editor = open('<details>\n<summary></summary>\n\nDentro\n\n</details>\n\n| a |\n| --- |\n| b |', 'markdown', true)
     cursorIn(editor, 'toggleTitle')
@@ -488,6 +501,10 @@ describe('a toggle whose title is a heading', () => {
   it('is one heading alone: two, or text around one, are a title of text', () => {
     expect(levelOf('<h2>Más</h2>')).toBe(2)
     expect(levelOf(' <H6 class="x">Más</H6>\n')).toBe(6)
+    // Its attributes as a browser reads them: a quote opens a value only right after its «=».
+    expect(levelOf("<h2 class=a'b>Más</h2>")).toBe(2)
+    expect(levelOf('<h3 title="a > b" data-x=\'c\'>Más</h3>')).toBe(3)
+    expect(levelOf("<h2 title='sin cerrar>Más</h2>")).toBe(0)
     for (const other of ['<h2>Uno</h2> <h3>Dos</h3>', 'Ver <h2>Más</h2>', '<h2>Más', '<h7>Más</h7>', '<b>Más</b>', '']) expect(levelOf(other), other).toBe(0)
     const editor = open('<details>\n<summary><h2>Uno</h2> <h3>Dos</h3></summary>\n\nDentro\n\n</details>')
     cursorIn(editor, 'toggleTitle')

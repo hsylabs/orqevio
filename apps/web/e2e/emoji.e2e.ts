@@ -164,3 +164,15 @@ test('the list «Emoji» opens stays at its «:», and goes as the cursor leaves
   await page.keyboard.type('dos')
   await expect.poll(saved).toMatch(/^Nota :\n\ndos\n\nUno\n\n:\n*$/)
 })
+
+test('a «@» left half written ends where a «:» starts a word: only the emoji menu shows', async ({ page }) => {
+  const { editor } = await openPage(page, 'Menús E2E', 'Hola')
+  await endOf(page, editor, 'Hola')
+  const mentions = page.getByRole('listbox', { name: 'Enlazar tarea o página' })
+  await page.keyboard.type(' @ equipo')
+  await expect(mentions).toBeVisible()
+  await page.keyboard.type(' :cohe')
+  await expect(emojiMenu(page)).toBeVisible()
+  await expect(mentions).toBeHidden()
+  await expect(emojiMenu(page).getByRole('option').first()).toContainText('🚀')
+})
