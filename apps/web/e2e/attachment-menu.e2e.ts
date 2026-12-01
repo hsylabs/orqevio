@@ -59,7 +59,9 @@ test('a card’s file renamed from its «⋯», said in the history, then moved 
   await page.getByRole('menuitem', { name: 'Mover a…' }).click()
   const dialog = page.getByRole('dialog', { name: 'Mover archivo' })
   await expect(dialog.getByText('Escribe para buscar')).toBeVisible()
-  await dialog.getByLabel('Buscar una tarjeta o un documento').fill('Facturas')
+  // What is typed goes to its search.
+  await expect(dialog.getByLabel('Buscar una tarjeta o un documento')).toBeFocused()
+  await page.keyboard.type('Facturas')
   await expect(dialog.getByRole('region', { name: 'Documentos' }).getByRole('button')).toHaveText([/Facturas de marzo\s*Casa/])
   await page.screenshot({ path: testInfo.outputPath('attachment-move.png') })
   await dialog.getByRole('region', { name: 'Documentos' }).getByRole('button', { name: /Facturas de marzo/ }).click()
@@ -72,7 +74,7 @@ test('a card’s file renamed from its «⋯», said in the history, then moved 
   expect(await (await page.request.get(file.url)).text()).toBe('Factura')
 })
 
-test('a page’s file moves to a card; the card it is on is not offered', async ({ page }) => {
+test('a page’s file moves to a card; the page it is on is not offered', async ({ page }) => {
   const { workspaceId, cardId, pageId, file } = await setUp(page)
   expect((await page.request.post(`/api/attachments/${file.id}/move`, { data: { pageId } })).status()).toBe(200)
   await page.goto(`/w/${workspaceId}/d/${pageId}`)

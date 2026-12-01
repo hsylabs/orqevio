@@ -405,6 +405,14 @@ describe('undo', () => {
     const agentName = await latest(client, 'cards', card, 'attachment.name')
     await client.patch(`/api/attachments/${file}`, { name: 'luz-marzo.pdf' })
     expect((await undo(client, { ids: [agentName.id] })).plan[0]).toMatchObject({ status: 'conflict', current: 'luz-marzo.pdf' })
+
+    // The card it was renamed on in the trash since, undoing still finds the file where it went.
+    await bot.patch(`/api/attachments/${file}`, { name: 'final.pdf' })
+    const onCard = await latest(client, 'cards', card, 'attachment.name')
+    await client.post(`/api/attachments/${file}/move`, { pageId: page })
+    expect((await client.del(`/api/cards/${card}`)).status).toBe(200)
+    expect((await undo(client, { ids: [onCard.id] })).plan[0]).toMatchObject({ status: 'ready' })
+    expect((await client.get(`/api/pages/${page}`)).body.attachments[0].filename).toBe('luz-marzo.pdf')
   })
 
   it('renames a file only with write access to where it is, in a workspace the actor is in', async () => {

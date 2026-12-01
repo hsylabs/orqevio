@@ -55,6 +55,7 @@ export function MoveAttachmentDialog({ file, from, onClose, onMoved }: { file: A
         <Search className="size-4 shrink-0 text-ink-3" />
         <input
           autoFocus
+          data-autofocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('attachments.moveSearch')}

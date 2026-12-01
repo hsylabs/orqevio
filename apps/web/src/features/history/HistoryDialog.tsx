@@ -241,7 +241,7 @@ function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string
     case 'item.done':
       return { key: after ? 'kinds.item.done' : 'kinds.item.undone', values: { text: text(meta.text) } }
     case 'attachment.name':
-      // Names stored before 1.2.1 may still hold them.
+      // Names stored before 1.2.1 may still hold bidi controls.
       return { key: 'kinds.attachment.name', values: { before: withoutBidiControls(text(before)), after: withoutBidiControls(text(after)) } }
     case 'page.created':
     case 'card.created':

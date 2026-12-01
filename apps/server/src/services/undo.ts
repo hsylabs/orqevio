@@ -523,19 +523,19 @@ export class UndoService {
     // wherever it is now, even if the place it was made in is gone.
     const file = () => Boolean(one(db.select({ id: attachments.id }).from(attachments).where(eq(attachments.id, subject))))
     if (kind === 'attachment.created' || kind === 'attachment.restored') return takeAway(`attachment:${subject}`, () => file() || returning(subject))
+    if (kind === 'attachment.name') {
+      // Wherever the file is now, or coming back from the trash first.
+      const name =
+        one(db.select({ filename: attachments.filename }).from(attachments).where(eq(attachments.id, subject)))?.filename ??
+        kept('attachments', subject).map(({ data }) => String(data.filename))[0]
+      // Keyed by the file: it may have been renamed in one place and again in another.
+      return name === undefined ? { status: 'impossible', reason: 'gone' } : value(name, undefined, undefined, `attachment-name:${subject}`)
+    }
     if (!entityExists) return { status: 'impossible', reason: 'gone' }
 
     switch (kind) {
       case 'attachment.deleted':
         return bringBack(`attachment:${subject}`, file)
-      case 'attachment.name': {
-        // Wherever the file is now, or coming back from the trash first.
-        const name =
-          one(db.select({ filename: attachments.filename }).from(attachments).where(eq(attachments.id, subject)))?.filename ??
-          kept('attachments', subject).map(({ data }) => String(data.filename))[0]
-        // Keyed by the file: it may have been renamed in one place and again in another.
-        return name === undefined ? { status: 'impossible', reason: 'gone' } : value(name, undefined, undefined, `attachment-name:${subject}`)
-      }
       case 'attachment.moved': {
         const keptFile = () => kept('attachments', subject).map(({ data }) => ({ cardId: text(data.card_id), pageId: text(data.page_id), workspaceId: String(data.workspace_id) }))[0]
         const at = one(db.select({ cardId: attachments.cardId, pageId: attachments.pageId, workspaceId: attachments.workspaceId }).from(attachments).where(eq(attachments.id, subject))) ?? keptFile()
