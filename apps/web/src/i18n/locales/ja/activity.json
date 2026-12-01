@@ -37,6 +37,7 @@
     "board": {
       "created": "<actor>{{actor}}</actor>がボード<target>「{{target}}」</target>を作成しました",
       "updated": "<actor>{{actor}}</actor>がボード<target>「{{target}}」</target>の名前を変更しました",
+      "moved": "<actor>{{actor}}</actor>がボード<target>「{{target}}」</target>を移動しました",
       "deleted": "<actor>{{actor}}</actor>がボード<target>「{{target}}」</target>を削除しました"
     },
     "page": {
@@ -48,6 +49,7 @@
     "project": {
       "created": "<actor>{{actor}}</actor>がプロジェクト<target>「{{target}}」</target>を作成しました",
       "updated": "<actor>{{actor}}</actor>がプロジェクト<target>「{{target}}」</target>を更新しました",
+      "moved": "<actor>{{actor}}</actor>がプロジェクト<target>「{{target}}」</target>を移動しました",
       "deleted": "<actor>{{actor}}</actor>がプロジェクト<target>「{{target}}」</target>を削除しました"
     },
     "label": {

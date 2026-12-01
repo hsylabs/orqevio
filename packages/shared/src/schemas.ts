@@ -130,6 +130,8 @@ export const projectUpdateInput = z.object({
   name: name(80).optional(),
   color: projectColor.optional(),
   description: z.string().trim().max(500).optional(),
+  /** Its place among the workspace's projects: 0 first. */
+  index: index.optional(),
 })
 
 // ── Boards, columns, labels ─────────────────────────────────────
@@ -139,7 +141,7 @@ export const boardCreateInput = z.object({
   name: name(80),
   columns: z.array(name(60)).max(MAX_COLUMNS).optional(),
 })
-export const boardUpdateInput = z.object({ name: name(80) })
+export const boardUpdateInput = z.object({ name: name(80).optional(), index: index.optional() })
 export const columnCreateInput = z.object({ name: name(60), index: index.optional() })
 export const columnUpdateInput = z.object({ name: name(60).optional(), index: index.optional() })
 export const labelCreateInput = z.object({ name: optionalName(40).default(''), color })

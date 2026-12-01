@@ -37,6 +37,7 @@
     "board": {
       "created": "<actor>{{actor}}</actor> created the board <target>“{{target}}”</target>",
       "updated": "<actor>{{actor}}</actor> renamed the board <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> reordered the board <target>“{{target}}”</target>",
       "deleted": "<actor>{{actor}}</actor> deleted the board <target>“{{target}}”</target>"
     },
     "page": {
@@ -48,6 +49,7 @@
     "project": {
       "created": "<actor>{{actor}}</actor> created the project <target>“{{target}}”</target>",
       "updated": "<actor>{{actor}}</actor> updated the project <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> reordered the project <target>“{{target}}”</target>",
       "deleted": "<actor>{{actor}}</actor> deleted the project <target>“{{target}}”</target>"
     },
     "label": {

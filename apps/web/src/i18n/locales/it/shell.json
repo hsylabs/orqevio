@@ -156,5 +156,15 @@
     "move": "Sposta in…",
     "deletePage": "Elimina pagina",
     "deleteBoard": "Elimina bacheca"
+  },
+  "order": {
+    "at": "«{{name}}»: posizione {{position}} di {{total}}.",
+    "atIn": "«{{name}}»: dentro «{{parent}}», posizione {{position}} di {{total}}.",
+    "atTop": "«{{name}}»: al primo livello, posizione {{position}} di {{total}}.",
+    "dropped": "Hai rilasciato «{{name}}».",
+    "cancelled": "Spostamento di «{{name}}» annullato.",
+    "moved": "«{{name}}» spostato",
+    "undo": "Annulla",
+    "instructions": "Per cambiare l’ordine, premi spazio. Usa le frecce su e giù per spostarti; a sinistra e a destra una pagina entra o esce da un’altra. Di nuovo spazio per rilasciare. Esc annulla. Invio apre."
   }
 }

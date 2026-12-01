@@ -238,19 +238,25 @@ export class WorkspaceService {
   async updateProject(actor: Actor, projectId: string, input: unknown) {
     this.access.requireUser(actor)
     const current = await this.getProject(actor, projectId)
-    const data = parse(projectUpdateInput, input)
-    const [p] = await this.deps.db
-      .update(projects)
-      .set({ ...data, updatedAt: new Date() })
-      .where(eq(projects.id, projectId))
-      .returning()
+    const { index, ...data } = parse(projectUpdateInput, input)
+    const p = this.deps.db.transaction((tx) => {
+      const position = index === undefined ? undefined : positionAt(tx, projects, eq(projects.workspaceId, current.workspaceId), index, projectId)
+      return tx
+        .update(projects)
+        .set({ ...data, ...(position === undefined ? {} : { position }), updatedAt: new Date() })
+        .where(eq(projects.id, projectId))
+        .returning()
+        .get()!
+    })
+    // Only put in another place, it says so; any other change is an update.
+    const moved = index !== undefined && Object.keys(data).length === 0
     await this.activity.record(
       actor,
       current.workspaceId,
-      { action: 'project.updated', entityType: 'project', entityId: projectId, summary: p!.name },
+      { action: moved ? 'project.moved' : 'project.updated', entityType: 'project', entityId: projectId, summary: p.name },
       { projectId, structure: true },
     )
-    return toProjectDTO(p!)
+    return toProjectDTO(p)
   }
 
   /** To the trash, with its boards and pages: agents need write access to both, and to be allowed to delete and move. */

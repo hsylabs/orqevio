@@ -4,9 +4,9 @@ import { t } from 'i18next'
 const ACTIONS = {
   card: ['created', 'updated', 'moved', 'reordered', 'archived', 'restored', 'deleted', 'checklist', 'linked', 'unlinked', 'commented', 'comment_edited', 'comment_deleted'],
   column: ['created', 'updated', 'moved', 'deleted'],
-  board: ['created', 'updated', 'deleted'],
+  board: ['created', 'updated', 'moved', 'deleted'],
   page: ['created', 'updated', 'moved', 'deleted'],
-  project: ['created', 'updated', 'deleted'],
+  project: ['created', 'updated', 'moved', 'deleted'],
   label: ['created', 'updated', 'deleted'],
   trash: ['restored', 'purged'],
 } as const
