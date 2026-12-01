@@ -312,7 +312,13 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
   // ── Saving, at once on screen ───────────────────────────────────────
   const overviewKey = keys.overview(workspaceId)
   const change = (fn: (o: OverviewDTO) => OverviewDTO) => queryClient.setQueryData<OverviewDTO>(overviewKey, (o) => (o ? fn(o) : o))
-  const refresh = () => Promise.all([queryClient.invalidateQueries({ queryKey: overviewKey }), queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) })])
+  // The open page too: its path and its subpages, as «Move to…» does, live updates or not.
+  const refresh = () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: overviewKey }),
+      queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) }),
+      queryClient.invalidateQueries({ queryKey: ['page'] }),
+    ])
 
   async function save(name: string, apply: () => void, send: () => Promise<unknown>, back: () => Promise<unknown>) {
     apply()
