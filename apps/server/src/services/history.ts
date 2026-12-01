@@ -122,7 +122,9 @@ export class HistoryService {
     const note = actor.kind === 'user' ? actor.note : undefined
     if (note) change = { ...change, meta: { ...change.meta, ...note } }
     // A person editing a text keeps one change per stretch of work, as the editor saves while they type.
-    if (actor.kind === 'user' && !note && HISTORY_TEXT_KINDS.has(kind)) {
+    // A file's name is saved once, when it is confirmed: each rename stays a change of its own, as
+    // the file may have been renamed meanwhile on another card or page, in another history.
+    if (actor.kind === 'user' && !note && HISTORY_TEXT_KINDS.has(kind) && kind !== 'attachment.name') {
       const last = db
         .select()
         .from(history)

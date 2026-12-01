@@ -37,6 +37,8 @@
     "board": {
       "created": "<actor>{{actor}}</actor> hat das Board <target>„{{target}}“</target> erstellt",
       "updated": "<actor>{{actor}}</actor> hat das Board <target>„{{target}}“</target> umbenannt",
+      "moved": "<actor>{{actor}}</actor> hat das Board <target>„{{target}}“</target> verschoben",
+      "reordered": "<actor>{{actor}}</actor> hat das Board <target>„{{target}}“</target> neu angeordnet",
       "deleted": "<actor>{{actor}}</actor> hat das Board <target>„{{target}}“</target> gelöscht"
     },
     "page": {
@@ -48,6 +50,7 @@
     "project": {
       "created": "<actor>{{actor}}</actor> hat das Projekt <target>„{{target}}“</target> erstellt",
       "updated": "<actor>{{actor}}</actor> hat das Projekt <target>„{{target}}“</target> aktualisiert",
+      "reordered": "<actor>{{actor}}</actor> hat das Projekt <target>„{{target}}“</target> neu angeordnet",
       "deleted": "<actor>{{actor}}</actor> hat das Projekt <target>„{{target}}“</target> gelöscht"
     },
     "label": {

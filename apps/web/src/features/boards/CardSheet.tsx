@@ -1,6 +1,6 @@
 import type { ActorRef, BoardDTO, CardDetailDTO, CardSummaryDTO, TrashedDTO } from '@orqevio/shared'
 import type { Editor as TiptapEditor } from '@tiptap/core'
-import { Archive, ArchiveX, ArrowDown, ArrowUp, Bot, Calendar, ChevronDown, Columns3, Ellipsis, History, ListChecks, MessageSquare, Tag, Trash, TriangleAlert, X } from 'lucide-react'
+import { Archive, ArchiveX, ArrowDown, ArrowRightLeft, ArrowUp, Bot, Calendar, ChevronDown, Columns3, Ellipsis, History, ListChecks, MessageSquare, Tag, Trash, TriangleAlert, X } from 'lucide-react'
 import { type ReactNode, useEffect, useReducer, useRef, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -19,6 +19,7 @@ import { relativeTime } from '../../lib/format'
 import { keys, queryClient, useCard } from '../../lib/queries'
 import { onCardEvent, useAgentHighlight } from '../../lib/realtime'
 import { Editor } from '../docs/editor/Editor'
+import { replaceKeepingCursor } from '../docs/editor/lines'
 import { showTogglesAsBefore, togglesShown } from '../docs/editor/toggle'
 import { useWorkspace } from '../shell/workspace'
 import { Attachments } from './Attachments'
@@ -28,6 +29,7 @@ import { Comments } from './Comments'
 import { DuePicker } from './DuePicker'
 import { LabelPicker } from './LabelPicker'
 import { LinkedPages } from './LinkedPages'
+import { MoveCardDialog } from './MoveCardDialog'
 import { toastTrashed, trashNote } from '../../lib/trash'
 import { isConverting } from '../../lib/ime'
 
@@ -112,7 +114,9 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
 
 function Section({ title, icon, children, action }: { title: string; icon?: ReactNode; children: ReactNode; action?: ReactNode }) {
   return (
-    <section className="border-t border-line px-6 py-5 sm:px-8">
+    // Wider on the left: the room the description's block handle takes (BlockControls), a finger's
+    // size on a phone, and with a mouse a table's, clear of its rows' handles.
+    <section className="border-t border-line py-5 pr-6 pl-9 sm:pr-8 sm:pl-12">
       <div className="mb-3 flex items-center gap-2">
         {icon && <span className="text-ink-3 [&_svg]:size-[15px]">{icon}</span>}
         <h3 className="text-[11.5px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{title}</h3>
@@ -125,7 +129,7 @@ function Section({ title, icon, children, action }: { title: string; icon?: Reac
 
 function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardDTO; onClose: () => void }) {
   const { t } = useTranslation(['boards', 'common'])
-  const { workspaceId, me } = useWorkspace()
+  const { workspaceId, me, overview } = useWorkspace()
   const confirm = useConfirm()
   const agent = useAgentHighlight(card.id)
   const [title, setTitle] = useState(card.title)
@@ -136,6 +140,9 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
   cardTitle.current = card.title
   const sentTitle = useRef<string | null>(null)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [moveOpen, setMoveOpen] = useState(false)
+  // Another board of the workspace it could go to.
+  const otherBoards = (overview?.projects ?? []).some((p) => p.boards.some((b) => b.id !== card.boardId))
   const titleRef = useRef<HTMLTextAreaElement>(null)
   const phrasedTitle = usePhrasedField(title, TITLE_TYPE)
   const descTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -205,10 +212,13 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
     clearTimeout(descTimer.current)
     const editor = editorRef.current
     if (!editor) return
-    // The toggles the reader opened or closed stay so.
+    // The toggles the reader opened or closed stay so, and the cursor where it was: the toggles
+    // first, so that only what came in differs from what was there.
     const shown = togglesShown(editor.state.doc)
-    editor.commands.setContent(latest.description, { contentType: 'markdown', emitUpdate: false })
-    showTogglesAsBefore(editor, shown)
+    replaceKeepingCursor(editor, () => {
+      editor.commands.setContent(latest.description, { contentType: 'markdown', emitUpdate: false })
+      showTogglesAsBefore(editor, shown)
+    })
   }
 
   /** Shows a newer description from elsewhere, or flags a conflict if there are edits it would discard. */
@@ -318,6 +328,14 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
                 {c.name}
               </MenuItem>
             ))}
+            {otherBoards && !card.archivedAt && (
+              <>
+                <MenuSeparator />
+                <MenuItem icon={<ArrowRightLeft />} onSelect={() => setMoveOpen(true)}>
+                  {t('sheet.moveBoard')}
+                </MenuItem>
+              </>
+            )}
             {/* Without dragging (on a phone, say): one place up or down in its column. */}
             {!card.archivedAt && (
               <>
@@ -410,7 +428,8 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="px-6 pt-6 pb-5 sm:px-8">
+        {/* Wider on the left, as each Section: the room the description's block handle takes, a finger's size on a phone. */}
+        <div className="pt-6 pr-6 pb-5 pl-9 sm:pr-8 sm:pl-12">
           <div className="grid">
             <textarea
               ref={titleRef}
@@ -506,6 +525,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
             compact
             upload={{ type: 'card', id: card.id }}
             onUploaded={() => void refresh()}
+            attachments={card.attachmentList}
             onReady={(editor) => (editorRef.current = editor)}
             placeholder={t('sheet.descriptionPlaceholder')}
             ariaLabel={t('sheet.descriptionLabel')}
@@ -561,6 +581,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
         )}
       </div>
       <HistoryDialog open={historyOpen} onOpenChange={setHistoryOpen} type="card" id={card.id} name={card.title} />
+      <MoveCardDialog open={moveOpen} onOpenChange={setMoveOpen} card={card} />
     </>
   )
 }

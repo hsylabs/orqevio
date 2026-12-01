@@ -71,6 +71,10 @@ function historyPage(c: Query) {
   return { before: beforeParam(c), beforeId: c.req.query('beforeId') || undefined, limit: limitParam(c) }
 }
 
+
+/** A file viewed as a PDF is saved as one from the viewer, whatever name it was uploaded with. */
+const asPdf = (name: string) => (/\.pdf$/i.test(name) ? name : `${name.replace(/\.[^.\s]{1,16}$/, '')}.pdf`)
+
 export function createApi(env: Env) {
   const api = new Hono<AppEnv>()
   // Brute force is hopeless against a 160-bit key, but failed attempts are still slowed down;
@@ -350,19 +354,35 @@ export function createApi(env: Env) {
     })
   }
   api.get('/attachments/:id', async (c) => {
-    const { meta, inline, body } = await c.get('services').attachments.open(requireActor(c), c.req.param('id'))
+    // Viewed only in a frame of the app, or by its viewer asking for pieces: opened in a tab (a link
+    // to `?view` followed from anywhere), a PDF is the download it always was, never a page shown
+    // at the app's address.
+    const view = c.req.query('view') !== undefined && c.req.header('sec-fetch-dest') !== 'document'
+    const { meta, inline, typed, range, body } = await c.get('services').attachments.open(requireActor(c), c.req.param('id'), c.req.header('range'), view)
+    const headers = {
+      'Content-Type': view ? 'application/pdf' : typed ? meta.mimeType : 'application/octet-stream',
+      'Content-Disposition': view ? contentDisposition('inline', asPdf(meta.filename)) : contentDisposition(inline ? 'inline' : 'attachment', meta.filename),
+      // The same address is a download in a tab and a PDF in a frame: neither is kept for the other.
+      Vary: 'Sec-Fetch-Dest',
+      // A video is asked for a piece at a time, to play it from any point; a PDF viewer does so too.
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'private, max-age=3600',
+      'X-Content-Type-Options': 'nosniff',
+      // Any file is sandboxed: whatever it holds runs nothing in the app's origin, the vault's.
+      // A PDF asked for to be viewed (see pdfViewable) may also be framed, by the app alone: its
+      // viewer under its link. Every other answer keeps the app's frame-ancestors 'none' and DENY.
+      ...(view
+        ? { 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'self'; sandbox", 'X-Frame-Options': 'SAMEORIGIN' }
+        : { 'Content-Security-Policy': "default-src 'none'; sandbox" }),
+    }
+    if (!range) return new Response(body, { headers: { ...headers, 'Content-Length': String(meta.size) } })
     return new Response(body, {
-      headers: {
-        'Content-Type': inline ? meta.mimeType : 'application/octet-stream',
-        'Content-Length': String(meta.size),
-        'Content-Disposition': contentDisposition(inline ? 'inline' : 'attachment', meta.filename),
-        'Cache-Control': 'private, max-age=3600',
-        'X-Content-Type-Options': 'nosniff',
-        'Content-Security-Policy': "default-src 'none'; sandbox",
-      },
+      status: 206,
+      headers: { ...headers, 'Content-Length': String(range.end - range.start + 1), 'Content-Range': `bytes ${range.start}-${range.end}/${meta.size}` },
     })
   })
   api.delete('/attachments/:id', async (c) => c.json({ trashId: await c.get('services').attachments.remove(requireActor(c), c.req.param('id')) } satisfies TrashedDTO))
+  api.patch('/attachments/:id', async (c) => c.json(await c.get('services').attachments.rename(requireActor(c), c.req.param('id'), await json(c))))
   api.post('/attachments/:id/move', async (c) => c.json(await c.get('services').attachments.move(requireActor(c), c.req.param('id'), await json(c))))
 
   // ── OAuth consent (session only) ────────────────────────────────

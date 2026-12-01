@@ -12,7 +12,6 @@
     "archived": "Archivadas",
     "actions": "Acciones del tablero",
     "rename": "Renombrar tablero",
-    "nameLabel": "Nombre",
     "delete": "Eliminar tablero",
     "empty": {
       "title": "Este tablero no tiene columnas",
@@ -38,6 +37,18 @@
       "dropped": "La columna «{{title}}» se ha soltado. Posición {{position}} de {{total}}.",
       "droppedOutside": "La columna «{{title}}» se ha soltado.",
       "cancelled": "Movimiento de la columna «{{title}}» cancelado."
+    },
+    "item": {
+      "picked": "Has cogido el punto «{{title}}». Posición {{position}} de {{total}}.",
+      "over": "El punto «{{title}}»: posición {{position}} de {{total}}.",
+      "dropped": "El punto «{{title}}» se ha soltado. Posición {{position}} de {{total}}.",
+      "cancelled": "Movimiento del punto «{{title}}» cancelado."
+    },
+    "checklist": {
+      "picked": "Has cogido la checklist «{{title}}». Posición {{position}} de {{total}}.",
+      "over": "La checklist «{{title}}»: posición {{position}} de {{total}}.",
+      "dropped": "La checklist «{{title}}» se ha soltado. Posición {{position}} de {{total}}.",
+      "cancelled": "Movimiento de la checklist «{{title}}» cancelado."
     }
   },
   "filter": {
@@ -164,7 +175,8 @@
     "deleted": "Tarjeta movida a la papelera",
     "history": "Historial",
     "moveUp": "Subir",
-    "moveDown": "Bajar"
+    "moveDown": "Bajar",
+    "moveBoard": "Mover a otro tablero…"
   },
   "checklist": {
     "titleLabel": "Título de la checklist",
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Nuevo elemento y Enter",
     "newItem": "Nuevo elemento",
     "deleted": "Checklist «{{name}}» movida a la papelera",
-    "itemDeleted": "Se movió «{{text}}» a la papelera"
+    "itemDeleted": "Se movió «{{text}}» a la papelera",
+    "move": "Mover la checklist «{{title}}»",
+    "moveItem": "Mover «{{text}}»"
   },
   "due": {
     "today": "Hoy",
@@ -198,7 +212,22 @@
     "editUnnamed": "Editar etiqueta",
     "create": "Crear etiqueta",
     "deleted": "Etiqueta «{{name}}» movida a la papelera",
-    "deletedUnnamed": "Etiqueta sin nombre movida a la papelera"
+    "deletedUnnamed": "Etiqueta sin nombre movida a la papelera",
+    "manage": "Etiquetas…",
+    "manageTitle": "Etiquetas del tablero",
+    "manageDescription": "Las comparten todas las tarjetas de este tablero.",
+    "cards_one": "{{count}} tarjeta",
+    "cards_many": "{{count}} tarjetas",
+    "cards_other": "{{count}} tarjetas",
+    "deleteNamed": "Eliminar {{name}}",
+    "deleteUnnamed": "Eliminar etiqueta",
+    "deleteConfirm": "¿Eliminar la etiqueta «{{name}}»?",
+    "deleteConfirmUnnamed": "¿Eliminar la etiqueta sin nombre?",
+    "deleteUsed_one": "Se quitará de la tarjeta que la lleva.",
+    "deleteUsed_many": "Se quitará de las {{count}} tarjetas que la llevan.",
+    "deleteUsed_other": "Se quitará de las {{count}} tarjetas que la llevan.",
+    "changed": "Etiqueta «{{name}}» cambiada",
+    "changedUnnamed": "Etiqueta sin nombre cambiada"
   },
   "linked": {
     "mentioned": "mencionada",
@@ -223,9 +252,37 @@
   "attachments": {
     "deleteConfirm": "¿Eliminar «{{name}}»?",
     "download": "Descargar {{name}}",
-    "deleteNamed": "Eliminar {{name}}",
+    "actions": "Acciones de {{name}}",
+    "move": "Mover a…",
+    "renameTitle": "Renombrar archivo",
+    "renameLabel": "Nombre del archivo",
+    "moveTitle": "Mover archivo",
+    "moveDescription": "Elige la tarjeta o el documento al que llevar «{{name}}». Los enlaces que ya tiene siguen funcionando.",
+    "moveSearch": "Buscar una tarjeta o un documento",
+    "moveHint": "Escribe para buscar entre las tarjetas y los documentos.",
+    "moveNone": "No hay tarjetas ni documentos con ese texto.",
+    "moveCards": "Tarjetas",
+    "movePages": "Documentos",
+    "moved": "«{{name}}» se movió a «{{to}}»",
     "uploading": "Subiendo…",
     "attach": "Adjuntar archivo",
     "deleted": "Se movió «{{name}}» a la papelera"
+  },
+  "moveBoard": {
+    "title": "Mover a otro tablero",
+    "pickBoard": "Elige el tablero. La tarjeta irá al final de la columna que elijas.",
+    "pickColumn": "Elige la columna. La tarjeta irá al final.",
+    "back": "Otro tablero",
+    "labels": "Sus etiquetas son de este tablero: en el otro no se pondrán. Deshacer el movimiento las devuelve.",
+    "none": "No hay otro tablero en este espacio.",
+    "moved": "Tarjeta movida a «{{board}}»",
+    "noColumns": "Este tablero no tiene columnas."
+  },
+  "toProject": {
+    "menu": "Mover a otro proyecto…",
+    "title": "Mover a otro proyecto",
+    "description": "«{{name}}» se mueve con sus columnas, tarjetas y etiquetas.",
+    "empty": "No hay ningún otro proyecto.",
+    "moved": "Tablero movido a «{{project}}»"
   }
 }

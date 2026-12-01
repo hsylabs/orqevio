@@ -104,6 +104,14 @@
       "body": "Tutti i suoi contenuti (bacheche, schede, pagine e allegati) finiranno con lui nel cestino.",
       "confirm": "Elimina progetto",
       "done": "Progetto spostato nel cestino"
+    },
+    "renamePage": {
+      "title": "Rinomina pagina",
+      "label": "Titolo della pagina"
+    },
+    "renameBoard": {
+      "title": "Rinomina bacheca",
+      "label": "Nome"
     }
   },
   "palette": {
@@ -139,5 +147,24 @@
     },
     "includeArchived": "Includi archiviate",
     "archived": "Archiviata"
+  },
+  "row": {
+    "actions": "Azioni per {{name}}",
+    "rename": "Rinomina",
+    "icon": "Cambia icona",
+    "newSubpage": "Nuova sottopagina",
+    "move": "Sposta in…",
+    "deletePage": "Elimina pagina",
+    "deleteBoard": "Elimina bacheca"
+  },
+  "order": {
+    "at": "«{{name}}»: posizione {{position}} di {{total}}.",
+    "atIn": "«{{name}}»: dentro «{{parent}}», posizione {{position}} di {{total}}.",
+    "atTop": "«{{name}}»: al primo livello, posizione {{position}} di {{total}}.",
+    "dropped": "Hai rilasciato «{{name}}».",
+    "cancelled": "Spostamento di «{{name}}» annullato.",
+    "moved": "«{{name}}» spostato",
+    "undo": "Annulla",
+    "instructions": "Per cambiare l’ordine, premi spazio. Usa le frecce su e giù per spostarti; a sinistra e a destra una pagina entra o esce da un’altra. Di nuovo spazio per rilasciare. Esc annulla. Invio apre."
   }
 }

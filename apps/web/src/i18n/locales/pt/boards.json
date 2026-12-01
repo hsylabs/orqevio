@@ -12,7 +12,6 @@
     "archived": "Arquivados",
     "actions": "Ações do quadro",
     "rename": "Renomear quadro",
-    "nameLabel": "Nome",
     "delete": "Excluir quadro",
     "empty": {
       "title": "Este quadro não tem colunas",
@@ -38,6 +37,18 @@
       "dropped": "Você soltou a coluna “{{title}}”. Posição {{position}} de {{total}}.",
       "droppedOutside": "Você soltou a coluna “{{title}}”.",
       "cancelled": "A movimentação da coluna “{{title}}” foi cancelada."
+    },
+    "item": {
+      "picked": "Você pegou o item “{{title}}”. Posição {{position}} de {{total}}.",
+      "over": "O item “{{title}}” está na posição {{position}} de {{total}}.",
+      "dropped": "Você soltou o item “{{title}}”. Posição {{position}} de {{total}}.",
+      "cancelled": "A movimentação do item “{{title}}” foi cancelada."
+    },
+    "checklist": {
+      "picked": "Você pegou a checklist “{{title}}”. Posição {{position}} de {{total}}.",
+      "over": "A checklist “{{title}}” está na posição {{position}} de {{total}}.",
+      "dropped": "Você soltou a checklist “{{title}}”. Posição {{position}} de {{total}}.",
+      "cancelled": "A movimentação da checklist “{{title}}” foi cancelada."
     }
   },
   "filter": {
@@ -164,7 +175,8 @@
     "deleted": "Cartão movido para a lixeira",
     "history": "Histórico",
     "moveUp": "Mover para cima",
-    "moveDown": "Mover para baixo"
+    "moveDown": "Mover para baixo",
+    "moveBoard": "Mover para outro quadro…"
   },
   "checklist": {
     "titleLabel": "Título da checklist",
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Novo item e Enter",
     "newItem": "Novo item",
     "deleted": "Checklist “{{name}}” movida para a lixeira",
-    "itemDeleted": "“{{text}}” foi para a lixeira"
+    "itemDeleted": "“{{text}}” foi para a lixeira",
+    "move": "Mover a checklist “{{title}}”",
+    "moveItem": "Mover “{{text}}”"
   },
   "due": {
     "today": "Hoje",
@@ -198,7 +212,22 @@
     "editUnnamed": "Editar etiqueta",
     "create": "Criar etiqueta",
     "deleted": "Etiqueta “{{name}}” movida para a lixeira",
-    "deletedUnnamed": "Etiqueta sem nome movida para a lixeira"
+    "deletedUnnamed": "Etiqueta sem nome movida para a lixeira",
+    "manage": "Etiquetas…",
+    "manageTitle": "Etiquetas do quadro",
+    "manageDescription": "Todos os cartões deste quadro as compartilham.",
+    "cards_one": "{{count}} cartão",
+    "cards_many": "{{count}} cartões",
+    "cards_other": "{{count}} cartões",
+    "deleteNamed": "Excluir {{name}}",
+    "deleteUnnamed": "Excluir etiqueta",
+    "deleteConfirm": "Excluir a etiqueta “{{name}}”?",
+    "deleteConfirmUnnamed": "Excluir a etiqueta sem nome?",
+    "deleteUsed_one": "Ela será removida do cartão que a tem.",
+    "deleteUsed_many": "Ela será removida dos {{count}} cartões que a têm.",
+    "deleteUsed_other": "Ela será removida dos {{count}} cartões que a têm.",
+    "changed": "Etiqueta “{{name}}” alterada",
+    "changedUnnamed": "Etiqueta sem nome alterada"
   },
   "linked": {
     "mentioned": "mencionada",
@@ -223,9 +252,37 @@
   "attachments": {
     "deleteConfirm": "Excluir “{{name}}”?",
     "download": "Baixar {{name}}",
-    "deleteNamed": "Excluir {{name}}",
+    "actions": "Ações de {{name}}",
+    "move": "Mover para…",
+    "renameTitle": "Renomear arquivo",
+    "renameLabel": "Nome do arquivo",
+    "moveTitle": "Mover arquivo",
+    "moveDescription": "Escolha o cartão ou a página para onde levar “{{name}}”. Os links que ele já tem continuam funcionando.",
+    "moveSearch": "Buscar um cartão ou uma página",
+    "moveHint": "Digite para buscar entre os cartões e as páginas.",
+    "moveNone": "Nenhum cartão ou página com esse texto.",
+    "moveCards": "Cartões",
+    "movePages": "Páginas",
+    "moved": "“{{name}}” foi movido para “{{to}}”",
     "uploading": "Enviando…",
     "attach": "Anexar arquivo",
     "deleted": "“{{name}}” foi para a lixeira"
+  },
+  "moveBoard": {
+    "title": "Mover para outro quadro",
+    "pickBoard": "Escolha o quadro. O cartão vai para o fim da coluna que escolher.",
+    "pickColumn": "Escolha a coluna. O cartão vai para o fim.",
+    "back": "Outro quadro",
+    "labels": "As etiquetas dele são deste quadro: não serão adicionadas no outro. Desfazer a mudança devolve-as.",
+    "none": "Não há outro quadro neste espaço.",
+    "moved": "Cartão movido para «{{board}}»",
+    "noColumns": "Este quadro não tem colunas."
+  },
+  "toProject": {
+    "menu": "Mover para outro projeto…",
+    "title": "Mover para outro projeto",
+    "description": "“{{name}}” é movido com suas colunas, cartões e etiquetas.",
+    "empty": "Não há nenhum outro projeto.",
+    "moved": "Quadro movido para “{{project}}”"
   }
 }

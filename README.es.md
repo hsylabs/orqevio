@@ -8,8 +8,8 @@ Orqevio reúne cuatro piezas y solo esas cuatro:
 
 | Módulo | Qué incluye |
 | --- | --- |
-| **Tareas** | Espacios, proyectos, tableros Kanban, columnas, tarjetas, etiquetas, fechas, checklists, archivo y adjuntos. |
-| **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, imágenes y archivos, y enlaces directos con tareas. |
+| **Tareas** | Espacios, proyectos, tableros Kanban, columnas, tarjetas, etiquetas, fechas, checklists, archivo y adjuntos, en el orden que elijas. Las tarjetas se mueven entre tableros, y los tableros entre proyectos. |
+| **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, diagramas Mermaid, emoji, imágenes, vídeo, audio, PDF y archivos, y enlaces directos con tareas. |
 | **Bóveda** | Credenciales y notas privadas cifradas de extremo a extremo, códigos de verificación en dos pasos (TOTP), importación y exportación, generador de contraseñas, clave de recuperación y bloqueo automático. |
 | **Agentes (MCP)** | Servidor MCP con permisos diferenciados por espacio, para que los agentes hagan casi todo lo que haces tú con tareas y documentos: consultar, escribir, reorganizar, adjuntar archivos y poner orden. Se conecta con OAuth (por ejemplo, como conector de Claude) o con un token. |
 
@@ -24,7 +24,7 @@ Y **nada de lo que hace un agente es definitivo.** Cualquier cambio se puede des
 ## Experiencia
 
 - **Relación directa entre tareas y documentos.** Escribe `@` en un documento para enlazar una tarea: el vínculo aparece en ambos lados. También puedes vincular documentos desde la tarjeta.
-- **Un editor como Notion, en el Markdown que lee GitHub.** Cada bloque tiene un asa para moverlo o convertirlo en otro, y un «+» para insertar uno debajo; la `/` y los atajos de Markdown funcionan mientras escribes. Tablas que se editan desde una barra, código con su lenguaje y sus colores, las alertas de GitHub, desplegables, imágenes con su ancho y su pie, y fórmulas en LaTeX. Lo que se guarda sigue siendo el Markdown que leen tus agentes y GitHub.
+- **Un editor como Notion, en el Markdown que lee GitHub.** Cada bloque tiene un asa para moverlo o convertirlo en otro, y un «+» para insertar uno debajo; la `/` y los atajos de Markdown funcionan mientras escribes. Tablas que se editan desde una barra, código con su lenguaje y sus colores, las alertas de GitHub, desplegables, imágenes con su ancho y su pie, fórmulas en LaTeX y diagramas Mermaid; emoji por su nombre (`:cohete`), y vídeo, audio y PDF que se reproducen o se ven donde están enlazados. Lo que se guarda sigue siendo el Markdown que leen tus agentes y GitHub.
 - **Comentarios en las tarjetas.** Conversa con tus agentes en una tarjeta, en Markdown. Cada uno edita solo sus comentarios; tú puedes borrar cualquiera, y un agente solo los suyos. El tablero muestra cuántos tiene cada tarjeta.
 - **Páginas que te puedes llevar.** Descarga una página en Markdown, con sus archivos y, si quieres, sus subpáginas, o imprímela o guárdala en PDF, en negro sobre blanco.
 - **Tus agentes, en directo.** Cuando un agente crea o mueve una tarjeta, la ves aparecer con un halo azul y su nombre, y recibes un aviso. El punto del logotipo se vuelve azul mientras trabajan.
@@ -86,7 +86,7 @@ packages/shared Esquemas zod, permisos y tipos compartidos por API, MCP y client
 - **Tiempo real sin infraestructura extra.** Cada cambio se reparte a los navegadores conectados por WebSocket (`/api/workspaces/:id/live`). La conexión solo se acepta con sesión y desde los orígenes de la app; el navegador envía un latido cada 25 s y se reconecta solo.
   - **En Node,** cada latido vuelve a comprobar la sesión. Si pones Orqevio detrás de un proxy inverso, este debe permitir WebSocket (Caddy y Traefik lo hacen por defecto; en Nginx añade las cabeceras `Upgrade` y `Connection`).
   - **En Cloudflare,** las conexiones hibernan: el latido lo contesta la plataforma sin despertar al Durable Object, así que una copia inactiva no consume. El acceso se comprueba al conectar, antes de entregar cada cambio y justo después de cerrar sesión, cambiar la clave o recuperar el acceso.
-- **Orden estable.** Columnas, tarjetas, páginas y checklists usan índices fraccionarios (`COLLATE "C"`), de modo que mover un elemento actualiza una sola fila.
+- **Orden estable.** Proyectos, tableros, columnas, tarjetas, páginas, checklists y sus puntos usan índices fraccionarios (`COLLATE "C"`), de modo que mover un elemento actualiza una sola fila.
 
 ## Modelo de seguridad
 
@@ -402,12 +402,12 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 | --- | --- |
 | Cualquier lectura | `list_projects`, `search`, `read_attachment` (texto como texto, imágenes como imágenes) |
 | Tareas · lectura | `get_board`, `get_card` (con sus diez últimos comentarios), `list_comments` |
-| Tareas · escritura | `create_card`, `update_card` (con `base_version` si cambia la descripción), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item`, `add_comment`, `update_comment` (solo los comentarios escritos con su propio acceso) |
+| Tareas · escritura | `create_card`, `update_card` (con `base_version` si cambia la descripción), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (también su puesto en su checklist), `add_comment`, `update_comment` (solo los comentarios escritos con su propio acceso) |
 | Documentos · lectura | `list_pages`, `read_page` |
-| Documentos · escritura | `create_page`, `update_page` (título, icono y contenido: reemplazar con `base_version`, o añadir al final), `move_page` (dentro de su proyecto) |
+| Documentos · escritura | `create_page`, `update_page` (título, icono y contenido: reemplazar con `base_version`, o añadir al final), `move_page` (dentro de su proyecto; a otro con **Puede borrar y mover**) |
 | Escritura + lectura de ambas áreas | `link_card_to_page` |
-| Escritura en cualquiera de las dos áreas | `create_project` (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB) |
-| **Puede borrar y mover**, con escritura en tareas | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (solo los comentarios escritos con su propio acceso), y `move_card` a otro tablero (la tarjeta pierde las etiquetas del tablero anterior) |
+| Escritura en cualquiera de las dos áreas | `create_project` (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB), `rename_attachment` |
+| **Puede borrar y mover**, con escritura en tareas | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (solo los comentarios escritos con su propio acceso), `move_card` a otro tablero (la tarjeta pierde las etiquetas del tablero anterior) y `move_board` a otro proyecto |
 | **Puede borrar y mover**, con escritura en documentos | `delete_page` |
 | **Puede borrar y mover**, con escritura en cualquiera de las dos | `delete_attachment`, `move_attachment`; `unlink_card_from_page` con lectura de ambas áreas; `delete_project` con escritura en ambas |
 

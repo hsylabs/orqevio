@@ -36,6 +36,10 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
           // Closing, the focus goes back to what had it; opened from a menu, to the menu's button.
           onCloseAutoFocus={returnFocus}
           onEscapeKeyDown={keepOpenOnOwnEscape}
+          // A notice's action (undo what was just deleted in it) leaves the dialog open, as a sheet.
+          onPointerDownOutside={(e) => {
+            if (e.target instanceof Element && e.target.closest('[data-sonner-toaster]')) e.preventDefault()
+          }}
           className={cn(
             'fixed top-1/2 left-1/2 z-50 flex max-h-[min(88dvh,760px)] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[18px] border border-line bg-sheet shadow-lg outline-none data-[state=open]:animate-[dialog-in_0.26s_var(--ease-out-quint)]',
             width,

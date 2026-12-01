@@ -12,7 +12,6 @@
     "archived": "アーカイブ済み",
     "actions": "ボードの操作",
     "rename": "ボード名を変更",
-    "nameLabel": "名前",
     "delete": "ボードを削除",
     "empty": {
       "title": "このボードには列がありません",
@@ -38,6 +37,18 @@
       "dropped": "列「{{title}}」をドロップしました。{{total}}件中{{position}}番目です。",
       "droppedOutside": "列「{{title}}」をドロップしました。",
       "cancelled": "列「{{title}}」の移動をキャンセルしました。"
+    },
+    "item": {
+      "picked": "項目「{{title}}」を持ち上げました。{{total}}件中{{position}}番目です。",
+      "over": "項目「{{title}}」は{{total}}件中{{position}}番目にあります。",
+      "dropped": "項目「{{title}}」をドロップしました。{{total}}件中{{position}}番目です。",
+      "cancelled": "項目「{{title}}」の移動をキャンセルしました。"
+    },
+    "checklist": {
+      "picked": "チェックリスト「{{title}}」を持ち上げました。{{total}}件中{{position}}番目です。",
+      "over": "チェックリスト「{{title}}」は{{total}}件中{{position}}番目にあります。",
+      "dropped": "チェックリスト「{{title}}」をドロップしました。{{total}}件中{{position}}番目です。",
+      "cancelled": "チェックリスト「{{title}}」の移動をキャンセルしました。"
     }
   },
   "filter": {
@@ -156,7 +167,8 @@
     "deleted": "カードをゴミ箱に移動しました",
     "history": "履歴",
     "moveUp": "上へ移動",
-    "moveDown": "下へ移動"
+    "moveDown": "下へ移動",
+    "moveBoard": "別のボードへ移動…"
   },
   "checklist": {
     "titleLabel": "チェックリストのタイトル",
@@ -169,7 +181,9 @@
     "newItemPlaceholder": "新しい項目を入力してEnter",
     "newItem": "新しい項目",
     "deleted": "チェックリスト「{{name}}」をゴミ箱に移動しました",
-    "itemDeleted": "「{{text}}」をゴミ箱に移動しました"
+    "itemDeleted": "「{{text}}」をゴミ箱に移動しました",
+    "move": "チェックリスト「{{title}}」を移動",
+    "moveItem": "「{{text}}」を移動"
   },
   "due": {
     "today": "今日",
@@ -190,7 +204,18 @@
     "editUnnamed": "ラベルを編集",
     "create": "ラベルを作成",
     "deleted": "ラベル「{{name}}」をゴミ箱に移動しました",
-    "deletedUnnamed": "名前のないラベルをゴミ箱に移動しました"
+    "deletedUnnamed": "名前のないラベルをゴミ箱に移動しました",
+    "manage": "ラベル…",
+    "manageTitle": "ボードのラベル",
+    "manageDescription": "このボードのすべてのカードで共有されます。",
+    "cards_other": "{{count}}枚",
+    "deleteNamed": "{{name}}を削除",
+    "deleteUnnamed": "ラベルを削除",
+    "deleteConfirm": "ラベル「{{name}}」を削除しますか？",
+    "deleteConfirmUnnamed": "名前のないラベルを削除しますか？",
+    "deleteUsed_other": "このラベルが付いた{{count}}枚のカードから外れます。",
+    "changed": "ラベル「{{name}}」を変更しました",
+    "changedUnnamed": "名前のないラベルを変更しました"
   },
   "linked": {
     "mentioned": "メンション",
@@ -215,9 +240,37 @@
   "attachments": {
     "deleteConfirm": "「{{name}}」を削除しますか？",
     "download": "{{name}}をダウンロード",
-    "deleteNamed": "{{name}}を削除",
+    "actions": "{{name}}の操作",
+    "move": "移動…",
+    "renameTitle": "ファイル名を変更",
+    "renameLabel": "ファイル名",
+    "moveTitle": "ファイルを移動",
+    "moveDescription": "「{{name}}」の移動先のカードまたはページを選んでください。既存のリンクはそのまま使えます。",
+    "moveSearch": "カードまたはページを検索",
+    "moveHint": "入力してカードとページを検索します。",
+    "moveNone": "その文字を含むカードやページはありません。",
+    "moveCards": "カード",
+    "movePages": "ページ",
+    "moved": "「{{name}}」を「{{to}}」に移動しました",
     "uploading": "アップロード中…",
     "attach": "ファイルを添付",
     "deleted": "「{{name}}」をゴミ箱に移動しました"
+  },
+  "moveBoard": {
+    "title": "別のボードへ移動",
+    "pickBoard": "ボードを選んでください。カードは選んだ列の末尾に移動します。",
+    "pickColumn": "列を選んでください。カードは末尾に移動します。",
+    "back": "別のボード",
+    "labels": "ラベルはこのボードのものなので、移動先では付きません。移動を元に戻すとラベルも戻ります。",
+    "none": "このワークスペースには他のボードがありません。",
+    "moved": "カードを「{{board}}」に移動しました",
+    "noColumns": "このボードには列がありません。"
+  },
+  "toProject": {
+    "menu": "別のプロジェクトへ移動…",
+    "title": "別のプロジェクトへ移動",
+    "description": "「{{name}}」は列、カード、ラベルと一緒に移動します。",
+    "empty": "ほかのプロジェクトがありません。",
+    "moved": "ボードを「{{project}}」に移動しました"
   }
 }

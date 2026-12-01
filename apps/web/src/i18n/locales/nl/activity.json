@@ -37,6 +37,8 @@
     "board": {
       "created": "<actor>{{actor}}</actor> heeft het bord <target>‘{{target}}’</target> aangemaakt",
       "updated": "<actor>{{actor}}</actor> heeft het bord <target>‘{{target}}’</target> hernoemd",
+      "moved": "<actor>{{actor}}</actor> heeft het bord <target>‘{{target}}’</target> verplaatst",
+      "reordered": "<actor>{{actor}}</actor> heeft het bord <target>‘{{target}}’</target> herschikt",
       "deleted": "<actor>{{actor}}</actor> heeft het bord <target>‘{{target}}’</target> verwijderd"
     },
     "page": {
@@ -48,6 +50,7 @@
     "project": {
       "created": "<actor>{{actor}}</actor> heeft het project <target>‘{{target}}’</target> aangemaakt",
       "updated": "<actor>{{actor}}</actor> heeft het project <target>‘{{target}}’</target> bijgewerkt",
+      "reordered": "<actor>{{actor}}</actor> heeft het project <target>‘{{target}}’</target> herschikt",
       "deleted": "<actor>{{actor}}</actor> heeft het project <target>‘{{target}}’</target> verwijderd"
     },
     "label": {

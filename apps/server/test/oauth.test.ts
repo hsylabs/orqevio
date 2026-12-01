@@ -269,6 +269,26 @@ describe('connecting an application with OAuth', () => {
     expect(await mcpStatus(third)).toBe(401)
     expect(await mcpStatus(fourth)).toBe(200)
   })
+
+  it('keeps the name a person gave an application’s access when it reconnects', async () => {
+    const clientId = await register([REDIRECT], 'Claude (nombre propio)')
+    const connect = async (replace?: boolean) => {
+      const { verifier, challenge } = pkce()
+      const decision = await owner.post('/api/oauth/decision', { params: authorizeParams(clientId, challenge), allow: true, workspaceId, scopes: ['tasks:read'], replace })
+      const code = new URL(decision.body.redirect).searchParams.get('code')!
+      expect((await token({ grant_type: 'authorization_code', code, code_verifier: verifier, client_id: clientId, redirect_uri: REDIRECT, resource: RESOURCE })).status).toBe(200)
+    }
+    const accesses = async () =>
+      ((await owner.get('/api/tokens')).body as Array<{ id: string; name: string; revokedAt: string | null; oauth: { clientId: string } | null }>).filter((t) => t.oauth?.clientId === clientId && !t.revokedAt)
+    await connect()
+    const [first] = await accesses()
+    expect(first!.name).toBe('Claude (nombre propio)')
+    expect((await owner.patch(`/api/tokens/${first!.id}`, { name: 'Claude de casa' })).status).toBe(200)
+    await connect(true)
+    const now = await accesses()
+    expect(now.map((t) => t.name)).toEqual(['Claude de casa'])
+    expect(now[0]!.id).not.toBe(first!.id)
+  })
 })
 
 describe('authorization requests', () => {

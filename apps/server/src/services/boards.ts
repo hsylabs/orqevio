@@ -13,8 +13,9 @@ import {
 import { and, asc, count, desc, eq, isNotNull, isNull, lt, or } from 'drizzle-orm'
 import type { Actor } from '../auth/actor'
 import { inGroups } from '../db/groups'
-import { boards, cards, columns, labels, projects, users } from '../db/schema'
-import { AppError, notFound } from '../lib/errors'
+import { inList } from '../db/in-list'
+import { boards, cardLabels, cards, columns, labels, projects, users } from '../db/schema'
+import { AppError, badRequest, notFound } from '../lib/errors'
 import { parse } from '../lib/validate'
 import type { Access } from './access'
 import type { ActivityService } from './activity'
@@ -83,7 +84,7 @@ export class BoardService {
   async get(actor: Actor, boardId: string): Promise<BoardDTO> {
     const board = await this.load(actor, boardId)
     const db = this.deps.db
-    const [[project], columnRows, cardRows, labelRows, archivedRows] = await Promise.all([
+    const [[project], columnRows, cardRows, labelRows, archivedRows, labelCardRows] = await Promise.all([
       db.select({ id: projects.id, name: projects.name, color: projects.color }).from(projects).where(eq(projects.id, board.projectId)),
       db.select().from(columns).where(eq(columns.boardId, boardId)).orderBy(asc(columns.position), asc(columns.id)),
       db
@@ -98,6 +99,13 @@ export class BoardService {
         .from(cards)
         .where(and(eq(cards.boardId, boardId), isNotNull(cards.archivedAt)))
         .groupBy(cards.columnId),
+      // Deleting a label takes it off archived cards too: the app counts them all before asking.
+      db
+        .select({ labelId: cardLabels.labelId, total: count() })
+        .from(cardLabels)
+        .innerJoin(cards, eq(cards.id, cardLabels.cardId))
+        .where(eq(cards.boardId, boardId))
+        .groupBy(cardLabels.labelId),
     ])
     const archived = new Map(archivedRows.map((r) => [r.columnId, r.total]))
     return {
@@ -109,6 +117,7 @@ export class BoardService {
       columns: columnRows.map((c) => ({ ...toColumnDTO(c), archivedCards: archived.get(c.id) ?? 0 })),
       cards: await this.cards.summarize(cardRows),
       labels: labelRows.map(toLabelDTO),
+      labelCards: Object.fromEntries(labelCardRows.map((r) => [r.labelId, r.total])),
     }
   }
 
@@ -133,15 +142,40 @@ export class BoardService {
     return this.cards.summarize(rows)
   }
 
+  /**
+   * Renames a board, puts it in another place among its project's (`index`), or moves it, with its
+   * columns, cards and labels, to another project of its workspace (`projectId`), last there unless
+   * `index` says where. Moving it to another project asks agents to be allowed to delete and move.
+   */
   async update(actor: Actor, boardId: string, input: unknown) {
-    const { name } = parse(boardUpdateInput, input)
+    const { name, index, projectId } = parse(boardUpdateInput, input)
     const board = await this.load(actor, boardId, 'tasks:write')
-    await this.deps.db.update(boards).set({ name, updatedAt: new Date() }).where(eq(boards.id, boardId))
+    const to = projectId ?? board.projectId
+    const otherProject = to !== board.projectId
+    // Sent to the project it is in, with nothing else: nothing changes, and nothing is said.
+    if (name === undefined && index === undefined && !otherProject) return
+    let projectNames: { from: string; to: string } | undefined
+    if (otherProject) {
+      this.access.requireScope(actor, 'organize')
+      const found = await this.deps.db.select({ id: projects.id, name: projects.name, workspaceId: projects.workspaceId }).from(projects).where(inList(projects.id, [board.projectId, to]))
+      const target = found.find((p) => p.id === to)
+      if (!target || target.workspaceId !== board.workspaceId) throw badRequest('The project must belong to the same workspace')
+      projectNames = { from: found.find((p) => p.id === board.projectId)?.name ?? '', to: target.name }
+    }
+    this.deps.db.transaction((tx) => {
+      const position = index === undefined && !otherProject ? undefined : positionAt(tx, boards, eq(boards.projectId, to), index, boardId)
+      tx.update(boards)
+        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), ...(otherProject && { projectId: to }), updatedAt: new Date() })
+        .where(eq(boards.id, boardId))
+        .run()
+    })
+    // Moved to another project, or only put in order: said as such, unless it was renamed too.
+    const action = name !== undefined ? 'board.updated' : otherProject ? 'board.moved' : 'board.reordered'
     await this.activity.record(
       actor,
       board.workspaceId,
-      { action: 'board.updated', entityType: 'board', entityId: boardId, summary: name },
-      { boardId, projectId: board.projectId, structure: true },
+      { action, entityType: 'board', entityId: boardId, summary: name ?? board.name, ...(projectNames && { meta: projectNames }) },
+      { boardId, projectId: to, structure: true },
     )
   }
 

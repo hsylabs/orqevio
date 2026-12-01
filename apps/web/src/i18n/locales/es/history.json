@@ -32,6 +32,8 @@
       "content": "<actor>{{actor}}</actor> editó el contenido",
       "movedInto": "<actor>{{actor}}</actor> la movió dentro de «{{to}}»",
       "movedTop": "<actor>{{actor}}</actor> la movió a la raíz del proyecto",
+      "movedToProject": "<actor>{{actor}}</actor> la movió al proyecto «{{project}}»",
+      "movedIntoProject": "<actor>{{actor}}</actor> la movió dentro de «{{to}}», en el proyecto «{{project}}»",
       "deleted": "<actor>{{actor}}</actor> la llevó a la papelera",
       "restored": "<actor>{{actor}}</actor> la recuperó de la papelera"
     },
@@ -62,6 +64,7 @@
     "checklist": {
       "created": "<actor>{{actor}}</actor> añadió la checklist «{{title}}»",
       "title": "<actor>{{actor}}</actor> cambió el nombre de la checklist «{{before}}» a «{{after}}»",
+      "moved": "<actor>{{actor}}</actor> movió la checklist «{{title}}» del puesto {{from}} al {{to}}",
       "deleted": "<actor>{{actor}}</actor> llevó la checklist «{{title}}» a la papelera",
       "restored": "<actor>{{actor}}</actor> recuperó la checklist «{{title}}»"
     },
@@ -70,6 +73,7 @@
       "text": "<actor>{{actor}}</actor> cambió el punto «{{before}}» por «{{after}}»",
       "done": "<actor>{{actor}}</actor> marcó «{{text}}» como hecho",
       "undone": "<actor>{{actor}}</actor> desmarcó «{{text}}»",
+      "moved": "<actor>{{actor}}</actor> movió el punto «{{text}}» del puesto {{from}} al {{to}}",
       "deleted": "<actor>{{actor}}</actor> llevó el punto «{{text}}» a la papelera",
       "restored": "<actor>{{actor}}</actor> recuperó el punto «{{text}}»"
     },
@@ -83,7 +87,8 @@
       "created": "<actor>{{actor}}</actor> adjuntó «{{name}}»",
       "deleted": "<actor>{{actor}}</actor> llevó el archivo «{{name}}» a la papelera",
       "restored": "<actor>{{actor}}</actor> recuperó el archivo «{{name}}»",
-      "moved": "<actor>{{actor}}</actor> movió el archivo «{{name}}» de «{{from}}» a «{{to}}»"
+      "moved": "<actor>{{actor}}</actor> movió el archivo «{{name}}» de «{{from}}» a «{{to}}»",
+      "name": "<actor>{{actor}}</actor> cambió el nombre del archivo «{{before}}» a «{{after}}»"
     }
   },
   "actions": {

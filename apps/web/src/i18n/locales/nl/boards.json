@@ -12,7 +12,6 @@
     "archived": "Gearchiveerd",
     "actions": "Bordacties",
     "rename": "Naam van bord wijzigen",
-    "nameLabel": "Naam",
     "delete": "Bord verwijderen",
     "empty": {
       "title": "Dit bord heeft geen kolommen",
@@ -38,6 +37,18 @@
       "dropped": "Je hebt de kolom ‘{{title}}’ neergezet. Positie {{position}} van {{total}}.",
       "droppedOutside": "Je hebt de kolom ‘{{title}}’ losgelaten.",
       "cancelled": "Het verplaatsen van de kolom ‘{{title}}’ is geannuleerd."
+    },
+    "item": {
+      "picked": "Je hebt het punt ‘{{title}}’ opgepakt. Positie {{position}} van {{total}}.",
+      "over": "Het punt ‘{{title}}’ staat op positie {{position}} van {{total}}.",
+      "dropped": "Je hebt het punt ‘{{title}}’ neergezet. Positie {{position}} van {{total}}.",
+      "cancelled": "Het verplaatsen van het punt ‘{{title}}’ is geannuleerd."
+    },
+    "checklist": {
+      "picked": "Je hebt de checklist ‘{{title}}’ opgepakt. Positie {{position}} van {{total}}.",
+      "over": "De checklist ‘{{title}}’ staat op positie {{position}} van {{total}}.",
+      "dropped": "Je hebt de checklist ‘{{title}}’ neergezet. Positie {{position}} van {{total}}.",
+      "cancelled": "Het verplaatsen van de checklist ‘{{title}}’ is geannuleerd."
     }
   },
   "filter": {
@@ -160,7 +171,8 @@
     "deleted": "Kaart naar de prullenbak verplaatst",
     "history": "Geschiedenis",
     "moveUp": "Omhoog",
-    "moveDown": "Omlaag"
+    "moveDown": "Omlaag",
+    "moveBoard": "Naar een ander bord verplaatsen…"
   },
   "checklist": {
     "titleLabel": "Titel van de checklist",
@@ -173,7 +185,9 @@
     "newItemPlaceholder": "Nieuw item, dan Enter",
     "newItem": "Nieuw item",
     "deleted": "Checklist ‘{{name}}’ naar de prullenbak verplaatst",
-    "itemDeleted": "‘{{text}}’ naar de prullenbak verplaatst"
+    "itemDeleted": "‘{{text}}’ naar de prullenbak verplaatst",
+    "move": "Checklist ‘{{title}}’ verplaatsen",
+    "moveItem": "‘{{text}}’ verplaatsen"
   },
   "due": {
     "today": "Vandaag",
@@ -194,7 +208,20 @@
     "editUnnamed": "Label bewerken",
     "create": "Label maken",
     "deleted": "Label ‘{{name}}’ naar de prullenbak verplaatst",
-    "deletedUnnamed": "Label zonder naam naar de prullenbak verplaatst"
+    "deletedUnnamed": "Label zonder naam naar de prullenbak verplaatst",
+    "manage": "Labels…",
+    "manageTitle": "Labels van het bord",
+    "manageDescription": "Alle kaarten op dit bord delen ze.",
+    "cards_one": "{{count}} kaart",
+    "cards_other": "{{count}} kaarten",
+    "deleteNamed": "{{name}} verwijderen",
+    "deleteUnnamed": "Label verwijderen",
+    "deleteConfirm": "Label ‘{{name}}’ verwijderen?",
+    "deleteConfirmUnnamed": "Label zonder naam verwijderen?",
+    "deleteUsed_one": "Het wordt verwijderd van de kaart die het heeft.",
+    "deleteUsed_other": "Het wordt verwijderd van de {{count}} kaarten die het hebben.",
+    "changed": "Label ‘{{name}}’ gewijzigd",
+    "changedUnnamed": "Label zonder naam gewijzigd"
   },
   "linked": {
     "mentioned": "vermeld",
@@ -219,9 +246,37 @@
   "attachments": {
     "deleteConfirm": "‘{{name}}’ verwijderen?",
     "download": "{{name}} downloaden",
-    "deleteNamed": "{{name}} verwijderen",
+    "actions": "Acties voor {{name}}",
+    "move": "Verplaatsen naar…",
+    "renameTitle": "Bestand hernoemen",
+    "renameLabel": "Bestandsnaam",
+    "moveTitle": "Bestand verplaatsen",
+    "moveDescription": "Kies de kaart of pagina waar ‘{{name}}’ heen moet. De links die het al heeft blijven werken.",
+    "moveSearch": "Zoek een kaart of pagina",
+    "moveHint": "Typ om in de kaarten en pagina’s te zoeken.",
+    "moveNone": "Geen kaarten of pagina’s met die tekst.",
+    "moveCards": "Kaarten",
+    "movePages": "Pagina’s",
+    "moved": "‘{{name}}’ verplaatst naar ‘{{to}}’",
     "uploading": "Uploaden…",
     "attach": "Bestand bijvoegen",
     "deleted": "‘{{name}}’ naar de prullenbak verplaatst"
+  },
+  "moveBoard": {
+    "title": "Naar een ander bord verplaatsen",
+    "pickBoard": "Kies het bord. De kaart komt onderaan de kolom die je kiest.",
+    "pickColumn": "Kies de kolom. De kaart komt onderaan.",
+    "back": "Ander bord",
+    "labels": "De labels horen bij dit bord: op het andere worden ze niet toegevoegd. Het verplaatsen ongedaan maken zet ze terug.",
+    "none": "Er is geen ander bord in deze werkruimte.",
+    "moved": "Kaart verplaatst naar ‘{{board}}’",
+    "noColumns": "Dit bord heeft geen kolommen."
+  },
+  "toProject": {
+    "menu": "Naar een ander project verplaatsen…",
+    "title": "Naar een ander project verplaatsen",
+    "description": "‘{{name}}’ wordt verplaatst met zijn kolommen, kaarten en labels.",
+    "empty": "Er is geen ander project.",
+    "moved": "Bord verplaatst naar ‘{{project}}’"
   }
 }

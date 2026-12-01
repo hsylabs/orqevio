@@ -28,6 +28,7 @@ const board = (cards: CardSummaryDTO[]): BoardDTO => ({
   columns: [],
   cards,
   labels: [],
+  labelCards: {},
 })
 
 describe('adding a new card to the cached board', () => {

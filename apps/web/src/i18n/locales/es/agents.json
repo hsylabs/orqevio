@@ -62,12 +62,12 @@
       "readPages": "Árbol de páginas y contenido Markdown",
       "writePages": "Crear y actualizar con control de versión",
       "movePage": "Mover páginas dentro de su proyecto",
-      "uploadAttachment": "Adjuntar archivos a tarjetas y páginas",
+      "uploadAttachment": "Adjuntar archivos a tarjetas y páginas, y cambiarles el nombre",
       "linkCard": "Relacionar tareas y documentos",
       "createProject": "Crear proyectos",
       "deleteTasks": "Borrar tarjetas, tableros, columnas, etiquetas, checklists y sus propios comentarios (a la papelera)",
       "deleteDocs": "Borrar páginas, proyectos y adjuntos (a la papelera)",
-      "moveElsewhere": "Mover adjuntos y desvincular tarjetas de páginas"
+      "moveElsewhere": "Mover tableros y páginas a otro proyecto, mover adjuntos y desvincular tarjetas de páginas"
     }
   },
   "revoke": {
@@ -76,6 +76,11 @@
     "description": "El agente perderá el acceso inmediatamente. Su actividad pasada se conserva.",
     "confirm": "Revocar acceso",
     "done": "Acceso revocado"
+  },
+  "rename": {
+    "action": "Renombrar «{{name}}»",
+    "title": "Renombrar el acceso",
+    "done": "Acceso renombrado"
   },
   "token": {
     "oauth": {
@@ -136,7 +141,7 @@
     "atLeastOne": "Concede acceso de lectura al menos a un área.",
     "organize": {
       "label": "Puede borrar y mover",
-      "hint": "Lo borrado va a la papelera, de donde puedes recuperarlo. Mover incluye llevar tarjetas a otro tablero y adjuntos a otra tarjeta o página.",
+      "hint": "Lo borrado va a la papelera, de donde puedes recuperarlo. Mover incluye llevar tableros y páginas a otro proyecto, tarjetas a otro tablero y adjuntos a otra tarjeta o página.",
       "needsWrite": "Necesita leer y escribir en algún área."
     }
   },

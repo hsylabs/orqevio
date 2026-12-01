@@ -12,7 +12,6 @@
     "archived": "Archived",
     "actions": "Board actions",
     "rename": "Rename board",
-    "nameLabel": "Name",
     "delete": "Delete board",
     "empty": {
       "title": "This board has no columns",
@@ -38,6 +37,18 @@
       "dropped": "You dropped the column “{{title}}”. Position {{position}} of {{total}}.",
       "droppedOutside": "You dropped the column “{{title}}”.",
       "cancelled": "Moving the column “{{title}}” was canceled."
+    },
+    "item": {
+      "picked": "You picked up the item “{{title}}”. Position {{position}} of {{total}}.",
+      "over": "The item “{{title}}” is at position {{position}} of {{total}}.",
+      "dropped": "You dropped the item “{{title}}”. Position {{position}} of {{total}}.",
+      "cancelled": "Moving the item “{{title}}” was canceled."
+    },
+    "checklist": {
+      "picked": "You picked up the checklist “{{title}}”. Position {{position}} of {{total}}.",
+      "over": "The checklist “{{title}}” is at position {{position}} of {{total}}.",
+      "dropped": "You dropped the checklist “{{title}}”. Position {{position}} of {{total}}.",
+      "cancelled": "Moving the checklist “{{title}}” was canceled."
     }
   },
   "filter": {
@@ -160,7 +171,8 @@
     "deleted": "Card moved to the trash",
     "history": "History",
     "moveUp": "Move up",
-    "moveDown": "Move down"
+    "moveDown": "Move down",
+    "moveBoard": "Move to another board…"
   },
   "checklist": {
     "titleLabel": "Checklist title",
@@ -173,7 +185,9 @@
     "newItemPlaceholder": "New item, then Enter",
     "newItem": "New item",
     "deleted": "Checklist “{{name}}” moved to the trash",
-    "itemDeleted": "“{{text}}” moved to the trash"
+    "itemDeleted": "“{{text}}” moved to the trash",
+    "move": "Move the checklist “{{title}}”",
+    "moveItem": "Move “{{text}}”"
   },
   "due": {
     "today": "Today",
@@ -194,7 +208,20 @@
     "editUnnamed": "Edit label",
     "create": "Create label",
     "deleted": "Label “{{name}}” moved to the trash",
-    "deletedUnnamed": "Unnamed label moved to the trash"
+    "deletedUnnamed": "Unnamed label moved to the trash",
+    "manage": "Labels…",
+    "manageTitle": "Board labels",
+    "manageDescription": "All cards on this board share them.",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "deleteNamed": "Delete {{name}}",
+    "deleteUnnamed": "Delete label",
+    "deleteConfirm": "Delete the label “{{name}}”?",
+    "deleteConfirmUnnamed": "Delete the unnamed label?",
+    "deleteUsed_one": "It will be removed from the card that has it.",
+    "deleteUsed_other": "It will be removed from the {{count}} cards that have it.",
+    "changed": "Label “{{name}}” changed",
+    "changedUnnamed": "Unnamed label changed"
   },
   "linked": {
     "mentioned": "mentioned",
@@ -219,9 +246,37 @@
   "attachments": {
     "deleteConfirm": "Delete “{{name}}”?",
     "download": "Download {{name}}",
-    "deleteNamed": "Delete {{name}}",
+    "actions": "Actions for {{name}}",
+    "move": "Move to…",
+    "renameTitle": "Rename file",
+    "renameLabel": "File name",
+    "moveTitle": "Move file",
+    "moveDescription": "Choose the card or page to take “{{name}}” to. The links it already has keep working.",
+    "moveSearch": "Search for a card or a page",
+    "moveHint": "Type to search the cards and pages.",
+    "moveNone": "No cards or pages with that text.",
+    "moveCards": "Cards",
+    "movePages": "Pages",
+    "moved": "“{{name}}” moved to “{{to}}”",
     "uploading": "Uploading…",
     "attach": "Attach file",
     "deleted": "“{{name}}” moved to the trash"
+  },
+  "moveBoard": {
+    "title": "Move to another board",
+    "pickBoard": "Choose the board. The card goes to the end of the column you choose.",
+    "pickColumn": "Choose the column. The card goes to its end.",
+    "back": "Another board",
+    "labels": "Its labels belong to this board: they won’t be added on the other one. Undoing the move brings them back.",
+    "none": "There is no other board in this workspace.",
+    "moved": "Card moved to “{{board}}”",
+    "noColumns": "This board has no columns."
+  },
+  "toProject": {
+    "menu": "Move to another project…",
+    "title": "Move to another project",
+    "description": "“{{name}}” moves with its columns, cards and labels.",
+    "empty": "There’s no other project.",
+    "moved": "Board moved to “{{project}}”"
   }
 }

@@ -29,6 +29,8 @@
       "content": "<actor>{{actor}}</actor> heeft de inhoud bewerkt",
       "movedInto": "<actor>{{actor}}</actor> heeft haar verplaatst naar ‘{{to}}’",
       "movedTop": "<actor>{{actor}}</actor> heeft haar naar het hoogste niveau van het project verplaatst",
+      "movedToProject": "<actor>{{actor}}</actor> heeft haar naar het project ‘{{project}}’ verplaatst",
+      "movedIntoProject": "<actor>{{actor}}</actor> heeft haar verplaatst naar ‘{{to}}’ in het project ‘{{project}}’",
       "deleted": "<actor>{{actor}}</actor> heeft haar naar de prullenbak verplaatst",
       "restored": "<actor>{{actor}}</actor> heeft haar uit de prullenbak teruggezet"
     },
@@ -56,6 +58,7 @@
     "checklist": {
       "created": "<actor>{{actor}}</actor> heeft de checklist ‘{{title}}’ toegevoegd",
       "title": "<actor>{{actor}}</actor> heeft de checklist ‘{{before}}’ hernoemd naar ‘{{after}}’",
+      "moved": "<actor>{{actor}}</actor> heeft de checklist ‘{{title}}’ van plaats {{from}} naar {{to}} verplaatst",
       "deleted": "<actor>{{actor}}</actor> heeft de checklist ‘{{title}}’ naar de prullenbak verplaatst",
       "restored": "<actor>{{actor}}</actor> heeft de checklist ‘{{title}}’ teruggezet"
     },
@@ -64,6 +67,7 @@
       "text": "<actor>{{actor}}</actor> heeft het punt ‘{{before}}’ veranderd in ‘{{after}}’",
       "done": "<actor>{{actor}}</actor> heeft ‘{{text}}’ afgevinkt",
       "undone": "<actor>{{actor}}</actor> heeft het vinkje bij ‘{{text}}’ weggehaald",
+      "moved": "<actor>{{actor}}</actor> heeft het punt ‘{{text}}’ van plaats {{from}} naar {{to}} verplaatst",
       "deleted": "<actor>{{actor}}</actor> heeft het punt ‘{{text}}’ naar de prullenbak verplaatst",
       "restored": "<actor>{{actor}}</actor> heeft het punt ‘{{text}}’ teruggezet"
     },
@@ -77,7 +81,8 @@
       "created": "<actor>{{actor}}</actor> heeft ‘{{name}}’ bijgevoegd",
       "deleted": "<actor>{{actor}}</actor> heeft het bestand ‘{{name}}’ naar de prullenbak verplaatst",
       "restored": "<actor>{{actor}}</actor> heeft het bestand ‘{{name}}’ teruggezet",
-      "moved": "<actor>{{actor}}</actor> heeft het bestand ‘{{name}}’ verplaatst van ‘{{from}}’ naar ‘{{to}}’"
+      "moved": "<actor>{{actor}}</actor> heeft het bestand ‘{{name}}’ verplaatst van ‘{{from}}’ naar ‘{{to}}’",
+      "name": "<actor>{{actor}}</actor> heeft het bestand ‘{{before}}’ hernoemd naar ‘{{after}}’"
     }
   },
   "actions": {

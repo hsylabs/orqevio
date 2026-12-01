@@ -104,6 +104,14 @@
       "body": "Alle Boards, Karten, Seiten und Anhänge des Projekts kommen mit in den Papierkorb.",
       "confirm": "Projekt löschen",
       "done": "Projekt in den Papierkorb verschoben"
+    },
+    "renamePage": {
+      "title": "Seite umbenennen",
+      "label": "Seitentitel"
+    },
+    "renameBoard": {
+      "title": "Board umbenennen",
+      "label": "Name"
     }
   },
   "palette": {
@@ -139,5 +147,24 @@
     },
     "includeArchived": "Archivierte einbeziehen",
     "archived": "Archiviert"
+  },
+  "row": {
+    "actions": "Aktionen für {{name}}",
+    "rename": "Umbenennen",
+    "icon": "Symbol ändern",
+    "newSubpage": "Neue Unterseite",
+    "move": "Verschieben nach…",
+    "deletePage": "Seite löschen",
+    "deleteBoard": "Board löschen"
+  },
+  "order": {
+    "at": "„{{name}}“: Position {{position}} von {{total}}.",
+    "atIn": "„{{name}}“: in „{{parent}}“, Position {{position}} von {{total}}.",
+    "atTop": "„{{name}}“: auf oberster Ebene, Position {{position}} von {{total}}.",
+    "dropped": "Du hast „{{name}}“ abgelegt.",
+    "cancelled": "Das Verschieben von „{{name}}“ wurde abgebrochen.",
+    "moved": "„{{name}}“ verschoben",
+    "undo": "Rückgängig",
+    "instructions": "Zum Umsortieren Leertaste drücken. Mit den Pfeiltasten nach oben und unten bewegen; nach links und rechts kommt eine Seite in eine andere hinein oder heraus. Erneut Leertaste zum Ablegen. Escape bricht ab. Eingabe öffnet."
   }
 }

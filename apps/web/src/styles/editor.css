@@ -163,6 +163,8 @@
 }
 .orq-code-bar {
   position: absolute;
+  /* Over a diagram's drawing, which takes its place. */
+  z-index: 1;
   top: 7px;
   left: 9px;
   right: 7px;
@@ -286,6 +288,128 @@ span.orq-code-lang .orq-code-chevron {
 }
 .orq-prose--compact .orq-code-bar {
   top: 5px;
+}
+
+/* A video or a sound attached here, played under its link (media.ts): the link stays, as the
+   file's name, and the player goes on the line below it. One the browser can't play hides. */
+.orq-media {
+  display: block;
+  margin-top: 6px;
+  line-height: 0;
+}
+.orq-media video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 12px;
+  background: #000;
+}
+.orq-media audio {
+  display: block;
+  width: min(100%, 32rem);
+}
+/* A PDF in the browser's own viewer, as tall as most of the window so its pages can be read. */
+.orq-media iframe {
+  display: block;
+  width: 100%;
+  height: min(75vh, 760px);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--surface, #fff);
+}
+.orq-media[data-error] {
+  display: none;
+}
+
+/* A diagram (diagram.ts): a code block in Mermaid, its drawing under its code or in its place. A
+   switch in its bar shows the drawing (and the code while the cursor is in it), the code, or both.
+   What it draws stays in its box: nothing in it can be painted, or fixed, outside of it. */
+.orq-diagram {
+  position: relative;
+  margin-top: 6px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: auto;
+  contain: layout paint;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.ProseMirror[contenteditable='true'] .orq-diagram {
+  cursor: pointer;
+}
+.orq-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+.orq-diagram-error-title {
+  margin: 0 0 6px;
+  text-align: left;
+  color: var(--danger);
+  font-weight: 600;
+}
+.orq-prose .orq-diagram pre.orq-diagram-error {
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  white-space: pre-wrap;
+  color: var(--ink-2);
+}
+/* Its drawing in place of its code, once it is drawn: in the editor, in «diagram» view while the
+   cursor isn't in it (in the editor being written in); shown, not edited (a comment, paper), always.
+   Where it can't be drawn, or isn't yet, its code stays. In «code» view, its code alone. */
+.orq-code[data-drawn]:not([data-view]) > pre,
+.orq-code[data-view='diagram'][data-drawn]:not(.ProseMirror-focused .orq-code--current) > pre,
+.orq-code[data-view='code'] > .orq-diagram {
+  display: none;
+}
+.orq-code[data-drawn]:not([data-view]) > .orq-diagram,
+.orq-code[data-view='diagram'][data-drawn]:not(.ProseMirror-focused .orq-code--current) > .orq-diagram {
+  margin-top: 0;
+  padding-top: 40px;
+}
+/* Nothing to show yet: no empty box. */
+.orq-code[data-diagram]:not([data-drawn]):not([data-error]) > .orq-diagram:empty {
+  display: none;
+}
+.orq-diagram-views {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+.orq-diagram-views + .orq-code-copy {
+  margin-left: 0;
+}
+.orq-diagram-views > button {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.orq-diagram-views > button:hover {
+  color: var(--ink);
+}
+.orq-diagram-views > button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.ProseMirror[contenteditable='false'] .orq-diagram-views {
+  display: none;
 }
 
 /* Its colours, from highlight.js: the theme's tones, each one readable on the block (4.5:1 or more). */
@@ -566,6 +690,76 @@ details.orq-toggle[open] > summary::before {
   transform: rotate(45deg);
 }
 
+/* A toggle whose title is a heading (<summary><h2>…</h2></summary>, as GitHub shows it): its title as
+   that heading, room above it as above one, and the arrow level with its first line. --toggle-size and
+   --toggle-line are the heading's, in the toggle's own size. */
+.orq-prose .orq-toggle[data-level='1'] {
+  --toggle-size: 1.85;
+  --toggle-line: 1.22;
+}
+.orq-prose .orq-toggle[data-level='2'] {
+  --toggle-size: 1.45;
+  --toggle-line: 1.22;
+}
+.orq-prose .orq-toggle[data-level='3'] {
+  --toggle-size: 1.18;
+  --toggle-line: 1.22;
+}
+.orq-prose .orq-toggle[data-level='4'] {
+  --toggle-size: 1.05;
+  --toggle-line: 1.35;
+}
+.orq-prose .orq-toggle[data-level='5'] {
+  --toggle-size: 0.95;
+  --toggle-line: 1.35;
+}
+.orq-prose .orq-toggle[data-level='6'] {
+  --toggle-size: 0.88;
+  --toggle-line: 1.35;
+}
+.orq-prose--compact .orq-toggle[data-level='1'] {
+  --toggle-size: 1.4;
+}
+.orq-prose--compact .orq-toggle[data-level='2'] {
+  --toggle-size: 1.22;
+}
+.orq-prose--compact .orq-toggle[data-level='3'] {
+  --toggle-size: 1.08;
+}
+.orq-prose > .orq-toggle[data-level]:not(:first-child) {
+  margin-top: calc(var(--toggle-size) * 1.1em);
+}
+.orq-prose .orq-toggle[data-level] > .orq-toggle-content > .orq-toggle-title,
+.orq-prose details.orq-toggle[data-level] > summary > :is(h1, h2, h3, h4, h5, h6) {
+  font-size: calc(var(--toggle-size) * 1em);
+  line-height: var(--toggle-line);
+  font-weight: 650;
+  color: var(--ink);
+}
+/* Each as specific as the rule above, which it follows. */
+.orq-prose :is(.orq-toggle[data-level='1'], .orq-toggle[data-level='2'], .orq-toggle[data-level='3']) > .orq-toggle-content > .orq-toggle-title,
+.orq-prose details.orq-toggle[data-level] > summary > :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 60;
+  font-weight: 560;
+  letter-spacing: -0.018em;
+}
+.orq-prose .orq-toggle[data-level='6'] > .orq-toggle-content > .orq-toggle-title,
+.orq-prose details.orq-toggle[data-level] > summary > h6 {
+  color: var(--ink-2);
+}
+/* Shown, the heading is on the arrow's line, as on GitHub. */
+.orq-prose details.orq-toggle > summary > :is(h1, h2, h3, h4, h5, h6) {
+  display: inline;
+  margin: 0;
+}
+.orq-prose .orq-toggle[data-level] > .orq-toggle-button {
+  top: calc(var(--toggle-size) * var(--toggle-line) * 0.5em - 11px);
+}
+.orq-prose details.orq-toggle[data-level] > summary::before {
+  top: calc(var(--toggle-size) * var(--toggle-line) * 0.5em - 5px);
+}
+
 /* Its menu's icons, in each type's colour. */
 .orq-callout-menu-icon.orq-callout-menu-icon {
   color: var(--callout);
@@ -656,6 +850,11 @@ details.orq-toggle[open] > summary::before {
 .orq-prose .tableWrapper {
   overflow-x: auto;
   margin: 1em 0;
+}
+/* Being edited, room under a table for its «+» that adds a row (TableControls), clear of the block
+   after it: a click there to leave the table would add a row. */
+.ProseMirror[contenteditable='true'] .tableWrapper {
+  margin-bottom: 28px;
 }
 .orq-prose th,
 .orq-prose td {
@@ -995,6 +1194,13 @@ details.orq-toggle[open] > summary::before {
   }
   .orq-print .orq-code[data-plain] > pre {
     padding-top: 14px;
+  }
+  /* A diagram on paper is its drawing, kept whole on its page. */
+  .orq-print .orq-diagram {
+    overflow: visible;
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid var(--line);
   }
   /* A callout's name in the light theme's tones, as everything on paper, whatever the theme's rules say. */
   .orq-print .orq-callout--note {

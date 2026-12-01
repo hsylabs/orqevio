@@ -1,4 +1,4 @@
-import type { ActorRef, PageDTO, RealtimeEvent, TrashTreeDTO } from '@orqevio/shared'
+import type { ActorRef, PageDTO, PageNodeDTO, RealtimeEvent, TrashTreeDTO } from '@orqevio/shared'
 import { MAX_MARKDOWN, characters, extractReferences } from '@orqevio/shared'
 import type { Editor as TiptapEditor } from '@tiptap/core'
 import { EditorState } from '@tiptap/pm/state'
@@ -11,8 +11,9 @@ import { toast } from 'sonner'
 import { fitTitle, usePhrasedField } from '../../components/Phrases'
 import { Button } from '../../components/ui/Button'
 import { useConfirm } from '../../components/ui/confirm'
+import { usePrompt } from '../../components/ui/prompt'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../components/ui/Menu'
-import { ApiError, errorMessage, get, patch } from '../../lib/api'
+import { ApiError, errorMessage, get, patch, post } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { formatNumber, relativeTime } from '../../lib/format'
 import { keys, queryClient, usePage } from '../../lib/queries'
@@ -27,9 +28,12 @@ import { Editor } from './editor/Editor'
 import { IconPicker } from './IconPicker'
 import { HistoryDialog } from '../history/HistoryDialog'
 import { MovePageDialog } from './MovePageDialog'
+import { PageRowMenu } from '../shell/RowMenus'
 import { DownloadDialog, PrintView, downloadPage, picturesReady } from './PageExport'
+import { drawDiagrams } from './editor/diagram'
 import { useRestore } from '../trash/restore'
 import { isConverting } from '../../lib/ime'
+import { replaceKeepingCursor } from './editor/lines'
 import { showTogglesAsBefore, togglesShown } from './editor/toggle'
 
 type SaveStatus = 'idle' | 'pending' | 'saving' | 'saved' | 'error'
@@ -75,6 +79,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
   const confirm = useConfirm()
   const location = useLocation()
   const actions = useStructureActions(workspaceId)
+  const prompt = usePrompt()
   const agent = useAgentHighlight(page.id)
 
   const [title, setTitle] = useState(page.title)
@@ -309,10 +314,13 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
       dirty.current = false
       const editor = editorRef.current
       if (editor) {
-        // The toggles the reader opened or closed stay so.
+        // The toggles the reader opened or closed stay so, and the cursor where it was: the toggles
+        // first, so that only what came in differs from what was there.
         const shown = togglesShown(editor.state.doc)
-        editor.commands.setContent(fresh.content, { contentType: 'markdown', emitUpdate: false })
-        showTogglesAsBefore(editor, shown)
+        replaceKeepingCursor(editor, () => {
+          editor.commands.setContent(fresh.content, { contentType: 'markdown', emitUpdate: false })
+          showTogglesAsBefore(editor, shown)
+        })
         // What came from elsewhere is not this person's to undo, and what they did before no longer
         // fits the text: the editor's history starts again here, so Ctrl+Z can't take the new text
         // back (and save the page without it), nor scramble it.
@@ -347,8 +355,11 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
         }
         if (deletesThis(event)) return markGone.current(event.actor)
         // Renamed, given another icon, or a subpage added, moved or deleted: the title, icon and
-        // subpages shown come with the page, and change without a new version of its text.
-        if (event.structure && (event.pageId === page.id || event.projectId === page.projectId)) refreshLive(keys.page(page.id))
+        // subpages shown come with the page, and change without a new version of its text. Also
+        // when a page above it moved (to another project, its breadcrumbs and project change with it),
+        // or one of its subpages left for another project.
+        if (event.structure && (event.pageId === page.id || event.projectId === page.projectId || page.breadcrumbs.some((b) => b.id === event.pageId) || page.children.some((c) => c.id === event.pageId)))
+          refreshLive(keys.page(page.id))
         if (event.pageId !== page.id) return
         // Only changes to the text carry a version. Attachments and links leave it
         // alone: refresh the side lists, never the editor, or a just-pasted image
@@ -364,7 +375,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
         if (dirty.current) setConflict({ by: self ? null : event.actor.name })
         else void reloadFromServer(event.actor.kind === 'agent' ? event.actor.name : undefined)
       }),
-    [page.id, page.projectId, me.user.id, reloadFromServer, recheck, deletesThis],
+    [page.id, page.projectId, page.children, me.user.id, reloadFromServer, recheck, deletesThis],
   )
 
   async function keepMine() {
@@ -441,7 +452,10 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
    */
   async function print() {
     flushSync(() => setPrinting(latest.current))
-    const view = document.querySelector('.orq-print-root')
+    // The one it put there, not something of the page with its name.
+    const view = document.querySelector('body > .orq-print-root')
+    // Its diagrams drawn for paper, when it has any, as pictures are: for a few seconds at most.
+    if (view?.querySelector('[data-diagram]:not([data-shown])')) await drawDiagrams(view, { paper: true, waitAtMost: 3000 })
     if (![...(view?.querySelectorAll('img') ?? [])].every((img) => img.complete)) await picturesReady(view)
     window.print()
   }
@@ -492,11 +506,11 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                     dirty.current = false
                     let deleted = false
                     try {
-                      deleted = await actions.deletePage({ id: page.id, title })
+                      deleted = await actions.deletePage({ id: page.id, title }, () => navigate(page.parentId ? `/w/${workspaceId}/d/${page.parentId}` : `/w/${workspaceId}/p/${page.projectId}`))
                     } catch (error) {
                       toast.error(errorMessage(error))
                     }
-                    if (deleted) return navigate(page.parentId ? `/w/${workspaceId}/d/${page.parentId}` : `/w/${workspaceId}/p/${page.projectId}`)
+                    if (deleted) return
                     deleting.current = false
                     dirty.current = unsaved
                     if (unsaved) void save()
@@ -511,7 +525,8 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
       />
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <article className="mx-auto w-full max-w-[780px] px-6 pt-12 sm:px-12 sm:pt-16">
+        {/* Wider on the left on a phone: the room the editor's block handle takes there, a finger's size (BlockControls). */}
+        <article className="mx-auto w-full max-w-[780px] pt-12 pr-6 pl-9 sm:px-12 sm:pt-16">
           <div className="group/title">
             <IconPicker
               value={icon}
@@ -659,7 +674,27 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
               workspaceId={workspaceId}
               upload={{ type: 'page', id: page.id }}
               onUploaded={() => void queryClient.invalidateQueries({ queryKey: keys.page(page.id) })}
+              attachments={page.attachments}
               ariaLabel={t('page.content')}
+              newSubpage={async () => {
+                const title = await prompt({
+                  title: t('page.subpage.title'),
+                  label: t('page.subpage.label'),
+                  placeholder: t('page.subpage.placeholder'),
+                  confirmLabel: t('page.subpage.confirm'),
+                  maxLength: 200,
+                })
+                if (!title) return null
+                try {
+                  const made = await post<PageNodeDTO>(`/projects/${page.projectId}/pages`, { title, parentId: page.id })
+                  void queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) })
+                  void queryClient.invalidateQueries({ queryKey: keys.page(page.id) })
+                  return { id: made.id, title: made.title }
+                } catch (error) {
+                  toast.error(errorMessage(error))
+                  return null
+                }
+              }}
               onReady={(editor) => (editorRef.current = editor)}
               onChange={(md) => {
                 latest.current = md
@@ -682,12 +717,15 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                   <h2 className="mb-3 text-[11.5px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{t('page.subpages')}</h2>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {page.children.map((c) => (
-                      <Link key={c.id} to={`/w/${workspaceId}/d/${c.id}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface px-3 py-2.5 shadow-sm transition-all hover:-translate-y-px hover:border-line-strong hover:shadow-md">
-                        <CornerDownRight className="size-3.5 text-ink-4" />
-                        <span className="text-[15px]">{c.icon ?? <FileText className="size-4 text-ink-3" />}</span>
-                        <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium">{c.title || t('untitled', { ns: 'common' })}</span>
-                        <span className="text-[11.5px] text-ink-3">{relativeTime(c.updatedAt)}</span>
-                      </Link>
+                      <div key={c.id} className="group/row relative">
+                        <Link to={`/w/${workspaceId}/d/${c.id}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface py-2.5 pr-10 pl-3 shadow-sm transition-all group-hover/row:-translate-y-px group-hover/row:border-line-strong group-hover/row:shadow-md">
+                          <CornerDownRight className="size-3.5 text-ink-4" />
+                          <span className="text-[15px]">{c.icon ?? <FileText className="size-4 text-ink-3" />}</span>
+                          <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium">{c.title || t('untitled', { ns: 'common' })}</span>
+                          <span className="text-[11.5px] text-ink-3">{relativeTime(c.updatedAt)}</span>
+                        </Link>
+                        <PageRowMenu page={c} className="absolute top-1/2 right-1.5 -translate-y-1/2" />
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -704,7 +742,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
           )}
         </article>
       </div>
-      <MovePageDialog open={moveOpen} onOpenChange={setMoveOpen} pageId={page.id} projectName={page.project.name} pages={projectPages} workspaceId={workspaceId} />
+      {moveOpen && <MovePageDialog open={moveOpen} onOpenChange={setMoveOpen} page={page} />}
       <DownloadDialog
         open={downloadAsk}
         onOpenChange={setDownloadAsk}

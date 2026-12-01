@@ -271,6 +271,8 @@ export interface BoardDTO {
   columns: BoardColumnDTO[]
   cards: CardSummaryDTO[]
   labels: LabelDTO[]
+  /** How many cards of the board, archived ones too, have each label; one none has is left out. */
+  labelCards: Record<string, number>
 }
 
 export interface ChecklistItemDTO {
@@ -701,11 +703,13 @@ export const HISTORY_KINDS = [
   'card.unlinked',
   'checklist.created',
   'checklist.title',
+  'checklist.moved',
   'checklist.deleted',
   'checklist.restored',
   'item.created',
   'item.text',
   'item.done',
+  'item.moved',
   'item.deleted',
   'item.restored',
   'comment.created',
@@ -716,6 +720,7 @@ export const HISTORY_KINDS = [
   'attachment.deleted',
   'attachment.restored',
   'attachment.moved',
+  'attachment.name',
 ] as const
 export type HistoryKind = (typeof HISTORY_KINDS)[number]
 
@@ -730,6 +735,7 @@ export const HISTORY_TEXT_KINDS: ReadonlySet<HistoryKind> = new Set([
   'checklist.title',
   'item.text',
   'comment.body',
+  'attachment.name',
 ])
 
 /** Kinds whose values are long texts: lists leave them out, and the entry itself has them. */
@@ -763,7 +769,7 @@ export interface AttachmentPlace {
   pageId: string | null
 }
 
-export type HistoryValue = string | boolean | string[] | CardPlace | PagePlace | AttachmentPlace | null
+export type HistoryValue = string | number | boolean | string[] | CardPlace | PagePlace | AttachmentPlace | null
 
 export type HistoryMeta = Record<string, string | number | boolean | null | string[]>
 

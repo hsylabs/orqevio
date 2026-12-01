@@ -104,6 +104,14 @@
       "body": "Todos sus tableros, tarjetas, páginas y adjuntos irán con él a la papelera.",
       "confirm": "Eliminar proyecto",
       "done": "Proyecto movido a la papelera"
+    },
+    "renamePage": {
+      "title": "Renombrar página",
+      "label": "Título de la página"
+    },
+    "renameBoard": {
+      "title": "Renombrar tablero",
+      "label": "Nombre"
     }
   },
   "palette": {
@@ -139,5 +147,24 @@
     },
     "includeArchived": "Incluir archivadas",
     "archived": "Archivada"
+  },
+  "row": {
+    "actions": "Acciones de {{name}}",
+    "rename": "Renombrar",
+    "icon": "Cambiar icono",
+    "newSubpage": "Nueva subpágina",
+    "move": "Mover a…",
+    "deletePage": "Eliminar página",
+    "deleteBoard": "Eliminar tablero"
+  },
+  "order": {
+    "at": "«{{name}}»: posición {{position}} de {{total}}.",
+    "atIn": "«{{name}}»: dentro de «{{parent}}», posición {{position}} de {{total}}.",
+    "atTop": "«{{name}}»: en el primer nivel, posición {{position}} de {{total}}.",
+    "dropped": "«{{name}}» se ha soltado.",
+    "cancelled": "Movimiento de «{{name}}» cancelado.",
+    "moved": "Se movió «{{name}}»",
+    "undo": "Deshacer",
+    "instructions": "Para cambiar el orden, pulsa espacio. Usa las flechas arriba y abajo para desplazarte; a izquierda y derecha, un documento entra o sale de otro. Espacio de nuevo para soltar. Escape cancela. Intro abre."
   }
 }

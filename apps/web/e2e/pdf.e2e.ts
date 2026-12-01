@@ -1,0 +1,82 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import type { Page } from '@playwright/test'
+import { createProject, expect, openNewWorkspace, test } from './helpers'
+
+// A PDF attached here shows under its link in the browser's own viewer, where the browser has one
+// that shows it sandboxed (Chrome, Edge, Firefox); elsewhere it stays a link. The server sends it
+// for viewing only when it is one, framed by the app alone and still sandboxed.
+
+const PDF = { name: 'hola.pdf', mimeType: 'application/pdf', buffer: readFileSync(path.join(process.cwd(), 'e2e/fixtures/hola.pdf')) }
+
+/**
+ * Says the browser has a PDF viewer. The browsers run for the tests have none (Chromium without a
+ * window, Firefox with its viewer turned off): what the app does with one is what is checked here.
+ */
+const withViewer = (page: Page) => page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'pdfViewerEnabled', { get: () => true }))
+
+async function pageWithPdf(page: Page) {
+  const workspace = (await (await page.request.post('/api/workspaces', { data: { name: 'PDF E2E' } })).json()) as { id: string }
+  const project = (await (await page.request.post(`/api/workspaces/${workspace.id}/projects`, { data: { name: 'Notas' } })).json()) as { id: string }
+  const made = (await (await page.request.post(`/api/projects/${project.id}/pages`, { data: { title: 'Facturas' } })).json()) as { id: string }
+  const uploaded = await page.request.post(`/api/pages/${made.id}/attachments`, { headers: { 'Content-Type': PDF.mimeType, 'X-File-Name': PDF.name }, data: PDF.buffer })
+  expect(uploaded.status(), await uploaded.text()).toBe(201)
+  const url = ((await uploaded.json()) as { url: string }).url
+  expect((await page.request.patch(`/api/pages/${made.id}`, { data: { content: `Antes\n\n[hola.pdf](${url})\n\nDespués`, baseVersion: 1 } })).status()).toBe(200)
+  return { workspaceId: workspace.id, pageId: made.id, url }
+}
+
+test('a PDF shows under its link in the browser’s viewer, sent framed by the app alone and sandboxed', async ({ page, browserName }, testInfo) => {
+  await withViewer(page)
+  const { workspaceId, pageId, url } = await pageWithPdf(page)
+  await page.goto(`/w/${workspaceId}/d/${pageId}`)
+  const editor = page.getByRole('textbox', { name: 'Contenido de la página' })
+  await expect(editor.getByRole('link', { name: 'hola.pdf' })).toBeVisible()
+  const frame = editor.locator('.orq-media iframe')
+  if (browserName === 'webkit') {
+    // Safari: its viewer isn't known to show a PDF sent sandboxed; it stays a link.
+    await expect(frame).toHaveCount(0)
+    return
+  }
+  await expect(frame).toHaveAttribute('src', `${url}?view`)
+  await expect(frame).toHaveAttribute('title', 'PDF: hola.pdf')
+  await page.screenshot({ path: testInfo.outputPath('pdf-viewer.png') })
+
+  // What the frame is sent: the PDF, inline, framed only by the app, sandboxed, never sniffed.
+  const viewed = await page.request.get(`${url}?view`)
+  expect(viewed.status()).toBe(200)
+  expect(viewed.headers()).toMatchObject({
+    'content-type': 'application/pdf',
+    'x-frame-options': 'SAMEORIGIN',
+    'content-security-policy': "default-src 'none'; frame-ancestors 'self'; sandbox",
+    'x-content-type-options': 'nosniff',
+  })
+  expect(viewed.headers()['content-disposition']).toMatch(/^inline/)
+  // Its link is still a download.
+  const linked = await page.request.get(url)
+  expect([linked.headers()['content-disposition']?.split(';')[0], linked.headers()['x-frame-options']]).toEqual(['attachment', 'DENY'])
+})
+
+test('without a PDF viewer, a PDF stays a link', async ({ page }) => {
+  const { workspaceId, pageId } = await pageWithPdf(page)
+  await page.goto(`/w/${workspaceId}/d/${pageId}`)
+  const editor = page.getByRole('textbox', { name: 'Contenido de la página' })
+  await expect(editor.getByRole('link', { name: 'hola.pdf' })).toBeVisible()
+  await expect(editor.locator('.orq-media')).toHaveCount(0)
+})
+
+test('in a card, its description and its comments show a PDF of the card', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari keeps a PDF a link')
+  await withViewer(page)
+  const workspaceId = await openNewWorkspace(page, 'PDF tarjeta E2E')
+  const boardId = await createProject(page, 'Notas')
+  const columns = ((await (await page.request.get(`/api/boards/${boardId}`)).json()) as { columns: Array<{ id: string }> }).columns
+  const card = (await (await page.request.post(`/api/columns/${columns[0]!.id}/cards`, { data: { title: 'Factura' } })).json()) as { id: string }
+  const uploaded = await page.request.post(`/api/cards/${card.id}/attachments`, { headers: { 'Content-Type': PDF.mimeType, 'X-File-Name': PDF.name }, data: PDF.buffer })
+  const url = ((await uploaded.json()) as { url: string }).url
+  await page.request.patch(`/api/cards/${card.id}`, { data: { description: `La factura:\n\n[hola.pdf](${url})` } })
+  await page.request.post(`/api/cards/${card.id}/comments`, { data: { body: `Aquí está:\n\n[hola.pdf](${url})` } })
+  await page.goto(`/w/${workspaceId}/b/${boardId}?card=${card.id}`)
+  await expect(page.getByRole('textbox', { name: 'Descripción de la tarjeta' }).locator('.orq-media iframe')).toHaveAttribute('src', `${url}?view`)
+  await expect(page.locator('.orq-prose--note').filter({ hasText: 'Aquí está:' }).locator('.orq-media iframe')).toHaveAttribute('src', `${url}?view`)
+})

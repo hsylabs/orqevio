@@ -62,12 +62,12 @@
       "readPages": "Arborescence des pages et contenu Markdown",
       "writePages": "Créer et mettre à jour, avec gestion des versions",
       "movePage": "Déplacer des pages dans leur projet",
-      "uploadAttachment": "Joindre des fichiers aux cartes et aux pages",
+      "uploadAttachment": "Joindre des fichiers aux cartes et aux pages, et les renommer",
       "linkCard": "Lier tâches et documents",
       "createProject": "Créer des projets",
       "deleteTasks": "Supprimer cartes, tableaux, colonnes, étiquettes, checklists et ses propres commentaires (vers la corbeille)",
       "deleteDocs": "Supprimer pages, projets et pièces jointes (vers la corbeille)",
-      "moveElsewhere": "Déplacer des pièces jointes et délier cartes et pages"
+      "moveElsewhere": "Déplacer tableaux et pages vers un autre projet, déplacer des pièces jointes et délier cartes et pages"
     }
   },
   "revoke": {
@@ -76,6 +76,11 @@
     "description": "L’agent perd l’accès immédiatement. Son activité passée est conservée.",
     "confirm": "Révoquer l’accès",
     "done": "Accès révoqué"
+  },
+  "rename": {
+    "action": "Renommer « {{name}} »",
+    "title": "Renommer l’accès",
+    "done": "Accès renommé"
   },
   "token": {
     "oauth": {
@@ -136,7 +141,7 @@
     "atLeastOne": "Accordez l’accès en lecture à au moins un domaine.",
     "organize": {
       "label": "Peut supprimer et déplacer",
-      "hint": "Ce qu’il supprime va à la corbeille, d’où vous pouvez le récupérer. Déplacer comprend les cartes vers un autre tableau et les pièces jointes vers une autre carte ou page.",
+      "hint": "Ce qu’il supprime va à la corbeille, d’où vous pouvez le récupérer. Déplacer comprend les tableaux et les pages vers un autre projet, les cartes vers un autre tableau et les pièces jointes vers une autre carte ou page.",
       "needsWrite": "Nécessite la lecture et l’écriture dans un domaine."
     }
   },

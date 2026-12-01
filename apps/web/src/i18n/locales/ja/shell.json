@@ -104,6 +104,14 @@
       "body": "プロジェクト内のボード、カード、ページ、添付ファイルもすべてゴミ箱に移動します。",
       "confirm": "プロジェクトを削除",
       "done": "プロジェクトをゴミ箱に移動しました"
+    },
+    "renamePage": {
+      "title": "ページ名を変更",
+      "label": "ページのタイトル"
+    },
+    "renameBoard": {
+      "title": "ボード名を変更",
+      "label": "名前"
     }
   },
   "palette": {
@@ -139,5 +147,24 @@
     },
     "includeArchived": "アーカイブも含める",
     "archived": "アーカイブ済み"
+  },
+  "row": {
+    "actions": "{{name}}の操作",
+    "rename": "名前を変更",
+    "icon": "アイコンを変更",
+    "newSubpage": "新規サブページ",
+    "move": "移動…",
+    "deletePage": "ページを削除",
+    "deleteBoard": "ボードを削除"
+  },
+  "order": {
+    "at": "「{{name}}」：{{total}}件中{{position}}番目。",
+    "atIn": "「{{name}}」：「{{parent}}」の中、{{total}}件中{{position}}番目。",
+    "atTop": "「{{name}}」：最上位、{{total}}件中{{position}}番目。",
+    "dropped": "「{{name}}」をドロップしました。",
+    "cancelled": "「{{name}}」の移動をキャンセルしました。",
+    "moved": "「{{name}}」を移動しました",
+    "undo": "元に戻す",
+    "instructions": "並べ替えるにはスペースキーを押します。上下の矢印で移動し、左右の矢印でページを別のページの中に入れたり外に出したりします。もう一度スペースキーで確定します。Escでキャンセル、Enterで開きます。"
   }
 }

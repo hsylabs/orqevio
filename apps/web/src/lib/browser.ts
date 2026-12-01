@@ -14,3 +14,17 @@ export function vaultBlockers(env: typeof globalThis = globalThis): VaultBlocker
   if (typeof env.WebAssembly === 'undefined') missing.push('webassembly')
   return missing
 }
+
+/**
+ * Whether a PDF is shown in the page, in the browser's own viewer: where it says it has one
+ * (navigator.pdfViewerEnabled), and that viewer shows a PDF sent sandboxed in a frame, as
+ * Orqevio sends it. Chrome, Edge and Firefox do; Safari is left out, as its viewer is not known to
+ * show one sandboxed, and there a PDF stays a link to download it.
+ */
+export function canViewPdf(nav: Pick<Navigator, 'userAgent'> & { pdfViewerEnabled?: boolean } = navigator) {
+  if (nav.pdfViewerEnabled !== true) return false
+  const ua = nav.userAgent
+  const safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|EdgiOS|FxiOS|Firefox|OPR|SamsungBrowser)\//.test(ua)
+  return !safari
+}
+

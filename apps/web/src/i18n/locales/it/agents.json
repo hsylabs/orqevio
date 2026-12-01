@@ -62,12 +62,12 @@
       "readPages": "Albero delle pagine e contenuto Markdown",
       "writePages": "Creare e aggiornare, con controllo delle versioni",
       "movePage": "Spostare pagine nel loro progetto",
-      "uploadAttachment": "Allegare file a schede e pagine",
+      "uploadAttachment": "Allegare file a schede e pagine e rinominarli",
       "linkCard": "Collegare attività e documenti",
       "createProject": "Creare progetti",
       "deleteTasks": "Eliminare schede, bacheche, colonne, etichette, checklist e i propri commenti (nel cestino)",
       "deleteDocs": "Eliminare pagine, progetti e allegati (nel cestino)",
-      "moveElsewhere": "Spostare allegati e scollegare schede dalle pagine"
+      "moveElsewhere": "Spostare bacheche e pagine in un altro progetto, spostare allegati e scollegare schede dalle pagine"
     }
   },
   "revoke": {
@@ -76,6 +76,11 @@
     "description": "L’agente perde subito l’accesso. La sua attività passata viene conservata.",
     "confirm": "Revoca accesso",
     "done": "Accesso revocato"
+  },
+  "rename": {
+    "action": "Rinomina «{{name}}»",
+    "title": "Rinomina l’accesso",
+    "done": "Accesso rinominato"
   },
   "token": {
     "oauth": {
@@ -136,7 +141,7 @@
     "atLeastOne": "Concedi l’accesso in lettura ad almeno un’area.",
     "organize": {
       "label": "Può eliminare e spostare",
-      "hint": "Ciò che elimina va nel cestino, da dove puoi recuperarlo. Spostare include portare schede in un’altra bacheca e allegati in un’altra scheda o pagina.",
+      "hint": "Ciò che elimina va nel cestino, da dove puoi recuperarlo. Spostare include portare bacheche e pagine in un altro progetto, schede in un’altra bacheca e allegati in un’altra scheda o pagina.",
       "needsWrite": "Richiede lettura e scrittura in almeno un’area."
     }
   },

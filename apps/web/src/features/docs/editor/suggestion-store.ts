@@ -9,23 +9,30 @@ export interface MenuItem {
   icon?: string
   /** What typed makes the same, shown beside it (Markdown: `#`, `-`…). */
   shortcut?: string
+  /** For a block of the «/» menu: what is drawn beside it while it is the one marked, and what is said under the drawing. */
+  preview?: string
+  hint?: string
   run: (editor: Editor, range: Range) => void
 }
 
+export type MenuKind = 'slash' | 'mention' | 'emoji'
+
 export interface SuggestionState {
   open: boolean
-  kind: 'slash' | 'mention'
+  kind: MenuKind
   items: MenuItem[]
   index: number
   rect: DOMRect | null
   query: string
   loading: boolean
   command: ((item: MenuItem) => void) | null
+  /** Ends the suggestion as Esc does: what was typed stays, and Enter makes a new line again. */
+  close: (() => void) | null
 }
 
 /** Small external store bridging TipTap's suggestion plugin and the React menu. */
 export function createSuggestionStore() {
-  let state: SuggestionState = { open: false, kind: 'slash', items: [], index: 0, rect: null, query: '', loading: false, command: null }
+  let state: SuggestionState = { open: false, kind: 'slash', items: [], index: 0, rect: null, query: '', loading: false, command: null, close: null }
   const listeners = new Set<() => void>()
   const set = (patch: Partial<SuggestionState>) => {
     state = { ...state, ...patch }

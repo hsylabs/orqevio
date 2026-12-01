@@ -4,17 +4,27 @@ import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { useConfirm } from '../../components/ui/confirm'
 import { usePrompt } from '../../components/ui/prompt'
-import { del, errorMessage, post } from '../../lib/api'
+import { del, errorMessage, patch, post } from '../../lib/api'
 import { keys, queryClient } from '../../lib/queries'
 import { toastTrashed, trashNote } from '../../lib/trash'
 
-/** Shared creation/deletion flows used by the sidebar, project page and palette. */
+/** Shared flows to create, rename and delete, used by the sidebar, the project page, the rows of every list and the palette. */
 export function useStructureActions(workspaceId: string) {
   const { t } = useTranslation(['shell', 'common'])
   const navigate = useNavigate()
   const prompt = usePrompt()
   const confirm = useConfirm()
   const refresh = () => queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) })
+  /**
+   * A page renamed, given another icon or deleted: wherever it shows, its own page and its parent's
+   * list of subpages included. One deleted (`gone`) is not asked for again: it isn't there.
+   */
+  const refreshPages = (gone?: string) =>
+    Promise.all([
+      refresh(),
+      queryClient.invalidateQueries({ queryKey: keys.home(workspaceId) }),
+      queryClient.invalidateQueries({ queryKey: ['page'], predicate: (query) => query.queryKey[1] !== gone }),
+    ])
 
   return {
     async createBoard(projectId: string) {
@@ -37,7 +47,36 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
       }
     },
-    async deleteBoard(board: { id: string; name: string }) {
+    async renamePage(page: { id: string; title: string }) {
+      const title = await prompt({ title: t('actions.renamePage.title'), label: t('actions.renamePage.label'), initialValue: page.title, maxLength: 200 })
+      if (!title || title === page.title) return
+      try {
+        await patch(`/pages/${page.id}`, { title })
+        await refreshPages()
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    async setPageIcon(page: { id: string }, icon: string | null) {
+      try {
+        await patch(`/pages/${page.id}`, { icon })
+        await refreshPages()
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    async renameBoard(board: { id: string; name: string }) {
+      const name = await prompt({ title: t('actions.renameBoard.title'), label: t('actions.renameBoard.label'), initialValue: board.name, maxLength: 80 })
+      if (!name || name === board.name) return
+      try {
+        await patch(`/boards/${board.id}`, { name })
+        await Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: keys.board(board.id) })])
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    /** `leave`: where to go once it is deleted, before anything is read again (the open board, say, which is gone). */
+    async deleteBoard(board: { id: string; name: string }, leave?: () => void) {
       const ok = await confirm({
         title: t('actions.deleteBoard.title', { name: board.name }),
         description: `${t('actions.deleteBoard.body')} ${trashNote()}`,
@@ -52,11 +91,13 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
         return false
       }
+      leave?.()
       await refresh()
       toastTrashed(t('actions.deleteBoard.done'), trashed)
       return true
     },
-    async deletePage(page: { id: string; title: string }) {
+    /** `leave`: where to go once it is deleted, before anything is read again (the open page, say, which is gone). */
+    async deletePage(page: { id: string; title: string }, leave?: () => void) {
       const ok = await confirm({
         title: t('actions.deletePage.title', { name: page.title || t('common:untitled') }),
         description: `${t('actions.deletePage.body')} ${trashNote()}`,
@@ -71,7 +112,8 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
         return false
       }
-      await refresh()
+      leave?.()
+      await refreshPages(page.id)
       toastTrashed(t('actions.deletePage.done'), trashed)
       return true
     },

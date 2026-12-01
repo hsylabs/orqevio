@@ -440,19 +440,17 @@ export class OAuthService {
         .where(and(eq(workspaceMembers.workspaceId, row.workspaceId), eq(workspaceMembers.userId, row.userId)))
         .get()
       if (!member) return null
-      // Reconnecting: the application's earlier access to this workspace ends as the new one starts.
-      if (row.replacePrevious) {
-        tx.update(apiTokens)
-          .set({ revokedAt: new Date() })
-          .where(and(eq(apiTokens.userId, row.userId), eq(apiTokens.workspaceId, row.workspaceId), eq(apiTokens.oauthClientId, row.clientId), isNull(apiTokens.revokedAt)))
-          .run()
-      }
+      // Reconnecting: the application's earlier access to this workspace ends as the new one starts,
+      // which keeps the name the person gave it.
+      const earlier = and(eq(apiTokens.userId, row.userId), eq(apiTokens.workspaceId, row.workspaceId), eq(apiTokens.oauthClientId, row.clientId), isNull(apiTokens.revokedAt))
+      const kept = row.replacePrevious ? tx.select({ name: apiTokens.name }).from(apiTokens).where(earlier).orderBy(desc(apiTokens.createdAt)).limit(1).get()?.name : undefined
+      if (row.replacePrevious) tx.update(apiTokens).set({ revokedAt: new Date() }).where(earlier).run()
       const grant = tx
         .insert(apiTokens)
         .values({
           userId: row.userId,
           workspaceId: row.workspaceId,
-          name: row.clientName,
+          name: kept ?? row.clientName,
           // Never handed out: the grant is used through its OAuth tokens.
           tokenHash: sha256(randomToken(32)),
           prefix: 'OAuth',

@@ -12,7 +12,6 @@
     "archived": "Archiviate",
     "actions": "Azioni della bacheca",
     "rename": "Rinomina bacheca",
-    "nameLabel": "Nome",
     "delete": "Elimina bacheca",
     "empty": {
       "title": "Questa bacheca non ha colonne",
@@ -38,6 +37,18 @@
       "dropped": "Hai rilasciato la colonna «{{title}}». Posizione {{position}} di {{total}}.",
       "droppedOutside": "Hai rilasciato la colonna «{{title}}».",
       "cancelled": "Spostamento della colonna «{{title}}» annullato."
+    },
+    "item": {
+      "picked": "Hai preso la voce «{{title}}». Posizione {{position}} di {{total}}.",
+      "over": "La voce «{{title}}» è in posizione {{position}} di {{total}}.",
+      "dropped": "Hai rilasciato la voce «{{title}}». Posizione {{position}} di {{total}}.",
+      "cancelled": "Spostamento della voce «{{title}}» annullato."
+    },
+    "checklist": {
+      "picked": "Hai preso la checklist «{{title}}». Posizione {{position}} di {{total}}.",
+      "over": "La checklist «{{title}}» è in posizione {{position}} di {{total}}.",
+      "dropped": "Hai rilasciato la checklist «{{title}}». Posizione {{position}} di {{total}}.",
+      "cancelled": "Spostamento della checklist «{{title}}» annullato."
     }
   },
   "filter": {
@@ -164,7 +175,8 @@
     "deleted": "Scheda spostata nel cestino",
     "history": "Cronologia",
     "moveUp": "Sposta su",
-    "moveDown": "Sposta giù"
+    "moveDown": "Sposta giù",
+    "moveBoard": "Sposta in un’altra bacheca…"
   },
   "checklist": {
     "titleLabel": "Titolo della checklist",
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Nuovo elemento, poi Invio",
     "newItem": "Nuovo elemento",
     "deleted": "Checklist «{{name}}» spostata nel cestino",
-    "itemDeleted": "«{{text}}» è nel cestino"
+    "itemDeleted": "«{{text}}» è nel cestino",
+    "move": "Sposta la checklist «{{title}}»",
+    "moveItem": "Sposta «{{text}}»"
   },
   "due": {
     "today": "Oggi",
@@ -198,7 +212,22 @@
     "editUnnamed": "Modifica etichetta",
     "create": "Crea etichetta",
     "deleted": "Etichetta «{{name}}» spostata nel cestino",
-    "deletedUnnamed": "Etichetta senza nome spostata nel cestino"
+    "deletedUnnamed": "Etichetta senza nome spostata nel cestino",
+    "manage": "Etichette…",
+    "manageTitle": "Etichette della bacheca",
+    "manageDescription": "Sono condivise da tutte le schede di questa bacheca.",
+    "cards_one": "{{count}} scheda",
+    "cards_many": "{{count}} schede",
+    "cards_other": "{{count}} schede",
+    "deleteNamed": "Elimina {{name}}",
+    "deleteUnnamed": "Elimina etichetta",
+    "deleteConfirm": "Eliminare l’etichetta «{{name}}»?",
+    "deleteConfirmUnnamed": "Eliminare l’etichetta senza nome?",
+    "deleteUsed_one": "Verrà tolta dalla scheda che la porta.",
+    "deleteUsed_many": "Verrà tolta dalle {{count}} schede che la portano.",
+    "deleteUsed_other": "Verrà tolta dalle {{count}} schede che la portano.",
+    "changed": "Etichetta «{{name}}» modificata",
+    "changedUnnamed": "Etichetta senza nome modificata"
   },
   "linked": {
     "mentioned": "menzionata",
@@ -223,9 +252,37 @@
   "attachments": {
     "deleteConfirm": "Eliminare «{{name}}»?",
     "download": "Scarica {{name}}",
-    "deleteNamed": "Elimina {{name}}",
+    "actions": "Azioni per {{name}}",
+    "move": "Sposta in…",
+    "renameTitle": "Rinomina file",
+    "renameLabel": "Nome del file",
+    "moveTitle": "Sposta file",
+    "moveDescription": "Scegli la scheda o la pagina in cui portare «{{name}}». I link che ha già continuano a funzionare.",
+    "moveSearch": "Cerca una scheda o una pagina",
+    "moveHint": "Scrivi per cercare tra schede e pagine.",
+    "moveNone": "Nessuna scheda o pagina con quel testo.",
+    "moveCards": "Schede",
+    "movePages": "Pagine",
+    "moved": "«{{name}}» spostato in «{{to}}»",
     "uploading": "Caricamento…",
     "attach": "Allega file",
     "deleted": "«{{name}}» è nel cestino"
+  },
+  "moveBoard": {
+    "title": "Sposta in un’altra bacheca",
+    "pickBoard": "Scegli la bacheca. La scheda andrà in fondo alla colonna che scegli.",
+    "pickColumn": "Scegli la colonna. La scheda andrà in fondo.",
+    "back": "Un’altra bacheca",
+    "labels": "Le sue etichette sono di questa bacheca: nell’altra non verranno aggiunte. Annullare lo spostamento le ripristina.",
+    "none": "Non c’è un’altra bacheca in questo spazio.",
+    "moved": "Scheda spostata in «{{board}}»",
+    "noColumns": "Questa bacheca non ha colonne."
+  },
+  "toProject": {
+    "menu": "Sposta in un altro progetto…",
+    "title": "Sposta in un altro progetto",
+    "description": "«{{name}}» si sposta con le sue colonne, schede ed etichette.",
+    "empty": "Non c’è nessun altro progetto.",
+    "moved": "Bacheca spostata in «{{project}}»"
   }
 }

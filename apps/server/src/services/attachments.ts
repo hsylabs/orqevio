@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto'
-import { type AttachmentDTO, attachmentMoveInput, clip, withoutBidiControls } from '@orqevio/shared'
+import { type AttachmentDTO, attachmentMoveInput, attachmentRenameInput, clip, mediaKind, withoutBidiControls } from '@orqevio/shared'
 import { eq, sql } from 'drizzle-orm'
 import { type Actor, actorRef } from '../auth/actor'
 import { attachments, cards, pages } from '../db/schema'
+import { byteRange } from '../lib/byte-range'
 import { AppError, badRequest, notFound, uninstalled } from '../lib/errors'
 import { LengthMismatchError, exactLength, peek } from '../lib/upload-stream'
 import { parse } from '../lib/validate'
@@ -12,8 +13,13 @@ import type { Deps } from './deps'
 import type { HistoryService } from './history'
 import type { TrashService } from './trash'
 
-/** Raster images are rendered inline; everything else (SVG included) is served as a download. */
+/** Raster images are rendered inline; everything else (SVG and PDF included) is served as a download. */
 const INLINE_IMAGES = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/avif'])
+/**
+ * Sent with its own type: a picture, and video and audio a browser plays, for a page to play them
+ * (opened on their own, they are downloaded all the same). Anything else is sent as bytes.
+ */
+const typed = (mimeType: string) => INLINE_IMAGES.has(mimeType) || mediaKind(mimeType) !== null
 
 export const toAttachmentDTO = (a: typeof attachments.$inferSelect): AttachmentDTO => ({
   id: a.id,
@@ -57,9 +63,26 @@ function sniff(bytes: Uint8Array, declared: string): string {
   if (hex.startsWith('52494646') && hex.slice(16, 24) === '57454250') return 'image/webp'
   // ISO base media: `ftyp` at byte 4, then the brand (AVIF stills and sequences).
   if (hex.slice(8, 16) === '66747970' && ['61766966', '61766973'].includes(hex.slice(16, 24))) return 'image/avif'
-  if (hex.startsWith('25504446')) return 'application/pdf'
-  if (INLINE_IMAGES.has(declared)) return 'application/octet-stream'
+  // `%PDF-`, as the viewer asks for (see pdfViewable).
+  if (hex.startsWith('255044462d')) return 'application/pdf'
+  // Said to be a picture or a PDF but none: kept as plain bytes, never shown as one.
+  if (INLINE_IMAGES.has(declared) || declared === 'application/pdf') return 'application/octet-stream'
   return /^[\w.+-]+\/[\w.+-]+$/.test(declared) ? declared : 'application/octet-stream'
+}
+
+const PDF_MAGIC = new TextEncoder().encode('%PDF-')
+
+/**
+ * Whether a file is shown in the app's own PDF viewer: a PDF, by its type and by its first bytes
+ * (a file only said to be one is still downloaded), attached to a page or a card. It is then sent
+ * inline and may be framed by the app itself, still sandboxed (see the attachments route).
+ *
+ * Never a file of the vault: the vault keeps none on the server today, and one it ever keeps must
+ * never be shown inline nor framed, whatever it is. Hence a page or a card, and nothing else.
+ */
+export function pdfViewable(row: { pageId: string | null; cardId: string | null; mimeType: string }, head: Uint8Array) {
+  if (!row.pageId && !row.cardId) return false
+  return row.mimeType === 'application/pdf' && head.length >= PDF_MAGIC.length && PDF_MAGIC.every((byte, i) => head[i] === byte)
 }
 
 function rethrowLength(error: unknown): never {
@@ -193,14 +216,29 @@ export class AttachmentService {
     })
   }
 
-  async open(actor: Actor, attachmentId: string) {
+  /** The file, or the bytes of it an HTTP `Range` header asks for (`range` says which: null for the whole file). */
+  /**
+   * A file to send. `view`: asked for to be shown in the app's own viewer (a PDF in a page, see
+   * pdfViewable); answered only when it is one, with what tells it so.
+   */
+  async open(actor: Actor, attachmentId: string, rangeHeader?: string, view = false) {
     const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
     if (!row) throw notFound('Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:read' : 'tasks:read')
     await this.access.workspace(actor, row.workspaceId)
-    const body = await this.deps.storage.stream(row.storageKey)
+    const range = byteRange(rangeHeader, row.size)
+    if (range === 'unsatisfiable') throw new AppError(416, 'range_not_satisfiable', 'The range asked for is outside the file', undefined, { 'Content-Range': `bytes */${row.size}` })
+    if (view && !pdfViewable(row, await this.head(row.storageKey))) throw new AppError(415, 'not_viewable', 'Only a PDF of a page or a card is shown in the app')
+    const body = await this.deps.storage.stream(row.storageKey, range ?? undefined)
     if (!body) throw notFound('Attachment')
-    return { meta: row, inline: INLINE_IMAGES.has(row.mimeType), body }
+    return { meta: row, inline: INLINE_IMAGES.has(row.mimeType), typed: typed(row.mimeType), range, body, view }
+  }
+
+  /** The first bytes of a stored file, which say what it really is. */
+  private async head(storageKey: string) {
+    const body = await this.deps.storage.stream(storageKey, { start: 0, end: PDF_MAGIC.length - 1 })
+    if (!body) throw notFound('Attachment')
+    return new Uint8Array(await new Response(body).arrayBuffer())
   }
 
   /** To the trash. Agents need write access to where it is, and to be allowed to delete and move. */
@@ -223,6 +261,37 @@ export class AttachmentService {
       ...(row.cardId ? { cardId: row.cardId } : {}),
     })
     return trashId
+  }
+
+  /**
+   * Renames an attachment. Its link stays the same: a text that links it keeps working, and keeps
+   * the name it was written with.
+   */
+  async rename(actor: Actor, attachmentId: string, input: unknown) {
+    const { name } = parse(attachmentRenameInput, input)
+    const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
+    if (!row) throw notFound('Attachment')
+    this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
+    await this.access.workspace(actor, row.workspaceId)
+    const filename = safeFilename(name)
+    // Read again where it is written: another rename or move may have come in meanwhile.
+    const { renamed, changed } = this.deps.db.transaction((tx) => {
+      const now = tx.select().from(attachments).where(eq(attachments.id, attachmentId)).get()
+      if (!now) throw notFound('Attachment')
+      this.access.requireScope(actor, now.pageId ? 'docs:write' : 'tasks:write')
+      if (now.filename === filename) return { renamed: now, changed: false }
+      const renamed = tx.update(attachments).set({ filename }).where(eq(attachments.id, attachmentId)).returning().get()!
+      this.history.record(tx, actor, now.workspaceId, { ...ownerOf(now), kind: 'attachment.name', subjectId: attachmentId, before: now.filename, after: filename, meta: { name: filename } })
+      return { renamed, changed: true }
+    })
+    if (changed)
+      await this.activity.emit(renamed.workspaceId, {
+        action: 'attachment.renamed',
+        actor: actorRef(actor),
+        ...(renamed.pageId ? { pageId: renamed.pageId } : {}),
+        ...(renamed.cardId ? { cardId: renamed.cardId } : {}),
+      })
+    return toAttachmentDTO(renamed)
   }
 
   /**

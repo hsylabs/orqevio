@@ -214,14 +214,20 @@ type KindKey = { [E in keyof Kinds]: `kinds.${E & string}.${Base<keyof Kinds[E] 
 function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string, string | number> } {
   const { kind, before, after, meta } = entry
   const text = (value: unknown) => (typeof value === 'string' ? value : '')
+  // A place in a list, counted from 1 as people do.
+  const place = (value: unknown) => (typeof value === 'number' ? value + 1 : 0)
   const names = (value: unknown) => (Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [])
   // Each name in the quotes of the language shown; a label without one is said so, not shown as «».
   const quoted = (list: string[]) => formatList(list.map((name) => (name ? t('history:quoted', { name }) : t('history:unnamedLabel'))))
   switch (kind) {
     case 'page.icon':
       return after ? { key: 'kinds.page.iconSet', values: { icon: text(after) } } : { key: 'kinds.page.iconRemoved', values: {} }
-    case 'page.moved':
-      return meta.to ? { key: 'kinds.page.movedInto', values: { to: text(meta.to) } } : { key: 'kinds.page.movedTop', values: {} }
+    case 'page.moved': {
+      // Under a page (an untitled one is still one), or at the top; to another project, which one too.
+      const into = meta.to == null ? null : text(meta.to) || t('common:untitled')
+      if (meta.toProject) return into ? { key: 'kinds.page.movedIntoProject', values: { to: into, project: text(meta.toProject) } } : { key: 'kinds.page.movedToProject', values: { project: text(meta.toProject) } }
+      return into ? { key: 'kinds.page.movedInto', values: { to: into } } : { key: 'kinds.page.movedTop', values: {} }
+    }
     case 'card.due':
       return after ? { key: 'kinds.card.dueSet', values: { date: dueLabel(text(after)) } } : { key: 'kinds.card.dueRemoved', values: {} }
     case 'card.labels': {
@@ -240,6 +246,13 @@ function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string
       return { key: after ? 'kinds.card.archived' : 'kinds.card.unarchived', values: {} }
     case 'item.done':
       return { key: after ? 'kinds.item.done' : 'kinds.item.undone', values: { text: text(meta.text) } }
+    case 'item.moved':
+      return { key: 'kinds.item.moved', values: { text: text(meta.text), from: place(before), to: place(after) } }
+    case 'checklist.moved':
+      return { key: 'kinds.checklist.moved', values: { title: text(meta.title), from: place(before), to: place(after) } }
+    case 'attachment.name':
+      // Names stored before 1.2.1 may still hold bidi controls.
+      return { key: 'kinds.attachment.name', values: { before: withoutBidiControls(text(before)), after: withoutBidiControls(text(after)) } }
     case 'page.created':
     case 'card.created':
       return { key: `kinds.${kind}` as KindKey, values: { column: text(meta.column) } }

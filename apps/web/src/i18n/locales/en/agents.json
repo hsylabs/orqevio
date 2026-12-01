@@ -60,12 +60,12 @@
       "readPages": "Page tree and Markdown content",
       "writePages": "Create and update, with version control",
       "movePage": "Move pages within their project",
-      "uploadAttachment": "Attach files to cards and pages",
+      "uploadAttachment": "Attach files to cards and pages, and rename them",
       "linkCard": "Link tasks and documents",
       "createProject": "Create projects",
       "deleteTasks": "Delete cards, boards, columns, labels, checklists and their own comments (to the trash)",
       "deleteDocs": "Delete pages, projects and attachments (to the trash)",
-      "moveElsewhere": "Move attachments and unlink cards from pages"
+      "moveElsewhere": "Move boards and pages to another project, move attachments and unlink cards from pages"
     }
   },
   "revoke": {
@@ -74,6 +74,11 @@
     "description": "The agent loses access right away. Its past activity is kept.",
     "confirm": "Revoke access",
     "done": "Access revoked"
+  },
+  "rename": {
+    "action": "Rename “{{name}}”",
+    "title": "Rename the access",
+    "done": "Access renamed"
   },
   "token": {
     "oauth": {
@@ -134,7 +139,7 @@
     "atLeastOne": "Give read access to at least one area.",
     "organize": {
       "label": "Can delete and move",
-      "hint": "What it deletes goes to the trash, where you can bring it back. Moving includes cards to another board and attachments to another card or page.",
+      "hint": "What it deletes goes to the trash, where you can bring it back. Moving includes boards and pages to another project, cards to another board and attachments to another card or page.",
       "needsWrite": "Needs read and write access to an area."
     }
   },

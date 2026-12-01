@@ -104,6 +104,14 @@
       "body": "Tous ses tableaux, cartes, pages et pièces jointes iront avec lui dans la corbeille.",
       "confirm": "Supprimer le projet",
       "done": "Projet placé dans la corbeille"
+    },
+    "renamePage": {
+      "title": "Renommer la page",
+      "label": "Titre de la page"
+    },
+    "renameBoard": {
+      "title": "Renommer le tableau",
+      "label": "Nom"
     }
   },
   "palette": {
@@ -139,5 +147,24 @@
     },
     "includeArchived": "Inclure les archivées",
     "archived": "Archivée"
+  },
+  "row": {
+    "actions": "Actions pour {{name}}",
+    "rename": "Renommer",
+    "icon": "Changer l’icône",
+    "newSubpage": "Nouvelle sous-page",
+    "move": "Déplacer vers…",
+    "deletePage": "Supprimer la page",
+    "deleteBoard": "Supprimer le tableau"
+  },
+  "order": {
+    "at": "« {{name}} » : position {{position}} sur {{total}}.",
+    "atIn": "« {{name}} » : dans « {{parent}} », position {{position}} sur {{total}}.",
+    "atTop": "« {{name}} » : au premier niveau, position {{position}} sur {{total}}.",
+    "dropped": "Vous avez déposé « {{name}} ».",
+    "cancelled": "Déplacement de « {{name}} » annulé.",
+    "moved": "« {{name}} » déplacé",
+    "undo": "Annuler",
+    "instructions": "Pour changer l’ordre, appuyez sur espace. Les flèches haut et bas déplacent ; gauche et droite font entrer ou sortir une page d’une autre. Espace à nouveau pour déposer. Échap annule. Entrée ouvre."
   }
 }

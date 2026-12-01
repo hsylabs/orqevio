@@ -12,7 +12,6 @@
     "archived": "Archivées",
     "actions": "Actions du tableau",
     "rename": "Renommer le tableau",
-    "nameLabel": "Nom",
     "delete": "Supprimer le tableau",
     "empty": {
       "title": "Ce tableau n’a aucune colonne",
@@ -38,6 +37,18 @@
       "dropped": "Vous avez déposé la colonne « {{title}} ». Position {{position}} sur {{total}}.",
       "droppedOutside": "Vous avez déposé la colonne « {{title}} ».",
       "cancelled": "Déplacement de la colonne « {{title}} » annulé."
+    },
+    "item": {
+      "picked": "Vous avez saisi l’élément « {{title}} ». Position {{position}} sur {{total}}.",
+      "over": "L’élément « {{title}} » est en position {{position}} sur {{total}}.",
+      "dropped": "Vous avez déposé l’élément « {{title}} ». Position {{position}} sur {{total}}.",
+      "cancelled": "Déplacement de l’élément « {{title}} » annulé."
+    },
+    "checklist": {
+      "picked": "Vous avez saisi la checklist « {{title}} ». Position {{position}} sur {{total}}.",
+      "over": "La checklist « {{title}} » est en position {{position}} sur {{total}}.",
+      "dropped": "Vous avez déposé la checklist « {{title}} ». Position {{position}} sur {{total}}.",
+      "cancelled": "Déplacement de la checklist « {{title}} » annulé."
     }
   },
   "filter": {
@@ -164,7 +175,8 @@
     "deleted": "Carte placée dans la corbeille",
     "history": "Historique",
     "moveUp": "Monter",
-    "moveDown": "Descendre"
+    "moveDown": "Descendre",
+    "moveBoard": "Déplacer vers un autre tableau…"
   },
   "checklist": {
     "titleLabel": "Titre de la checklist",
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Nouvel élément, puis Entrée",
     "newItem": "Nouvel élément",
     "deleted": "Checklist « {{name}} » placée dans la corbeille",
-    "itemDeleted": "« {{text}} » est dans la corbeille"
+    "itemDeleted": "« {{text}} » est dans la corbeille",
+    "move": "Déplacer la checklist « {{title}} »",
+    "moveItem": "Déplacer « {{text}} »"
   },
   "due": {
     "today": "Aujourd’hui",
@@ -198,7 +212,22 @@
     "editUnnamed": "Modifier l’étiquette",
     "create": "Créer l’étiquette",
     "deleted": "Étiquette « {{name}} » placée dans la corbeille",
-    "deletedUnnamed": "Étiquette sans nom placée dans la corbeille"
+    "deletedUnnamed": "Étiquette sans nom placée dans la corbeille",
+    "manage": "Étiquettes…",
+    "manageTitle": "Étiquettes du tableau",
+    "manageDescription": "Toutes les cartes de ce tableau les partagent.",
+    "cards_one": "{{count}} carte",
+    "cards_many": "{{count}} cartes",
+    "cards_other": "{{count}} cartes",
+    "deleteNamed": "Supprimer {{name}}",
+    "deleteUnnamed": "Supprimer l’étiquette",
+    "deleteConfirm": "Supprimer l’étiquette « {{name}} » ?",
+    "deleteConfirmUnnamed": "Supprimer l’étiquette sans nom ?",
+    "deleteUsed_one": "Elle sera retirée de la carte qui la porte.",
+    "deleteUsed_many": "Elle sera retirée des {{count}} cartes qui la portent.",
+    "deleteUsed_other": "Elle sera retirée des {{count}} cartes qui la portent.",
+    "changed": "Étiquette « {{name}} » modifiée",
+    "changedUnnamed": "Étiquette sans nom modifiée"
   },
   "linked": {
     "mentioned": "mentionnée",
@@ -223,9 +252,37 @@
   "attachments": {
     "deleteConfirm": "Supprimer « {{name}} » ?",
     "download": "Télécharger {{name}}",
-    "deleteNamed": "Supprimer {{name}}",
+    "actions": "Actions pour {{name}}",
+    "move": "Déplacer vers…",
+    "renameTitle": "Renommer le fichier",
+    "renameLabel": "Nom du fichier",
+    "moveTitle": "Déplacer le fichier",
+    "moveDescription": "Choisissez la carte ou la page où mettre « {{name}} ». Les liens qu’il a déjà continuent de fonctionner.",
+    "moveSearch": "Chercher une carte ou une page",
+    "moveHint": "Tapez pour chercher parmi les cartes et les pages.",
+    "moveNone": "Aucune carte ni page avec ce texte.",
+    "moveCards": "Cartes",
+    "movePages": "Pages",
+    "moved": "« {{name}} » déplacé vers « {{to}} »",
     "uploading": "Envoi en cours…",
     "attach": "Joindre un fichier",
     "deleted": "« {{name}} » est dans la corbeille"
+  },
+  "moveBoard": {
+    "title": "Déplacer vers un autre tableau",
+    "pickBoard": "Choisissez le tableau. La carte ira à la fin de la colonne choisie.",
+    "pickColumn": "Choisissez la colonne. La carte ira à la fin.",
+    "back": "Un autre tableau",
+    "labels": "Ses étiquettes appartiennent à ce tableau : elles ne seront pas ajoutées sur l’autre. Annuler le déplacement les rétablit.",
+    "none": "Il n’y a pas d’autre tableau dans cet espace.",
+    "moved": "Carte déplacée vers « {{board}} »",
+    "noColumns": "Ce tableau n’a pas de colonne."
+  },
+  "toProject": {
+    "menu": "Déplacer vers un autre projet…",
+    "title": "Déplacer vers un autre projet",
+    "description": "« {{name}} » est déplacé avec ses colonnes, cartes et étiquettes.",
+    "empty": "Il n’y a aucun autre projet.",
+    "moved": "Tableau déplacé vers « {{project}} »"
   }
 }

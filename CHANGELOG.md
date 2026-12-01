@@ -6,6 +6,76 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-01
+
+### Added
+- **A «/» menu more like Notion's.** In a document, a card's description and a comment:
+  - Headings 4, 5 and 6, with their Markdown shortcut (`####`, `#####`, `######`), also in a block's «Turn into».
+  - Under «Suggestions», the last three blocks chosen in this browser come first, until something is typed.
+  - Beside the block marked, a small drawing of it and a sentence on what it is for. It follows the arrows and the pointer, and isn't shown where there is no room beside the menu, as on a phone.
+  - «Close menu · Esc» at its foot.
+- **A page inside a page, from the «/» menu.** In a document, «Page» asks for its name, makes the page inside the one edited, and leaves a link to it where the «/» was.
+- **Emoji.** The emoji itself goes in the text, so the Markdown keeps it as it is. In a document, a card's description and a comment:
+  - «:» and two letters or more of its name (one is enough in Japanese) list the emoji that match, by their names in the app's language («:cohete») or by GitHub's shortcodes («:rocket»). Otherwise a «:» opens nothing, so «10:30», a space before it as French writes it, or a smiley such as «:-D» are typed as always, and so is a «:» right after bold or code.
+  - A whole shortcode, as GitHub writes them, turns into its emoji as its second «:» is typed: `:tada:` gives 🎉. Backspace right after brings the shortcode back.
+  - «Emoji» in the «/» menu lists them before a name is typed, the last ones chosen in this browser first.
+  - In code, a «:» stays a «:».
+  - The names come from [emojibase](https://emojibase.dev) (MIT): about 90 KB compressed for each language, downloaded the first time a «:» and a name are typed.
+- **Toggle headings.** «Toggle heading 1», «2» and «3» in the «/» menu and in a block's «Turn into»: a toggle whose title is a heading, written as GitHub shows one, `<details>` with `<summary><h2>…</h2></summary>`. A toggle written so elsewhere, at any level, is shown as that heading too, in a document, a card's description and a comment, and keeps its heading when its title is changed. One copied from a web page such as GitHub keeps its heading as its title.
+- **Mermaid diagrams.** A code block in Mermaid (```` ```mermaid ````), as GitHub draws it: its code is what is saved, and its drawing shows in its place, in a document, a card's description, a comment and a page printed from its menu (from the browser's own, the drawings already made, or the code). In the editor:
+  - A switch in its bar shows the drawing (its code too while the cursor is in it), the code, or both. A press on the drawing puts the cursor in its code, and what is typed is drawn as it is typed.
+  - One that can't be drawn shows why, under its code.
+  - «Mermaid diagram» in the «/» menu makes one to start from.
+  - Mermaid comes on its own, the first time a diagram is shown, and what it draws can't run anything or reach outside its box: it is drawn at its `strict` level and cleaned once more, and a link in it leads nowhere in the editor (with Ctrl or ⌘, to a new tab). One that takes more than 10 seconds to draw, or whose own settings can't be read, says so and leaves the others drawn.
+- **Video and audio played where they are linked.** A video or a sound attached to a document or a card, linked alone on its line as the editor puts a file (`[clip.mp4](/api/attachments/…)`), plays under its link, in a document, a card's description and a comment. Its Markdown stays the link, which GitHub shows as one.
+  - «Video» and «Audio» in the «/» menu pick one to upload.
+  - Only this copy's own attachments are played, by the type the server keeps for them: MP4, WebM, MOV and Ogg video, and MP3, M4A, AAC, WAV, Ogg, Opus, WebM and FLAC audio. What the browser can't play stays a link.
+  - The server sends these with their own type, so that a page can play them (opened on their own, they are still downloaded), and any attachment a piece at a time when asked (HTTP ranges): a video can be played from any point, and Safari plays one at all.
+- **A date as text, from the «/» menu.** «Date» writes a day as the app's language writes it in full («28 de noviembre de 2026», «November 28, 2026»), so the Markdown keeps it as plain text that anyone, or any agent, reads. Enter takes today; «Tomorrow», «Yesterday» or any day of a calendar can be picked instead. No reminder comes with it.
+- **Move a card to another board from its sheet.** The column menu of a card's sheet ends with «Move to another board…»: first the board, grouped by project, then the column, at whose end the card goes. The sheet follows the card to its new board, and that board, open in another tab, gets it live. A board's labels stay on it, so the dialog says so first when the card has any; undoing the move from the card's history puts them back.
+- **Documents and boards edited from any list that shows them.** A «⋯» beside each document and board in the sidebar, on a project's page, under «Recent documents» on Home and at the foot of a document, among its subpages: for a document, rename, change its icon, add a subpage, move it or delete it; for a board, rename it, move it to another project or delete it. It shows when the row is pointed at or reached with Tab, and always on a touch screen.
+- **PDFs shown in the page.** A PDF attached to a document or a card, linked alone on its line, shows under its link in the browser's own viewer, in a document, a card's description and a comment. Its Markdown stays the link, which still downloads it.
+  - In Chrome, Edge and Firefox. Safari keeps the link.
+  - Only files of documents and cards that really are PDFs, never anything of the vault. The viewer gets them in a sandbox of their own, so nothing in a PDF can run in the app; opened in a tab of their own, they are downloaded as before.
+- **Rename and move attachments.** Each file of a card or a document has a «⋯» with «Rename» (its name selected without the extension), «Move to…» (any card or document of the workspace, found by its name) and «Delete». The download button stays in sight, and on a phone the menu is always there.
+  - Renaming is recorded in the history of where the file is, and undone from there.
+  - For agents, `rename_attachment`; in the API, `PATCH /api/attachments/:id`. Links already written to the file keep working, with the text they had.
+- **Checklists and their items in the order you choose.** Each item and each checklist of a card has a handle (⋮⋮) to drag it, as cards on a board: with the mouse, with a finger after resting it on the handle a moment, or from the keyboard (space, the arrows, space; Escape cancels). Items move within their checklist. A screen reader hears where it is going.
+  - Moves are recorded in the card's history («moved the item “Boxes” from position 3 to 1») and undone from there.
+  - For agents, `update_checklist_item` takes `index`; in the API, a checklist's `PATCH` takes it too.
+- **The sidebar in the order you choose.** Projects among themselves, boards within their project, and documents within theirs, also into another document or out of it, by dragging the row itself: with the mouse, with a finger after resting it a moment, or from the keyboard (space, the arrows, space; left and right take a document into the one above or out of its parent, and Escape cancels). The project's page, its list of documents and Home follow the same order.
+  - A notice says what moved, with «Undo». A document that changes parent is recorded in its history too.
+  - A screen reader hears what is moving and where it would go («“Notes”: inside “Plan”, position 1 of 2.»).
+  - In the API, a project's and a board's `PATCH` take `index`; the activity says a project or a board was reordered.
+- **A board's labels in one place.** «Labels…» in a board's «⋯» lists them, each with how many of the board's cards have it, archived ones too, to make, rename, recolor or delete them without opening a card.
+  - Deleting a label that cards have asks first and says how many, here and from a card's sheet. It goes to the trash, and the notice's «Undo» puts it back on them.
+  - Renaming or recoloring one shows a notice with «Undo».
+- **A board or a document to another project.** Within the same workspace:
+  - **A board,** with its columns, cards (archived ones too) and labels, from «Move to another project…» in its «⋯», on its page or in a list. It goes last there, and the notice's «Undo» puts it back where it was.
+  - **A document,** with all its subpages, from «Move to…», which now lists every project, its own first: to the top of another one or into one of its documents. Its files and its links with cards go with it and keep working. It is recorded in its history («moved it into “Report”, in the project “Work”») and undone from there.
+  - Another tab sees it live, a subpage open there included.
+  - For agents, with «Can delete and move»: `move_board`, and `move_page` with `project_id`. In the API, a board's `PATCH` takes `projectId`, and a page's `move` takes it too.
+- **Rename an agent's access.** A pencil beside the name of an access in **Agents**, a token or an OAuth connection: only its name changes, and the agent goes on working with it. A revoked or expired one isn't renamed. An application that connects again, replacing its earlier access, keeps the name you gave it. In the API, `PATCH /api/tokens/:id` takes `name`.
+
+### Changed
+- **Less to download after an update.** The code that draws equations (KaTeX) now comes in files of its own, still loaded with the editor. From the next update on, the browser keeps the ones it already has unless KaTeX itself changed, instead of downloading them again with the editor. The editor's own file is a quarter smaller (226 KB compressed instead of 301).
+- **Bigger buttons around blocks and tables in documents.** The «+» and the ⋮⋮ beside each block are 24 px, and 32 px on a phone, where pages leave a little more room on the left for them. A table's row and column handles can be pressed anywhere in 24 × 28 px around them, and the «+» along its bottom and right is 24 px (on a phone, the one on the right as wide as the room the page leaves it). While a document is edited, a table has a little more room under it, for its «+». A table's own ⋮⋮, for the whole table, keeps clear of its rows' handles: a little further left, or above its top-left corner in a window too narrow for that. A card's panel leaves a little more room on the left for them too.
+- **A notice's «Undo» leaves its dialog open.** Undoing from a notice what was just deleted in a dialog, as a label, no longer closes that dialog, as it already didn't close a card's sheet.
+
+### Fixed
+- **Search in Japanese, Chinese and Thai, and inside long words.** These languages are written without spaces between words, so the search only found the start of a run of text: «議事録» wasn't found in «会議の議事録を作成する». A word is now found anywhere in the text, in any language, and so is a part of a long word, as «plan» in «Projektplan». A word of one or two letters is found anywhere too in those languages («会議»), and the search box starts looking from the first one («猫»); in the others, it is found at the start of a word («ok»), and so is a term with an apostrophe or a hyphen («l'équipe» finds «l’équipe»). Accents and capitals don't matter: «cancion» finds «Canción» and «istanbul» finds «İstanbul». Titles still come first.
+  - An updated copy indexes what it already has once, as it starts, with nothing to do: one or two seconds for 10,000 cards and 1,000 documents.
+  - The new index takes about twice the room of the one there was: in a copy with 10,000 cards, 1,000 long documents and 3,000 comments, 34 MB more, and the database grows from 66 to 100 MB.
+- **Handles that went away under the pointer.** The «+» and the ⋮⋮ beside a block, and a table's row and column handles and «+», went a quarter of a second after the pointer stopped on them, so they often couldn't be pressed. They now stay while the pointer is on them.
+- **A table's bar in the way of its column handles.** With the cursor in a table, its bar sat right against the handles above its columns, and over them with the table at the top of the view: a pointer going up to one often landed on the bar, and the handle went. The bar now keeps clear of them, the handles stay while the pointer goes over the bar or the room between, and where there is no room for the bar above the table, it goes under the table, or over it, clear of the rows being edited, rather than over the handles.
+- **The cursor stays where it was when a page reloads live.** When another tab or an agent saved a document or a card's description, the cursor jumped to the end of the text, and what was being picked in the «Date» or «Page» dialog of the «/» menu went there too. The cursor, or what was selected, now goes back to its place, carried along with what changed above or below it. When the change touches its own line, only the cursor goes back, to that line, so a selection never lands on text that wasn't chosen.
+- **A board's filter on another board.** Going to another board, also from the sidebar, kept the filter and the archived panel of the one before: a filter by its labels left the new board showing no cards.
+- **Details of the «/» menu and of comments:**
+  - The «@» menu closes where another word opens the emoji menu, so the two are no longer shown at once. French's « : » and a smiley such as «:)» still don't close it.
+  - A toggle whose title is a heading with a quote inside an unquoted attribute (`<h2 class=a'b>`) is read as one. Pasting at the start or the end of a toggle's title no longer leaves a space there.
+  - A Mermaid diagram in a comment follows the app's light or dark theme as it changes.
+  - A link being written in its field in a comment, without pressing «Save», is sent with the comment: with Ctrl+Enter, with «Comment» and with «Save» when editing one.
+
 ## [1.5.0] - 2026-11-26
 
 ### Added

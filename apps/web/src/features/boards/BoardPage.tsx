@@ -20,7 +20,7 @@ import {
   useSensors,
 } from '@dnd-kit/core'
 import { SortableContext, arrayMove, horizontalListSortingStrategy, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
-import { Archive, Ellipsis, ListFilter, Pencil, Plus, SquareKanban, Trash, X } from 'lucide-react'
+import { Archive, Ellipsis, FolderInput, ListFilter, Pencil, Plus, SquareKanban, Tag, Trash, X } from 'lucide-react'
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
@@ -30,7 +30,6 @@ import { useConfirm } from '../../components/ui/confirm'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../components/ui/Menu'
 import { Popover } from '../../components/ui/Popover'
-import { usePrompt } from '../../components/ui/prompt'
 import { del, errorMessage, patch, post } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { dueState } from '../../lib/format'
@@ -40,6 +39,8 @@ import { useStructureActions } from '../shell/actions'
 import { NotFound } from '../shell/States'
 import { useWorkspace } from '../shell/workspace'
 import { ArchivedPanel } from './ArchivedPanel'
+import { BoardLabelsDialog } from './BoardLabels'
+import { MoveBoardDialog } from './MoveBoardDialog'
 import { BoardColumn } from './BoardColumn'
 import { CardView } from './CardItem'
 import { CardSheet } from './CardSheet'
@@ -63,6 +64,16 @@ const announcementsFor = (say: (id: string | number, message: DragMessage) => st
   onDragCancel: ({ active }) => say(active.id, 'cancelled'),
 })
 
+/**
+ * A board, made anew for each board: what was set on another one (a filter by its labels, its
+ * archived cards shown) does not carry over, and a sheet open on arrival takes the focus as any
+ * sheet opened does (after a card moved to it, say).
+ */
+export function BoardRoute() {
+  const { boardId = '' } = useParams()
+  return <BoardPage key={boardId} />
+}
+
 export function BoardPage() {
   const { t } = useTranslation('boards')
   const { boardId = '' } = useParams()
@@ -71,10 +82,11 @@ export function BoardPage() {
   const [params, setParams] = useSearchParams()
   const openCardId = params.get('card')
   const navigate = useNavigate()
-  const prompt = usePrompt()
   const confirm = useConfirm()
   const actions = useStructureActions(workspaceId)
   const [archivedOpen, setArchivedOpen] = useState(false)
+  const [labelsOpen, setLabelsOpen] = useState(false)
+  const [moving, setMoving] = useState(false)
   const [filter, setFilter] = useState<Filter>({ text: '', labels: [], due: 'all' })
 
   const data = board.data
@@ -352,18 +364,7 @@ export function BoardPage() {
   }
 
   async function renameBoard() {
-    if (!data) return
-    const name = await prompt({ title: t('board.rename'), label: t('board.nameLabel'), initialValue: data.name, maxLength: 80 })
-    if (!name || name === data.name) return
-    try {
-      await patch(`/boards/${boardId}`, { name })
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: keys.board(boardId) }),
-        queryClient.invalidateQueries({ queryKey: keys.overview(workspaceId) }),
-      ])
-    } catch (error) {
-      toast.error(errorMessage(error))
-    }
+    if (data) await actions.renameBoard({ id: boardId, name: data.name })
   }
 
   if (board.isError) return <NotFound />
@@ -399,12 +400,18 @@ export function BoardPage() {
                   <MenuItem icon={<Pencil />} onSelect={renameBoard}>
                     {t('board.rename')}
                   </MenuItem>
+                  <MenuItem icon={<Tag />} onSelect={() => setLabelsOpen(true)}>
+                    {t('labels.manage')}
+                  </MenuItem>
+                  <MenuItem icon={<FolderInput />} onSelect={() => setMoving(true)}>
+                    {t('toProject.menu')}
+                  </MenuItem>
                   <MenuSeparator />
                   <MenuItem
                     icon={<Trash />}
                     danger
                     onSelect={async () => {
-                      if (await actions.deleteBoard(data)) navigate(`/w/${workspaceId}/p/${data.projectId}`)
+                      await actions.deleteBoard(data, () => navigate(`/w/${workspaceId}/p/${data.projectId}`))
                     }}
                   >
                     {t('board.delete')}
@@ -501,6 +508,8 @@ export function BoardPage() {
             }
           />
           <ArchivedPanel open={archivedOpen} onOpenChange={setArchivedOpen} board={data} onOpenCard={openCard} />
+          <BoardLabelsDialog open={labelsOpen} onOpenChange={setLabelsOpen} board={data} />
+          {moving && <MoveBoardDialog open={moving} onOpenChange={setMoving} board={data} />}
         </>
       )}
     </div>

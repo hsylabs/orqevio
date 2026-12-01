@@ -78,12 +78,13 @@ export class TokenService {
   }
 
   /**
-   * Lets a token or an OAuth connection delete and move things, or stops it. Tokens made before
-   * this permission existed don't have it until their owner turns it on.
+   * Renames a token or an OAuth connection, or lets it delete and move things, or stops it. Tokens
+   * made before this permission existed don't have it until their owner turns it on. Nothing else
+   * of an access changes once made: for other permissions or another date, a new one is safer.
    */
   async update(actor: Actor, tokenId: string, input: unknown): Promise<TokenDTO> {
     this.access.requireUser(actor)
-    const { organize } = parse(tokenUpdateInput, input)
+    const { name, organize } = parse(tokenUpdateInput, input)
     const [current] = await this.deps.db
       .select({ token: apiTokens, workspaceName: workspaces.name })
       .from(apiTokens)
@@ -92,8 +93,12 @@ export class TokenService {
     if (!current) throw notFound('Token')
     const known = current.token.scopes.filter((s): s is Scope => (SCOPES as readonly string[]).includes(s))
     if (organize && !known.includes('tasks:write') && !known.includes('docs:write')) throw badRequest('Only a token that can make changes can also delete and move')
-    const scopes = consistentScopes(organize ? [...known, 'organize'] : known.filter((s) => s !== 'organize'))
-    const [row] = await this.deps.db.update(apiTokens).set({ scopes }).where(eq(apiTokens.id, tokenId)).returning()
+    const scopes = organize === undefined ? undefined : consistentScopes(organize ? [...known, 'organize'] : known.filter((s) => s !== 'organize'))
+    const [row] = await this.deps.db
+      .update(apiTokens)
+      .set({ ...(name !== undefined && { name }), ...(scopes && { scopes }) })
+      .where(eq(apiTokens.id, tokenId))
+      .returning()
     return toTokenDTO(row!, current.workspaceName)
   }
 

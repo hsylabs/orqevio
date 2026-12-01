@@ -28,7 +28,7 @@ test("a page's subpages and attachments can be clicked", async ({ page }) => {
     footer.getByRole('link', { name: /Instalación/ }),
     footer.getByRole('link', { name: 'notas.txt', exact: true }),
     footer.getByRole('link', { name: 'Descargar notas.txt' }),
-    footer.getByRole('button', { name: 'Eliminar notas.txt' }),
+    footer.getByRole('button', { name: 'Acciones de notas.txt' }),
     footer.getByRole('button', { name: 'Adjuntar archivo' }),
   ]
   for (const control of controls) {
@@ -42,7 +42,8 @@ test("a page's subpages and attachments can be clicked", async ({ page }) => {
   }
 
   // And real clicks do what they say.
-  await footer.getByRole('button', { name: 'Eliminar notas.txt' }).click()
+  await footer.getByRole('button', { name: 'Acciones de notas.txt' }).click()
+  await page.getByRole('menuitem', { name: 'Eliminar' }).click()
   await expect(page.getByRole('dialog')).toBeVisible({ timeout: 5000 })
   await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click()
   const chooser = page.waitForEvent('filechooser', { timeout: 5000 })

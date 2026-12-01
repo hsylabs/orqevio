@@ -55,6 +55,12 @@
       "title": "Sair sem salvar?",
       "body": "Suas últimas alterações nesta página não foram salvas e serão perdidas.",
       "confirm": "Sair sem salvar"
+    },
+    "subpage": {
+      "title": "Nova página",
+      "label": "Nome da página",
+      "placeholder": "ex.: Notas",
+      "confirm": "Criar página"
     }
   },
   "editor": {
@@ -71,98 +77,191 @@
       "lists": "Listas",
       "insert": "Inserir",
       "tasks": "Tarefas",
-      "pages": "Páginas"
+      "pages": "Páginas",
+      "suggested": "Sugestões",
+      "recent": "Recentes",
+      "emoji": "Emoji"
     },
     "slash": {
       "p": {
         "title": "Texto",
         "subtitle": "Parágrafo simples",
-        "keywords": "texto parágrafo corpo text paragraph"
+        "keywords": "texto parágrafo corpo text paragraph",
+        "hint": "Texto simples. É só começar a escrever."
       },
       "h1": {
         "title": "Título 1",
         "subtitle": "Título grande",
-        "keywords": "título cabeçalho heading h1"
+        "keywords": "título cabeçalho heading h1",
+        "hint": "O maior título, para as seções principais da página."
       },
       "h2": {
         "title": "Título 2",
         "subtitle": "Título de seção",
-        "keywords": "título cabeçalho seção heading h2"
+        "keywords": "título cabeçalho seção heading h2",
+        "hint": "Um título de seção."
       },
       "h3": {
         "title": "Título 3",
         "subtitle": "Subseção",
-        "keywords": "título cabeçalho subseção heading h3"
+        "keywords": "título cabeçalho subseção heading h3",
+        "hint": "Um título de subseção."
+      },
+      "h4": {
+        "title": "Título 4",
+        "subtitle": "Título pequeno",
+        "keywords": "título cabeçalho heading h4",
+        "hint": "Um título pequeno, dentro de uma subseção."
+      },
+      "h5": {
+        "title": "Título 5",
+        "subtitle": "Título menor",
+        "keywords": "título cabeçalho heading h5",
+        "hint": "Um título ainda menor."
+      },
+      "h6": {
+        "title": "Título 6",
+        "subtitle": "O menor título",
+        "keywords": "título cabeçalho heading h6",
+        "hint": "O menor título."
       },
       "ul": {
         "title": "Lista",
         "subtitle": "Lista com marcadores",
-        "keywords": "lista marcadores tópicos bullet ul"
+        "keywords": "lista marcadores tópicos bullet ul",
+        "hint": "Uma lista de itens, cada um com seu marcador."
       },
       "ol": {
         "title": "Lista numerada",
         "subtitle": "1, 2, 3…",
-        "keywords": "lista numerada ordenada números ol"
+        "keywords": "lista numerada ordenada números ol",
+        "hint": "Uma lista de passos, numerados em ordem."
       },
       "todo": {
         "title": "Lista de tarefas",
         "subtitle": "Caixas de seleção para marcar",
-        "keywords": "tarefas pendências checklist caixa todo check"
+        "keywords": "tarefas pendências checklist caixa todo check",
+        "hint": "Uma lista de tarefas, cada uma com uma caixa para marcar quando terminar."
       },
       "quote": {
         "title": "Citação",
         "subtitle": "Destaque um trecho",
-        "keywords": "citação destaque quote blockquote"
+        "keywords": "citação destaque quote blockquote",
+        "hint": "Destaca um trecho como citação."
       },
       "callout": {
         "title": "Destaque",
         "subtitle": "Uma caixa em destaque: nota, dica, aviso…",
-        "keywords": "destaque callout alerta nota dica importante aviso cuidado"
+        "keywords": "destaque callout alerta nota dica importante aviso cuidado",
+        "hint": "Chama a atenção para uma nota, uma dica ou um aviso, em um quadro colorido."
       },
       "toggle": {
         "title": "Recolhível",
         "subtitle": "Um título que mostra ou oculta o que está abaixo",
-        "keywords": "recolhível toggle details recolher expandir ocultar mostrar acordeão"
+        "keywords": "recolhível toggle details recolher expandir ocultar mostrar acordeão",
+        "hint": "Um título que esconde o que está abaixo até ser aberto."
+      },
+      "toggleH1": {
+        "title": "Título recolhível 1",
+        "subtitle": "Título grande que recolhe o que está abaixo",
+        "keywords": "título recolhível toggle heading h1 details recolher expandir acordeão",
+        "hint": "Um título para uma seção principal da página que mostra ou oculta o que está abaixo."
+      },
+      "toggleH2": {
+        "title": "Título recolhível 2",
+        "subtitle": "Título médio que recolhe o que está abaixo",
+        "keywords": "título recolhível toggle heading h2 details recolher expandir acordeão",
+        "hint": "Um título para uma seção que mostra ou oculta o que está abaixo."
+      },
+      "toggleH3": {
+        "title": "Título recolhível 3",
+        "subtitle": "Título pequeno que recolhe o que está abaixo",
+        "keywords": "título recolhível toggle heading h3 details recolher expandir acordeão",
+        "hint": "Um título pequeno que mostra ou oculta o que está abaixo."
       },
       "code": {
         "title": "Código",
         "subtitle": "Bloco de código",
-        "keywords": "código trecho code snippet"
+        "keywords": "código trecho code snippet",
+        "hint": "Código em fonte de largura fixa, colorido conforme a linguagem."
+      },
+      "mermaid": {
+        "title": "Diagrama Mermaid",
+        "subtitle": "Um diagrama desenhado a partir do código",
+        "keywords": "diagrama mermaid fluxograma gráfico sequência gantt",
+        "hint": "Um diagrama escrito em Mermaid, como o GitHub o desenha: o código é salvo e o desenho é mostrado."
       },
       "math": {
         "title": "Equação",
         "subtitle": "Uma equação em um bloco próprio, em LaTeX",
-        "keywords": "equacao formula matematica math latex katex tex bloco"
+        "keywords": "equacao formula matematica math latex katex tex bloco",
+        "hint": "Uma equação em uma linha própria, escrita em LaTeX."
       },
       "inlineMath": {
         "title": "Equação em linha",
         "subtitle": "Uma equação dentro do texto, em LaTeX",
-        "keywords": "equacao formula matematica math latex katex tex linha texto"
+        "keywords": "equacao formula matematica math latex katex tex linha texto",
+        "hint": "Uma equação dentro de uma linha de texto, escrita em LaTeX."
       },
       "table": {
         "title": "Tabela",
         "subtitle": "3 × 3 com linha de cabeçalho",
-        "keywords": "tabela grade table"
+        "keywords": "tabela grade table",
+        "hint": "Linhas e colunas, com uma linha de cabeçalho."
       },
       "hr": {
         "title": "Divisor",
         "subtitle": "Linha horizontal",
-        "keywords": "divisor separador linha divider hr"
+        "keywords": "divisor separador linha divider hr",
+        "hint": "Uma linha entre duas partes da página."
       },
       "mention": {
         "title": "Vincular tarefa ou página",
         "subtitle": "Digite @ e busque",
-        "keywords": "menção mencionar vincular link tarefa página mention"
+        "keywords": "menção mencionar vincular link tarefa página mention",
+        "hint": "Um link para uma tarefa ou página: digite @ e o nome dela."
+      },
+      "emoji": {
+        "title": "Emoji",
+        "subtitle": "Digite : e o nome",
+        "keywords": "emoji emoticon ícone rosto smiley",
+        "hint": "Um emoji no texto. Você também pode digitar : e o nome dele, ou o código inteiro, como :rocket:."
+      },
+      "date": {
+        "title": "Data",
+        "subtitle": "Hoje ou outro dia, como texto",
+        "keywords": "data hoje amanhã ontem dia calendário date today",
+        "hint": "Uma data escrita como texto, no idioma do app: hoje, amanhã, ontem ou o dia que você escolher."
+      },
+      "page": {
+        "title": "Página",
+        "subtitle": "Uma página dentro desta",
+        "keywords": "página subpágina documento filha nova page",
+        "hint": "Cria uma página dentro desta e coloca um link para ela aqui."
       },
       "image": {
         "title": "Imagem",
         "subtitle": "Envie um PNG, JPG, GIF, WebP ou AVIF",
-        "keywords": "imagem foto figura image"
+        "keywords": "imagem foto figura image",
+        "hint": "Uma imagem enviada do seu dispositivo, exibida na página."
+      },
+      "video": {
+        "title": "Vídeo",
+        "subtitle": "Envie um MP4, WebM ou MOV",
+        "keywords": "vídeo filme gravação clipe mp4 webm mov video",
+        "hint": "Um vídeo enviado do seu dispositivo, reproduzido na página. O Markdown mantém o link."
+      },
+      "audio": {
+        "title": "Áudio",
+        "subtitle": "Envie um MP3, M4A, WAV, Ogg ou FLAC",
+        "keywords": "áudio som música gravação voz podcast mp3 audio",
+        "hint": "Um áudio enviado do seu dispositivo, reproduzido na página. O Markdown mantém o link."
       },
       "file": {
         "title": "Arquivo",
         "subtitle": "Anexe qualquer arquivo",
-        "keywords": "arquivo anexo enviar upload file"
+        "keywords": "arquivo anexo enviar upload file",
+        "hint": "Qualquer arquivo, anexado e com link na página."
       }
     },
     "mention": {
@@ -172,9 +271,11 @@
     "menu": {
       "slash": "Inserir bloco",
       "mention": "Vincular tarefa ou página",
+      "emoji": "Inserir emoji",
       "searching": "Buscando…",
       "noMatches": "Nenhuma correspondência",
-      "shortcut": "Atalho Markdown: {{keys}}"
+      "shortcut": "Atalho Markdown: {{keys}}",
+      "close": "Fechar menu"
     },
     "format": {
       "linkPlaceholder": "https://… ou /doc/…",
@@ -274,6 +375,23 @@
       "noResults": "Nenhuma linguagem corresponde",
       "use": "Usar “{{name}}”"
     },
+    "diagram": {
+      "views": "Mostrar o diagrama como",
+      "diagram": "Diagrama",
+      "code": "Código",
+      "both": "Ambos",
+      "empty": "Escreva o diagrama em Mermaid.",
+      "error": "Não é possível desenhar o diagrama:",
+      "slow": "O diagrama demorou demais para ser desenhado."
+    },
+    "media": {
+      "video": "Vídeo: {{name}}",
+      "audio": "Áudio: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "Inserir uma data"
+    },
     "taskCheckbox": "Tarefa: {{text}}",
     "taskCheckboxEmpty": "Tarefa sem texto"
   },
@@ -285,8 +403,9 @@
   },
   "move": {
     "title": "Mover página",
-    "description": "Escolha onde colocá-la no projeto.",
+    "description": "Escolha onde colocá-la, neste projeto ou em outro. As subpáginas vão junto.",
     "root": "raiz do projeto",
-    "moved": "Página movida"
+    "moved": "Página movida",
+    "movedToProject": "Página movida para “{{project}}”"
   }
 }

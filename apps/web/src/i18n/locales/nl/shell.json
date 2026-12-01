@@ -104,6 +104,14 @@
       "body": "Alle borden, kaarten, pagina’s en bijlagen ervan gaan mee naar de prullenbak.",
       "confirm": "Project verwijderen",
       "done": "Project naar de prullenbak verplaatst"
+    },
+    "renamePage": {
+      "title": "Naam van pagina wijzigen",
+      "label": "Paginatitel"
+    },
+    "renameBoard": {
+      "title": "Naam van bord wijzigen",
+      "label": "Naam"
     }
   },
   "palette": {
@@ -139,5 +147,24 @@
     },
     "includeArchived": "Gearchiveerde meenemen",
     "archived": "Gearchiveerd"
+  },
+  "row": {
+    "actions": "Acties voor {{name}}",
+    "rename": "Naam wijzigen",
+    "icon": "Pictogram wijzigen",
+    "newSubpage": "Nieuwe subpagina",
+    "move": "Verplaatsen naar…",
+    "deletePage": "Pagina verwijderen",
+    "deleteBoard": "Bord verwijderen"
+  },
+  "order": {
+    "at": "‘{{name}}’: positie {{position}} van {{total}}.",
+    "atIn": "‘{{name}}’: in ‘{{parent}}’, positie {{position}} van {{total}}.",
+    "atTop": "‘{{name}}’: op het bovenste niveau, positie {{position}} van {{total}}.",
+    "dropped": "Je hebt ‘{{name}}’ neergezet.",
+    "cancelled": "Het verplaatsen van ‘{{name}}’ is geannuleerd.",
+    "moved": "‘{{name}}’ verplaatst",
+    "undo": "Ongedaan maken",
+    "instructions": "Druk op spatie om de volgorde te wijzigen. Gebruik de pijlen omhoog en omlaag om te verplaatsen; naar links en rechts gaat een pagina in of uit een andere. Druk nogmaals op spatie om neer te zetten. Escape annuleert. Enter opent."
   }
 }

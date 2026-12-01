@@ -8,8 +8,8 @@ Orqevio brings together four pieces, and only those four:
 
 | Module | What's included |
 | --- | --- |
-| **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, archive and attachments. |
-| **Docs** | Nested pages in a block editor that saves Markdown: tables, code, callouts, toggles, equations, images and files, and direct links to tasks. |
+| **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, archive and attachments, in the order you choose. Cards move between boards, and boards between projects. |
+| **Docs** | Nested pages in a block editor that saves Markdown: tables, code, callouts, toggles, equations, Mermaid diagrams, emoji, images, video, audio, PDFs and files, and direct links to tasks. |
 | **Vault** | End-to-end-encrypted credentials and private notes, two-step verification codes (TOTP), import and export, a password generator, a recovery key and auto-lock. |
 | **Agents (MCP)** | An MCP server with per-workspace permissions, so agents can do nearly everything you do with tasks and docs: look things up, write, rearrange, attach files and tidy up. It connects with OAuth (for example, as a Claude connector) or with a token. |
 
@@ -24,7 +24,7 @@ And **nothing an agent does is final.** Every change can be undone for 30 days, 
 ## Highlights
 
 - **Tasks and documents, linked both ways.** Type `@` in a document to link a task, and the link shows up on both sides. You can also link documents from the card.
-- **An editor like Notion, in the Markdown GitHub reads.** Each block has a handle to move it or turn it into another, and a "+" to insert one below; `/` and the Markdown shortcuts work as you type. Tables you edit from a bar, code with its language and colors, GitHub's alerts, toggles, images with their width and caption, and LaTeX equations. What is saved is still the Markdown your agents and GitHub read.
+- **An editor like Notion, in the Markdown GitHub reads.** Each block has a handle to move it or turn it into another, and a "+" to insert one below; `/` and the Markdown shortcuts work as you type. Tables you edit from a bar, code with its language and colors, GitHub's alerts, toggles, images with their width and caption, LaTeX equations and Mermaid diagrams; emoji by their name (`:rocket`), and video, audio and PDFs that play or show where they are linked. What is saved is still the Markdown your agents and GitHub read.
 - **Comments on cards.** You and your agents talk on a card in Markdown. Each edits only their own comments; you can delete any, an agent only its own. The board shows how many each card has.
 - **Pages you can take with you.** Download a page as Markdown, with its files and, if you want, its subpages, or print it or save it as PDF, dark on white.
 - **Watch your agents work.** When an agent creates or moves a card, you see it appear with a blue halo and the agent's name, and you get a notification. The dot in the logo turns blue while they work.
@@ -86,7 +86,7 @@ packages/shared zod schemas, permissions and types shared by the API, MCP and cl
 - **Real time without extra infrastructure.** Every change goes out to connected browsers over WebSocket (`/api/workspaces/:id/live`). The connection is only accepted with a session and from the app's origins; the browser sends a heartbeat every 25 s and reconnects on its own.
   - **On Node,** every heartbeat checks the session again. If you run Orqevio behind a reverse proxy, the proxy must allow WebSocket (Caddy and Traefik do by default; in Nginx, add the `Upgrade` and `Connection` headers).
   - **On Cloudflare,** connections hibernate: the platform answers the heartbeat without waking the Durable Object, so an idle copy uses no resources. Access is checked when a browser connects, before each change is delivered, and right after you sign out, change your access key or recover access.
-- **Stable ordering.** Columns, cards, pages and checklists use fractional indexes (`COLLATE "C"`), so moving an item updates a single row.
+- **Stable ordering.** Projects, boards, columns, cards, pages, checklists and their items use fractional indexes (`COLLATE "C"`), so moving an item updates a single row.
 
 ## Security model
 
@@ -402,12 +402,12 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | --- | --- |
 | Any read permission | `list_projects`, `search`, `read_attachment` (text files as text, images as images) |
 | Tasks · read | `get_board`, `get_card` (with its latest ten comments), `list_comments` |
-| Tasks · write | `create_card`, `update_card` (with `base_version` when it changes the description), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item`, `add_comment`, `update_comment` (only the comments written with its own access) |
+| Tasks · write | `create_card`, `update_card` (with `base_version` when it changes the description), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
 | Docs · read | `list_pages`, `read_page` |
-| Docs · write | `create_page`, `update_page` (title, icon and content: replace with `base_version`, or append to the end), `move_page` (within its project) |
+| Docs · write | `create_page`, `update_page` (title, icon and content: replace with `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
 | Read and write on both areas | `link_card_to_page` |
-| Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB) |
-| **Can delete and move**, with write on tasks | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (only the comments written with its own access), and `move_card` to another board (the card loses the old board's labels) |
+| Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
+| **Can delete and move**, with write on tasks | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (only the comments written with its own access), `move_card` to another board (the card loses the old board's labels), and `move_board` to another project |
 | **Can delete and move**, with write on docs | `delete_page` |
 | **Can delete and move**, with write on either area | `delete_attachment`, `move_attachment`; `unlink_card_from_page` with read on both areas; `delete_project` with write on both |
 

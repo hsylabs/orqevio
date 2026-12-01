@@ -29,6 +29,8 @@
       "content": "<actor>{{actor}}</actor> hat den Inhalt bearbeitet",
       "movedInto": "<actor>{{actor}}</actor> hat sie nach „{{to}}“ verschoben",
       "movedTop": "<actor>{{actor}}</actor> hat sie auf die oberste Ebene des Projekts verschoben",
+      "movedToProject": "<actor>{{actor}}</actor> hat sie ins Projekt „{{project}}“ verschoben",
+      "movedIntoProject": "<actor>{{actor}}</actor> hat sie nach „{{to}}“ im Projekt „{{project}}“ verschoben",
       "deleted": "<actor>{{actor}}</actor> hat sie in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat sie aus dem Papierkorb zurückgeholt"
     },
@@ -56,6 +58,7 @@
     "checklist": {
       "created": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ hinzugefügt",
       "title": "<actor>{{actor}}</actor> hat die Checkliste „{{before}}“ in „{{after}}“ umbenannt",
+      "moved": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ von Position {{from}} auf {{to}} verschoben",
       "deleted": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat die Checkliste „{{title}}“ zurückgeholt"
     },
@@ -64,6 +67,7 @@
       "text": "<actor>{{actor}}</actor> hat den Punkt „{{before}}“ in „{{after}}“ geändert",
       "done": "<actor>{{actor}}</actor> hat „{{text}}“ abgehakt",
       "undone": "<actor>{{actor}}</actor> hat den Haken bei „{{text}}“ entfernt",
+      "moved": "<actor>{{actor}}</actor> hat den Punkt „{{text}}“ von Position {{from}} auf {{to}} verschoben",
       "deleted": "<actor>{{actor}}</actor> hat den Punkt „{{text}}“ in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat den Punkt „{{text}}“ zurückgeholt"
     },
@@ -77,7 +81,8 @@
       "created": "<actor>{{actor}}</actor> hat „{{name}}“ angehängt",
       "deleted": "<actor>{{actor}}</actor> hat die Datei „{{name}}“ in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat die Datei „{{name}}“ zurückgeholt",
-      "moved": "<actor>{{actor}}</actor> hat die Datei „{{name}}“ von „{{from}}“ nach „{{to}}“ verschoben"
+      "moved": "<actor>{{actor}}</actor> hat die Datei „{{name}}“ von „{{from}}“ nach „{{to}}“ verschoben",
+      "name": "<actor>{{actor}}</actor> hat die Datei „{{before}}“ in „{{after}}“ umbenannt"
     }
   },
   "actions": {

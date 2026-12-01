@@ -29,8 +29,8 @@ How to work with it:
 - To leave a note for people on a card (progress, a question, a result), use add_comment rather than editing its description. get_card shows the latest comments; list_comments pages through older ones. You can change or delete only the comments written with this same access.
 - Every change is recorded in the history of its card or page, and people can undo it from there.
 - When a card is done or no longer needed, prefer archive_card: it leaves the board but stays findable. Delete what was a mistake or a duplicate.
-- Tokens allowed to delete and move also have delete_* tools, move_attachment and move_card to another board. Deleting always moves things to the trash, where a person can bring them back for ${TRASH_DAYS} days. Agents can never empty the trash or delete anything for good.
-- Attachments: get_card and read_page list them. read_attachment returns text files as text and images as images. upload_attachment takes text or base64, up to ${MCP_UPLOAD_MB} MB.
+- Tokens allowed to delete and move also have delete_* tools, move_attachment, move_card to another board, and move_board and move_page to another project. Deleting always moves things to the trash, where a person can bring them back for ${TRASH_DAYS} days. Agents can never empty the trash or delete anything for good.
+- Attachments: get_card and read_page list them. read_attachment returns text files as text and images as images. upload_attachment takes text or base64, up to ${MCP_UPLOAD_MB} MB; rename_attachment renames one, and its link stays the same.
 - The user's password vault is end-to-end encrypted and is never accessible through this server. Do not ask for passwords or secrets.`
 
 const uuid = z.uuid()
@@ -516,13 +516,13 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       'update_checklist_item',
       {
         title: 'Update checklist item',
-        description: 'Checks/unchecks or renames a checklist item.',
-        inputSchema: { item_id: uuid, done: z.boolean().optional(), text: z.string().min(1).max(500).optional() },
+        description: 'Checks/unchecks, renames or moves a checklist item within its checklist (index: 0 is first).',
+        inputSchema: { item_id: uuid, done: z.boolean().optional(), text: z.string().min(1).max(500).optional(), index: z.number().int().min(0).optional() },
         annotations: { ...WRITE, idempotentHint: true },
       },
-      ({ item_id, done, text }) =>
+      ({ item_id, done, text, index }) =>
         run(async () => {
-          const item = await services.cards.updateItem(actor, item_id, { done, text })
+          const item = await services.cards.updateItem(actor, item_id, { done, text, index })
           return { updated: true, item_id: item.id, done: item.done }
         }),
     )
@@ -666,14 +666,16 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       'move_page',
       {
         title: 'Move page',
-        description: 'Moves a page, with its sub-pages, under another page of the same project, or to the top level with parent_id null. index 0 makes it the first; omit to place it last.',
-        inputSchema: { page_id: uuid, parent_id: uuid.nullable(), index: z.number().int().min(0).optional() },
+        description: canOrganize
+          ? 'Moves a page, with its sub-pages, under another page, or to the top level with parent_id null: of its project, or with project_id of another project of the workspace. index 0 makes it the first; omit to place it last.'
+          : 'Moves a page, with its sub-pages, under another page of the same project, or to the top level with parent_id null. index 0 makes it the first; omit to place it last.',
+        inputSchema: { page_id: uuid, parent_id: uuid.nullable(), ...(canOrganize && { project_id: uuid.optional() }), index: z.number().int().min(0).optional() },
         annotations: { ...WRITE, idempotentHint: true },
       },
-      ({ page_id, parent_id, index }) =>
+      ({ page_id, parent_id, project_id, index }: { page_id: string; parent_id: string | null; project_id?: string; index?: number }) =>
         run(async () => {
-          await services.pages.move(actor, page_id, { parentId: parent_id, index: index ?? 100_000 })
-          return { moved: true, page_id, parent_id }
+          await services.pages.move(actor, page_id, { parentId: parent_id, projectId: project_id, index: index ?? 100_000 })
+          return { moved: true, page_id, parent_id, ...(project_id && { project_id }) }
         }),
     )
   }
@@ -705,6 +707,20 @@ export function createMcpServer(services: Services, actor: AgentActor) {
           const target = args.page_id ? { pageId: args.page_id } : { cardId: args.card_id! }
           const file = await services.attachments.upload(actor, target, { body, size: bytes.byteLength, name: args.filename, type })
           return { uploaded: true, attachment: attachmentSummary(file) }
+        }),
+    )
+    server.registerTool(
+      'rename_attachment',
+      {
+        title: 'Rename attachment',
+        description: 'Renames an attachment of a card or a page. Its link stays the same, so texts that link it keep working.',
+        inputSchema: { attachment_id: uuid, name: z.string().min(1).max(180) },
+        annotations: { ...WRITE, idempotentHint: true },
+      },
+      ({ attachment_id, name }) =>
+        run(async () => {
+          const renamed = await services.attachments.rename(actor, attachment_id, { name })
+          return { renamed: true, attachment: attachmentSummary(renamed) }
         }),
     )
   }
@@ -783,6 +799,23 @@ export function createMcpServer(services: Services, actor: AgentActor) {
           return { moved: true, attachment: attachmentSummary(moved), card_id: card_id ?? null, page_id: page_id ?? null }
         }),
     )
+
+    if (canWriteTasks) {
+      server.registerTool(
+        'move_board',
+        {
+          title: 'Move board',
+          description: 'Moves a board, with its columns, cards and labels, to another project of the workspace. index 0 places it first there; omit to place it last.',
+          inputSchema: { board_id: uuid, project_id: uuid, index: z.number().int().min(0).optional() },
+          annotations: { ...WRITE, idempotentHint: true },
+        },
+        ({ board_id, project_id, index }) =>
+          run(async () => {
+            await services.boards.update(actor, board_id, { projectId: project_id, index: index ?? 100_000 })
+            return { moved: true, board_id, project_id }
+          }),
+      )
+    }
   }
 
   if ((canWriteTasks || canWriteDocs) && canReadTasks && canReadDocs) {

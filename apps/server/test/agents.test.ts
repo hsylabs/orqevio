@@ -219,6 +219,34 @@ describe('agent tokens', () => {
     expect((await client.patch(`/api/tokens/${old.id}`, { organize: true })).status).toBe(404)
   })
 
+  it('renames an access, and nothing else of it changes', async () => {
+    const { client, workspaceId } = await signUp(h, 'Renombrar acceso')
+    const made = await createToken(client, workspaceId, ['tasks:read', 'tasks:write'], 'Claude')
+    const agent = new Client(h, made.token)
+    const listed = async () => ((await client.get('/api/tokens')).body as Array<Record<string, unknown>>).find((t) => t.id === made.id)!
+    const before = await listed()
+
+    const renamed = await client.patch(`/api/tokens/${made.id}`, { name: 'Claude del portátil' })
+    expect(renamed.status).toBe(200)
+    expect(renamed.body.name).toBe('Claude del portátil')
+    expect(await listed()).toEqual({ ...before, name: 'Claude del portátil' })
+    // It still works as it did.
+    expect((await agent.get(`/api/workspaces/${workspaceId}/overview`)).status).toBe(200)
+
+    // Renamed and allowed to delete and move at once; a name that isn't one, or nothing, is refused.
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'Claude', organize: true })).body).toMatchObject({ name: 'Claude', scopes: ['tasks:read', 'tasks:write', 'organize'] })
+    // Renamed alone again, it keeps deleting and moving.
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'Claude otra vez' })).body).toMatchObject({ name: 'Claude otra vez', scopes: ['tasks:read', 'tasks:write', 'organize'] })
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: '' })).status).toBe(400)
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'x'.repeat(61) })).status).toBe(400)
+    expect((await client.patch(`/api/tokens/${made.id}`, {})).status).toBe(400)
+    // Only its owner renames it, from the app, while it lasts.
+    expect((await (await signUp(h, 'Ajena')).client.patch(`/api/tokens/${made.id}`, { name: 'Mío' })).status).toBe(404)
+    expect((await agent.patch(`/api/tokens/${made.id}`, { name: 'Yo' })).status).toBe(403)
+    expect((await client.del(`/api/tokens/${made.id}`)).status).toBe(204)
+    expect((await client.patch(`/api/tokens/${made.id}`, { name: 'Tarde' })).status).toBe(404)
+  })
+
   it('binds tokens to one workspace and honours revocation', async () => {
     const a = await signUp(h)
     const extra = await a.client.post('/api/workspaces', { name: 'Otro espacio' })
@@ -255,7 +283,7 @@ describe('MCP server', () => {
     const all = (await full.listTools()).tools.map((t) => t.name)
     expect(all).toEqual(expect.arrayContaining(['create_card', 'move_card', 'create_page', 'update_page', 'link_card_to_page']))
     expect(all.some((n) => /vault|password|secret|credential/i.test(n))).toBe(false)
-    expect(all).toEqual(expect.arrayContaining(['upload_attachment', 'read_attachment', 'move_page']))
+    expect(all).toEqual(expect.arrayContaining(['upload_attachment', 'rename_attachment', 'read_attachment', 'move_page']))
     expect(all.filter((n) => n.startsWith('delete_') || n === 'move_attachment' || n === 'unlink_card_from_page')).toEqual([])
     expect(all).toContain('create_project')
     expect(all).not.toContain('update_project')
@@ -526,6 +554,9 @@ describe('MCP server', () => {
     expect(text(tooBig)).toContain('5 MB')
     await call('move_attachment', { attachment_id: note.attachment.id, page_id: doc.page_id })
     expect(text(await call('read_page', { page_id: doc.page_id }))).toContain(`notas.md (${note.attachment.id}`)
+    const renamed = data(await call('rename_attachment', { attachment_id: note.attachment.id, name: 'lista.md' }))
+    expect(renamed).toMatchObject({ renamed: true, attachment: { id: note.attachment.id, name: 'lista.md' } })
+    expect(text(await call('read_page', { page_id: doc.page_id }))).toContain(`lista.md (${note.attachment.id}`)
 
     // To another board: the labels of the old one come off.
     await call('move_card', { card_id: card.card_id, column_id: other.columns[1]!.id })

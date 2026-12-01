@@ -12,7 +12,6 @@
     "archived": "Archiv",
     "actions": "Board-Aktionen",
     "rename": "Board umbenennen",
-    "nameLabel": "Name",
     "delete": "Board löschen",
     "empty": {
       "title": "Dieses Board hat keine Spalten",
@@ -38,6 +37,18 @@
       "dropped": "Du hast die Spalte „{{title}}“ abgelegt. Position {{position}} von {{total}}.",
       "droppedOutside": "Du hast die Spalte „{{title}}“ abgelegt.",
       "cancelled": "Das Verschieben der Spalte „{{title}}“ wurde abgebrochen."
+    },
+    "item": {
+      "picked": "Du hast den Punkt „{{title}}“ aufgenommen. Position {{position}} von {{total}}.",
+      "over": "Der Punkt „{{title}}“ ist an Position {{position}} von {{total}}.",
+      "dropped": "Du hast den Punkt „{{title}}“ abgelegt. Position {{position}} von {{total}}.",
+      "cancelled": "Das Verschieben des Punkts „{{title}}“ wurde abgebrochen."
+    },
+    "checklist": {
+      "picked": "Du hast die Checkliste „{{title}}“ aufgenommen. Position {{position}} von {{total}}.",
+      "over": "Die Checkliste „{{title}}“ ist an Position {{position}} von {{total}}.",
+      "dropped": "Du hast die Checkliste „{{title}}“ abgelegt. Position {{position}} von {{total}}.",
+      "cancelled": "Das Verschieben der Checkliste „{{title}}“ wurde abgebrochen."
     }
   },
   "filter": {
@@ -160,7 +171,8 @@
     "deleted": "Karte in den Papierkorb verschoben",
     "history": "Verlauf",
     "moveUp": "Nach oben",
-    "moveDown": "Nach unten"
+    "moveDown": "Nach unten",
+    "moveBoard": "In ein anderes Board verschieben…"
   },
   "checklist": {
     "titleLabel": "Titel der Checkliste",
@@ -173,7 +185,9 @@
     "newItemPlaceholder": "Neuer Punkt, dann Enter",
     "newItem": "Neuer Punkt",
     "deleted": "Checkliste „{{name}}“ in den Papierkorb verschoben",
-    "itemDeleted": "„{{text}}“ in den Papierkorb verschoben"
+    "itemDeleted": "„{{text}}“ in den Papierkorb verschoben",
+    "move": "Checkliste „{{title}}“ verschieben",
+    "moveItem": "„{{text}}“ verschieben"
   },
   "due": {
     "today": "Heute",
@@ -194,7 +208,20 @@
     "editUnnamed": "Label bearbeiten",
     "create": "Label erstellen",
     "deleted": "Label „{{name}}“ in den Papierkorb verschoben",
-    "deletedUnnamed": "Label ohne Namen in den Papierkorb verschoben"
+    "deletedUnnamed": "Label ohne Namen in den Papierkorb verschoben",
+    "manage": "Labels…",
+    "manageTitle": "Labels des Boards",
+    "manageDescription": "Alle Karten dieses Boards teilen sie.",
+    "cards_one": "{{count}} Karte",
+    "cards_other": "{{count}} Karten",
+    "deleteNamed": "{{name}} löschen",
+    "deleteUnnamed": "Label löschen",
+    "deleteConfirm": "Label „{{name}}“ löschen?",
+    "deleteConfirmUnnamed": "Label ohne Namen löschen?",
+    "deleteUsed_one": "Es wird von der Karte entfernt, die es trägt.",
+    "deleteUsed_other": "Es wird von den {{count}} Karten entfernt, die es tragen.",
+    "changed": "Label „{{name}}“ geändert",
+    "changedUnnamed": "Label ohne Namen geändert"
   },
   "linked": {
     "mentioned": "erwähnt",
@@ -219,9 +246,37 @@
   "attachments": {
     "deleteConfirm": "„{{name}}“ löschen?",
     "download": "{{name}} herunterladen",
-    "deleteNamed": "{{name}} löschen",
+    "actions": "Aktionen für {{name}}",
+    "move": "Verschieben nach…",
+    "renameTitle": "Datei umbenennen",
+    "renameLabel": "Dateiname",
+    "moveTitle": "Datei verschieben",
+    "moveDescription": "Wähle die Karte oder Seite, zu der „{{name}}“ soll. Bestehende Links funktionieren weiter.",
+    "moveSearch": "Karte oder Seite suchen",
+    "moveHint": "Tippe, um Karten und Seiten zu durchsuchen.",
+    "moveNone": "Keine Karten oder Seiten mit diesem Text.",
+    "moveCards": "Karten",
+    "movePages": "Seiten",
+    "moved": "„{{name}}“ nach „{{to}}“ verschoben",
     "uploading": "Wird hochgeladen…",
     "attach": "Datei anhängen",
     "deleted": "„{{name}}“ in den Papierkorb verschoben"
+  },
+  "moveBoard": {
+    "title": "In ein anderes Board verschieben",
+    "pickBoard": "Wähle das Board. Die Karte kommt ans Ende der gewählten Spalte.",
+    "pickColumn": "Wähle die Spalte. Die Karte kommt an ihr Ende.",
+    "back": "Anderes Board",
+    "labels": "Die Labels der Karte gehören zu diesem Board: Im anderen werden sie nicht gesetzt. Rückgängig machen bringt sie zurück.",
+    "none": "In diesem Arbeitsbereich gibt es kein anderes Board.",
+    "moved": "Karte nach „{{board}}“ verschoben",
+    "noColumns": "Dieses Board hat keine Spalten."
+  },
+  "toProject": {
+    "menu": "In ein anderes Projekt verschieben…",
+    "title": "In ein anderes Projekt verschieben",
+    "description": "„{{name}}“ wird mit seinen Spalten, Karten und Labels verschoben.",
+    "empty": "Es gibt kein anderes Projekt.",
+    "moved": "Board nach „{{project}}“ verschoben"
   }
 }

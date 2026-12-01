@@ -130,6 +130,8 @@ export const projectUpdateInput = z.object({
   name: name(80).optional(),
   color: projectColor.optional(),
   description: z.string().trim().max(500).optional(),
+  /** Its place among the workspace's projects: 0 first. */
+  index: index.optional(),
 })
 
 // ── Boards, columns, labels ─────────────────────────────────────
@@ -139,7 +141,10 @@ export const boardCreateInput = z.object({
   name: name(80),
   columns: z.array(name(60)).max(MAX_COLUMNS).optional(),
 })
-export const boardUpdateInput = z.object({ name: name(80) })
+/** A board renamed, put in another place among its project's (`index`), or moved to another project of its workspace. */
+export const boardUpdateInput = z
+  .object({ name: name(80).optional(), index: index.optional(), projectId: id.optional() })
+  .refine((v) => v.name !== undefined || v.index !== undefined || v.projectId !== undefined, { message: 'Send a name, an index or a project' })
 export const columnCreateInput = z.object({ name: name(60), index: index.optional() })
 export const columnUpdateInput = z.object({ name: name(60).optional(), index: index.optional() })
 export const labelCreateInput = z.object({ name: optionalName(40).default(''), color })
@@ -163,7 +168,7 @@ export const cardUpdateInput = z.object({
 })
 export const cardMoveInput = z.object({ columnId: id, index })
 export const checklistCreateInput = z.object({ title: name(120).default('Checklist') })
-export const checklistUpdateInput = z.object({ title: name(120) })
+export const checklistUpdateInput = z.object({ title: name(120).optional(), index: index.optional() })
 export const checklistItemCreateInput = z.object({ text: name(500) })
 export const checklistItemUpdateInput = z.object({
   text: name(500).optional(),
@@ -200,7 +205,9 @@ export const pageUpdateInput = z.object({
   /** Required when `content` is sent: optimistic concurrency guard. */
   baseVersion: z.number().int().min(1).optional(),
 })
-export const pageMoveInput = z.object({ parentId: id.nullable(), index })
+/** Under another page, or at the top (`parentId` null), of its project or of another one of its workspace (`projectId`). */
+export const pageMoveInput = z.object({ parentId: id.nullable(), index, projectId: id.optional() })
+export const attachmentRenameInput = z.object({ name: name(180) })
 /** Where an attachment goes: a card or a page. */
 export const attachmentMoveInput = z
   .object({ cardId: id.optional(), pageId: id.optional() })
@@ -213,8 +220,10 @@ export const tokenCreateInput = z.object({
   scopes: z.array(z.enum(SCOPES)).min(1, 'Select at least one permission'),
   expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
 })
-/** What a person can change in a token or an OAuth connection afterwards: whether it can delete and move. */
-export const tokenUpdateInput = z.object({ organize: z.boolean() })
+/** What a person can change in a token or an OAuth connection afterwards: its name, and whether it can delete and move. */
+export const tokenUpdateInput = z
+  .object({ name: name(60).optional(), organize: z.boolean().optional() })
+  .refine((v) => v.name !== undefined || v.organize !== undefined, { message: 'Send a name or organize' })
 
 // ── Vault (opaque, client-encrypted payloads) ───────────────────
 const b64 = z.string().regex(/^[A-Za-z0-9+/=_-]+$/).max(4096)

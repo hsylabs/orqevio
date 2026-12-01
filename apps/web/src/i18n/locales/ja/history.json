@@ -26,6 +26,8 @@
       "content": "<actor>{{actor}}</actor>が内容を編集しました",
       "movedInto": "<actor>{{actor}}</actor>が「{{to}}」の中に移動しました",
       "movedTop": "<actor>{{actor}}</actor>がプロジェクトの最上位に移動しました",
+      "movedToProject": "<actor>{{actor}}</actor>がプロジェクト「{{project}}」に移動しました",
+      "movedIntoProject": "<actor>{{actor}}</actor>がプロジェクト「{{project}}」の「{{to}}」の中に移動しました",
       "deleted": "<actor>{{actor}}</actor>がゴミ箱に移動しました",
       "restored": "<actor>{{actor}}</actor>がゴミ箱から復元しました"
     },
@@ -50,6 +52,7 @@
     "checklist": {
       "created": "<actor>{{actor}}</actor>がチェックリスト「{{title}}」を追加しました",
       "title": "<actor>{{actor}}</actor>がチェックリスト「{{before}}」の名前を「{{after}}」に変更しました",
+      "moved": "<actor>{{actor}}</actor>がチェックリスト「{{title}}」を{{from}}番目から{{to}}番目に移動しました",
       "deleted": "<actor>{{actor}}</actor>がチェックリスト「{{title}}」をゴミ箱に移動しました",
       "restored": "<actor>{{actor}}</actor>がチェックリスト「{{title}}」を復元しました"
     },
@@ -58,6 +61,7 @@
       "text": "<actor>{{actor}}</actor>が項目「{{before}}」を「{{after}}」に変更しました",
       "done": "<actor>{{actor}}</actor>が「{{text}}」を完了にしました",
       "undone": "<actor>{{actor}}</actor>が「{{text}}」を未完了に戻しました",
+      "moved": "<actor>{{actor}}</actor>が項目「{{text}}」を{{from}}番目から{{to}}番目に移動しました",
       "deleted": "<actor>{{actor}}</actor>が項目「{{text}}」をゴミ箱に移動しました",
       "restored": "<actor>{{actor}}</actor>が項目「{{text}}」を復元しました"
     },
@@ -71,7 +75,8 @@
       "created": "<actor>{{actor}}</actor>が「{{name}}」を添付しました",
       "deleted": "<actor>{{actor}}</actor>がファイル「{{name}}」をゴミ箱に移動しました",
       "restored": "<actor>{{actor}}</actor>がファイル「{{name}}」を復元しました",
-      "moved": "<actor>{{actor}}</actor>がファイル「{{name}}」を「{{from}}」から「{{to}}」に移動しました"
+      "moved": "<actor>{{actor}}</actor>がファイル「{{name}}」を「{{from}}」から「{{to}}」に移動しました",
+      "name": "<actor>{{actor}}</actor>がファイル「{{before}}」の名前を「{{after}}」に変更しました"
     }
   },
   "actions": {

@@ -1,6 +1,6 @@
 import type { TokenDTO } from '@orqevio/shared'
 import { levelFromScopes } from '@orqevio/shared'
-import { Clock, LockKeyhole, Trash as TrashIcon } from 'lucide-react'
+import { Clock, LockKeyhole, Pencil, Trash as TrashIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useState } from 'react'
@@ -8,6 +8,7 @@ import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { useConfirm } from '../../components/ui/confirm'
+import { usePrompt } from '../../components/ui/prompt'
 import { del, errorMessage, patch } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { relativeTime, shortDate } from '../../lib/format'
@@ -30,6 +31,23 @@ export function useRevokeToken() {
       await del(`/tokens/${token.id}`)
       await queryClient.invalidateQueries({ queryKey: keys.tokens })
       toast.success(t('revoke.done'))
+    } catch (error) {
+      toast.error(errorMessage(error))
+    }
+  }
+}
+
+/** Renames an agent's access, a token or an OAuth connection: only its name changes. */
+export function useRenameToken() {
+  const { t } = useTranslation('agents')
+  const prompt = usePrompt()
+  return async function rename(token: TokenDTO) {
+    const name = await prompt({ title: t('rename.title'), label: t('create.name'), initialValue: token.name, maxLength: 60 })
+    if (!name || name === token.name) return
+    try {
+      await patch(`/tokens/${token.id}`, { name })
+      await queryClient.invalidateQueries({ queryKey: keys.tokens })
+      toast.success(t('rename.done'))
     } catch (error) {
       toast.error(errorMessage(error))
     }
@@ -74,12 +92,18 @@ export function TokenCard({ token, onRevoke, onShowActivity, inactive, editable 
   // Past its date, an access is over as much as a revoked one: no use to wait for.
   const expired = !token.revokedAt && token.expiresAt !== null && new Date(token.expiresAt) <= new Date()
   const idle = token.revokedAt || expired ? null : idleDays(token.lastUsedAt ?? token.createdAt)
+  const rename = useRenameToken()
   return (
     <article className={cn('rounded-[16px] border border-line bg-surface p-4 shadow-sm', inactive && 'opacity-60')}>
       <div className="flex items-start gap-3">
         <Avatar name={token.name} kind="agent" size={36} />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[14.5px] font-semibold">{token.name}</h3>
+          <div className="flex min-w-0 items-center gap-1">
+            <h3 className="truncate text-[14.5px] font-semibold">{token.name}</h3>
+            {editable && !token.revokedAt && (
+              <Button variant="ghost" size="xs" iconOnly icon={<Pencil />} onClick={() => void rename(token)} aria-label={t('rename.action', { name: token.name })} className="text-ink-3" />
+            )}
+          </div>
           {back ? (
             <p className="truncate text-[11.5px] text-ink-3">{t(`token.oauth.${back.kind}`, { name: back.name })}</p>
           ) : (
