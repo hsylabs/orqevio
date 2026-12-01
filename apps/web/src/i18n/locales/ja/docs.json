@@ -382,7 +382,8 @@
     },
     "media": {
       "video": "動画: {{name}}",
-      "audio": "音声: {{name}}"
+      "audio": "音声: {{name}}",
+      "pdf": "PDF: {{name}}"
     },
     "date": {
       "title": "日付を挿入"

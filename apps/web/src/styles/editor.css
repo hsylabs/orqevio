@@ -308,6 +308,16 @@ span.orq-code-lang .orq-code-chevron {
   display: block;
   width: min(100%, 32rem);
 }
+/* A PDF in the browser's own viewer, as tall as most of the window so its pages can be read. */
+.orq-media iframe {
+  display: block;
+  width: 100%;
+  height: min(75vh, 760px);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--surface, #fff);
+}
 .orq-media[data-error] {
   display: none;
 }

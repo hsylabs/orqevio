@@ -8,7 +8,7 @@ import docs from '../src/i18n/locales/es/docs.json'
 import docsEn from '../src/i18n/locales/en/docs.json'
 import { documentExtensions } from '../src/features/docs/editor/markdown'
 import { markdownToHtml } from '../src/features/docs/editor/markdown-html'
-import { AttachmentMedia, mediaKey, playable, setPlayable, showPlayers } from '../src/features/docs/editor/media'
+import { AttachmentMedia, mediaKey, player, playable, setPlayable, showPlayers, shownAs } from '../src/features/docs/editor/media'
 
 // A video or a sound attached here plays where it is linked, alone on its line, as Notion plays
 // one; its Markdown stays the link, which GitHub shows as one. Only this copy's own attachments.
@@ -161,3 +161,30 @@ describe('shown, not edited (a comment)', () => {
     expect(root.querySelector('.orq-media')!.previousElementSibling?.textContent).toBe('clip.mp4')
   })
 })
+
+describe('a PDF', () => {
+  const setViewer = (enabled: boolean, userAgent = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36') => {
+    Object.defineProperty(navigator, 'pdfViewerEnabled', { value: enabled, configurable: true })
+    Object.defineProperty(navigator, 'userAgent', { value: userAgent, configurable: true })
+  }
+  afterEach(() => setViewer(false))
+
+  it('shows in the browser’s viewer, framed, asked for to be viewed, named in the app’s language', () => {
+    setViewer(true)
+    expect(shownAs({ mimeType: 'application/pdf' })).toBe('pdf')
+    const box = player('pdf', '/api/attachments/00000000-0000-4000-8000-000000000000', 'informe.pdf')
+    const frame = box.querySelector('iframe')!
+    expect(frame.getAttribute('src')).toBe('/api/attachments/00000000-0000-4000-8000-000000000000?view')
+    expect(frame.title).toBe('PDF: informe.pdf')
+    expect(frame.getAttribute('loading')).toBe('lazy')
+    expect(box.contentEditable).toBe('false')
+  })
+
+  it('stays a link where the browser can’t show it', () => {
+    setViewer(false)
+    expect(shownAs({ mimeType: 'application/pdf' })).toBeNull()
+    setViewer(true, 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15')
+    expect(shownAs({ mimeType: 'application/pdf' })).toBeNull()
+  })
+})
+

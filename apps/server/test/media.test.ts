@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { byteRange } from '../src/lib/byte-range'
+import { pdfViewable } from '../src/services/attachments'
 import { type Harness, createHarness, seedBoard, signUp } from './harness'
 
 let h: Harness
@@ -17,7 +18,7 @@ async function upload(name: string, type: string, bytes: Uint8Array) {
   const page = await client.post(`/api/projects/${projectId}/pages`, { title: 'Medios' })
   const up = await client.upload(`/api/pages/${page.body.id}/attachments`, bytes, { name, type })
   expect(up.status).toBe(201)
-  const get = (headers: Record<string, string> = {}) => h.app.request(up.body.url as string, { headers: { Cookie: client.cookie, ...headers } })
+  const get = (headers: Record<string, string> = {}, query = '') => h.app.request(`${up.body.url as string}${query}`, { headers: { Cookie: client.cookie, ...headers } })
   return { body: up.body, get }
 }
 
@@ -102,5 +103,82 @@ describe('a byte range', () => {
     expect(byteRange('bytes=-0', 10)).toBe('unsatisfiable')
     expect(byteRange('bytes=10-12', 10)).toBe('unsatisfiable')
     expect(byteRange('bytes=4-2', 10)).toBeNull()
+  })
+})
+
+describe('a PDF viewed in the app', () => {
+  const pdf = new TextEncoder().encode('%PDF-1.7\n' + 'x'.repeat(200))
+  const framed = (res: Response) => ({
+    status: res.status,
+    type: res.headers.get('content-type'),
+    disposition: res.headers.get('content-disposition')?.split(';')[0],
+    csp: res.headers.get('content-security-policy'),
+    frame: res.headers.get('x-frame-options'),
+    nosniff: res.headers.get('x-content-type-options'),
+  })
+
+  it('is sent inline, to be framed by the app alone, still sandboxed and never sniffed', async () => {
+    const { body, get } = await upload('informe.pdf', 'application/pdf', pdf)
+    expect(body.mimeType).toBe('application/pdf')
+    const viewed = await get({}, '?view')
+    expect(framed(viewed)).toEqual({ status: 200, type: 'application/pdf', disposition: 'inline', csp: "default-src 'none'; frame-ancestors 'self'; sandbox", frame: 'SAMEORIGIN', nosniff: 'nosniff' })
+    expect(new TextDecoder().decode(await viewed.arrayBuffer())).toBe(new TextDecoder().decode(pdf))
+    // A piece at a time, as a viewer asks for it.
+    const piece = await get({ Range: 'bytes=0-3' }, '?view')
+    expect([piece.status, piece.headers.get('content-range'), piece.headers.get('x-frame-options')]).toEqual([206, `bytes 0-3/${pdf.length}`, 'SAMEORIGIN'])
+    expect(new TextDecoder().decode(await piece.arrayBuffer())).toBe('%PDF')
+  })
+
+  it('opened as a link, is still a download that no page can frame', async () => {
+    const { get } = await upload('informe.pdf', 'application/pdf', pdf)
+    expect(framed(await get())).toEqual({ status: 200, type: 'application/octet-stream', disposition: 'attachment', csp: "default-src 'none'; sandbox", frame: 'DENY', nosniff: 'nosniff' })
+  })
+
+  it('only said to be a PDF, or anything else, is never sent to be viewed, and can be framed by nothing', async () => {
+    const fake = await upload('falso.pdf', 'application/pdf', new TextEncoder().encode('<html><script>alert(1)</script>'))
+    // Kept as plain bytes: the app doesn't show it as a PDF.
+    expect(fake.body.mimeType).toBe('application/octet-stream')
+    for (const { get } of [
+      fake,
+      await upload('dibujo.svg', 'image/svg+xml', new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')),
+      await upload('clip.mp4', 'video/mp4', counting(64)),
+      await upload('pagina.html', 'text/html', new TextEncoder().encode('<html><script>alert(1)</script></html>')),
+    ]) {
+      const res = await get({}, '?view')
+      expect(res.status).toBe(415)
+      expect(res.headers.get('content-type')).toMatch(/^application\/json/)
+      expect(res.headers.get('x-frame-options')).toBe('DENY')
+      expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
+    }
+  })
+
+  it('opened in a tab (a link to it followed from anywhere) is the download it always was', async () => {
+    const { get } = await upload('informe.pdf', 'application/pdf', pdf)
+    const tab = await get({ 'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Site': 'cross-site' }, '?view')
+    expect(framed(tab)).toEqual({ status: 200, type: 'application/octet-stream', disposition: 'attachment', csp: "default-src 'none'; sandbox", frame: 'DENY', nosniff: 'nosniff' })
+    // Neither answer is kept for the other.
+    expect(tab.headers.get('vary')).toContain('Sec-Fetch-Dest')
+    const framedOne = await get({ 'Sec-Fetch-Dest': 'iframe' }, '?view')
+    expect([framedOne.status, framedOne.headers.get('x-frame-options'), framedOne.headers.get('vary')]).toEqual([200, 'SAMEORIGIN', 'Sec-Fetch-Dest'])
+  })
+
+  it('is saved from the viewer as a PDF, whatever name it was uploaded with', async () => {
+    const polyglot = new TextEncoder().encode('%PDF-1.7\n<html><script>alert(1)</script></html>')
+    const { body, get } = await upload('pagina.html', 'text/html', polyglot)
+    expect(body.mimeType).toBe('application/pdf')
+    const viewed = await get({}, '?view')
+    expect(viewed.headers.get('content-type')).toBe('application/pdf')
+    expect(viewed.headers.get('content-disposition')).toContain('filename="pagina.pdf"')
+    // A download keeps the name it was given.
+    expect((await get()).headers.get('content-disposition')).toContain('filename="pagina.html"')
+  })
+
+  it('is never one that belongs to neither a page nor a card, such as a file of the vault', () => {
+    const head = new TextEncoder().encode('%PDF-1.7')
+    expect(pdfViewable({ pageId: 'p', cardId: null, mimeType: 'application/pdf' }, head)).toBe(true)
+    expect(pdfViewable({ pageId: null, cardId: 'c', mimeType: 'application/pdf' }, head)).toBe(true)
+    expect(pdfViewable({ pageId: null, cardId: null, mimeType: 'application/pdf' }, head)).toBe(false)
+    expect(pdfViewable({ pageId: 'p', cardId: null, mimeType: 'application/pdf' }, new TextEncoder().encode('%PDF'))).toBe(false)
+    expect(pdfViewable({ pageId: 'p', cardId: null, mimeType: 'application/octet-stream' }, head)).toBe(false)
   })
 })
