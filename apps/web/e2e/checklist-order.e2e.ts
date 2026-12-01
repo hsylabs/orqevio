@@ -44,7 +44,10 @@ test('items and checklists put in order with the mouse and the keyboard, said in
   await antes.evaluate((e) => e.scrollIntoView({ block: 'center' }))
   const handle = sheet.getByRole('button', { name: 'Mover «Mantas»' })
   await expect.poll(() => opacity(handle)).toBe('0')
-  await items.filter({ hasText: 'Mantas' }).hover()
+  // The pointer moved there, not hover(): that scrolls the item to the top of the sheet, by its
+  // edge, where the sheet scrolls by itself while dragging.
+  const mantas = (await items.filter({ hasText: 'Mantas' }).boundingBox())!
+  await page.mouse.move(mantas.x + mantas.width / 2, mantas.y + mantas.height / 2)
   await expect.poll(() => opacity(handle)).toBe('1')
   const from = (await handle.boundingBox())!
   const to = (await items.filter({ hasText: 'Cajas' }).boundingBox())!

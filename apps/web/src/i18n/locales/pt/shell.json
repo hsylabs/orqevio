@@ -156,5 +156,15 @@
     "move": "Mover para…",
     "deletePage": "Excluir página",
     "deleteBoard": "Excluir quadro"
+  },
+  "order": {
+    "at": "“{{name}}”: posição {{position}} de {{total}}.",
+    "atIn": "“{{name}}”: dentro de “{{parent}}”, posição {{position}} de {{total}}.",
+    "atTop": "“{{name}}”: no primeiro nível, posição {{position}} de {{total}}.",
+    "dropped": "Você soltou “{{name}}”.",
+    "cancelled": "A movimentação de “{{name}}” foi cancelada.",
+    "moved": "“{{name}}” foi movido",
+    "undo": "Desfazer",
+    "instructions": "Para mudar a ordem, pressione espaço. Use as setas para cima e para baixo para mover; para a esquerda e a direita, uma página entra ou sai de outra. Espaço de novo para soltar. Esc cancela. Enter abre."
   }
 }

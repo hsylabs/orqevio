@@ -37,6 +37,7 @@
     "board": {
       "created": "<actor>{{actor}}</actor> a créé le tableau <target>« {{target}} »</target>",
       "updated": "<actor>{{actor}}</actor> a renommé le tableau <target>« {{target}} »</target>",
+      "moved": "<actor>{{actor}}</actor> a déplacé le tableau <target>« {{target}} »</target>",
       "deleted": "<actor>{{actor}}</actor> a supprimé le tableau <target>« {{target}} »</target>"
     },
     "page": {
@@ -48,6 +49,7 @@
     "project": {
       "created": "<actor>{{actor}}</actor> a créé le projet <target>« {{target}} »</target>",
       "updated": "<actor>{{actor}}</actor> a mis à jour le projet <target>« {{target}} »</target>",
+      "moved": "<actor>{{actor}}</actor> a déplacé le projet <target>« {{target}} »</target>",
       "deleted": "<actor>{{actor}}</actor> a supprimé le projet <target>« {{target}} »</target>"
     },
     "label": {

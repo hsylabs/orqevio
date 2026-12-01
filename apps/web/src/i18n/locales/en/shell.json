@@ -156,5 +156,15 @@
     "move": "Move to…",
     "deletePage": "Delete page",
     "deleteBoard": "Delete board"
+  },
+  "order": {
+    "at": "“{{name}}”: position {{position}} of {{total}}.",
+    "atIn": "“{{name}}”: inside “{{parent}}”, position {{position}} of {{total}}.",
+    "atTop": "“{{name}}”: at the top level, position {{position}} of {{total}}.",
+    "dropped": "You dropped “{{name}}”.",
+    "cancelled": "Moving “{{name}}” was canceled.",
+    "moved": "Moved “{{name}}”",
+    "undo": "Undo",
+    "instructions": "To change the order, press space. Use the up and down arrows to move; left and right, a page goes in or out of another. Press space again to drop. Escape cancels. Enter opens."
   }
 }

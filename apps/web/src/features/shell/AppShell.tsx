@@ -70,7 +70,8 @@ export function AppShell() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey
-      if (e.key === 'Escape' && !isConverting(e) && !isDesktop()) {
+      // Not the Escape that cancels a drag in the sidebar (taken, so prevented).
+      if (e.key === 'Escape' && !isConverting(e) && !isDesktop() && !e.defaultPrevented) {
         setSidebarOpen(false)
       }
       if (mod && e.key.toLowerCase() === 'k') {

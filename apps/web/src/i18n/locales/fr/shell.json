@@ -156,5 +156,15 @@
     "move": "Déplacer vers…",
     "deletePage": "Supprimer la page",
     "deleteBoard": "Supprimer le tableau"
+  },
+  "order": {
+    "at": "« {{name}} » : position {{position}} sur {{total}}.",
+    "atIn": "« {{name}} » : dans « {{parent}} », position {{position}} sur {{total}}.",
+    "atTop": "« {{name}} » : au premier niveau, position {{position}} sur {{total}}.",
+    "dropped": "Vous avez déposé « {{name}} ».",
+    "cancelled": "Déplacement de « {{name}} » annulé.",
+    "moved": "« {{name}} » déplacé",
+    "undo": "Annuler",
+    "instructions": "Pour changer l’ordre, appuyez sur espace. Les flèches haut et bas déplacent ; gauche et droite font entrer ou sortir une page d’une autre. Espace à nouveau pour déposer. Échap annule. Entrée ouvre."
   }
 }

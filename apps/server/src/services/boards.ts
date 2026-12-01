@@ -133,14 +133,21 @@ export class BoardService {
     return this.cards.summarize(rows)
   }
 
+  /** Renames a board, or puts it in another place among its project's (`index`). */
   async update(actor: Actor, boardId: string, input: unknown) {
-    const { name } = parse(boardUpdateInput, input)
+    const { name, index } = parse(boardUpdateInput, input)
     const board = await this.load(actor, boardId, 'tasks:write')
-    await this.deps.db.update(boards).set({ name, updatedAt: new Date() }).where(eq(boards.id, boardId))
+    this.deps.db.transaction((tx) => {
+      const position = index === undefined ? undefined : positionAt(tx, boards, eq(boards.projectId, board.projectId), index, boardId)
+      tx.update(boards)
+        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), updatedAt: new Date() })
+        .where(eq(boards.id, boardId))
+        .run()
+    })
     await this.activity.record(
       actor,
       board.workspaceId,
-      { action: 'board.updated', entityType: 'board', entityId: boardId, summary: name },
+      { action: name === undefined && index !== undefined ? 'board.moved' : 'board.updated', entityType: 'board', entityId: boardId, summary: name ?? board.name },
       { boardId, projectId: board.projectId, structure: true },
     )
   }

@@ -1,4 +1,6 @@
 import type { PageNodeDTO, ProjectTreeDTO } from '@orqevio/shared'
+import type { useSortable } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 import { useQueryClient } from '@tanstack/react-query'
 import {
   Bot,
@@ -38,11 +40,12 @@ import { monogram } from '../../lib/format'
 import { clearPhrases } from '../../lib/phrases'
 import { keys, useUpdates } from '../../lib/queries'
 import { useAgentLive } from '../../lib/realtime'
-import { applyTheme, localPref, setLocalPref } from '../../lib/theme'
+import { applyTheme } from '../../lib/theme'
 import { lockVaultEverywhere, useVaultLocked } from '../vault/session'
 import { useStructureActions } from './actions'
 import { BoardRowMenu, PageRowMenu } from './RowMenus'
 import { ProjectSettingsDialog } from './ProjectSettingsDialog'
+import { SidebarList, SidebarOrder, levelShift, useDragging, useExpanded, useShownPages, useSidebarSortable } from './SidebarOrder'
 import { useWorkspace } from './workspace'
 
 export function Sidebar() {
@@ -93,7 +96,13 @@ export function Sidebar() {
       <div className="-mx-1 mt-1 min-h-0 flex-1 overflow-y-auto px-1 pb-4">
         {overview ? (
           overview.projects.length ? (
-            overview.projects.map((p) => <ProjectItem key={p.id} project={p} />)
+            <SidebarOrder workspaceId={workspaceId} overview={overview}>
+              <SidebarList ids={overview.projects.map((p) => p.id)}>
+                {overview.projects.map((p) => (
+                  <ProjectItem key={p.id} project={p} />
+                ))}
+              </SidebarList>
+            </SidebarOrder>
           ) : (
             <button
               type="button"
@@ -202,17 +211,28 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
   )
 }
 
-function useExpanded(id: string, initial: boolean) {
-  const [open, setOpen] = useState<boolean>(() => localPref<Record<string, boolean>>('expanded', {})[id] ?? initial)
-  const toggle = (value?: boolean) => {
-    const next = value ?? !open
-    setOpen(next)
-    const all = localPref<Record<string, boolean>>('expanded', {})
-    all[id] = next
-    setLocalPref('expanded', all)
-  }
-  return [open, toggle] as const
-}
+type Sortable = ReturnType<typeof useSortable>
+
+/**
+ * Where a dragged row is drawn: its node follows the drag, its link starts it. The link stays a
+ * link (Enter opens it); space picks it up, as the screen reader is told.
+ */
+const dragged = (sortable: Sortable, shift = 0) => ({
+  node: {
+    ref: sortable.setNodeRef,
+    style: { transform: CSS.Translate.toString(sortable.transform && { ...sortable.transform, x: sortable.isDragging ? shift : 0 }), transition: sortable.transition },
+  },
+  link: {
+    ref: sortable.setActivatorNodeRef,
+    ...sortable.listeners,
+    'aria-describedby': sortable.attributes['aria-describedby'],
+    // Which row's link it is: dropped with the keyboard, it keeps the focus.
+    'data-row': String(sortable.data.id),
+  },
+})
+
+/** Picked up, a row stands out; a finger resting on it neither selects its text nor opens a menu. */
+const LIFTABLE = 'select-none [-webkit-touch-callout:none]'
 
 function ProjectItem({ project }: { project: ProjectTreeDTO }) {
   const { t } = useTranslation(['shell', 'common'])
@@ -224,9 +244,12 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
   const base = `/w/${workspaceId}`
   const roots = project.pages.filter((p) => p.parentId === null)
   const active = location.pathname === `${base}/p/${project.id}`
+  const sortable = useSidebarSortable({ kind: 'project', id: project.id, projectId: project.id })
+  const drag = dragged(sortable)
+  const pageIds = useShownPages(project)
 
   return (
-    <div className="mt-0.5">
+    <div {...drag.node} className={cn('mt-0.5', sortable.isDragging && 'relative z-10 rounded-[8px] bg-surface shadow-md')}>
       <div className={cn('group flex h-8 items-center gap-1 rounded-[8px] pr-1 transition-colors', active ? 'bg-surface shadow-sm' : 'hover:bg-hover')}>
         <button
           type="button"
@@ -237,7 +260,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
         >
           <ChevronRight className={cn('size-[13px] transition-transform duration-200', open && 'rotate-90')} />
         </button>
-        <NavLink to={`${base}/p/${project.id}`} className="flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]">
+        <NavLink to={`${base}/p/${project.id}`} {...drag.link} className={cn('flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]', LIFTABLE)}>
           <ProjectGlyph color={project.color} className="size-[18px] text-[10.5px]">{monogram(project.name)}</ProjectGlyph>
           <span className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>{project.name}</span>
         </NavLink>
@@ -269,14 +292,18 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
           </button>
         </Tooltip>
       </div>
-      {open && (
+      {open && !sortable.isDragging && (
         <div className="relative ml-[13px] border-l border-line pl-1.5">
-          {project.boards.map((b) => (
-            <TreeLink key={b.id} to={`${base}/b/${b.id}`} icon={<SquareKanban />} label={b.name} trailing={b.cardCount ? <span className="font-mono text-[10.5px] text-ink-3">{b.cardCount}</span> : null} menu={<BoardRowMenu board={b} />} />
-          ))}
-          {roots.map((p) => (
-            <PageItem key={p.id} page={p} all={project.pages} projectId={project.id} depth={0} />
-          ))}
+          <SidebarList ids={project.boards.map((b) => b.id)}>
+            {project.boards.map((b) => (
+              <BoardItem key={b.id} board={b} projectId={project.id} />
+            ))}
+          </SidebarList>
+          <SidebarList ids={pageIds}>
+            {roots.map((p) => (
+              <PageItem key={p.id} page={p} all={project.pages} projectId={project.id} depth={0} />
+            ))}
+          </SidebarList>
           {project.boards.length === 0 && roots.length === 0 && <p className="px-2 py-1.5 text-[12px] text-ink-3">{t('project.empty')}</p>}
         </div>
       )}
@@ -285,14 +312,57 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
   )
 }
 
-function TreeLink({ to, icon, label, trailing, onToggle, expanded, hasChildren, extra, menu }: { to: string; icon: ReactNode; label: string; trailing?: ReactNode; onToggle?: () => void; expanded?: boolean; hasChildren?: boolean; extra?: ReactNode; menu?: ReactNode }) {
+function BoardItem({ board, projectId }: { board: ProjectTreeDTO['boards'][number]; projectId: string }) {
+  const { workspaceId } = useWorkspace()
+  const sortable = useSidebarSortable({ kind: 'board', id: board.id, projectId })
+  return (
+    <TreeLink
+      to={`/w/${workspaceId}/b/${board.id}`}
+      icon={<SquareKanban />}
+      label={board.name}
+      trailing={board.cardCount ? <span className="font-mono text-[10.5px] text-ink-3">{board.cardCount}</span> : null}
+      menu={<BoardRowMenu board={board} />}
+      sortable={sortable}
+    />
+  )
+}
+
+function TreeLink({
+  to,
+  icon,
+  label,
+  trailing,
+  onToggle,
+  expanded,
+  hasChildren,
+  extra,
+  menu,
+  sortable,
+  shift,
+}: {
+  to: string
+  icon: ReactNode
+  label: string
+  trailing?: ReactNode
+  onToggle?: () => void
+  expanded?: boolean
+  hasChildren?: boolean
+  extra?: ReactNode
+  menu?: ReactNode
+  sortable?: Sortable
+  /** While dragged, how far sideways it is drawn: a page going in or out a level. */
+  shift?: number
+}) {
   const { t } = useTranslation('shell')
+  const drag = sortable ? dragged(sortable, shift) : null
   const link = (
     <NavLink
       to={to}
+      {...drag?.link}
       className={({ isActive }) =>
         cn(
           'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pr-1 pl-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
+          drag && LIFTABLE,
           // Room for its «⋯» beside it, while it shows.
           menu ? 'group-hover/row:pr-8 group-has-[:focus-visible]/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
           isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
@@ -320,11 +390,11 @@ function TreeLink({ to, icon, label, trailing, onToggle, expanded, hasChildren, 
       {trailing}
     </NavLink>
   )
-  if (!menu) return link
+  if (!menu && !drag) return link
   return (
-    <div className="group/row relative">
+    <div {...drag?.node} className={cn('group/row relative', sortable?.isDragging && 'z-10 rounded-[7px] bg-surface shadow-md')}>
       {link}
-      <div className="absolute top-1/2 right-0.5 -translate-y-1/2">{menu}</div>
+      {menu && <div className="absolute top-1/2 right-0.5 -translate-y-1/2">{menu}</div>}
     </div>
   )
 }
@@ -346,9 +416,15 @@ function PageItem({ page, all, projectId, depth }: { page: PageNodeDTO; all: Pag
   const actions = useStructureActions(workspaceId)
   const children = all.filter((p) => p.parentId === page.id)
   const [open, toggle] = useExpanded(page.id, false)
+  const sortable = useSidebarSortable({ kind: 'page', id: page.id, projectId })
+  const dragging = useDragging()
+  // Dragged, it goes without what it holds, drawn at the level it would go to.
+  const goes = sortable.isDragging && dragging?.goes ? dragging.goes.depth : depth
   return (
     <div>
       <TreeLink
+        sortable={sortable}
+        shift={levelShift(depth, goes)}
         to={`/w/${workspaceId}/d/${page.id}`}
         icon={page.icon ? <span className="w-[14px] text-center text-[13px] leading-none">{page.icon}</span> : <FileText />}
         label={page.title || t('common:untitled')}
@@ -374,7 +450,7 @@ function PageItem({ page, all, projectId, depth }: { page: PageNodeDTO; all: Pag
           </span>
         }
       />
-      {open && children.length > 0 && (
+      {open && children.length > 0 && !sortable.isDragging && (
         <div className={nested(depth)}>
           {children.map((c) => (
             <PageItem key={c.id} page={c} all={all} projectId={projectId} depth={depth + 1} />
