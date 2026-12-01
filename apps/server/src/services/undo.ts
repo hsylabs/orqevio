@@ -523,6 +523,14 @@ export class UndoService {
     // wherever it is now, even if the place it was made in is gone.
     const file = () => Boolean(one(db.select({ id: attachments.id }).from(attachments).where(eq(attachments.id, subject))))
     if (kind === 'attachment.created' || kind === 'attachment.restored') return takeAway(`attachment:${subject}`, () => file() || returning(subject))
+    if (kind === 'attachment.name') {
+      // Wherever the file is now, or coming back from the trash first.
+      const name =
+        one(db.select({ filename: attachments.filename }).from(attachments).where(eq(attachments.id, subject)))?.filename ??
+        kept('attachments', subject).map(({ data }) => String(data.filename))[0]
+      // Keyed by the file: it may have been renamed in one place and again in another.
+      return name === undefined ? { status: 'impossible', reason: 'gone' } : value(name, undefined, undefined, `attachment-name:${subject}`)
+    }
     if (!entityExists) return { status: 'impossible', reason: 'gone' }
 
     switch (kind) {
@@ -797,6 +805,8 @@ export class UndoService {
       case 'attachment.created':
       case 'attachment.restored':
         return attachmentService.remove(actor, subject)
+      case 'attachment.name':
+        return attachmentService.rename(actor, subject, { name: String(before ?? '') })
       case 'attachment.moved': {
         const back = before as AttachmentPlace | null
         return attachmentService.move(actor, subject, back?.pageId ? { pageId: back.pageId } : { cardId: back?.cardId ?? '' })

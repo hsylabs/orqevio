@@ -1,20 +1,37 @@
 import type { AttachmentDTO, TrashedDTO } from '@orqevio/shared'
-import { Download, File as FileIcon, Paperclip, Trash } from 'lucide-react'
+import { Download, Ellipsis, File as FileIcon, FolderInput, Paperclip, Pencil, Trash } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../components/ui/Menu'
 import { Spinner } from '../../components/ui/Spinner'
 import { useConfirm } from '../../components/ui/confirm'
-import { del, errorMessage } from '../../lib/api'
+import { usePrompt } from '../../components/ui/prompt'
+import { del, errorMessage, patch } from '../../lib/api'
 import { bytes } from '../../lib/format'
 import { type UploadTarget, uploadFile } from '../docs/editor/Editor'
 import { toastTrashed, trashNote } from '../../lib/trash'
+import { MoveAttachmentDialog } from './MoveAttachmentDialog'
+
+/**
+ * A file's address with its name: a download the browser kept from before a rename, under the old
+ * name it was sent with, isn't used again.
+ */
+const named = (a: AttachmentDTO) => `${a.url}?name=${encodeURIComponent(a.filename)}`
+
+/** The length of a file's name without its extension: what renaming it selects first. */
+const stem = (name: string) => {
+  const dot = name.lastIndexOf('.')
+  return dot > 0 ? dot : name.length
+}
 
 export function Attachments({ items, target, onChanged }: { items: AttachmentDTO[]; target: UploadTarget; onChanged: () => void }) {
   const { t } = useTranslation('boards')
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
+  const [moving, setMoving] = useState<AttachmentDTO | null>(null)
   const confirm = useConfirm()
+  const prompt = usePrompt()
 
   async function upload(files: File[]) {
     setBusy(true)
@@ -28,6 +45,17 @@ export function Attachments({ items, target, onChanged }: { items: AttachmentDTO
     }
     onChanged()
     setBusy(false)
+  }
+
+  async function rename(a: AttachmentDTO) {
+    const name = await prompt({ title: t('attachments.renameTitle'), label: t('attachments.renameLabel'), initialValue: a.filename, maxLength: 180, selection: [0, stem(a.filename)] })
+    if (!name || name === a.filename) return
+    try {
+      await patch(`/attachments/${a.id}`, { name })
+      onChanged()
+    } catch (error) {
+      toast.error(errorMessage(error))
+    }
   }
 
   async function remove(a: AttachmentDTO) {
@@ -53,19 +81,40 @@ export function Attachments({ items, target, onChanged }: { items: AttachmentDTO
             </span>
           )}
           <span className="min-w-0 flex-1">
-            <a href={a.url} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-medium hover:underline">
+            <a href={named(a)} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-medium hover:underline">
               {a.filename}
             </a>
             <span className="text-[11.5px] text-ink-3">{bytes(a.size)}</span>
           </span>
-          <a href={a.url} download={a.filename} aria-label={t('attachments.download', { name: a.filename })} className="grid size-7 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
+          <a href={named(a)} download={a.filename} aria-label={t('attachments.download', { name: a.filename })} className="grid size-7 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
             <Download className="size-3.5" />
           </a>
-          <button type="button" onClick={() => void remove(a)} aria-label={t('attachments.deleteNamed', { name: a.filename })} className="grid size-7 place-items-center rounded-[7px] text-ink-3 opacity-0 group-hover:opacity-100 hover:bg-danger-soft hover:text-danger focus-visible:opacity-100">
-            <Trash className="size-3.5" />
-          </button>
+          <MenuRoot>
+            <MenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={t('attachments.actions', { name: a.filename })}
+                className="grid size-7 place-items-center rounded-[7px] text-ink-3 opacity-0 group-hover:opacity-100 group-has-[:focus-visible]:opacity-100 pointer-coarse:opacity-100 hover:bg-hover hover:text-ink focus-visible:opacity-100 data-[state=open]:opacity-100"
+              >
+                <Ellipsis className="size-3.5" />
+              </button>
+            </MenuTrigger>
+            <MenuContent align="end">
+              <MenuItem icon={<Pencil />} onSelect={() => void rename(a)}>
+                {t('actions.rename')}
+              </MenuItem>
+              <MenuItem icon={<FolderInput />} onSelect={() => setMoving(a)}>
+                {t('attachments.move')}
+              </MenuItem>
+              <MenuSeparator />
+              <MenuItem icon={<Trash />} danger onSelect={() => void remove(a)}>
+                {t('actions.delete')}
+              </MenuItem>
+            </MenuContent>
+          </MenuRoot>
         </div>
       ))}
+      {moving && <MoveAttachmentDialog file={moving} from={target} onClose={() => setMoving(null)} onMoved={onChanged} />}
       <button type="button" onClick={() => input.current?.click()} disabled={busy} className="flex items-center gap-2 self-start rounded-[8px] px-1 py-1 text-[13px] text-ink-3 hover:text-ink">
         {busy ? <Spinner className="size-4" /> : <Paperclip className="size-4" />}
         {busy ? t('attachments.uploading') : t('attachments.attach')}

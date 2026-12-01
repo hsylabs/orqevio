@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { type AttachmentDTO, attachmentMoveInput, clip, mediaKind, withoutBidiControls } from '@orqevio/shared'
+import { type AttachmentDTO, attachmentMoveInput, attachmentRenameInput, clip, mediaKind, withoutBidiControls } from '@orqevio/shared'
 import { eq, sql } from 'drizzle-orm'
 import { type Actor, actorRef } from '../auth/actor'
 import { attachments, cards, pages } from '../db/schema'
@@ -261,6 +261,37 @@ export class AttachmentService {
       ...(row.cardId ? { cardId: row.cardId } : {}),
     })
     return trashId
+  }
+
+  /**
+   * Renames an attachment. Its link stays the same: a text that links it keeps working, and keeps
+   * the name it was written with.
+   */
+  async rename(actor: Actor, attachmentId: string, input: unknown) {
+    const { name } = parse(attachmentRenameInput, input)
+    const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
+    if (!row) throw notFound('Attachment')
+    this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
+    await this.access.workspace(actor, row.workspaceId)
+    const filename = safeFilename(name)
+    // Read again where it is written: another rename or move may have come in meanwhile.
+    const { renamed, changed } = this.deps.db.transaction((tx) => {
+      const now = tx.select().from(attachments).where(eq(attachments.id, attachmentId)).get()
+      if (!now) throw notFound('Attachment')
+      this.access.requireScope(actor, now.pageId ? 'docs:write' : 'tasks:write')
+      if (now.filename === filename) return { renamed: now, changed: false }
+      const renamed = tx.update(attachments).set({ filename }).where(eq(attachments.id, attachmentId)).returning().get()!
+      this.history.record(tx, actor, now.workspaceId, { ...ownerOf(now), kind: 'attachment.name', subjectId: attachmentId, before: now.filename, after: filename, meta: { name: filename } })
+      return { renamed, changed: true }
+    })
+    if (changed)
+      await this.activity.emit(renamed.workspaceId, {
+        action: 'attachment.renamed',
+        actor: actorRef(actor),
+        ...(renamed.pageId ? { pageId: renamed.pageId } : {}),
+        ...(renamed.cardId ? { cardId: renamed.cardId } : {}),
+      })
+    return toAttachmentDTO(renamed)
   }
 
   /**

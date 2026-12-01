@@ -60,7 +60,7 @@
       "readPages": "Seitenbaum und Markdown-Inhalt",
       "writePages": "Erstellen und aktualisieren, mit Versionskontrolle",
       "movePage": "Seiten innerhalb ihres Projekts verschieben",
-      "uploadAttachment": "Dateien an Karten und Seiten anhängen",
+      "uploadAttachment": "Dateien an Karten und Seiten anhängen und umbenennen",
       "linkCard": "Aufgaben und Dokumente verknüpfen",
       "createProject": "Projekte anlegen",
       "deleteTasks": "Karten, Boards, Spalten, Labels, Checklisten und eigene Kommentare löschen (in den Papierkorb)",

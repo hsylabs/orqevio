@@ -406,7 +406,7 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 | Documentos · lectura | `list_pages`, `read_page` |
 | Documentos · escritura | `create_page`, `update_page` (título, icono y contenido: reemplazar con `base_version`, o añadir al final), `move_page` (dentro de su proyecto) |
 | Escritura + lectura de ambas áreas | `link_card_to_page` |
-| Escritura en cualquiera de las dos áreas | `create_project` (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB) |
+| Escritura en cualquiera de las dos áreas | `create_project` (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB), `rename_attachment` |
 | **Puede borrar y mover**, con escritura en tareas | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (solo los comentarios escritos con su propio acceso), y `move_card` a otro tablero (la tarjeta pierde las etiquetas del tablero anterior) |
 | **Puede borrar y mover**, con escritura en documentos | `delete_page` |
 | **Puede borrar y mover**, con escritura en cualquiera de las dos | `delete_attachment`, `move_attachment`; `unlink_card_from_page` con lectura de ambas áreas; `delete_project` con escritura en ambas |

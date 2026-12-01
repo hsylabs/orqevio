@@ -30,7 +30,7 @@ How to work with it:
 - Every change is recorded in the history of its card or page, and people can undo it from there.
 - When a card is done or no longer needed, prefer archive_card: it leaves the board but stays findable. Delete what was a mistake or a duplicate.
 - Tokens allowed to delete and move also have delete_* tools, move_attachment and move_card to another board. Deleting always moves things to the trash, where a person can bring them back for ${TRASH_DAYS} days. Agents can never empty the trash or delete anything for good.
-- Attachments: get_card and read_page list them. read_attachment returns text files as text and images as images. upload_attachment takes text or base64, up to ${MCP_UPLOAD_MB} MB.
+- Attachments: get_card and read_page list them. read_attachment returns text files as text and images as images. upload_attachment takes text or base64, up to ${MCP_UPLOAD_MB} MB; rename_attachment renames one, and its link stays the same.
 - The user's password vault is end-to-end encrypted and is never accessible through this server. Do not ask for passwords or secrets.`
 
 const uuid = z.uuid()
@@ -705,6 +705,20 @@ export function createMcpServer(services: Services, actor: AgentActor) {
           const target = args.page_id ? { pageId: args.page_id } : { cardId: args.card_id! }
           const file = await services.attachments.upload(actor, target, { body, size: bytes.byteLength, name: args.filename, type })
           return { uploaded: true, attachment: attachmentSummary(file) }
+        }),
+    )
+    server.registerTool(
+      'rename_attachment',
+      {
+        title: 'Rename attachment',
+        description: 'Renames an attachment of a card or a page. Its link stays the same, so texts that link it keep working.',
+        inputSchema: { attachment_id: uuid, name: z.string().min(1).max(180) },
+        annotations: { ...WRITE, idempotentHint: true },
+      },
+      ({ attachment_id, name }) =>
+        run(async () => {
+          const renamed = await services.attachments.rename(actor, attachment_id, { name })
+          return { renamed: true, attachment: attachmentSummary(renamed) }
         }),
     )
   }

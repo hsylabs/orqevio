@@ -24,7 +24,7 @@ export const MCP_TOOL_GROUPS = [
   { id: 'readPages', tools: ['list_pages', 'read_page'], need: 'docsRead' },
   { id: 'writePages', tools: ['create_page', 'update_page'], need: 'docsWrite' },
   { id: 'movePage', tools: ['move_page'], need: 'docsWrite' },
-  { id: 'uploadAttachment', tools: ['upload_attachment'], need: 'write' },
+  { id: 'uploadAttachment', tools: ['upload_attachment', 'rename_attachment'], need: 'write' },
   { id: 'linkCard', tools: ['link_card_to_page'], need: 'write' },
   { id: 'createProject', tools: ['create_project'], need: 'write' },
   { id: 'deleteTasks', tools: ['delete_card', 'delete_board', 'delete_column', 'delete_label', 'delete_checklist', 'delete_checklist_item', 'delete_comment'], need: 'organize' },

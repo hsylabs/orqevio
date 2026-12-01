@@ -382,6 +382,7 @@ export function createApi(env: Env) {
     })
   })
   api.delete('/attachments/:id', async (c) => c.json({ trashId: await c.get('services').attachments.remove(requireActor(c), c.req.param('id')) } satisfies TrashedDTO))
+  api.patch('/attachments/:id', async (c) => c.json(await c.get('services').attachments.rename(requireActor(c), c.req.param('id'), await json(c))))
   api.post('/attachments/:id/move', async (c) => c.json(await c.get('services').attachments.move(requireActor(c), c.req.param('id'), await json(c))))
 
   // ── OAuth consent (session only) ────────────────────────────────

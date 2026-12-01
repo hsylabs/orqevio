@@ -406,7 +406,7 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | Docs · read | `list_pages`, `read_page` |
 | Docs · write | `create_page`, `update_page` (title, icon and content: replace with `base_version`, or append to the end), `move_page` (within its project) |
 | Read and write on both areas | `link_card_to_page` |
-| Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB) |
+| Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
 | **Can delete and move**, with write on tasks | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (only the comments written with its own access), and `move_card` to another board (the card loses the old board's labels) |
 | **Can delete and move**, with write on docs | `delete_page` |
 | **Can delete and move**, with write on either area | `delete_attachment`, `move_attachment`; `unlink_card_from_page` with read on both areas; `delete_project` with write on both |
