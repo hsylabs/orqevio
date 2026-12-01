@@ -121,6 +121,9 @@ export class PageService {
       if (parent.projectId !== projectId) throw badRequest('The parent page belongs to another project')
     }
     const page = this.deps.db.transaction((tx) => {
+      // Its parent as it is now: moved to another project meanwhile, it is refused there too.
+      if (data.parentId && tx.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, data.parentId)).get()?.projectId !== projectId)
+        throw badRequest('The parent page belongs to another project')
       const position = positionAt(tx, pages, siblingsOf(projectId, data.parentId ?? null), undefined)
       const row = tx
         .insert(pages)
