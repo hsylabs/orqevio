@@ -228,3 +228,28 @@ test('Ctrl+Enter from a formula’s or a caption’s field sends what was typed 
   await expect.poll(bodies).toContain(`Plano\n\n![plano](${src} "Planta baja")`)
   await expect(plan.locator('.orq-image-caption')).toHaveText('Planta baja')
 })
+
+test('a link written in its field goes with the comment, sent with Ctrl+Enter from the field or with «Comentar»', async ({ page }) => {
+  const { workspaceId, boardId, cardId } = await setup(page, 'Enlace comentario E2E')
+  await page.goto(`/w/${workspaceId}/b/${boardId}?card=${cardId}`)
+  const sheet = page.getByRole('dialog', { name: 'Contratar la furgoneta' })
+  const box = sheet.getByRole('textbox', { name: 'Nuevo comentario' })
+  const bodies = async () => ((await (await page.request.get(`/api/cards/${cardId}/comments`)).json()) as { comments: Array<{ body: string }> }).comments.map((c) => c.body)
+
+  /** «Ver la guía», «guía» selected and its link written in the field, not saved. */
+  const writeLink = async (url: string) => {
+    await box.click()
+    await page.keyboard.type('Ver la guía')
+    for (let i = 0; i < 'guía'.length; i++) await page.keyboard.press('Shift+ArrowLeft')
+    await page.getByRole('button', { name: 'Enlace', exact: true }).click()
+    await page.getByLabel('Dirección del enlace').fill(url)
+  }
+
+  await writeLink('ejemplo.com/uno')
+  await page.keyboard.press('ControlOrMeta+Enter')
+  await expect.poll(bodies).toContainEqual('Ver la [guía](https://ejemplo.com/uno)')
+
+  await writeLink('ejemplo.com/dos')
+  await sheet.getByRole('button', { name: 'Comentar', exact: true }).click()
+  await expect.poll(bodies).toContainEqual('Ver la [guía](https://ejemplo.com/dos)')
+})
