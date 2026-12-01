@@ -43,7 +43,8 @@ test('a card’s file renamed from its «⋯», said in the history, then moved 
   await page.keyboard.type('luz-marzo')
   await expect(prompt.getByLabel('Nombre del archivo')).toHaveValue('luz-marzo.txt')
   await page.keyboard.press('Enter')
-  await expect(sheet.getByRole('link', { name: 'luz-marzo.txt', exact: true })).toBeVisible()
+  // Its address says its new name: what the browser kept from before isn't used.
+  await expect(sheet.getByRole('link', { name: 'luz-marzo.txt', exact: true })).toHaveAttribute('href', `${file.url}?name=luz-marzo.txt`)
   // The link in the description still opens it.
   await expect(sheet.getByRole('textbox', { name: 'Descripción de la tarjeta' }).getByRole('link', { name: 'la factura' })).toHaveAttribute('href', file.url)
 

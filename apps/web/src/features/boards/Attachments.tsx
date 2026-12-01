@@ -13,6 +13,12 @@ import { type UploadTarget, uploadFile } from '../docs/editor/Editor'
 import { toastTrashed, trashNote } from '../../lib/trash'
 import { MoveAttachmentDialog } from './MoveAttachmentDialog'
 
+/**
+ * A file's address with its name: a download the browser kept from before a rename, under the old
+ * name it was sent with, isn't used again.
+ */
+const named = (a: AttachmentDTO) => `${a.url}?name=${encodeURIComponent(a.filename)}`
+
 /** The length of a file's name without its extension: what renaming it selects first. */
 const stem = (name: string) => {
   const dot = name.lastIndexOf('.')
@@ -75,12 +81,12 @@ export function Attachments({ items, target, onChanged }: { items: AttachmentDTO
             </span>
           )}
           <span className="min-w-0 flex-1">
-            <a href={a.url} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-medium hover:underline">
+            <a href={named(a)} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-medium hover:underline">
               {a.filename}
             </a>
             <span className="text-[11.5px] text-ink-3">{bytes(a.size)}</span>
           </span>
-          <a href={a.url} download={a.filename} aria-label={t('attachments.download', { name: a.filename })} className="grid size-7 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
+          <a href={named(a)} download={a.filename} aria-label={t('attachments.download', { name: a.filename })} className="grid size-7 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
             <Download className="size-3.5" />
           </a>
           <MenuRoot>

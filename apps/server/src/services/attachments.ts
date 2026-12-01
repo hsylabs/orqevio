@@ -278,6 +278,7 @@ export class AttachmentService {
     const { renamed, changed } = this.deps.db.transaction((tx) => {
       const now = tx.select().from(attachments).where(eq(attachments.id, attachmentId)).get()
       if (!now) throw notFound('Attachment')
+      this.access.requireScope(actor, now.pageId ? 'docs:write' : 'tasks:write')
       if (now.filename === filename) return { renamed: now, changed: false }
       const renamed = tx.update(attachments).set({ filename }).where(eq(attachments.id, attachmentId)).returning().get()!
       this.history.record(tx, actor, now.workspaceId, { ...ownerOf(now), kind: 'attachment.name', subjectId: attachmentId, before: now.filename, after: filename, meta: { name: filename } })
