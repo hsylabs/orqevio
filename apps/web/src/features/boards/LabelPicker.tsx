@@ -1,6 +1,6 @@
 import type { BoardDTO, LabelDTO, PaletteColor, TrashedDTO } from '@orqevio/shared'
 import { Check, Pencil, Plus, Trash } from 'lucide-react'
-import { type FormEvent, type ReactNode, useState } from 'react'
+import { type FormEvent, type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ColorPicker } from '../../components/ColorPicker'
@@ -12,8 +12,8 @@ import { cn } from '../../lib/cn'
 import { keys, queryClient } from '../../lib/queries'
 import { toastTrashed, trashNote } from '../../lib/trash'
 
-/** How many cards of the board have each label. */
-export const cardsWith = (board: BoardDTO, labelId: string) => board.cards.filter((c) => c.labelIds.includes(labelId)).length
+/** How many cards of the board, archived ones too, have the label. */
+export const cardsWith = (board: BoardDTO, labelId: string) => board.labelCards[labelId] ?? 0
 
 /**
  * What can be done to a board's labels, from a card's sheet or the board's own list: each saved,
@@ -63,6 +63,8 @@ export function useLabelActions(board: BoardDTO) {
       return attempt(async () => {
         const trashed = await del<TrashedDTO>(`/labels/${label.id}`)
         toastTrashed(label.name ? t('labels.deleted', { name: label.name }) : t('labels.deletedUnnamed'), trashed)
+        // It came off every card that had it: an open one is read again.
+        void queryClient.invalidateQueries({ queryKey: ['card'] })
         return trashed
       })
     },
@@ -126,8 +128,11 @@ export function LabelChip({ label }: { label: LabelDTO }) {
 
 export function LabelPicker({ board, selected, onChange, trigger }: { board: BoardDTO; selected: string[]; onChange: (ids: string[]) => void; trigger: ReactNode }) {
   const { t } = useTranslation(['boards', 'common'])
+  const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState<LabelDTO | 'new' | null>(null)
   const actions = useLabelActions(board)
+  /** While deleting asks, in a dialog of its own, the list stays open behind it. */
+  const asking = useRef(false)
 
   async function save(label: LabelDTO | 'new', name: string, color: PaletteColor) {
     if (label === 'new') {
@@ -139,13 +144,25 @@ export function LabelPicker({ board, selected, onChange, trigger }: { board: Boa
   }
 
   async function remove(label: LabelDTO) {
-    if (!(await actions.remove(label))) return
-    onChange(selected.filter((id) => id !== label.id))
-    setEditing(null)
+    asking.current = true
+    const removed = await actions.remove(label).finally(() => {
+      asking.current = false
+    })
+    // The server took it off the card, as off every other: nothing to save from what it had.
+    if (removed) setEditing(null)
   }
 
   return (
-    <Popover trigger={trigger} className="w-[280px]" onOpenChange={(o) => !o && setEditing(null)}>
+    <Popover
+      trigger={trigger}
+      className="w-[280px]"
+      open={open}
+      onOpenChange={(o) => {
+        if (!o && asking.current) return
+        setOpen(o)
+        if (!o) setEditing(null)
+      }}
+    >
       {editing ? (
         <LabelForm
           key={editing === 'new' ? 'new' : editing.id}

@@ -191,8 +191,12 @@ function shownAs(block: HTMLElement, box: HTMLElement, drawing: Drawing) {
   block.setAttribute('data-shown', '')
 }
 
-const diagramsIn = (root: ParentNode | null) =>
-  [...(root?.querySelectorAll<HTMLElement>('.orq-code[data-diagram]:not([data-shown]):not([data-drawing])') ?? [])].flatMap((block) => {
+/**
+ * The diagrams of `root` not drawn yet, or (`again`) all of them, those being drawn too: drawn in
+ * turn, the last one asked for is what shows.
+ */
+const diagramsIn = (root: ParentNode | null, again = false) =>
+  [...(root?.querySelectorAll<HTMLElement>(`.orq-code[data-diagram]${again ? '' : ':not([data-shown]):not([data-drawing])'}`) ?? [])].flatMap((block) => {
     const box = block.querySelector<HTMLElement>('.orq-diagram')
     const code = block.querySelector('pre')?.textContent ?? ''
     return box && code.trim() ? [{ block, box, code }] : []
@@ -211,9 +215,9 @@ export function showDrawnBefore(root: ParentNode | null, paper = false) {
  * markdown-html.ts marked as one, once. Its code stays for copying, shown until it is drawn and where
  * it can't be. Done once all are, or after `waitAtMost` ms, whichever comes first.
  */
-export async function drawDiagrams(root: ParentNode | null, { paper = false, waitAtMost = Infinity } = {}) {
+export async function drawDiagrams(root: ParentNode | null, { paper = false, waitAtMost = Infinity, again = false } = {}) {
   const all = Promise.all(
-    diagramsIn(root).map(async ({ block, box, code }) => {
+    diagramsIn(root, again).map(async ({ block, box, code }) => {
       block.setAttribute('data-drawing', '')
       try {
         shownAs(block, box, await drawDiagram(code, paper))

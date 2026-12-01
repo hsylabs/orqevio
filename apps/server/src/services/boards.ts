@@ -14,7 +14,7 @@ import { and, asc, count, desc, eq, isNotNull, isNull, lt, or } from 'drizzle-or
 import type { Actor } from '../auth/actor'
 import { inGroups } from '../db/groups'
 import { inList } from '../db/in-list'
-import { boards, cards, columns, labels, projects, users } from '../db/schema'
+import { boards, cardLabels, cards, columns, labels, projects, users } from '../db/schema'
 import { AppError, badRequest, notFound } from '../lib/errors'
 import { parse } from '../lib/validate'
 import type { Access } from './access'
@@ -84,7 +84,7 @@ export class BoardService {
   async get(actor: Actor, boardId: string): Promise<BoardDTO> {
     const board = await this.load(actor, boardId)
     const db = this.deps.db
-    const [[project], columnRows, cardRows, labelRows, archivedRows] = await Promise.all([
+    const [[project], columnRows, cardRows, labelRows, archivedRows, labelCardRows] = await Promise.all([
       db.select({ id: projects.id, name: projects.name, color: projects.color }).from(projects).where(eq(projects.id, board.projectId)),
       db.select().from(columns).where(eq(columns.boardId, boardId)).orderBy(asc(columns.position), asc(columns.id)),
       db
@@ -99,6 +99,13 @@ export class BoardService {
         .from(cards)
         .where(and(eq(cards.boardId, boardId), isNotNull(cards.archivedAt)))
         .groupBy(cards.columnId),
+      // Deleting a label takes it off archived cards too: the app counts them all before asking.
+      db
+        .select({ labelId: cardLabels.labelId, total: count() })
+        .from(cardLabels)
+        .innerJoin(cards, eq(cards.id, cardLabels.cardId))
+        .where(eq(cards.boardId, boardId))
+        .groupBy(cardLabels.labelId),
     ])
     const archived = new Map(archivedRows.map((r) => [r.columnId, r.total]))
     return {
@@ -110,6 +117,7 @@ export class BoardService {
       columns: columnRows.map((c) => ({ ...toColumnDTO(c), archivedCards: archived.get(c.id) ?? 0 })),
       cards: await this.cards.summarize(cardRows),
       labels: labelRows.map(toLabelDTO),
+      labelCards: Object.fromEntries(labelCardRows.map((r) => [r.labelId, r.total])),
     }
   }
 

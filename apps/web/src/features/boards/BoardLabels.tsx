@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
+import { keys, queryClient } from '../../lib/queries'
 import { LabelChip, LabelForm, cardsWith, useLabelActions } from './LabelPicker'
 
 /**
@@ -20,14 +21,18 @@ export function BoardLabelsDialog({ open, onOpenChange, board }: { open: boolean
   /** Which button of the list takes the focus back when the form closes. */
   const back = useRef<string | null>(null)
 
-  const focus = (key: string) => list.current?.querySelector<HTMLElement>(`[data-focus-key="${key}"]`)?.focus()
+  const button = (key: string) => list.current?.querySelector<HTMLElement>(`[data-focus-key="${key}"]`)
   useEffect(() => {
-    if (label || !back.current) return
-    // The label's own button, or, if it went, the one to make another.
-    if (!list.current?.querySelector(`[data-focus-key="${back.current}"]`)) back.current = 'new'
-    focus(back.current)
+    const key = back.current
+    if (label || !key) return
+    const target = button(key)
+    // A label just made is on the board read again, and shows here a moment later: wait for it.
+    const coming = !target && !board.labels.some((l) => l.id === key) && queryClient.getQueryData<BoardDTO>(keys.board(board.id))?.labels.some((l) => l.id === key)
+    if (coming) return
     back.current = null
-  }, [label])
+    // The label's own button, or, if it went, the one to make another.
+    ;(target ?? button('new'))?.focus()
+  }, [label, board.id, board.labels])
 
   function close(key: string) {
     back.current = key
@@ -46,7 +51,7 @@ export function BoardLabelsDialog({ open, onOpenChange, board }: { open: boolean
     if (!target || !(await actions.remove(target))) return
     // Its row went: the focus goes to making another.
     if (editing) close('new')
-    else focus('new')
+    else button('new')?.focus()
   }
 
   return (

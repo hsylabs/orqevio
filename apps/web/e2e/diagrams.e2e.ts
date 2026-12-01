@@ -166,4 +166,12 @@ test('in a comment, a diagram is drawn in place of its code', async ({ page }, t
   await expect(comment.locator('.orq-diagram svg')).toContainText('Plan')
   await expect(comment.locator('pre')).toBeHidden()
   await comment.screenshot({ path: testInfo.outputPath('diagram-comment.png') })
+
+  // Drawn again, in the app's dark, as the app turns dark: not only once the card is opened again.
+  // Its style, without the id each drawing shown gets: what changes is its colours.
+  const look = async () => (await comment.locator('.orq-diagram svg style').first().textContent())?.replace(/orq-diagram-\d+/g, '')
+  const light = await look()
+  await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'))
+  await expect.poll(look).not.toBe(light)
+  await expect(comment.locator('.orq-diagram svg')).toContainText('Plan')
 })
