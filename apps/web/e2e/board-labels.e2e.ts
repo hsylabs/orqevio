@@ -12,6 +12,7 @@ async function boardWithLabels(page: Page) {
   const board = (await (await page.request.post(`/api/projects/${project.id}/boards`, { data: { name: 'Obras' } })).json()) as { id: string }
   const { columns } = (await (await page.request.get(`/api/boards/${board.id}`)).json()) as { columns: Array<{ id: string }> }
   const label = (await (await page.request.post(`/api/boards/${board.id}/labels`, { data: { name: 'Urgente', color: 'amber' } })).json()) as { id: string }
+  const cards: Record<string, string> = {}
   for (const [title, labelIds] of [
     ['Pintar el salón', [label.id]],
     ['Cambiar el grifo', [label.id]],
@@ -19,13 +20,14 @@ async function boardWithLabels(page: Page) {
   ] as const) {
     const card = (await (await page.request.post(`/api/columns/${columns[0]!.id}/cards`, { data: { title } })).json()) as { id: string }
     if (labelIds.length) expect((await page.request.patch(`/api/cards/${card.id}`, { data: { labelIds } })).status()).toBe(200)
+    cards[title] = card.id
   }
-  return `/w/${workspace.id}/b/${board.id}`
+  return { url: `/w/${workspace.id}/b/${board.id}`, cards }
 }
 
 test('the board’s labels are made, changed and deleted from its menu, asked first when cards have one, and seen live elsewhere', async ({ page, context }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 860 })
-  const url = await boardWithLabels(page)
+  const { url } = await boardWithLabels(page)
   const other = await context.newPage()
   await other.goto(url)
   await expect(other.getByRole('button', { name: 'Pintar el salón' })).toBeVisible()
@@ -93,4 +95,32 @@ test('the board’s labels are made, changed and deleted from its menu, asked fi
   await expect(page.getByText('Etiqueta «Revisar» movida a la papelera')).toBeVisible()
   await expect(page.getByRole('dialog', { name: /^¿Eliminar/ })).toHaveCount(0)
   await expect(dialog.getByRole('button', { name: 'Crear etiqueta' })).toBeFocused()
+})
+
+test('from a card’s sheet, deleting a label asks, counting archived cards, and the list stays open behind', async ({ page }) => {
+  const { url, cards } = await boardWithLabels(page)
+  // An archived card has it too: it counts, and loses it as well.
+  expect((await page.request.post(`/api/cards/${cards['Cambiar el grifo']}/archive`)).status()).toBeLessThan(300)
+  await page.goto(url)
+  await page.getByRole('button', { name: 'Comprar bombillas' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Comprar bombillas' })
+  await sheet.getByRole('button', { name: 'Añadir etiquetas' }).click()
+  await page.getByRole('button', { name: 'Editar Urgente' }).click()
+  const name = page.getByRole('textbox', { name: 'Nombre de la etiqueta' })
+  await name.fill('Urgente ya')
+  await page.getByRole('button', { name: 'Eliminar', exact: true }).click()
+  const confirm = page.getByRole('dialog', { name: '¿Eliminar la etiqueta «Urgente»?' })
+  await expect(confirm).toContainText('Se quitará de las 2 tarjetas que la llevan.')
+  // Called off, the form is still there, as it was left.
+  await confirm.getByRole('button', { name: 'Cancelar' }).click()
+  await expect(confirm).toHaveCount(0)
+  await expect(name).toHaveValue('Urgente ya')
+  // Deleted, the list shows again without it, and no card keeps it.
+  await page.getByRole('button', { name: 'Eliminar', exact: true }).click()
+  await confirm.getByRole('button', { name: 'Eliminar' }).click()
+  await expect(page.getByRole('button', { name: 'Crear etiqueta' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Editar Urgente' })).toHaveCount(0)
+  await expect(page.locator('.label-chip', { hasText: 'Urgente' })).toHaveCount(0)
+  const archived = (await (await page.request.get(`/api/cards/${cards['Cambiar el grifo']}`)).json()) as { labels: unknown[] }
+  expect(archived.labels).toEqual([])
 })
