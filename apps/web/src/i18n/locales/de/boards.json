@@ -208,7 +208,18 @@
     "editUnnamed": "Label bearbeiten",
     "create": "Label erstellen",
     "deleted": "Label „{{name}}“ in den Papierkorb verschoben",
-    "deletedUnnamed": "Label ohne Namen in den Papierkorb verschoben"
+    "deletedUnnamed": "Label ohne Namen in den Papierkorb verschoben",
+    "manage": "Labels…",
+    "manageTitle": "Labels des Boards",
+    "manageDescription": "Alle Karten dieses Boards teilen sie.",
+    "cards_one": "{{count}} Karte",
+    "cards_other": "{{count}} Karten",
+    "deleteNamed": "{{name}} löschen",
+    "deleteUnnamed": "Label löschen",
+    "deleteConfirm": "Label „{{name}}“ löschen?",
+    "deleteConfirmUnnamed": "Label ohne Namen löschen?",
+    "deleteUsed_one": "Es wird von der Karte entfernt, die es trägt.",
+    "deleteUsed_other": "Es wird von den {{count}} Karten entfernt, die es tragen."
   },
   "linked": {
     "mentioned": "erwähnt",

@@ -212,7 +212,20 @@
     "editUnnamed": "Modifica etichetta",
     "create": "Crea etichetta",
     "deleted": "Etichetta «{{name}}» spostata nel cestino",
-    "deletedUnnamed": "Etichetta senza nome spostata nel cestino"
+    "deletedUnnamed": "Etichetta senza nome spostata nel cestino",
+    "manage": "Etichette…",
+    "manageTitle": "Etichette della bacheca",
+    "manageDescription": "Sono condivise da tutte le schede di questa bacheca.",
+    "cards_one": "{{count}} scheda",
+    "cards_many": "{{count}} schede",
+    "cards_other": "{{count}} schede",
+    "deleteNamed": "Elimina {{name}}",
+    "deleteUnnamed": "Elimina etichetta",
+    "deleteConfirm": "Eliminare l’etichetta «{{name}}»?",
+    "deleteConfirmUnnamed": "Eliminare l’etichetta senza nome?",
+    "deleteUsed_one": "Verrà tolta dalla scheda che la porta.",
+    "deleteUsed_many": "Verrà tolta dalle {{count}} schede che la portano.",
+    "deleteUsed_other": "Verrà tolta dalle {{count}} schede che la portano."
   },
   "linked": {
     "mentioned": "menzionata",

@@ -208,7 +208,18 @@
     "editUnnamed": "Edit label",
     "create": "Create label",
     "deleted": "Label “{{name}}” moved to the trash",
-    "deletedUnnamed": "Unnamed label moved to the trash"
+    "deletedUnnamed": "Unnamed label moved to the trash",
+    "manage": "Labels…",
+    "manageTitle": "Board labels",
+    "manageDescription": "All cards on this board share them.",
+    "cards_one": "{{count}} card",
+    "cards_other": "{{count}} cards",
+    "deleteNamed": "Delete {{name}}",
+    "deleteUnnamed": "Delete label",
+    "deleteConfirm": "Delete the label “{{name}}”?",
+    "deleteConfirmUnnamed": "Delete the unnamed label?",
+    "deleteUsed_one": "It will be removed from the card that has it.",
+    "deleteUsed_other": "It will be removed from the {{count}} cards that have it."
   },
   "linked": {
     "mentioned": "mentioned",

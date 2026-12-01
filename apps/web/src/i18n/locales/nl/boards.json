@@ -208,7 +208,18 @@
     "editUnnamed": "Label bewerken",
     "create": "Label maken",
     "deleted": "Label ‘{{name}}’ naar de prullenbak verplaatst",
-    "deletedUnnamed": "Label zonder naam naar de prullenbak verplaatst"
+    "deletedUnnamed": "Label zonder naam naar de prullenbak verplaatst",
+    "manage": "Labels…",
+    "manageTitle": "Labels van het bord",
+    "manageDescription": "Alle kaarten op dit bord delen ze.",
+    "cards_one": "{{count}} kaart",
+    "cards_other": "{{count}} kaarten",
+    "deleteNamed": "{{name}} verwijderen",
+    "deleteUnnamed": "Label verwijderen",
+    "deleteConfirm": "Label ‘{{name}}’ verwijderen?",
+    "deleteConfirmUnnamed": "Label zonder naam verwijderen?",
+    "deleteUsed_one": "Het wordt verwijderd van de kaart die het heeft.",
+    "deleteUsed_other": "Het wordt verwijderd van de {{count}} kaarten die het hebben."
   },
   "linked": {
     "mentioned": "vermeld",

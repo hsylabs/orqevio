@@ -115,6 +115,10 @@ test('a label without a name is told as such in the history and when deleted', a
   await sheet.getByRole('button', { name: 'Sin nombre' }).click()
   await page.getByRole('button', { name: 'Editar etiqueta' }).click()
   await page.getByRole('button', { name: 'Eliminar' }).click()
+  // The card has it: deleting it is asked first, without a name either.
+  const confirm = page.getByRole('dialog', { name: '¿Eliminar la etiqueta sin nombre?' })
+  await expect(confirm).toContainText('Se quitará de la tarjeta que la lleva.')
+  await confirm.getByRole('button', { name: 'Eliminar' }).click()
   await expect(page.getByText('Etiqueta sin nombre movida a la papelera')).toBeVisible()
   await expect(page.getByText('Etiqueta «» movida a la papelera')).toHaveCount(0)
   await page.screenshot({ path: testInfo.outputPath('3-aviso-etiqueta-sin-nombre.png'), animations: 'disabled' })

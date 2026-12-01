@@ -212,7 +212,20 @@
     "editUnnamed": "Modifier l’étiquette",
     "create": "Créer l’étiquette",
     "deleted": "Étiquette « {{name}} » placée dans la corbeille",
-    "deletedUnnamed": "Étiquette sans nom placée dans la corbeille"
+    "deletedUnnamed": "Étiquette sans nom placée dans la corbeille",
+    "manage": "Étiquettes…",
+    "manageTitle": "Étiquettes du tableau",
+    "manageDescription": "Toutes les cartes de ce tableau les partagent.",
+    "cards_one": "{{count}} carte",
+    "cards_many": "{{count}} cartes",
+    "cards_other": "{{count}} cartes",
+    "deleteNamed": "Supprimer {{name}}",
+    "deleteUnnamed": "Supprimer l’étiquette",
+    "deleteConfirm": "Supprimer l’étiquette « {{name}} » ?",
+    "deleteConfirmUnnamed": "Supprimer l’étiquette sans nom ?",
+    "deleteUsed_one": "Elle sera retirée de la carte qui la porte.",
+    "deleteUsed_many": "Elle sera retirée des {{count}} cartes qui la portent.",
+    "deleteUsed_other": "Elle sera retirée des {{count}} cartes qui la portent."
   },
   "linked": {
     "mentioned": "mentionnée",
