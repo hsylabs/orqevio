@@ -1,0 +1,135 @@
+import type { Locator, Page } from '@playwright/test'
+import { expect, slide, test } from './helpers'
+
+// A checklist's items are put in order by dragging them by their handle, and the checklists of a
+// card too: with a mouse, a finger or the keyboard. The order is saved, said in the card's history,
+// where it can be undone, and seen at once in another tab.
+
+/** How much it shows: 0 hidden, 1 seen. */
+const opacity = (element: Locator) => element.evaluate((e) => getComputedStyle(e).opacity)
+
+/** A card with two checklists, «Antes» with three items and «Después» with one, made through the API. */
+async function setUp(page: Page) {
+  const workspace = (await (await page.request.post('/api/workspaces', { data: { name: 'Orden E2E' } })).json()) as { id: string }
+  const project = (await (await page.request.post(`/api/workspaces/${workspace.id}/projects`, { data: { name: 'Casa' } })).json()) as { id: string }
+  const board = (await (await page.request.post(`/api/projects/${project.id}/boards`, { data: { name: 'Mudanza' } })).json()) as { id: string }
+  const { columns } = (await (await page.request.get(`/api/boards/${board.id}`)).json()) as { columns: Array<{ id: string }> }
+  const card = (await (await page.request.post(`/api/columns/${columns[0]!.id}/cards`, { data: { title: 'Embalar' } })).json()) as { id: string }
+  const list = async (title: string, items: string[]) => {
+    const made = (await (await page.request.post(`/api/cards/${card.id}/checklists`, { data: { title } })).json()) as { id: string }
+    for (const text of items) await page.request.post(`/api/checklists/${made.id}/items`, { data: { text } })
+  }
+  await list('Antes', ['Cajas', 'Cinta', 'Mantas'])
+  await list('Después', ['Llaves'])
+  const order = async () =>
+    ((await (await page.request.get(`/api/cards/${card.id}`)).json()) as { checklists: Array<{ title: string; items: Array<{ text: string }> }> }).checklists.map(
+      (l) => `${l.title}: ${l.items.map((i) => i.text).join(', ')}`,
+    )
+  return { url: `/w/${workspace.id}/b/${board.id}?card=${card.id}`, order }
+}
+
+test('items and checklists put in order with the mouse and the keyboard, said in the history and undone', async ({ page, context }, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const { url, order } = await setUp(page)
+  const other = await context.newPage()
+  await other.goto(url)
+  await page.goto(url)
+  const sheet = page.getByRole('dialog', { name: 'Embalar' })
+  const antes = sheet.getByRole('region', { name: 'Antes' })
+  const items = antes.getByRole('listitem')
+  await expect(items).toHaveText(['Cajas', 'Cinta', 'Mantas'])
+
+  // With the mouse, by its handle, seen when the item is pointed at. In the middle of the sheet,
+  // clear of its header and of its edges, near which the sheet scrolls by itself.
+  await antes.evaluate((e) => e.scrollIntoView({ block: 'center' }))
+  const handle = sheet.getByRole('button', { name: 'Mover «Mantas»' })
+  await expect.poll(() => opacity(handle)).toBe('0')
+  await items.filter({ hasText: 'Mantas' }).hover()
+  await expect.poll(() => opacity(handle)).toBe('1')
+  const from = (await handle.boundingBox())!
+  const to = (await items.filter({ hasText: 'Cajas' }).boundingBox())!
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+  await page.mouse.down()
+  for (let step = 1; step <= 10; step++) await page.mouse.move(from.x + from.width / 2, from.y + ((to.y + 4 - from.y) * step) / 10)
+  // The item follows the pointer, over the place it would go.
+  await expect.poll(async () => Math.abs((await items.filter({ hasText: 'Mantas' }).boundingBox())!.y - to.y)).toBeLessThan(20)
+  await page.screenshot({ path: testInfo.outputPath('checklist-drag.png') })
+  await page.mouse.up()
+  await expect(items).toHaveText(['Mantas', 'Cajas', 'Cinta'])
+  await expect.poll(order).toEqual(['Antes: Mantas, Cajas, Cinta', 'Después: Llaves'])
+  // The other tab has it at once.
+  await expect(other.getByRole('dialog', { name: 'Embalar' }).getByRole('region', { name: 'Antes' }).getByRole('listitem')).toHaveText(['Mantas', 'Cajas', 'Cinta'])
+
+  // With the keyboard: space, the arrows, space again; a screen reader hears where it is, in the
+  // sheet (outside it, the open sheet hides what is said there). Each key waits for what the one
+  // before said, as a person hears it; an arrow, until the drag listens for it, a moment after it
+  // starts (pressed again at the end of a list, it stays there).
+  const said = (text: string, timeout?: number) => expect(sheet.getByRole('status').filter({ hasText: text })).toBeAttached({ timeout })
+  const arrow = (key: 'ArrowUp' | 'ArrowDown', text: string) =>
+    expect(async () => {
+      await page.keyboard.press(key)
+      await said(text, 500)
+    }).toPass()
+  await sheet.getByRole('button', { name: 'Mover «Cajas»' }).focus()
+  await page.keyboard.press('Space')
+  await said('El punto «Cajas»: posición 2 de 3.')
+  await arrow('ArrowDown', 'El punto «Cajas»: posición 3 de 3.')
+  await page.keyboard.press('Space')
+  await said('El punto «Cajas» se ha soltado. Posición 3 de 3.')
+  await expect.poll(order).toEqual(['Antes: Mantas, Cinta, Cajas', 'Después: Llaves'])
+
+  // Escape while dragging cancels the move, and the sheet stays open.
+  await sheet.getByRole('button', { name: 'Mover «Cinta»' }).focus()
+  await page.keyboard.press('Space')
+  await said('El punto «Cinta»: posición 2 de 3.')
+  await arrow('ArrowUp', 'El punto «Cinta»: posición 1 de 3.')
+  await page.keyboard.press('Escape')
+  await said('Movimiento del punto «Cinta» cancelado.')
+  await expect(sheet).toBeVisible()
+  await expect(items).toHaveText(['Mantas', 'Cinta', 'Cajas'])
+
+  // A checklist, before the other.
+  await sheet.getByRole('button', { name: 'Mover la checklist «Después»' }).focus()
+  await page.keyboard.press('Space')
+  await said('La checklist «Después»: posición 2 de 2.')
+  await arrow('ArrowUp', 'La checklist «Después»: posición 1 de 2.')
+  await page.keyboard.press('Space')
+  await expect.poll(order).toEqual(['Después: Llaves', 'Antes: Mantas, Cinta, Cajas'])
+  await expect(sheet.getByRole('region', { name: /^(Antes|Después)$/ })).toHaveText([/^Después/, /^Antes/])
+
+  // The history says so, and undoes it.
+  await sheet.getByRole('button', { name: 'Acciones de la tarjeta' }).click()
+  await page.getByRole('menuitem', { name: 'Historial' }).click()
+  const history = page.getByRole('dialog', { name: /^Historial de/ })
+  await expect(history.getByRole('listitem').filter({ hasText: 'movió la checklist «Después» del puesto 2 al 1' })).toBeVisible()
+  const first = history.getByRole('listitem').filter({ hasText: 'movió el punto «Mantas» del puesto 3 al 1' })
+  await expect(first).toBeVisible()
+  await first.getByRole('button', { name: 'Deshacer', exact: true }).click()
+  await expect.poll(order).toEqual(['Después: Llaves', 'Antes: Cinta, Cajas, Mantas'])
+})
+
+test.describe('on a phone', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('the handles show without pointing at them, in the room left of the items; a finger resting on one drags it', async ({ page }) => {
+    const { url, order } = await setUp(page)
+    await page.goto(url)
+    const sheet = page.getByRole('dialog', { name: 'Embalar' })
+    const handle = sheet.getByRole('button', { name: 'Mover «Cajas»' })
+    await handle.scrollIntoViewIfNeeded()
+    expect(await opacity(handle)).toBe('1')
+    // On the screen, and left of its item's box.
+    const box = (await handle.boundingBox())!
+    const checkbox = (await sheet.getByRole('checkbox', { name: 'Cajas' }).boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(checkbox.x)
+
+    // A finger resting a moment on «Mantas»'s handle, then sliding over «Cajas».
+    const items = sheet.getByRole('region', { name: 'Antes' }).getByRole('listitem')
+    await items.first().evaluate((e) => e.scrollIntoView({ block: 'center' }))
+    const from = (await sheet.getByRole('button', { name: 'Mover «Mantas»' }).boundingBox())!
+    const to = (await items.filter({ hasText: 'Cajas' }).boundingBox())!
+    await slide(page, [from.x + from.width / 2, from.y + from.height / 2], [from.x + from.width / 2, to.y + 4], 400)
+    await expect.poll(order).toEqual(['Antes: Mantas, Cajas, Cinta', 'Después: Llaves'])
+  })
+})

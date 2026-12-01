@@ -37,6 +37,18 @@
       "dropped": "La columna «{{title}}» se ha soltado. Posición {{position}} de {{total}}.",
       "droppedOutside": "La columna «{{title}}» se ha soltado.",
       "cancelled": "Movimiento de la columna «{{title}}» cancelado."
+    },
+    "item": {
+      "picked": "Has cogido el punto «{{title}}». Posición {{position}} de {{total}}.",
+      "over": "El punto «{{title}}»: posición {{position}} de {{total}}.",
+      "dropped": "El punto «{{title}}» se ha soltado. Posición {{position}} de {{total}}.",
+      "cancelled": "Movimiento del punto «{{title}}» cancelado."
+    },
+    "checklist": {
+      "picked": "Has cogido la checklist «{{title}}». Posición {{position}} de {{total}}.",
+      "over": "La checklist «{{title}}»: posición {{position}} de {{total}}.",
+      "dropped": "La checklist «{{title}}» se ha soltado. Posición {{position}} de {{total}}.",
+      "cancelled": "Movimiento de la checklist «{{title}}» cancelado."
     }
   },
   "filter": {
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Nuevo elemento y Enter",
     "newItem": "Nuevo elemento",
     "deleted": "Checklist «{{name}}» movida a la papelera",
-    "itemDeleted": "Se movió «{{text}}» a la papelera"
+    "itemDeleted": "Se movió «{{text}}» a la papelera",
+    "move": "Mover la checklist «{{title}}»",
+    "moveItem": "Mover «{{text}}»"
   },
   "due": {
     "today": "Hoy",

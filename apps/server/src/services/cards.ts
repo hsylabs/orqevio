@@ -37,7 +37,7 @@ import { toAttachmentDTO } from './attachments'
 import type { Deps } from './deps'
 import type { Change, HistoryService } from './history'
 import type { TrashService } from './trash'
-import { positionAt } from './ordering'
+import { indexIn, positionAt } from './ordering'
 
 type CardRow = typeof cards.$inferSelect
 
@@ -475,15 +475,27 @@ export class CardService {
     return { list, card }
   }
 
+  /** Renames a checklist, or moves it among the card's (`index`). */
   async updateChecklist(actor: Actor, checklistId: string, input: unknown) {
-    const { title } = parse(checklistUpdateInput, input)
+    const { title, index } = parse(checklistUpdateInput, input)
     const { card } = await this.loadChecklist(actor, checklistId)
-    this.deps.db.transaction((tx) => {
+    const name = this.deps.db.transaction((tx) => {
       const prev = tx.select({ title: checklists.title }).from(checklists).where(eq(checklists.id, checklistId)).get()
-      tx.update(checklists).set({ title }).where(eq(checklists.id, checklistId)).run()
-      if (prev) this.change(tx, actor, card, { kind: 'checklist.title', subjectId: checklistId, before: prev.title, after: title })
+      if (!prev) throw notFound('Checklist')
+      if (title !== undefined) {
+        tx.update(checklists).set({ title }).where(eq(checklists.id, checklistId)).run()
+        this.change(tx, actor, card, { kind: 'checklist.title', subjectId: checklistId, before: prev.title, after: title })
+      }
+      if (index !== undefined) {
+        const scope = eq(checklists.cardId, card.id)
+        const from = indexIn(tx, checklists, scope, checklistId)
+        tx.update(checklists).set({ position: positionAt(tx, checklists, scope, index, checklistId) }).where(eq(checklists.id, checklistId)).run()
+        const to = indexIn(tx, checklists, scope, checklistId)
+        if (to !== from) this.change(tx, actor, card, { kind: 'checklist.moved', subjectId: checklistId, before: from, after: to, meta: { title: title ?? prev.title } })
+      }
+      return title ?? prev.title
     })
-    await this.touch(actor, card, title)
+    await this.touch(actor, card, name)
   }
 
   /** To the trash, with its items. Agents need to be allowed to delete and move. */
@@ -563,10 +575,16 @@ export class CardService {
     const row = this.deps.db.transaction((tx) => {
       const prev = tx.select().from(checklistItems).where(eq(checklistItems.id, itemId)).get()
       if (!prev) throw notFound('Checklist item')
-      if (data.index !== undefined) patch.position = positionAt(tx, checklistItems, eq(checklistItems.checklistId, item.checklistId), data.index, itemId)
+      const scope = eq(checklistItems.checklistId, item.checklistId)
+      const from = data.index !== undefined ? indexIn(tx, checklistItems, scope, itemId) : -1
+      if (data.index !== undefined) patch.position = positionAt(tx, checklistItems, scope, data.index, itemId)
       const row = tx.update(checklistItems).set(patch).where(eq(checklistItems.id, itemId)).returning().get()!
       if (data.text !== undefined) this.change(tx, actor, card, { kind: 'item.text', subjectId: itemId, before: prev.text, after: row.text })
       if (data.done !== undefined) this.change(tx, actor, card, { kind: 'item.done', subjectId: itemId, before: prev.done, after: row.done, meta: { text: row.text } })
+      if (data.index !== undefined) {
+        const to = indexIn(tx, checklistItems, scope, itemId)
+        if (to !== from) this.change(tx, actor, card, { kind: 'item.moved', subjectId: itemId, before: from, after: to, meta: { text: row.text } })
+      }
       return row
     })
     await this.touch(actor, card, row.text)

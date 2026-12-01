@@ -214,6 +214,8 @@ type KindKey = { [E in keyof Kinds]: `kinds.${E & string}.${Base<keyof Kinds[E] 
 function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string, string | number> } {
   const { kind, before, after, meta } = entry
   const text = (value: unknown) => (typeof value === 'string' ? value : '')
+  // A place in a list, counted from 1 as people do.
+  const place = (value: unknown) => (typeof value === 'number' ? value + 1 : 0)
   const names = (value: unknown) => (Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [])
   // Each name in the quotes of the language shown; a label without one is said so, not shown as «».
   const quoted = (list: string[]) => formatList(list.map((name) => (name ? t('history:quoted', { name }) : t('history:unnamedLabel'))))
@@ -240,6 +242,10 @@ function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string
       return { key: after ? 'kinds.card.archived' : 'kinds.card.unarchived', values: {} }
     case 'item.done':
       return { key: after ? 'kinds.item.done' : 'kinds.item.undone', values: { text: text(meta.text) } }
+    case 'item.moved':
+      return { key: 'kinds.item.moved', values: { text: text(meta.text), from: place(before), to: place(after) } }
+    case 'checklist.moved':
+      return { key: 'kinds.checklist.moved', values: { title: text(meta.title), from: place(before), to: place(after) } }
     case 'attachment.name':
       // Names stored before 1.2.1 may still hold bidi controls.
       return { key: 'kinds.attachment.name', values: { before: withoutBidiControls(text(before)), after: withoutBidiControls(text(after)) } }

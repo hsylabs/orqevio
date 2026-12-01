@@ -37,6 +37,18 @@
       "dropped": "Hai rilasciato la colonna «{{title}}». Posizione {{position}} di {{total}}.",
       "droppedOutside": "Hai rilasciato la colonna «{{title}}».",
       "cancelled": "Spostamento della colonna «{{title}}» annullato."
+    },
+    "item": {
+      "picked": "Hai preso la voce «{{title}}». Posizione {{position}} di {{total}}.",
+      "over": "La voce «{{title}}» è in posizione {{position}} di {{total}}.",
+      "dropped": "Hai rilasciato la voce «{{title}}». Posizione {{position}} di {{total}}.",
+      "cancelled": "Spostamento della voce «{{title}}» annullato."
+    },
+    "checklist": {
+      "picked": "Hai preso la checklist «{{title}}». Posizione {{position}} di {{total}}.",
+      "over": "La checklist «{{title}}» è in posizione {{position}} di {{total}}.",
+      "dropped": "Hai rilasciato la checklist «{{title}}». Posizione {{position}} di {{total}}.",
+      "cancelled": "Spostamento della checklist «{{title}}» annullato."
     }
   },
   "filter": {
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Nuovo elemento, poi Invio",
     "newItem": "Nuovo elemento",
     "deleted": "Checklist «{{name}}» spostata nel cestino",
-    "itemDeleted": "«{{text}}» è nel cestino"
+    "itemDeleted": "«{{text}}» è nel cestino",
+    "move": "Sposta la checklist «{{title}}»",
+    "moveItem": "Sposta «{{text}}»"
   },
   "due": {
     "today": "Oggi",

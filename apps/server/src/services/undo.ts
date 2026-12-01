@@ -25,6 +25,7 @@ import type { CardService } from './cards'
 import type { CommentService } from './comments'
 import type { Deps } from './deps'
 import { type HistoryRow, decode } from './history'
+import { indexIn } from './ordering'
 import { MAX_TREE_DEPTH, type PageService } from './pages'
 import type { TrashService } from './trash'
 
@@ -703,6 +704,17 @@ export class UndoService {
           const list = checklist()
           return list ? value(list.title) : { status: 'impossible', reason: 'gone' }
         }
+        case 'checklist.moved': {
+          // Its place among the card's checklists, as it is now.
+          const at = indexIn(db, checklists, eq(checklists.cardId, card.id), subject)
+          return at < 0 ? { status: 'impossible', reason: 'gone' } : value(at)
+        }
+        case 'item.moved': {
+          // Its place in its checklist, as it is now.
+          const list = one(db.select({ id: checklistItems.checklistId }).from(checklistItems).where(eq(checklistItems.id, subject)))
+          const at = list ? indexIn(db, checklistItems, eq(checklistItems.checklistId, list.id), subject) : -1
+          return at < 0 ? { status: 'impossible', reason: 'gone' } : value(at)
+        }
         case 'item.created':
         case 'item.restored':
           return takeAway(`item:${subject}`, () => Boolean(item()) || returning(subject))
@@ -793,8 +805,12 @@ export class UndoService {
       case 'item.created':
       case 'item.restored':
         return cardService.removeItem(actor, subject)
+      case 'checklist.moved':
+        return cardService.updateChecklist(actor, subject, { index: Number(before) })
       case 'item.text':
         return cardService.updateItem(actor, subject, { text: String(before ?? '') })
+      case 'item.moved':
+        return cardService.updateItem(actor, subject, { index: Number(before) })
       case 'item.done':
         return cardService.updateItem(actor, subject, { done: before === true })
       case 'comment.created':

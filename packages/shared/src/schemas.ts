@@ -163,7 +163,7 @@ export const cardUpdateInput = z.object({
 })
 export const cardMoveInput = z.object({ columnId: id, index })
 export const checklistCreateInput = z.object({ title: name(120).default('Checklist') })
-export const checklistUpdateInput = z.object({ title: name(120) })
+export const checklistUpdateInput = z.object({ title: name(120).optional(), index: index.optional() })
 export const checklistItemCreateInput = z.object({ text: name(500) })
 export const checklistItemUpdateInput = z.object({
   text: name(500).optional(),

@@ -37,6 +37,18 @@
       "dropped": "Du hast die Spalte „{{title}}“ abgelegt. Position {{position}} von {{total}}.",
       "droppedOutside": "Du hast die Spalte „{{title}}“ abgelegt.",
       "cancelled": "Das Verschieben der Spalte „{{title}}“ wurde abgebrochen."
+    },
+    "item": {
+      "picked": "Du hast den Punkt „{{title}}“ aufgenommen. Position {{position}} von {{total}}.",
+      "over": "Der Punkt „{{title}}“ ist an Position {{position}} von {{total}}.",
+      "dropped": "Du hast den Punkt „{{title}}“ abgelegt. Position {{position}} von {{total}}.",
+      "cancelled": "Das Verschieben des Punkts „{{title}}“ wurde abgebrochen."
+    },
+    "checklist": {
+      "picked": "Du hast die Checkliste „{{title}}“ aufgenommen. Position {{position}} von {{total}}.",
+      "over": "Die Checkliste „{{title}}“ ist an Position {{position}} von {{total}}.",
+      "dropped": "Du hast die Checkliste „{{title}}“ abgelegt. Position {{position}} von {{total}}.",
+      "cancelled": "Das Verschieben der Checkliste „{{title}}“ wurde abgebrochen."
     }
   },
   "filter": {
@@ -173,7 +185,9 @@
     "newItemPlaceholder": "Neuer Punkt, dann Enter",
     "newItem": "Neuer Punkt",
     "deleted": "Checkliste „{{name}}“ in den Papierkorb verschoben",
-    "itemDeleted": "„{{text}}“ in den Papierkorb verschoben"
+    "itemDeleted": "„{{text}}“ in den Papierkorb verschoben",
+    "move": "Checkliste „{{title}}“ verschieben",
+    "moveItem": "„{{text}}“ verschieben"
   },
   "due": {
     "today": "Heute",

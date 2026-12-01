@@ -37,6 +37,18 @@
       "dropped": "列「{{title}}」をドロップしました。{{total}}件中{{position}}番目です。",
       "droppedOutside": "列「{{title}}」をドロップしました。",
       "cancelled": "列「{{title}}」の移動をキャンセルしました。"
+    },
+    "item": {
+      "picked": "項目「{{title}}」を持ち上げました。{{total}}件中{{position}}番目です。",
+      "over": "項目「{{title}}」は{{total}}件中{{position}}番目にあります。",
+      "dropped": "項目「{{title}}」をドロップしました。{{total}}件中{{position}}番目です。",
+      "cancelled": "項目「{{title}}」の移動をキャンセルしました。"
+    },
+    "checklist": {
+      "picked": "チェックリスト「{{title}}」を持ち上げました。{{total}}件中{{position}}番目です。",
+      "over": "チェックリスト「{{title}}」は{{total}}件中{{position}}番目にあります。",
+      "dropped": "チェックリスト「{{title}}」をドロップしました。{{total}}件中{{position}}番目です。",
+      "cancelled": "チェックリスト「{{title}}」の移動をキャンセルしました。"
     }
   },
   "filter": {
@@ -169,7 +181,9 @@
     "newItemPlaceholder": "新しい項目を入力してEnter",
     "newItem": "新しい項目",
     "deleted": "チェックリスト「{{name}}」をゴミ箱に移動しました",
-    "itemDeleted": "「{{text}}」をゴミ箱に移動しました"
+    "itemDeleted": "「{{text}}」をゴミ箱に移動しました",
+    "move": "チェックリスト「{{title}}」を移動",
+    "moveItem": "「{{text}}」を移動"
   },
   "due": {
     "today": "今日",

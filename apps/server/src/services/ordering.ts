@@ -10,6 +10,17 @@ type Ordered = SQLiteTable & { id: SQLiteColumn; position: SQLiteColumn }
  * siblings (matching `scope`), rebalancing siblings if keys collide.
  * Synchronous, so it can run inside a transaction.
  */
+/** Where one row is among its own (`scope`), in their order: 0 first, -1 when it isn't there. */
+export function indexIn(db: DbOrTx, target: Ordered, scope: SQL | undefined, id: string) {
+  const rows = db
+    .select({ id: target.id })
+    .from(target as SQLiteTable)
+    .where(scope)
+    .orderBy(asc(target.position), asc(target.id))
+    .all() as Array<{ id: string }>
+  return rows.findIndex((r) => r.id === id)
+}
+
 export function positionAt(db: DbOrTx, target: Ordered, scope: SQL | undefined, index: number | undefined, excludeId?: string): string {
   const rows = db
     .select({ id: target.id, position: target.position })

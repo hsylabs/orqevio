@@ -37,6 +37,18 @@
       "dropped": "Você soltou a coluna “{{title}}”. Posição {{position}} de {{total}}.",
       "droppedOutside": "Você soltou a coluna “{{title}}”.",
       "cancelled": "A movimentação da coluna “{{title}}” foi cancelada."
+    },
+    "item": {
+      "picked": "Você pegou o item “{{title}}”. Posição {{position}} de {{total}}.",
+      "over": "O item “{{title}}” está na posição {{position}} de {{total}}.",
+      "dropped": "Você soltou o item “{{title}}”. Posição {{position}} de {{total}}.",
+      "cancelled": "A movimentação do item “{{title}}” foi cancelada."
+    },
+    "checklist": {
+      "picked": "Você pegou a checklist “{{title}}”. Posição {{position}} de {{total}}.",
+      "over": "A checklist “{{title}}” está na posição {{position}} de {{total}}.",
+      "dropped": "Você soltou a checklist “{{title}}”. Posição {{position}} de {{total}}.",
+      "cancelled": "A movimentação da checklist “{{title}}” foi cancelada."
     }
   },
   "filter": {
@@ -177,7 +189,9 @@
     "newItemPlaceholder": "Novo item e Enter",
     "newItem": "Novo item",
     "deleted": "Checklist “{{name}}” movida para a lixeira",
-    "itemDeleted": "“{{text}}” foi para a lixeira"
+    "itemDeleted": "“{{text}}” foi para a lixeira",
+    "move": "Mover a checklist “{{title}}”",
+    "moveItem": "Mover “{{text}}”"
   },
   "due": {
     "today": "Hoje",

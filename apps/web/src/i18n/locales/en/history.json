@@ -56,6 +56,7 @@
     "checklist": {
       "created": "<actor>{{actor}}</actor> added the checklist “{{title}}”",
       "title": "<actor>{{actor}}</actor> renamed the checklist “{{before}}” to “{{after}}”",
+      "moved": "<actor>{{actor}}</actor> moved the checklist “{{title}}” from position {{from}} to {{to}}",
       "deleted": "<actor>{{actor}}</actor> moved the checklist “{{title}}” to the trash",
       "restored": "<actor>{{actor}}</actor> brought back the checklist “{{title}}”"
     },
@@ -64,6 +65,7 @@
       "text": "<actor>{{actor}}</actor> changed the item “{{before}}” to “{{after}}”",
       "done": "<actor>{{actor}}</actor> checked “{{text}}”",
       "undone": "<actor>{{actor}}</actor> unchecked “{{text}}”",
+      "moved": "<actor>{{actor}}</actor> moved the item “{{text}}” from position {{from}} to {{to}}",
       "deleted": "<actor>{{actor}}</actor> moved the item “{{text}}” to the trash",
       "restored": "<actor>{{actor}}</actor> brought back the item “{{text}}”"
     },
