@@ -326,16 +326,18 @@ export class PageService {
       projectNames = { from: found.find((p) => p.id === page.projectId)?.name ?? '', to: target.name }
     }
     this.deps.db.transaction((tx) => {
-      // Read again with the move: a subpage added or moved under it meanwhile goes with it too.
+      // Read again with the move: moved to another project meanwhile (it or a page above it), it is
+      // not moved from where it was; a subpage added or moved under it meanwhile goes with it too.
+      const prev = tx.select({ parentId: pages.parentId, projectId: pages.projectId }).from(pages).where(eq(pages.id, pageId)).get()
+      if (!prev || prev.projectId !== page.projectId) throw conflict('The page was moved to another project meanwhile: try again')
       const moving = familyOf(tx, pageId)
       if (parentId && moving.includes(parentId)) throw badRequest('A page cannot be moved inside itself')
       // Its new parent, as it is now: still there, and still in that project.
       if (parentId && tx.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, parentId)).get()?.projectId !== to) throw badRequest('The parent page belongs to another project')
-      const prev = tx.select({ parentId: pages.parentId }).from(pages).where(eq(pages.id, pageId)).get()
       const position = positionAt(tx, pages, siblingsOf(to, parentId), index, pageId)
       tx.update(pages).set({ parentId, position }).where(eq(pages.id, pageId)).run()
       if (otherProject) tx.update(pages).set({ projectId: to }).where(inList(pages.id, moving)).run()
-      if (!prev || (prev.parentId === parentId && !otherProject)) return
+      if (prev.parentId === parentId && !otherProject) return
       // Where it hung from, by name, as it was then: null is the top of the project. In another
       // project, which one too.
       const title = (id: string | null) => (id ? (tx.select({ title: pages.title }).from(pages).where(eq(pages.id, id)).get()?.title ?? '') : null)

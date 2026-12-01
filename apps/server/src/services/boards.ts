@@ -165,7 +165,7 @@ export class BoardService {
     this.deps.db.transaction((tx) => {
       const position = index === undefined && !otherProject ? undefined : positionAt(tx, boards, eq(boards.projectId, to), index, boardId)
       tx.update(boards)
-        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), projectId: to, updatedAt: new Date() })
+        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), ...(otherProject && { projectId: to }), updatedAt: new Date() })
         .where(eq(boards.id, boardId))
         .run()
     })
