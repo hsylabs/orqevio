@@ -62,7 +62,7 @@
       "readPages": "Árbol de páginas y contenido Markdown",
       "writePages": "Crear y actualizar con control de versión",
       "movePage": "Mover páginas dentro de su proyecto",
-      "uploadAttachment": "Adjuntar archivos a tarjetas y páginas",
+      "uploadAttachment": "Adjuntar archivos a tarjetas y páginas, y cambiarles el nombre",
       "linkCard": "Relacionar tareas y documentos",
       "createProject": "Crear proyectos",
       "deleteTasks": "Borrar tarjetas, tableros, columnas, etiquetas, checklists y sus propios comentarios (a la papelera)",

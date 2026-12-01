@@ -528,6 +528,14 @@ export class UndoService {
     switch (kind) {
       case 'attachment.deleted':
         return bringBack(`attachment:${subject}`, file)
+      case 'attachment.name': {
+        // Wherever the file is now, or coming back from the trash first.
+        const name =
+          one(db.select({ filename: attachments.filename }).from(attachments).where(eq(attachments.id, subject)))?.filename ??
+          kept('attachments', subject).map(({ data }) => String(data.filename))[0]
+        // Keyed by the file: it may have been renamed in one place and again in another.
+        return name === undefined ? { status: 'impossible', reason: 'gone' } : value(name, undefined, undefined, `attachment-name:${subject}`)
+      }
       case 'attachment.moved': {
         const keptFile = () => kept('attachments', subject).map(({ data }) => ({ cardId: text(data.card_id), pageId: text(data.page_id), workspaceId: String(data.workspace_id) }))[0]
         const at = one(db.select({ cardId: attachments.cardId, pageId: attachments.pageId, workspaceId: attachments.workspaceId }).from(attachments).where(eq(attachments.id, subject))) ?? keptFile()
@@ -797,6 +805,8 @@ export class UndoService {
       case 'attachment.created':
       case 'attachment.restored':
         return attachmentService.remove(actor, subject)
+      case 'attachment.name':
+        return attachmentService.rename(actor, subject, { name: String(before ?? '') })
       case 'attachment.moved': {
         const back = before as AttachmentPlace | null
         return attachmentService.move(actor, subject, back?.pageId ? { pageId: back.pageId } : { cardId: back?.cardId ?? '' })

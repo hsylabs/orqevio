@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { type AttachmentDTO, attachmentMoveInput, clip, mediaKind, withoutBidiControls } from '@orqevio/shared'
+import { type AttachmentDTO, attachmentMoveInput, attachmentRenameInput, clip, mediaKind, withoutBidiControls } from '@orqevio/shared'
 import { eq, sql } from 'drizzle-orm'
 import { type Actor, actorRef } from '../auth/actor'
 import { attachments, cards, pages } from '../db/schema'
@@ -261,6 +261,32 @@ export class AttachmentService {
       ...(row.cardId ? { cardId: row.cardId } : {}),
     })
     return trashId
+  }
+
+  /**
+   * Renames an attachment. Its link stays the same: a text that links it keeps working, and keeps
+   * the name it was written with.
+   */
+  async rename(actor: Actor, attachmentId: string, input: unknown) {
+    const { name } = parse(attachmentRenameInput, input)
+    const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
+    if (!row) throw notFound('Attachment')
+    this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
+    await this.access.workspace(actor, row.workspaceId)
+    const filename = safeFilename(name)
+    if (filename === row.filename) return toAttachmentDTO(row)
+    const renamed = this.deps.db.transaction((tx) => {
+      const renamed = tx.update(attachments).set({ filename }).where(eq(attachments.id, attachmentId)).returning().get()!
+      this.history.record(tx, actor, row.workspaceId, { ...ownerOf(row), kind: 'attachment.name', subjectId: attachmentId, before: row.filename, after: filename, meta: { name: filename } })
+      return renamed
+    })
+    await this.activity.emit(row.workspaceId, {
+      action: 'attachment.renamed',
+      actor: actorRef(actor),
+      ...(row.pageId ? { pageId: row.pageId } : {}),
+      ...(row.cardId ? { cardId: row.cardId } : {}),
+    })
+    return toAttachmentDTO(renamed)
   }
 
   /**

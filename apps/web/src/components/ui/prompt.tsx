@@ -12,6 +12,8 @@ interface PromptOptions {
   placeholder?: string
   confirmLabel?: string
   maxLength?: number
+  /** What is selected when it opens, as [start, end]; all of it unless said. */
+  selection?: [number, number]
 }
 
 const PromptContext = createContext<(opts: PromptOptions) => Promise<string | null>>(async () => null)
@@ -49,7 +51,7 @@ export function PromptProvider({ children }: { children: ReactNode }) {
             maxLength={opts?.maxLength ?? 120}
             onChange={(e) => setValue(e.target.value)}
             autoFocus
-            onFocus={(e) => e.currentTarget.select()}
+            onFocus={(e) => (opts?.selection ? e.currentTarget.setSelectionRange(...opts.selection) : e.currentTarget.select())}
           />
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => close(null)}>

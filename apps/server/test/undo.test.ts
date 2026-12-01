@@ -373,6 +373,57 @@ describe('undo', () => {
     expect((await client.get(`/api/cards/${card}`)).body.attachmentList).toHaveLength(1)
   })
 
+  it('renames a file, in the history of where it is, and undoing gives it back its name wherever it went', async () => {
+    const { client, workspaceId } = await signUp(h, 'Nombres')
+    const { projectId, columns } = await seedBoard(client, workspaceId)
+    const bot = await agent(client, workspaceId, ['tasks:read', 'tasks:write'])
+    const card = (await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Factura' })).body.id as string
+    const page = (await client.post(`/api/projects/${projectId}/pages`, { title: 'Archivo' })).body.id as string
+    const file = (await client.upload(`/api/cards/${card}/attachments`, 'x', { name: 'scan001.pdf', type: 'application/pdf' })).body.id as string
+
+    // Cleaned as an upload's name is; the same name changes nothing.
+    const renamed = await bot.patch(`/api/attachments/${file}`, { name: '  luz/marzo.pdf ' })
+    expect(renamed.status).toBe(200)
+    expect(renamed.body).toMatchObject({ id: file, filename: 'luz_marzo.pdf', url: `/api/attachments/${file}` })
+    expect((await bot.patch(`/api/attachments/${file}`, { name: 'luz_marzo.pdf' })).status).toBe(200)
+    const entries = (await historyOf(client, 'cards', card)).filter((e) => e.kind === 'attachment.name')
+    expect(entries).toHaveLength(1)
+    expect(entries[0]).toMatchObject({ before: 'scan001.pdf', after: 'luz_marzo.pdf', meta: { name: 'luz_marzo.pdf' }, actor: { kind: 'agent' } })
+    // Downloaded with its new name.
+    expect((await client.get(`/api/attachments/${file}`)).headers.get('content-disposition')).toContain('luz_marzo.pdf')
+    expect((await bot.patch(`/api/attachments/${file}`, { name: '   ' })).status).toBe(400)
+
+    // Moved since, undoing still gives it back its name; and finds nothing more to do then.
+    expect((await client.post(`/api/attachments/${file}/move`, { pageId: page })).status).toBe(200)
+    expect((await undo(client, { ids: [entries[0]!.id] })).plan[0]).toMatchObject({ status: 'ready' })
+    expect((await client.get(`/api/pages/${page}`)).body.attachments[0].filename).toBe('scan001.pdf')
+    expect((await undo(client, { ids: [entries[0]!.id] })).plan[0]!.status).toBe('unchanged')
+
+    // Renamed again by a person since, undoing the agent's name asks first.
+    await client.post(`/api/attachments/${file}/move`, { cardId: card })
+    await bot.patch(`/api/attachments/${file}`, { name: 'luz.pdf' })
+    const agentName = await latest(client, 'cards', card, 'attachment.name')
+    await client.patch(`/api/attachments/${file}`, { name: 'luz-marzo.pdf' })
+    expect((await undo(client, { ids: [agentName.id] })).plan[0]).toMatchObject({ status: 'conflict', current: 'luz-marzo.pdf' })
+  })
+
+  it('renames a file only with write access to where it is, in a workspace the actor is in', async () => {
+    const { client, workspaceId } = await signUp(h, 'Permisos de nombres')
+    const { projectId, columns } = await seedBoard(client, workspaceId)
+    const card = (await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Tarea' })).body.id as string
+    const page = (await client.post(`/api/projects/${projectId}/pages`, { title: 'Notas' })).body.id as string
+    const onCard = (await client.upload(`/api/cards/${card}/attachments`, 'x', { name: 'a.txt', type: 'text/plain' })).body.id as string
+    const onPage = (await client.upload(`/api/pages/${page}/attachments`, 'x', { name: 'b.txt', type: 'text/plain' })).body.id as string
+    const docs = await agent(client, workspaceId, ['docs:read', 'docs:write'])
+    const reader = await agent(client, workspaceId, ['tasks:read', 'docs:read'])
+    expect((await docs.patch(`/api/attachments/${onCard}`, { name: 'c.txt' })).status).toBe(403)
+    expect((await docs.patch(`/api/attachments/${onPage}`, { name: 'c.txt' })).status).toBe(200)
+    expect((await reader.patch(`/api/attachments/${onPage}`, { name: 'd.txt' })).status).toBe(403)
+    const stranger = await signUp(h, 'Ajeno')
+    expect((await stranger.client.patch(`/api/attachments/${onCard}`, { name: 'e.txt' })).status).toBe(404)
+    expect((await client.patch(`/api/attachments/${crypto.randomUUID()}`, { name: 'f.txt' })).status).toBe(404)
+  })
+
   it('counts in the plan what undoing a newer deletion brings back from the trash', async () => {
     const { client, workspaceId } = await signUp(h, 'De vuelta')
     const { projectId, columns } = await seedBoard(client, workspaceId)

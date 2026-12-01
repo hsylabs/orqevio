@@ -58,7 +58,7 @@
       "readPages": "ページツリーとMarkdownの内容",
       "writePages": "作成と更新（バージョン管理付き）",
       "movePage": "プロジェクト内でページを移動",
-      "uploadAttachment": "カードとページにファイルを添付",
+      "uploadAttachment": "カードとページにファイルを添付し、名前を変更",
       "linkCard": "タスクとドキュメントのリンク",
       "createProject": "プロジェクトの作成",
       "deleteTasks": "カード、ボード、列、ラベル、チェックリスト、自分のコメントの削除（ゴミ箱へ）",

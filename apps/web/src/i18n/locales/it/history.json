@@ -83,7 +83,8 @@
       "created": "<actor>{{actor}}</actor> ha allegato «{{name}}»",
       "deleted": "<actor>{{actor}}</actor> ha spostato il file «{{name}}» nel cestino",
       "restored": "<actor>{{actor}}</actor> ha recuperato il file «{{name}}»",
-      "moved": "<actor>{{actor}}</actor> ha spostato il file «{{name}}» da «{{from}}» a «{{to}}»"
+      "moved": "<actor>{{actor}}</actor> ha spostato il file «{{name}}» da «{{from}}» a «{{to}}»",
+      "name": "<actor>{{actor}}</actor> ha rinominato il file «{{before}}» in «{{after}}»"
     }
   },
   "actions": {

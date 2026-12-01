@@ -60,7 +60,7 @@
       "readPages": "Page tree and Markdown content",
       "writePages": "Create and update, with version control",
       "movePage": "Move pages within their project",
-      "uploadAttachment": "Attach files to cards and pages",
+      "uploadAttachment": "Attach files to cards and pages, and rename them",
       "linkCard": "Link tasks and documents",
       "createProject": "Create projects",
       "deleteTasks": "Delete cards, boards, columns, labels, checklists and their own comments (to the trash)",

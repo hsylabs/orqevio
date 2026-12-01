@@ -716,6 +716,7 @@ export const HISTORY_KINDS = [
   'attachment.deleted',
   'attachment.restored',
   'attachment.moved',
+  'attachment.name',
 ] as const
 export type HistoryKind = (typeof HISTORY_KINDS)[number]
 
@@ -730,6 +731,7 @@ export const HISTORY_TEXT_KINDS: ReadonlySet<HistoryKind> = new Set([
   'checklist.title',
   'item.text',
   'comment.body',
+  'attachment.name',
 ])
 
 /** Kinds whose values are long texts: lists leave them out, and the entry itself has them. */

@@ -255,7 +255,7 @@ describe('MCP server', () => {
     const all = (await full.listTools()).tools.map((t) => t.name)
     expect(all).toEqual(expect.arrayContaining(['create_card', 'move_card', 'create_page', 'update_page', 'link_card_to_page']))
     expect(all.some((n) => /vault|password|secret|credential/i.test(n))).toBe(false)
-    expect(all).toEqual(expect.arrayContaining(['upload_attachment', 'read_attachment', 'move_page']))
+    expect(all).toEqual(expect.arrayContaining(['upload_attachment', 'rename_attachment', 'read_attachment', 'move_page']))
     expect(all.filter((n) => n.startsWith('delete_') || n === 'move_attachment' || n === 'unlink_card_from_page')).toEqual([])
     expect(all).toContain('create_project')
     expect(all).not.toContain('update_project')
@@ -526,6 +526,9 @@ describe('MCP server', () => {
     expect(text(tooBig)).toContain('5 MB')
     await call('move_attachment', { attachment_id: note.attachment.id, page_id: doc.page_id })
     expect(text(await call('read_page', { page_id: doc.page_id }))).toContain(`notas.md (${note.attachment.id}`)
+    const renamed = data(await call('rename_attachment', { attachment_id: note.attachment.id, name: 'lista.md' }))
+    expect(renamed).toMatchObject({ renamed: true, attachment: { id: note.attachment.id, name: 'lista.md' } })
+    expect(text(await call('read_page', { page_id: doc.page_id }))).toContain(`lista.md (${note.attachment.id}`)
 
     // To another board: the labels of the old one come off.
     await call('move_card', { card_id: card.card_id, column_id: other.columns[1]!.id })
