@@ -54,6 +54,16 @@ const toNode = (p: Pick<PageRow, 'id' | 'projectId' | 'parentId' | 'title' | 'ic
   updatedAt: p.updatedAt.toISOString(),
 })
 
+/** A page and every page below it, by id. */
+const familyOf = (db: DbOrTx, pageId: string) =>
+  db
+    .all<{ id: string }>(sql`
+      WITH RECURSIVE sub AS (
+        SELECT id FROM pages WHERE id = ${pageId}
+        UNION ALL SELECT p.id FROM pages p JOIN sub s ON p.parent_id = s.id
+      ) SELECT id FROM sub`)
+    .map((r) => r.id)
+
 const siblingsOf = (projectId: string, parentId: string | null) =>
   and(eq(pages.projectId, projectId), parentId ? eq(pages.parentId, parentId) : isNull(pages.parentId))
 
@@ -111,6 +121,9 @@ export class PageService {
       if (parent.projectId !== projectId) throw badRequest('The parent page belongs to another project')
     }
     const page = this.deps.db.transaction((tx) => {
+      // Its parent as it is now: moved to another project meanwhile, it is refused there too.
+      if (data.parentId && tx.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, data.parentId)).get()?.projectId !== projectId)
+        throw badRequest('The parent page belongs to another project')
       const position = positionAt(tx, pages, siblingsOf(projectId, data.parentId ?? null), undefined)
       const row = tx
         .insert(pages)
@@ -301,13 +314,7 @@ export class PageService {
     const to = projectId ?? page.projectId
     const otherProject = to !== page.projectId
     // The page and all below it: none of them can be its new parent, and they all go together.
-    const family = this.deps.db
-      .all<{ id: string }>(sql`
-        WITH RECURSIVE sub AS (
-          SELECT id FROM pages WHERE id = ${pageId}
-          UNION ALL SELECT p.id FROM pages p JOIN sub s ON p.parent_id = s.id
-        ) SELECT id FROM sub`)
-      .map((r) => r.id)
+    const family = familyOf(this.deps.db, pageId)
     if (parentId) {
       const parent = await this.load(actor, parentId)
       if (parent.projectId !== to) throw badRequest(projectId ? 'The parent page belongs to another project' : 'The parent page is in another project: send its projectId to move the page there')
@@ -322,11 +329,18 @@ export class PageService {
       projectNames = { from: found.find((p) => p.id === page.projectId)?.name ?? '', to: target.name }
     }
     this.deps.db.transaction((tx) => {
-      const prev = tx.select({ parentId: pages.parentId }).from(pages).where(eq(pages.id, pageId)).get()
+      // Read again with the move: moved to another project meanwhile (it or a page above it), it is
+      // not moved from where it was; a subpage added or moved under it meanwhile goes with it too.
+      const prev = tx.select({ parentId: pages.parentId, projectId: pages.projectId }).from(pages).where(eq(pages.id, pageId)).get()
+      if (!prev || prev.projectId !== page.projectId) throw conflict('The page was moved to another project meanwhile: try again')
+      const moving = familyOf(tx, pageId)
+      if (parentId && moving.includes(parentId)) throw badRequest('A page cannot be moved inside itself')
+      // Its new parent, as it is now: still there, and still in that project.
+      if (parentId && tx.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, parentId)).get()?.projectId !== to) throw badRequest('The parent page belongs to another project')
       const position = positionAt(tx, pages, siblingsOf(to, parentId), index, pageId)
       tx.update(pages).set({ parentId, position }).where(eq(pages.id, pageId)).run()
-      if (otherProject) tx.update(pages).set({ projectId: to }).where(inList(pages.id, family)).run()
-      if (!prev || (prev.parentId === parentId && !otherProject)) return
+      if (otherProject) tx.update(pages).set({ projectId: to }).where(inList(pages.id, moving)).run()
+      if (prev.parentId === parentId && !otherProject) return
       // Where it hung from, by name, as it was then: null is the top of the project. In another
       // project, which one too.
       const title = (id: string | null) => (id ? (tx.select({ title: pages.title }).from(pages).where(eq(pages.id, id)).get()?.title ?? '') : null)

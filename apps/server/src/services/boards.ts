@@ -152,6 +152,8 @@ export class BoardService {
     const board = await this.load(actor, boardId, 'tasks:write')
     const to = projectId ?? board.projectId
     const otherProject = to !== board.projectId
+    // Sent to the project it is in, with nothing else: nothing changes, and nothing is said.
+    if (name === undefined && index === undefined && !otherProject) return
     let projectNames: { from: string; to: string } | undefined
     if (otherProject) {
       this.access.requireScope(actor, 'organize')
@@ -163,7 +165,7 @@ export class BoardService {
     this.deps.db.transaction((tx) => {
       const position = index === undefined && !otherProject ? undefined : positionAt(tx, boards, eq(boards.projectId, to), index, boardId)
       tx.update(boards)
-        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), projectId: to, updatedAt: new Date() })
+        .set({ ...(name === undefined ? {} : { name }), ...(position === undefined ? {} : { position }), ...(otherProject && { projectId: to }), updatedAt: new Date() })
         .where(eq(boards.id, boardId))
         .run()
     })
