@@ -24,7 +24,7 @@ How to work with it:
 - All ids are UUIDs returned by the tools; never invent them.
 - Card descriptions and page contents are GitHub-flavoured Markdown.
 - To reference a card inside a document write a Markdown link: [Card title](/card/<card_id>). To reference a page: [Page title](/doc/<page_id>). Card references inside a page automatically link that card to the page.
-- update_page with mode "replace" and content must include base_version (from read_page), so nobody's edits are overwritten. Use mode "append" to add content without it.
+- update_page with content in mode "replace" (the default) must include base_version (from read_page), so nobody's edits are overwritten. Use mode "append" to add content without it.
 - Likewise, update_card with a description must include base_version (the version from get_card).
 - If the version changed meanwhile, the update is refused with the current version: read the page or card again and redo the change on what it holds now.
 - To leave a note for people on a card (progress, a question, a result), use add_comment rather than editing its description. get_card shows the latest comments; list_comments pages through older ones. You can change or delete only the comments written with this same access.
@@ -90,10 +90,15 @@ function fail(error: unknown): CallToolResult {
   return { isError: true, content: [{ type: 'text', text: message }] }
 }
 
-/** A version conflict says which version is current, so the agent knows to read it again. */
+/**
+ * A version conflict says which version is current and that it must be read again: sending the
+ * same change with the new version would overwrite what someone else just wrote.
+ */
 function currentVersion(error: AppError) {
   const details = error.details as { currentVersion?: unknown } | undefined
-  return error.code === 'conflict' && typeof details?.currentVersion === 'number' ? ` (current version: ${details.currentVersion})` : ''
+  return error.code === 'conflict' && typeof details?.currentVersion === 'number'
+    ? ` (current version: ${details.currentVersion}). Read it again and redo your change on what it holds now.`
+    : ''
 }
 
 async function run(fn: () => Promise<unknown>): Promise<CallToolResult> {
