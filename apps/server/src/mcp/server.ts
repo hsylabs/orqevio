@@ -4,7 +4,7 @@ import { type CommentDTO, DUE_DATE_HINT, MAX_COMMENT, MAX_MARKDOWN, PALETTE, TRA
 import { z } from 'zod'
 import type { AgentActor } from '../auth/actor'
 import { hasScope } from '../auth/actor'
-import { AppError } from '../lib/errors'
+import { AppError, badRequest } from '../lib/errors'
 import type { Services } from '../services'
 import { VERSION } from '../version'
 
@@ -24,8 +24,9 @@ How to work with it:
 - All ids are UUIDs returned by the tools; never invent them.
 - Card descriptions and page contents are GitHub-flavoured Markdown.
 - To reference a card inside a document write a Markdown link: [Card title](/card/<card_id>). To reference a page: [Page title](/doc/<page_id>). Card references inside a page automatically link that card to the page.
-- update_page with mode "replace" should include base_version (from read_page) to avoid overwriting someone else's edits. Use mode "append" to add content safely.
-- Likewise, update_card with a description should include base_version (the version from get_card).
+- update_page with content in mode "replace" (the default) must include base_version (from read_page), so nobody's edits are overwritten. Use mode "append" to add content without it.
+- Likewise, update_card with a description must include base_version (the version from get_card).
+- If the version changed meanwhile, the update is refused with the current version: read the page or card again and redo the change on what it holds now.
 - To leave a note for people on a card (progress, a question, a result), use add_comment rather than editing its description. get_card shows the latest comments; list_comments pages through older ones. You can change or delete only the comments written with this same access.
 - Every change is recorded in the history of its card or page, and people can undo it from there.
 - When a card is done or no longer needed, prefer archive_card: it leaves the board but stays findable. Delete what was a mistake or a duplicate.
@@ -83,10 +84,21 @@ const ok = (data: unknown): CallToolResult => ({
 function fail(error: unknown): CallToolResult {
   const message =
     error instanceof AppError
-      ? error.message
+      ? error.message + currentVersion(error)
       : 'Internal error while running the tool. The operation may not have been applied.'
   if (!(error instanceof AppError)) console.error('[mcp] tool failed', error)
   return { isError: true, content: [{ type: 'text', text: message }] }
+}
+
+/**
+ * A version conflict says which version is current and that it must be read again: sending the
+ * same change with the new version would overwrite what someone else just wrote.
+ */
+function currentVersion(error: AppError) {
+  const details = error.details as { currentVersion?: unknown } | undefined
+  return error.code === 'conflict' && typeof details?.currentVersion === 'number'
+    ? ` (current version: ${details.currentVersion}). Read it again and redo your change on what it holds now.`
+    : ''
 }
 
 async function run(fn: () => Promise<unknown>): Promise<CallToolResult> {
@@ -354,7 +366,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       {
         title: 'Update card',
         description:
-          `Updates a card. Only the fields you send change. label_ids replaces the full label set. description is Markdown, up to ${MAX_MARKDOWN} characters; with it, send base_version (the version from get_card) to avoid overwriting newer edits.`,
+          `Updates a card. Only the fields you send change. label_ids replaces the full label set. description is Markdown, up to ${MAX_MARKDOWN} characters; with it, base_version (the version from get_card) is required, so newer edits are never overwritten.`,
         inputSchema: {
           card_id: uuid,
           title: z.string().min(1).max(300).optional(),
@@ -367,6 +379,9 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       },
       (args) =>
         run(async () => {
+          if (args.description !== undefined && args.base_version === undefined) {
+            throw badRequest('base_version is required to change the description: call get_card first and send its version')
+          }
           const card = await services.cards.update(actor, args.card_id, {
             title: args.title,
             description: args.description,
@@ -639,7 +654,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       {
         title: 'Update page',
         description:
-          `Updates a page title, icon and/or Markdown content. mode "replace" overwrites the content (send base_version from read_page to avoid overwriting newer edits); mode "append" adds content at the end. A page holds up to ${MAX_MARKDOWN} characters, also after appending.`,
+          `Updates a page title, icon and/or Markdown content. mode "replace" overwrites the content and requires base_version (from read_page), so newer edits are never overwritten; mode "append" adds content at the end without it. A page holds up to ${MAX_MARKDOWN} characters, also after appending.`,
         inputSchema: {
           page_id: uuid,
           title: z.string().max(200).optional(),
@@ -652,11 +667,14 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       },
       ({ page_id, title, icon, content, mode, base_version }) =>
         run(async () => {
+          if (content !== undefined && mode === 'replace' && base_version === undefined) {
+            throw badRequest('base_version is required to replace the content: call read_page first and send its version, or use mode "append"')
+          }
           const result = await services.pages.update(
             actor,
             page_id,
             { title, icon, content, baseVersion: base_version },
-            { allowBlindWrite: true, append: mode === 'append' && content !== undefined },
+            { append: mode === 'append' && content !== undefined },
           )
           return { updated: true, page_id: result.id, version: result.version }
         }),
