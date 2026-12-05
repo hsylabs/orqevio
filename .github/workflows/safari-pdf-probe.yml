@@ -12,7 +12,7 @@ permissions:
 jobs:
   probe:
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -30,17 +30,24 @@ jobs:
           sudo safaridriver --enable
           safaridriver -p 4444 &
           sleep 3
-          node .github/safari-pdf-probe/drive.mjs probe
-      - name: Safari on the iPhone simulator
+          node .github/safari-pdf-probe/drive.mjs probe info,A,M 15
+      - name: Safari on the iPhone and iPad simulators
         run: |
           xcrun simctl list runtimes
-          UDID=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices; const ios=Object.keys(d).filter(k=>k.includes("iOS")).sort().reverse(); for (const k of ios) { const p=d[k].find(x=>/^iPhone/.test(x.name)); if (p) { console.log(p.udid); console.error(k, p.name); break } }')
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b
-          for name in info A B; do
-            xcrun simctl openurl "$UDID" "http://localhost:8080/$name.html"
-            sleep 15
-            xcrun simctl io "$UDID" screenshot "probe/ios-$name.png"
+          for kind in iPhone iPad; do
+            UDID=$(xcrun simctl list devices available -j | KIND=$kind node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices; const ios=Object.keys(d).filter(k=>k.includes("iOS")).sort().reverse(); for (const k of ios) { const p=d[k].find(x=>x.name.startsWith(process.env.KIND+" ")); if (p) { console.log(p.udid); console.error(k, p.name); break } }')
+            xcrun simctl boot "$UDID"
+            xcrun simctl bootstatus "$UDID" -b
+            # The first page Safari opens after booting is slow: give it time before the screenshots.
+            xcrun simctl openurl "$UDID" "http://localhost:8080/info.html"
+            sleep 40
+            xcrun simctl io "$UDID" screenshot "probe/$kind-info.png"
+            for name in A M; do
+              xcrun simctl openurl "$UDID" "http://localhost:8080/$name.html"
+              sleep 20
+              xcrun simctl io "$UDID" screenshot "probe/$kind-$name.png"
+            done
+            xcrun simctl shutdown "$UDID"
           done
       - name: Requests seen by the server
         if: always()

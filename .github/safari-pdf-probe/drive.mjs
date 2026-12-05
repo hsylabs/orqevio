@@ -3,6 +3,8 @@ import fs from 'node:fs'
 
 const driver = 'http://localhost:4444'
 const out = process.argv[2]
+const names = process.argv[3].split(',')
+const wait = Number(process.argv[4] ?? 6) * 1000
 const call = async (method, path, body) => {
   const res = await fetch(driver + path, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) })
   const json = await res.json()
@@ -15,9 +17,9 @@ const { sessionId, capabilities } = await call('POST', '/session', { capabilitie
 console.log('Safari', capabilities.browserVersion, capabilities.platformName)
 try {
   await call('POST', `/session/${sessionId}/window/rect`, { width: 1280, height: 900 }).catch((e) => console.log('resize skipped:', e.message))
-  for (const name of ['info', 'A', 'B']) {
+  for (const name of names) {
     await call('POST', `/session/${sessionId}/url`, { url: `http://localhost:8080/${name}.html` })
-    await sleep(6000)
+    await sleep(wait)
     const facts = await call('POST', `/session/${sessionId}/execute/sync`, {
       script: 'const f = document.querySelector("iframe"); return { title: document.title, ua: navigator.userAgent, pdfViewerEnabled: navigator.pdfViewerEnabled, frame: f ? { w: f.clientWidth, h: f.clientHeight } : null }',
       args: [],

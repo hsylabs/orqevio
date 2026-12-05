@@ -3,7 +3,28 @@
 import fs from 'node:fs'
 import http from 'node:http'
 
-const pdf = fs.readFileSync(process.argv[2])
+const hola = fs.readFileSync(process.argv[2])
+
+/** A small PDF of several pages, each small enough that all of them fit in the frame. */
+function makePdf(texts) {
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${texts.map((_, i) => `${4 + i * 2} 0 R`).join(' ')}] /Count ${texts.length} >>`, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>']
+  texts.forEach((text, i) => {
+    const stream = `BT /F1 24 Tf 20 40 Td (${text}) Tj ET`
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 240 100] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + i * 2} 0 R >>`)
+    objs.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`)
+  })
+  let out = '%PDF-1.4\n'
+  const offsets = objs.map((o, i) => {
+    const at = out.length
+    out += `${i + 1} 0 obj\n${o}\nendobj\n`
+    return at
+  })
+  const xref = out.length
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, '0')} 00000 n \n`).join('')}`
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
+  return Buffer.from(out, 'latin1')
+}
+const pages = makePdf(['Page 1 of 3', 'Page 2 of 3', 'Page 3 of 3'])
 const port = Number(process.argv[3] ?? 8080)
 const origin = `http://localhost:${port}`
 
@@ -41,6 +62,7 @@ const page = (title, body) =>
 const cases = {
   A: "default-src 'none'; frame-ancestors 'self'; sandbox",
   B: "default-src 'none'; frame-ancestors 'self'",
+  M: "default-src 'none'; frame-ancestors 'self'; sandbox",
 }
 
 function send(res, status, headers, body) {
@@ -55,20 +77,26 @@ http
     const range = req.headers.range ?? '-'
     res.on('finish', () => console.log(`${new Date().toISOString()} ${req.method} ${req.url} dest=${dest} range=${range} -> ${res.statusCode}`))
 
-    const framed = url.pathname.match(/^\/([AB])\.html$/)
+    const framed = url.pathname.match(/^\/([ABM])\.html$/)
     if (framed) {
       const name = framed[1]
-      const sandbox = name === 'A' ? 'with sandbox (as Orqevio today)' : 'without sandbox'
-      return send(res, 200, { 'Content-Type': 'text/html; charset=utf-8' }, page(`Case ${name}`, `<h1>Case ${name}: PDF ${sandbox}</h1><p>The frame below should show «Hola».</p><iframe src="/file/${name}.pdf?view" loading="lazy" referrerpolicy="same-origin" title="PDF: hola.pdf"></iframe>`))
+      const sandbox = name === 'B' ? 'without sandbox' : 'with sandbox (as Orqevio today)'
+      const expect = name === 'M' ? 'pages 1, 2 and 3' : '«Hola»'
+      return send(res, 200, { 'Content-Type': 'text/html; charset=utf-8' }, page(`Case ${name}`, `<h1>Case ${name}: PDF ${sandbox}</h1><p>The frame below should show ${expect}.</p><iframe src="/file/${name}.pdf?view" loading="lazy" referrerpolicy="same-origin" title="PDF: hola.pdf"></iframe>`))
     }
     if (url.pathname === '/info.html') {
       return send(res, 200, { 'Content-Type': 'text/html; charset=utf-8' }, page('Info', '<h1>Browser</h1><pre id="out"></pre><script src="/info.js"></script>'))
     }
     if (url.pathname === '/info.js') {
-      return send(res, 200, { 'Content-Type': 'text/javascript' }, "document.getElementById('out').textContent = 'userAgent: ' + navigator.userAgent + '\\npdfViewerEnabled: ' + navigator.pdfViewerEnabled; document.title = 'pdfViewerEnabled=' + navigator.pdfViewerEnabled")
+      return send(res, 200, { 'Content-Type': 'text/javascript' }, "document.getElementById('out').textContent = 'userAgent: ' + navigator.userAgent + '\\npdfViewerEnabled: ' + navigator.pdfViewerEnabled + '\\nmaxTouchPoints: ' + navigator.maxTouchPoints; document.title = 'pdfViewerEnabled=' + navigator.pdfViewerEnabled; fetch('/report?' + new URLSearchParams({ pdfViewerEnabled: String(navigator.pdfViewerEnabled), maxTouchPoints: String(navigator.maxTouchPoints), ua: navigator.userAgent }))")
     }
-    const file = url.pathname.match(/^\/file\/([AB])\.pdf$/)
+    if (url.pathname === '/report') {
+      console.log(`REPORT ${JSON.stringify(Object.fromEntries(url.searchParams))}`)
+      return send(res, 204, {}, '')
+    }
+    const file = url.pathname.match(/^\/file\/([ABM])\.pdf$/)
     if (file) {
+      const pdf = file[1] === 'M' ? pages : hola
       // As the app: viewed only when framed, a download when opened in a tab.
       const view = url.searchParams.has('view') && dest !== 'document'
       const headers = {
