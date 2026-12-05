@@ -58,15 +58,22 @@ test('a PDF shows under its link in the browser’s viewer, sent framed by the a
   expect([linked.headers()['content-disposition']?.split(';')[0], linked.headers()['x-frame-options']]).toEqual(['attachment', 'DENY'])
 })
 
-test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page }) => {
-  const { workspaceId, pageId } = await pageWithPdf(page)
-  // Chrome on an iPhone, and Safari on an iPad, which says it is a Mac: both Safari underneath.
+test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'Safari keeps a PDF a link anyway')
+  const { workspaceId, pageId, url } = await pageWithPdf(page)
+  const edgeOnMac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'
   const devices = [
-    { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/142.0.7444.77 Mobile/15E148 Safari/604.1', maxTouchPoints: 5 },
-    { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15', maxTouchPoints: 5 },
+    // Chrome on an iPhone: Safari underneath.
+    { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/142.0.7444.77 Mobile/15E148 Safari/604.1', maxTouchPoints: 5, viewer: false },
+    // An iPad that says it is Edge on a Mac: only its touch screen tells it apart.
+    { userAgent: edgeOnMac, maxTouchPoints: 5, viewer: false },
+    // The same on a Mac, with no touch screen, keeps the viewer: what the tab is told reaches the app.
+    { userAgent: edgeOnMac, maxTouchPoints: 0, viewer: true },
   ]
   for (const device of devices) {
     const tab = await page.context().newPage()
+    const errors: string[] = []
+    tab.on('pageerror', (e) => errors.push(e.message))
     await withViewer(tab)
     await tab.addInitScript((d) => {
       Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => d.userAgent })
@@ -75,7 +82,9 @@ test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page
     await tab.goto(`/w/${workspaceId}/d/${pageId}`)
     const editor = tab.getByRole('textbox', { name: 'Contenido de la página' })
     await expect(editor.getByRole('link', { name: 'hola.pdf' })).toBeVisible()
-    await expect(editor.locator('.orq-media'), device.userAgent).toHaveCount(0)
+    if (device.viewer) await expect(editor.locator('.orq-media iframe')).toHaveAttribute('src', `${url}?view`)
+    else await expect(editor.locator('.orq-media'), `${device.userAgent} · ${device.maxTouchPoints}`).toHaveCount(0)
+    expect(errors).toEqual([])
     await tab.close()
   }
 })

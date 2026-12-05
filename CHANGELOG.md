@@ -13,7 +13,7 @@ To update your copy, see [Updates](README.md#updates) in the README.
   - The web app and the REST API don't change: the web app already sent the version.
 
 ### Fixed
-- **PDFs on an iPhone or an iPad stay a link, in every browser.** Chrome, Firefox and Edge there are Safari underneath, and showed only the first page of a PDF under its link. Tried on Safari 27 and iOS 26: on a Mac, Safari leaves a PDF sent as Orqevio sends it blank, so it keeps the link too.
+- **PDFs on an iPhone or an iPad stay a link, in every browser.** Chrome, Firefox and Edge there use Safari's engine, which showed only the first page of a PDF under its link. Tried on Safari 27 and iOS 26: on a Mac, Safari leaves a PDF sent as Orqevio sends it blank, so it keeps the link too.
 
 ## [1.6.0] - 2026-12-01
 

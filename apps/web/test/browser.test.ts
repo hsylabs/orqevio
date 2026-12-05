@@ -31,6 +31,10 @@ describe('a PDF shown in the page', () => {
     iphoneFirefox: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/145.0 Mobile/15E148 Safari/605.1.15',
     iphoneEdge: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 EdgiOS/142.0.3595.65 Mobile/15E148 Safari/605.1.15',
     ipadChrome: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/142.0.7444.77 Safari/604.1',
+    // An app's own browser on an iPhone says nothing of Safari.
+    iphoneApp: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/500.0]',
+    // Edge as a Mac says it is, which an iPad in desktop mode may say too.
+    macEdge: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0',
   }
   it('is shown where the browser has a viewer that shows one sandboxed: Chrome, Edge, Firefox', () => {
     for (const userAgent of [ua.chrome, ua.edge, ua.firefox]) expect(canViewPdf({ userAgent, pdfViewerEnabled: true }), userAgent).toBe(true)
@@ -41,11 +45,14 @@ describe('a PDF shown in the page', () => {
     for (const userAgent of [ua.safari, ua.iphone]) expect(canViewPdf({ userAgent, pdfViewerEnabled: true }), userAgent).toBe(false)
   })
   it('stays a link on an iPhone or an iPad in every browser, Safari underneath', () => {
-    for (const userAgent of [ua.iphone, ua.iphoneChrome, ua.iphoneFirefox, ua.iphoneEdge]) {
+    for (const userAgent of [ua.iphone, ua.iphoneChrome, ua.iphoneFirefox, ua.iphoneEdge, ua.iphoneApp, ua.ipad, ua.ipadChrome]) {
       expect(canViewPdf({ userAgent, pdfViewerEnabled: true, maxTouchPoints: 5 }), userAgent).toBe(false)
     }
-    // An iPad says it is a Mac: its touch screen gives it away.
-    for (const userAgent of [ua.ipad, ua.ipadChrome]) expect(canViewPdf({ userAgent, pdfViewerEnabled: true, maxTouchPoints: 5 }), userAgent).toBe(false)
+    // Told by the device, not by Safari's name: an app's own browser names no Safari.
+    expect(canViewPdf({ userAgent: ua.iphoneApp, pdfViewerEnabled: true })).toBe(false)
+    // An iPad may say it is any browser on a Mac: only its touch screen gives it away.
+    expect(canViewPdf({ userAgent: ua.macEdge, pdfViewerEnabled: true, maxTouchPoints: 5 })).toBe(false)
+    expect(canViewPdf({ userAgent: ua.macEdge, pdfViewerEnabled: true, maxTouchPoints: 0 })).toBe(true)
   })
   it('still shows one on a computer with a touch screen, or a Mac without one', () => {
     expect(canViewPdf({ userAgent: ua.edge, pdfViewerEnabled: true, maxTouchPoints: 10 })).toBe(true)
