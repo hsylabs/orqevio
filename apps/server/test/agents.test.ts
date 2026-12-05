@@ -617,6 +617,46 @@ describe('MCP server', () => {
     expect(data(await mcp.callTool({ name: 'get_card', arguments: { card_id: card.card_id } })).due).toBe('2026-11-17T12:00:00.000Z')
   })
 
+  it('asks for base_version to replace a page or a card description, and appends and renames without it', async () => {
+    const { client, workspaceId } = await signUp(h)
+    const { projectId, columns } = await seedBoard(client, workspaceId)
+    const mcp = await connect((await createToken(client, workspaceId, ['tasks:read', 'tasks:write', 'docs:read', 'docs:write'])).token)
+    const page = data(await mcp.callTool({ name: 'create_page', arguments: { project_id: projectId, title: 'Acta', content: 'Primera versión' } }))
+
+    // Without the version read, nothing is replaced, not even the title sent with it, and the agent is told what to do.
+    const blind = await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: 'Pisada' } })
+    expect(blind.isError).toBe(true)
+    expect(text(blind)).toContain('base_version is required to replace the content: call read_page first')
+    const blindTitled = await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, title: 'Otra', content: 'Pisada', mode: 'replace' } })
+    expect(blindTitled.isError).toBe(true)
+    expect((await client.get(`/api/pages/${page.page_id}`)).body).toMatchObject({ title: 'Acta', content: 'Primera versión', version: 1 })
+
+    // With it, the content is replaced; with an older one, the agent learns the current version.
+    expect(data(await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: 'Segunda versión', base_version: 1 } })).version).toBe(2)
+    const stalePage = await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: 'Tarde', base_version: 1 } })
+    expect(stalePage.isError).toBe(true)
+    expect(text(stalePage)).toContain('This page was modified since you loaded it (current version: 2)')
+
+    // Appending, renaming and the icon need no version.
+    expect(data(await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: 'Anexo', mode: 'append' } })).version).toBe(3)
+    expect((await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, title: 'Acta final', icon: '📝' } })).isError).toBeFalsy()
+    expect((await client.get(`/api/pages/${page.page_id}`)).body).toMatchObject({ title: 'Acta final', icon: '📝', content: 'Segunda versión\n\nAnexo', version: 3 })
+
+    // A card description works the same way, with get_card.
+    const card = data(await mcp.callTool({ name: 'create_card', arguments: { column_id: columns[0]!.id, title: 'Revisar', description: 'Original' } }))
+    const blindCard = await mcp.callTool({ name: 'update_card', arguments: { card_id: card.card_id, title: 'Cambiada', description: 'Pisada' } })
+    expect(blindCard.isError).toBe(true)
+    expect(text(blindCard)).toContain('base_version is required to change the description: call get_card first')
+    expect(data(await mcp.callTool({ name: 'get_card', arguments: { card_id: card.card_id } }))).toMatchObject({ title: 'Revisar', description: 'Original', version: 1 })
+    expect(data(await mcp.callTool({ name: 'update_card', arguments: { card_id: card.card_id, description: 'Nueva', base_version: 1 } })).version).toBe(2)
+    const staleCard = await mcp.callTool({ name: 'update_card', arguments: { card_id: card.card_id, description: 'Tarde', base_version: 1 } })
+    expect(staleCard.isError).toBe(true)
+    expect(text(staleCard)).toContain('This card was modified since you loaded it (current version: 2)')
+    // Its title and due date change without a version.
+    expect((await mcp.callTool({ name: 'update_card', arguments: { card_id: card.card_id, title: 'Revisada', due_date: '2026-12-31' } })).isError).toBeFalsy()
+    expect(data(await mcp.callTool({ name: 'get_card', arguments: { card_id: card.card_id } }))).toMatchObject({ title: 'Revisada', description: 'Nueva', version: 2 })
+  })
+
   it('refuses to append past what a page holds, and leaves the page as it was', async () => {
     const { client, workspaceId } = await signUp(h)
     const { projectId } = await seedBoard(client, workspaceId)

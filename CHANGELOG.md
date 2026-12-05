@@ -6,6 +6,12 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+### Changed
+- **Agents send the version to replace a text.** Through MCP, `update_page` replacing a page's content and `update_card` changing a card's description now require `base_version`, the version from `read_page` or `get_card`. Without it nothing changes, and the agent is told to read it first. Before, the last agent to write won, and what another agent or a person had just written was left only in the history.
+  - Appending to a page (`mode: "append"`), titles, icons, due dates and labels still need no version.
+  - When the version sent is older, the error says which one is current.
+  - The web app and the REST API don't change: the web app already sent the version.
+
 ## [1.6.0] - 2026-12-01
 
 ### Added

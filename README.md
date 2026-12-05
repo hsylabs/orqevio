@@ -402,9 +402,9 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | --- | --- |
 | Any read permission | `list_projects`, `search`, `read_attachment` (text files as text, images as images) |
 | Tasks · read | `get_board`, `get_card` (with its latest ten comments), `list_comments` |
-| Tasks · write | `create_card`, `update_card` (with `base_version` when it changes the description), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
+| Tasks · write | `create_card`, `update_card` (`base_version` required to change the description), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
 | Docs · read | `list_pages`, `read_page` |
-| Docs · write | `create_page`, `update_page` (title, icon and content: replace with `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
+| Docs · write | `create_page`, `update_page` (title, icon and content: replace with the required `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
 | Read and write on both areas | `link_card_to_page` |
 | Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
 | **Can delete and move**, with write on tasks | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (only the comments written with its own access), `move_card` to another board (the card loses the old board's labels), and `move_board` to another project |

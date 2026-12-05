@@ -248,13 +248,13 @@ export class PageService {
   }
 
   /**
-   * Updates a page. Content writes require `baseVersion` unless the caller
-   * explicitly opts into last-write-wins (agents that did not send a version).
+   * Updates a page. Replacing the content requires `baseVersion`; appending
+   * to the end does not, as it never loses what is there.
    */
-  async update(actor: Actor, pageId: string, input: unknown, opts: { allowBlindWrite?: boolean; append?: boolean } = {}) {
+  async update(actor: Actor, pageId: string, input: unknown, opts: { append?: boolean } = {}) {
     const data = parse(pageUpdateInput, input)
     const current = await this.load(actor, pageId, 'docs:write')
-    if (data.content !== undefined && data.baseVersion === undefined && !opts.allowBlindWrite && !opts.append) {
+    if (data.content !== undefined && data.baseVersion === undefined && !opts.append) {
       throw badRequest('baseVersion is required when updating content')
     }
     const page = this.deps.db.transaction((tx) => {
