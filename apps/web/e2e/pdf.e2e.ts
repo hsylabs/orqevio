@@ -4,8 +4,9 @@ import type { Page } from '@playwright/test'
 import { createProject, expect, openNewWorkspace, test } from './helpers'
 
 // A PDF attached here shows under its link in the browser's own viewer, where the browser has one
-// that shows it sandboxed (Chrome, Edge, Firefox); elsewhere it stays a link. The server sends it
-// for viewing only when it is one, framed by the app alone and still sandboxed.
+// that shows it sandboxed (Chrome, Edge, Firefox on a computer); elsewhere, Safari and any browser
+// on an iPhone or an iPad included, it stays a link. The server sends it for viewing only when it
+// is one, framed by the app alone and still sandboxed.
 
 const PDF = { name: 'hola.pdf', mimeType: 'application/pdf', buffer: readFileSync(path.join(process.cwd(), 'e2e/fixtures/hola.pdf')) }
 
@@ -34,7 +35,7 @@ test('a PDF shows under its link in the browser’s viewer, sent framed by the a
   await expect(editor.getByRole('link', { name: 'hola.pdf' })).toBeVisible()
   const frame = editor.locator('.orq-media iframe')
   if (browserName === 'webkit') {
-    // Safari: its viewer isn't known to show a PDF sent sandboxed; it stays a link.
+    // Safari: its viewer leaves a PDF sent sandboxed blank; it stays a link.
     await expect(frame).toHaveCount(0)
     return
   }
@@ -55,6 +56,28 @@ test('a PDF shows under its link in the browser’s viewer, sent framed by the a
   // Its link is still a download.
   const linked = await page.request.get(url)
   expect([linked.headers()['content-disposition']?.split(';')[0], linked.headers()['x-frame-options']]).toEqual(['attachment', 'DENY'])
+})
+
+test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page }) => {
+  const { workspaceId, pageId } = await pageWithPdf(page)
+  // Chrome on an iPhone, and Safari on an iPad, which says it is a Mac: both Safari underneath.
+  const devices = [
+    { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/142.0.7444.77 Mobile/15E148 Safari/604.1', maxTouchPoints: 5 },
+    { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Safari/605.1.15', maxTouchPoints: 5 },
+  ]
+  for (const device of devices) {
+    const tab = await page.context().newPage()
+    await withViewer(tab)
+    await tab.addInitScript((d) => {
+      Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => d.userAgent })
+      Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => d.maxTouchPoints })
+    }, device)
+    await tab.goto(`/w/${workspaceId}/d/${pageId}`)
+    const editor = tab.getByRole('textbox', { name: 'Contenido de la página' })
+    await expect(editor.getByRole('link', { name: 'hola.pdf' })).toBeVisible()
+    await expect(editor.locator('.orq-media'), device.userAgent).toHaveCount(0)
+    await tab.close()
+  }
 })
 
 test('without a PDF viewer, a PDF stays a link', async ({ page }) => {

@@ -18,13 +18,16 @@ export function vaultBlockers(env: typeof globalThis = globalThis): VaultBlocker
 /**
  * Whether a PDF is shown in the page, in the browser's own viewer: where it says it has one
  * (navigator.pdfViewerEnabled), and that viewer shows a PDF sent sandboxed in a frame, as
- * Orqevio sends it. Chrome, Edge and Firefox do; Safari is left out, as its viewer is not known to
- * show one sandboxed, and there a PDF stays a link to download it.
+ * Orqevio sends it. Chrome, Edge and Firefox on a computer do. Apple's are left out, as tried on
+ * Safari 27 and iOS 26: on a Mac the frame stays blank, and on an iPhone or an iPad, where every
+ * browser is Safari underneath, it shows the first page alone. There a PDF stays a link to download it.
  */
-export function canViewPdf(nav: Pick<Navigator, 'userAgent'> & { pdfViewerEnabled?: boolean } = navigator) {
+export function canViewPdf(nav: Pick<Navigator, 'userAgent'> & { pdfViewerEnabled?: boolean; maxTouchPoints?: number } = navigator) {
   if (nav.pdfViewerEnabled !== true) return false
   const ua = nav.userAgent
-  const safari = /Safari\//.test(ua) && !/(Chrome|Chromium|CriOS|Edg|EdgiOS|FxiOS|Firefox|OPR|SamsungBrowser)\//.test(ua)
-  return !safari
+  // An iPad asks for pages as a Mac does, and only its touch screen tells it apart.
+  const ios = /\b(iPhone|iPad|iPod)\b/.test(ua) || (/\bMacintosh\b/.test(ua) && (nav.maxTouchPoints ?? 0) > 1)
+  const safari = /Safari\//.test(ua) && !/(Chrome|Chromium|Edg|Firefox|OPR|SamsungBrowser)\//.test(ua)
+  return !ios && !safari
 }
 
