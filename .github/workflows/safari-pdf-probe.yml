@@ -1,0 +1,53 @@
+# Temporary: removed before the PR. Card gc6IvMER, does Safari show a sandboxed PDF in a frame?
+name: Safari PDF probe
+
+on:
+  push:
+    branches: [claude/amazing-cerf-n8h97o]
+    paths: ['.github/safari-pdf-probe/**', '.github/workflows/safari-pdf-probe.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Start the probe server
+        run: |
+          mkdir -p probe
+          nohup node .github/safari-pdf-probe/server.mjs apps/web/e2e/fixtures/hola.pdf 8080 > probe/server.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8080/info.html > /dev/null && break; sleep 1; done
+          curl -sI 'http://localhost:8080/file/A.pdf?view' -H 'Sec-Fetch-Dest: iframe'
+      - name: Safari on macOS
+        run: |
+          sw_vers
+          sudo safaridriver --enable
+          safaridriver -p 4444 &
+          sleep 3
+          node .github/safari-pdf-probe/drive.mjs probe
+      - name: Safari on the iPhone simulator
+        run: |
+          xcrun simctl list runtimes
+          UDID=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices; const ios=Object.keys(d).filter(k=>k.includes("iOS")).sort().reverse(); for (const k of ios) { const p=d[k].find(x=>/^iPhone/.test(x.name)); if (p) { console.log(p.udid); console.error(k, p.name); break } }')
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          for name in info A B; do
+            xcrun simctl openurl "$UDID" "http://localhost:8080/$name.html"
+            sleep 15
+            xcrun simctl io "$UDID" screenshot "probe/ios-$name.png"
+          done
+      - name: Requests seen by the server
+        if: always()
+        run: cat probe/server.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: safari-pdf-probe
+          path: probe/
+          retention-days: 3
