@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import type { Page } from '@playwright/test'
-import { createProject, expect, openNewWorkspace, test } from './helpers'
+import { createProject, expect, openNewWorkspace, settle, test } from './helpers'
 
 // A PDF attached here shows under its link in the browser's own viewer, where the browser has one
 // that shows it sandboxed (Chrome, Edge, Firefox on a computer); elsewhere, Safari and any browser
@@ -58,7 +58,7 @@ test('a PDF shows under its link in the browser’s viewer, sent framed by the a
   expect([linked.headers()['content-disposition']?.split(';')[0], linked.headers()['x-frame-options']]).toEqual(['attachment', 'DENY'])
 })
 
-test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page, browserName }) => {
+test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page, browserName, baseURL }) => {
   test.skip(browserName === 'webkit', 'Safari keeps a PDF a link anyway')
   const { workspaceId, pageId, url } = await pageWithPdf(page)
   const edgeOnMac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0'
@@ -79,6 +79,7 @@ test('on an iPhone or an iPad, a PDF stays a link in any browser', async ({ page
       Object.defineProperty(Navigator.prototype, 'userAgent', { get: () => d.userAgent })
       Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => d.maxTouchPoints })
     }, device)
+    await settle(tab, baseURL!)
     await tab.goto(`/w/${workspaceId}/d/${pageId}`)
     const editor = tab.getByRole('textbox', { name: 'Contenido de la página' })
     await expect(editor.getByRole('link', { name: 'hola.pdf' })).toBeVisible()
