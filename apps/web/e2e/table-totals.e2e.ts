@@ -45,10 +45,21 @@ test('the hours of a register add up under their column, with the calculation ch
   await page.keyboard.press('Enter')
   const namesMenu = page.getByRole('menu', { name: 'Cálculo de «Nombre»' })
   await expect(namesMenu.getByRole('menuitemradio')).toHaveText(['Recuento', 'Sin cálculo'])
-  await namesMenu.getByRole('menuitemradio', { name: 'Recuento' }).focus()
+  // The calculation it shows has the focus, as in a list of options.
+  await expect(namesMenu.getByRole('menuitemradio', { name: 'Sin cálculo' })).toBeFocused()
+  await page.keyboard.press('ArrowUp')
+  await expect(namesMenu.getByRole('menuitemradio', { name: 'Recuento' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(namesMenu).toBeHidden()
   const count = editor.getByRole('button', { name: 'Cálculo de «Nombre»: Recuento 2' })
+  await expect(count).toBeFocused()
+
+  // The arrows go along the row; a key there never edits the page.
+  await page.keyboard.press('ArrowRight')
+  await expect(editor.getByRole('button', { name: 'Cálculo de «Fecha»: Calcular' })).toBeFocused()
+  await page.keyboard.press('Backspace')
+  await page.keyboard.press('x')
+  await page.keyboard.press('ArrowLeft')
   await expect(count).toBeFocused()
 
   // Longer than the editor waits before it saves: nothing was, the page is the version it was.
@@ -60,6 +71,21 @@ test('the hours of a register add up under their column, with the calculation ch
   await page.reload()
   await expect(average).toBeVisible()
   await expect(count).toBeVisible()
+
+  // The pointer crosses the totals to the «+» under the table: it stays, and adds a row.
+  const last = editor.locator('tbody td').filter({ hasText: /^1$/ })
+  await last.hover()
+  const add = page.getByRole('button', { name: 'Añadir una fila' })
+  await expect(add).toBeVisible()
+  const from = (await last.boundingBox())!
+  const to = (await add.boundingBox())!
+  await page.mouse.move(to.x + to.width / 2, from.y + from.height / 2)
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 })
+  await expect(add).toBeVisible()
+  await add.click()
+  await expect(editor.locator('tbody tr')).toHaveCount(4)
+  await page.keyboard.press('ControlOrMeta+z')
+  await expect(editor.locator('tbody tr')).toHaveCount(3)
 
   // The figure follows what is typed; what is saved is the table.
   await editor.locator('tbody td').filter({ hasText: /^1$/ }).click()

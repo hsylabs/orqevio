@@ -176,11 +176,14 @@ export function TableControls({ editor }: { editor: Editor }) {
         return along === 'x' ? x >= box.left && x < box.right : y >= box.top && y < box.bottom
       }
       if (x >= left && x < right && y >= rect.top - OUT - GAP && y < rect.top) return [...(table.rows[0]?.cells ?? [])].find((c) => within(c, 'x')) ?? null
-      if (y >= rect.top && y < rect.bottom && x >= left - OUT - GAP && x < left) return [...table.rows].find((r) => within(r, 'y'))?.cells[0] ?? null
+      if (y >= rect.top && y < rect.bottom && x >= left - OUT - GAP && x < left) return [...(table.tBodies[0]?.rows ?? table.rows)].find((r) => within(r, 'y'))?.cells[0] ?? null
       return null
     }
     const move = (event: PointerEvent) => {
       if (event.pointerType === 'touch' || !editor.isEditable) return
+      // The row of totals under a table (TableTotals) is no cell of it: the handles stay as they were,
+      // so the pointer can cross it to the «+» below.
+      if ((event.target as Element | null)?.closest?.('.orq-table-totals')) return stay()
       const cell = (event.target as Element | null)?.closest?.('td, th') ?? beside(event.clientX, event.clientY)
       if (!cell || !dom.contains(cell)) return leave()
       stay()

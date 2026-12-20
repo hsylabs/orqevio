@@ -13,23 +13,41 @@ export type TotalMode = (typeof TOTAL_MODES)[number]
 /** The sign a number writes its decimals with. */
 export type DecimalSign = ',' | '.'
 
+const decimalSigns = new Map<string, DecimalSign>()
+
 /** The decimal sign of a language: «1,5» in Spanish, «1.5» in English. */
 export function decimalSignOf(locale: string): DecimalSign {
-  try {
-    return new Intl.NumberFormat(locale).formatToParts(1.5).find((part) => part.type === 'decimal')?.value === ',' ? ',' : '.'
-  } catch {
-    return '.'
+  let sign = decimalSigns.get(locale)
+  if (!sign) {
+    try {
+      sign = new Intl.NumberFormat(locale).formatToParts(1.5).find((part) => part.type === 'decimal')?.value === ',' ? ',' : '.'
+    } catch {
+      sign = '.'
+    }
+    decimalSigns.set(locale, sign)
   }
+  return sign
 }
 
 /**
- * A number as written in a cell: a sign, a currency before it or a unit after it («€», «%», «h»,
- * «km»), and digits that a space, a dot or a comma groups by thousands. `body` is the digits with
- * their separators, still to be read.
+ * The units a number can carry after it, as written in any of the app's languages. Only these: a
+ * word after a number is more often a month («3 dic») or the time of day («9 am»), which don't add up.
  */
-const CELL = /^([-+\u2212])?\s*(\p{Sc})?(\s*)([-+\u2212])?(\d(?:[\d.,'’\u00A0\u202F\u2009 ]*\d)?|[.,]\d+)(\s*)(%|\p{Sc}|\p{L}{1,3})?$/u
+const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB'
+
+/**
+ * A number as written in a cell: a sign, a currency before it or after it («$5», «12 €») or a unit
+ * after it («50 %», «3 h»), and digits that a space, a dot or a comma groups by thousands. `body` is
+ * the digits with their separators, still to be read.
+ */
+const CELL = new RegExp(
+  String.raw`^([-+\u2212])?\s*(\p{Sc})?(\s*)([-+\u2212])?(\d(?:[\d.,'’\u00A0\u202F\u2009 ]*\d)?|[.,]\d+)(\s*)(\p{Sc}|${UNITS})?$`,
+  'u',
+)
 /** What groups digits by thousands besides a dot or a comma: spaces of any width and apostrophes. */
 const GROUPING = /['’\u00A0\u202F\u2009 ]/
+/** A cell that says there is nothing there: «-», «—». */
+const NOTHING = /^[-\u2012-\u2015\u2212]+$/
 
 interface Written {
   sign: number
@@ -48,6 +66,8 @@ function written(text: string): Written | null {
   const [, sign1, before = '', gapBefore, sign2, body, gapAfter, after = ''] = match
   if (sign1 && sign2) return null
   const sign = sign1 ?? sign2
+  // Not quantities: a postcode or a code with a leading zero («08001»), a phone number («+34 600 123 456»).
+  if (/^0\d/.test(body!) || (sign === '+' && GROUPING.test(body!))) return null
   return { sign: sign === '-' || sign === '\u2212' ? -1 : 1, body: body!, before, after, gapBefore: before ? gapBefore! : '', gapAfter: after ? gapAfter! : '' }
 }
 
@@ -71,20 +91,33 @@ function hint(body: string): DecimalSign | null {
   return null
 }
 
-/**
- * The decimal sign of a column: the one its cells can only mean as decimals, or the language's when
- * they don't say or contradict each other. So «1.250» is 1250 among «1.234,5», and 1.25 among «2.5».
- */
-export function decimalSignOfColumn(texts: readonly string[], language: DecimalSign): DecimalSign {
+/** The decimal sign of the numbers of a column, from what their digits say. */
+function decimalSignOfBodies(bodies: readonly string[], language: DecimalSign): DecimalSign {
   let dot = false
   let comma = false
-  for (const text of texts) {
-    const found = written(text)
-    const sign = found && hint(found.body)
+  for (const body of bodies) {
+    const sign = hint(body)
     if (sign === '.') dot = true
     if (sign === ',') comma = true
   }
-  return dot === comma ? language : dot ? '.' : ','
+  if (dot !== comma) return dot ? '.' : ','
+  if (dot) return language
+  // None says: each sign written stands before three digits, as thousands do. All with the same one,
+  // that one groups, in whatever language the page is read: «1.500» is 1500 for everyone.
+  const used = new Set(bodies.flatMap((body) => [...body].filter((char) => char === '.' || char === ',')))
+  return used.size === 1 ? (used.has('.') ? ',' : '.') : language
+}
+
+/**
+ * The decimal sign of a column: the one its cells can only mean as decimals; when none does, the
+ * other one of a column that groups thousands with a single sign; else the language's. So «1.250»
+ * is 1250 among «1.234,5», and 1.25 among «2.5».
+ */
+export function decimalSignOfColumn(texts: readonly string[], language: DecimalSign): DecimalSign {
+  return decimalSignOfBodies(
+    texts.flatMap((text) => written(text)?.body ?? []),
+    language,
+  )
 }
 
 /** The digits of `body` read with `decimal` as the decimal sign, or null if they don't make a number. */
@@ -115,27 +148,28 @@ export interface ColumnFigures {
   after: string
 }
 
-/** The figures of a column, from what its cells say, empty ones left out. */
+/** The figures of a column, from what its cells say; empty ones, or ones with only a dash, left out. */
 export function figuresOf(texts: readonly string[], language: DecimalSign): ColumnFigures {
-  const filled = texts.filter((text) => text.trim() !== '')
-  const decimal = decimalSignOfColumn(filled, language)
+  const filled = texts.map((text) => text.trim()).filter((text) => text !== '' && !NOTHING.test(text))
   const figures: ColumnFigures = { numeric: filled.length > 0, filled: filled.length, sum: 0, decimals: 0, before: '', after: '' }
+  const found = filled.map(written)
+  if (found.some((one) => !one)) return { ...figures, numeric: false }
+  const decimal = decimalSignOfBodies(
+    found.map((one) => one!.body),
+    language,
+  )
   /** The one currency or unit of the column, wherever its cells write it. */
   let symbol = ''
-  for (const text of filled) {
-    const found = written(text)
-    const number = found && read(found.body, decimal)
-    const own = found ? found.before || found.after : ''
-    if (!found || !number || (found.before && found.after) || (own && symbol && own.toLowerCase() !== symbol.toLowerCase())) {
-      figures.numeric = false
-      break
-    }
+  for (const one of found as Written[]) {
+    const number = read(one.body, decimal)
+    const own = one.before || one.after
+    if (!number || (one.before && one.after) || (own && symbol && own !== symbol)) return { ...figures, numeric: false, sum: 0, decimals: 0, before: '', after: '' }
     if (own && !symbol) {
       symbol = own
-      if (found.before) figures.before = found.before + found.gapBefore
-      else figures.after = found.gapAfter + found.after
+      if (one.before) figures.before = one.before + one.gapBefore
+      else figures.after = one.gapAfter + one.after
     }
-    figures.sum += found.sign * number.value
+    figures.sum += one.sign * number.value
     figures.decimals = Math.max(figures.decimals, number.decimals)
   }
   return figures
@@ -147,14 +181,22 @@ export const modesOf = (figures: Pick<ColumnFigures, 'numeric'>): TotalMode[] =>
 /** What a column shows unless another calculation was chosen for it: the sum of its numbers. */
 export const defaultModeOf = (figures: Pick<ColumnFigures, 'numeric'>): TotalMode => (figures.numeric ? 'sum' : 'none')
 
+const formats = new Map<string, Intl.NumberFormat>()
+/** A number written in `locale`, with up to `decimals` decimals. */
+function format(locale: string, value: number, decimals: number) {
+  const digits = Math.min(decimals, 6)
+  const key = `${locale}:${digits}`
+  let formatter = formats.get(key)
+  if (!formatter) formats.set(key, (formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: digits })))
+  return formatter.format(Object.is(value, -0) ? 0 : value)
+}
+
 /** The figure a calculation gives, written in `locale`, or null for none. */
 export function totalOf(figures: ColumnFigures, mode: TotalMode, locale: string): string | null {
-  const format = (value: number, decimals: number) =>
-    new Intl.NumberFormat(locale, { maximumFractionDigits: Math.min(decimals, 6) }).format(Object.is(value, -0) ? 0 : value)
-  if (mode === 'count') return format(figures.filled, 0)
+  if (mode === 'count') return format(locale, figures.filled, 0)
   if (!figures.numeric || mode === 'none') return null
   const value = mode === 'sum' ? figures.sum : figures.sum / figures.filled
-  return `${figures.before}${format(value, mode === 'sum' ? figures.decimals : Math.max(figures.decimals, 2))}${figures.after}`
+  return `${figures.before}${format(locale, value, mode === 'sum' ? figures.decimals : Math.max(figures.decimals, 2))}${figures.after}`
 }
 
 /** A column of a table, as its totals row shows it. */

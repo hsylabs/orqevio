@@ -29,7 +29,8 @@ describe('numbers as people write them', () => {
     expect(sum(['1,5', '2,25'])).toBe(3.75)
     expect(sum(['1.234,5', '10'])).toBe(1244.5)
     expect(sum(['1.234', '1'])).toBe(1235)
-    expect(sum(['1.234', '1'], '.')).toBe(2.234)
+    // Each sign before three digits, and one alone: it groups thousands, whatever the language.
+    expect(sum(['1.234', '1'], '.')).toBe(1235)
     expect(sum(['1 234,5', '1\u202f000'])).toBe(2234.5)
     expect(sum(['-2', '\u22121', '+5'])).toBe(2)
     expect(sum(['.5', '1'], '.')).toBe(1.5)
@@ -57,6 +58,29 @@ describe('numbers as people write them', () => {
   it('text, dates and times are not numbers', () => {
     for (const text of ['Pera', '05-12-2026', '12.05.2026', '10:30', '1 2', '1,2,3', '2 horas', '']) expect(sum([text]), text).toBeNull()
     expect(sum(['2', 'Pera'])).toBeNull()
+    // A day and its month, the time of day.
+    for (const texts of [['3 dic', '15 dic'], ['12 May', '1 May'], ['9 am', '10 am'], ['3 pm']]) expect(sum(texts), texts.join()).toBeNull()
+  })
+
+  it('codes are not quantities: postcodes, phone numbers', () => {
+    expect(sum(['08001', '28013'])).toBeNull()
+    expect(sum(['+34 600 123 456', '+34 611 222 333'])).toBeNull()
+    expect(sum(['0,5', '1'])).toBe(1.5)
+    expect(sum(['+5', '0'])).toBe(5)
+  })
+
+  it('a dash says there is nothing in the cell', () => {
+    expect(figuresOf(['2', '-', '—', '3'], ',')).toMatchObject({ numeric: true, sum: 5, filled: 2 })
+    expect(sum(['-', '—'])).toBeNull()
+  })
+
+  it('the same sum in every language when the cells could be read either way', () => {
+    for (const language of [',', '.'] as const) {
+      expect(sum(['1.500', '2.000'], language), language).toBe(3500)
+      expect(sum(['1,500', '2,000'], language), language).toBe(3500)
+      // A cell that can only be read one way says it for the others.
+      expect(sum(['1.500', '2,5'], language), language).toBe(1502.5)
+    }
   })
 })
 
@@ -167,6 +191,50 @@ describe('in the editor of a page', () => {
     expect(open(text).view.dom.querySelector('tfoot')).toBeNull()
     chooseTotal('page-1', 'Color', 'count')
     expect(totals(open(text)).map((total) => total.shown)).toEqual(['', 'Recuento 1'])
+  })
+
+  it('a key, a cut or a paste on a totals button never reaches the text', () => {
+    const editor = open(`Antes\n\n${HOURS}`)
+    editor.commands.selectAll()
+    const button = editor.view.dom.querySelectorAll<HTMLButtonElement>('tfoot button')[2]!
+    button.focus()
+    expect(document.activeElement).toBe(button)
+    const before = editor.getMarkdown()
+    const events = [
+      new KeyboardEvent('keydown', { key: 'Backspace', bubbles: true, cancelable: true }),
+      new KeyboardEvent('keypress', { key: ' ', charCode: 32, keyCode: 32, bubbles: true, cancelable: true }),
+      new KeyboardEvent('keydown', { key: 'x', bubbles: true, cancelable: true }),
+    ]
+    for (const event of events) {
+      button.dispatchEvent(event)
+      expect(editor.getMarkdown(), event.type + event.key).toBe(before)
+    }
+    for (const type of ['cut', 'paste']) {
+      const event = new Event(type, { bubbles: true, cancelable: true })
+      editor.view.dom.dispatchEvent(event)
+      expect(event.defaultPrevented, type).toBe(true)
+      expect(editor.getMarkdown(), type).toBe(before)
+    }
+    expect(editor.getMarkdown()).toBe(before)
+  })
+
+  it('the arrow keys go from one button of the row to another; Tab stops at one', () => {
+    const editor = open(HOURS)
+    const buttons = [...editor.view.dom.querySelectorAll<HTMLButtonElement>('tfoot button')]
+    expect(buttons.map((button) => button.tabIndex)).toEqual([0, -1, -1, -1])
+    buttons[0]!.focus()
+    buttons[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }))
+    expect(document.activeElement).toBe(buttons[1])
+    buttons[1]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }))
+    expect(document.activeElement).toBe(buttons[3])
+    expect(buttons.map((button) => button.tabIndex)).toEqual([-1, -1, -1, 0])
+  })
+
+  it('a calculation chosen in another tab of this browser', () => {
+    const editor = open(HOURS)
+    chooseTotal('page-1', 'Horas', 'average')
+    window.dispatchEvent(new StorageEvent('storage', { key: 'orqevio.tableTotals.page-1' }))
+    expect(totals(editor)[2]!.shown).toBe('Media 1,5')
   })
 
   it('in the language the app turns to', async () => {

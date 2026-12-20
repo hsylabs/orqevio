@@ -903,6 +903,7 @@ details.orq-toggle[open] > summary::before {
   color: var(--ink);
   font: inherit;
   white-space: nowrap;
+  overflow: hidden;
   cursor: pointer;
   transition:
     background-color 0.15s,
@@ -928,14 +929,17 @@ details.orq-toggle[open] > summary::before {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+/* In a narrow column the name of the calculation gives way first; the figure stays whole. */
 .orq-total-mode {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   margin-inline-end: 0.4em;
   color: var(--ink-3);
   font-size: 0.86em;
 }
 .orq-total-value {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-shrink: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

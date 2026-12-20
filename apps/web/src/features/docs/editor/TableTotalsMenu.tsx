@@ -45,13 +45,37 @@ export function TableTotalsMenu({ editor }: { editor: Editor }) {
     return () => open.setAttribute('aria-expanded', 'false')
   }, [open])
 
+  // Opened from the keyboard, the calculation shown has the focus, as in a list of options: wherever
+  // the menu puts it as it opens, until a key or the pointer is used.
+  useEffect(() => {
+    if (!open || before.current !== open) return
+    const checked = () => {
+      const item = document.querySelector<HTMLElement>('.orq-totals-menu [role="menuitemradio"][data-state="checked"]')
+      if (item && item.closest('[role="menu"]')?.contains(document.activeElement) && document.activeElement !== item) item.focus({ preventScroll: true })
+    }
+    const frame = requestAnimationFrame(checked)
+    const stop = () => {
+      document.removeEventListener('focusin', checked)
+      document.removeEventListener('keydown', stop, true)
+      document.removeEventListener('pointerdown', stop, true)
+    }
+    document.addEventListener('focusin', checked)
+    document.addEventListener('keydown', stop, true)
+    document.addEventListener('pointerdown', stop, true)
+    return () => {
+      cancelAnimationFrame(frame)
+      stop()
+    }
+  }, [open])
+
   function closeFocus(event: Event) {
     event.preventDefault()
     const back = before.current
     before.current = null
     if (editor.isDestroyed) return
-    if (back === editor.view.dom) editor.view.focus()
-    else if (back instanceof HTMLElement && back !== document.body && back.isConnected) back.focus({ preventScroll: true })
+    if (back instanceof HTMLElement && back !== document.body && back !== editor.view.dom && back.isConnected) back.focus({ preventScroll: true })
+    // Back to the text: where the menu was opened from with a click, or when the choice took the row away.
+    else if (back === editor.view.dom || (back instanceof Element && back.closest('.orq-table-totals'))) editor.view.focus()
   }
 
   const shown = open ? totalButton(open) : null
@@ -70,7 +94,7 @@ export function TableTotalsMenu({ editor }: { editor: Editor }) {
             <MenuTrigger asChild>
               <span aria-hidden="true" aria-label={t('editor.table.totals.menu', { column: shown.name })} className="pointer-events-none absolute inset-0" />
             </MenuTrigger>
-            <MenuContent align={shown.column.align === 'right' ? 'end' : 'start'} onCloseAutoFocus={closeFocus}>
+            <MenuContent align={shown.column.align === 'right' ? 'end' : 'start'} className="orq-totals-menu" onCloseAutoFocus={closeFocus}>
               <MenuLabel>{t('editor.table.totals.menu', { column: shown.name })}</MenuLabel>
               <MenuRadioGroup
                 value={shown.mode}
