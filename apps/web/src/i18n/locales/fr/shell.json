@@ -17,7 +17,7 @@
     "vaultUnlocked": "Déverrouillé",
     "trash": "Corbeille",
     "resize": "Modifier la largeur de la barre latérale",
-    "resizeHint": "Faites glisser pour modifier la largeur. Double-clic : largeur normale."
+    "resizeHint": "Faites glisser pour modifier la largeur. Double-clic : largeur normale."
   },
   "workspace": {
     "fallback": "Espace",

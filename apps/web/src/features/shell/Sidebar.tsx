@@ -23,9 +23,9 @@ import {
   Trash2,
   Pencil,
 } from 'lucide-react'
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, type Ref, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { NavLink, useLocation, useNavigate } from 'react-router'
+import { NavLink, type NavLinkProps, useLocation, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { LogoMark } from '../../components/Logo'
 import { ProjectGlyph } from '../../components/ProjectGlyph'
@@ -183,7 +183,7 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
     <MenuRoot>
       <OverflowTooltip label={name} text={nameRef}>
         <MenuTrigger asChild>
-          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
+          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover aria-expanded:bg-hover">
             <LogoMark size={28} live={live} />
             <span className="min-w-0 flex-1">
               <span ref={nameRef} className="block truncate text-[13.5px] leading-tight font-semibold">
@@ -339,6 +339,15 @@ function BoardItem({ board, projectId }: { board: ProjectTreeDTO['boards'][numbe
   )
 }
 
+/**
+ * A NavLink whose classes depend on whether it is the current page, given as `classFor`: unlike
+ * a `className` function, that survives a tooltip's trigger merging its own props into the link.
+ */
+function StyledNavLink({ classFor, ref, ...props }: Omit<NavLinkProps, 'className'> & { classFor: (isActive: boolean) => string; className?: string; ref?: Ref<HTMLAnchorElement> }) {
+  delete props.className
+  return <NavLink ref={ref} {...props} className={({ isActive }) => classFor(isActive)} />
+}
+
 function TreeLink({
   to,
   icon,
@@ -371,41 +380,41 @@ function TreeLink({
   const labelRef = useRef<HTMLSpanElement>(null)
   const link = (
     <OverflowTooltip label={label} text={labelRef} disabled={dragging !== null}>
-    <NavLink
-      to={to}
-      {...drag?.link}
-      className={({ isActive }) =>
-        cn(
-          'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pr-1 pl-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
-          drag && LIFTABLE,
-          // Room for its «⋯» beside it, while it shows.
-          menu ? 'group-hover/row:pr-8 group-has-[:focus-visible]/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
-          isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
-        )
-      }
-    >
-      {hasChildren ? (
-        <span
-          role="button"
-          tabIndex={-1}
-          aria-label={expanded ? t('tree.collapse') : t('tree.expand')}
-          onClick={(e) => {
-            e.preventDefault()
-            e.stopPropagation()
-            onToggle?.()
-          }}
-          className="-ml-0.5 grid size-4 shrink-0 place-items-center rounded-[4px] text-ink-4 hover:text-ink"
-        >
-          <ChevronRight className={cn('size-[11px] transition-transform', expanded && 'rotate-90')} />
+      <StyledNavLink
+        to={to}
+        {...drag?.link}
+        classFor={(isActive) =>
+          cn(
+            'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pr-1 pl-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
+            drag && LIFTABLE,
+            // Room for its «⋯» beside it, while it shows.
+            menu ? 'group-hover/row:pr-8 group-has-[:focus-visible]/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
+            isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
+          )
+        }
+      >
+        {hasChildren ? (
+          <span
+            role="button"
+            tabIndex={-1}
+            aria-label={expanded ? t('tree.collapse') : t('tree.expand')}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              onToggle?.()
+            }}
+            className="-ml-0.5 grid size-4 shrink-0 place-items-center rounded-[4px] text-ink-4 hover:text-ink"
+          >
+            <ChevronRight className={cn('size-[11px] transition-transform', expanded && 'rotate-90')} />
+          </span>
+        ) : null}
+        {icon}
+        <span ref={labelRef} className="min-w-0 flex-1 truncate">
+          {label}
         </span>
-      ) : null}
-      {icon}
-      <span ref={labelRef} className="min-w-0 flex-1 truncate">
-        {label}
-      </span>
-      {extra}
-      {trailing}
-    </NavLink>
+        {extra}
+        {trailing}
+      </StyledNavLink>
     </OverflowTooltip>
   )
   if (!menu && !drag) return link
@@ -515,7 +524,7 @@ function UserMenu() {
     <MenuRoot>
       <OverflowTooltip label={me.user.name} text={nameRef}>
         <MenuTrigger asChild>
-          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
+          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover aria-expanded:bg-hover">
             <span className="relative">
               <Avatar name={me.user.name} size={26} />
               {updateAvailable && <span aria-label={t('user.updateAvailable')} className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-accent ring-2 ring-desk" />}

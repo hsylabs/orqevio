@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -20,6 +20,8 @@ import { WorkspaceContext } from './workspace'
 /** Wide enough for the side panel next to the page; narrower, it is a drawer over it (`max-[900px]` in the classes, its exact opposite). */
 const DESKTOP = '(min-width: 900px)'
 const isDesktop = () => typeof window !== 'undefined' && window.matchMedia(DESKTOP).matches
+/** Not drawn again for each step of a drag of its edge, only when what it shows changes. */
+const SidePanel = memo(Sidebar)
 
 export function AppShell() {
   const { t } = useTranslation()
@@ -63,7 +65,8 @@ export function AppShell() {
     const changed = () => {
       const open = media.matches ? localPref('sidebar', true) : false
       // Closing it makes it inert, either way: focus inside it would fall to nowhere, so it moves to the page.
-      if (!open && sidebar.current?.contains(document.activeElement)) document.getElementById('main')?.focus({ preventScroll: true })
+      // Its edge, which goes with it, counts as inside.
+      if (!open && sidebar.current?.parentElement?.contains(document.activeElement)) document.getElementById('main')?.focus({ preventScroll: true })
       setSidebarOpen(open)
     }
     media.addEventListener('change', changed)
@@ -168,7 +171,7 @@ export function AppShell() {
         >
           {/* Closed, it is off the screen on a phone: inert, so Tab and screen readers skip it too. */}
           <div ref={sidebar} className={cn('h-full w-(--sidebar-w) max-[900px]:w-[272px]', !sidebarOpen && 'min-[900px]:invisible')} inert={!sidebarOpen}>
-            <Sidebar />
+            <SidePanel />
           </div>
           {sidebarOpen && <SidebarResizer width={sidebarWidth} onWidth={setSidebarWidth} onResizing={setResizing} />}
         </div>

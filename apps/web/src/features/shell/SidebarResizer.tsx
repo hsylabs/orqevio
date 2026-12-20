@@ -1,4 +1,4 @@
-import type { KeyboardEvent, PointerEvent } from 'react'
+import { type KeyboardEvent, type PointerEvent, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { localPref, setLocalPref } from '../../lib/theme'
 
@@ -13,8 +13,8 @@ export const clampWidth = (width: number) => Math.min(SIDEBAR_WIDTH.max, Math.ma
 
 /** The width this device last left the side panel at. */
 export function storedSidebarWidth() {
-  const width = Number(localPref<unknown>(PREF, SIDEBAR_WIDTH.normal))
-  return Number.isFinite(width) ? clampWidth(width) : SIDEBAR_WIDTH.normal
+  const width = localPref<unknown>(PREF, SIDEBAR_WIDTH.normal)
+  return typeof width === 'number' && Number.isFinite(width) ? clampWidth(width) : SIDEBAR_WIDTH.normal
 }
 
 /**
@@ -24,6 +24,9 @@ export function storedSidebarWidth() {
  */
 export function SidebarResizer({ width, onWidth, onResizing }: { width: number; onWidth: (width: number) => void; onResizing: (resizing: boolean) => void }) {
   const { t } = useTranslation('shell')
+  // Ends a drag under way: also if the edge goes away mid-drag, so the page is never left unselectable.
+  const stop = useRef<(() => void) | null>(null)
+  useEffect(() => () => stop.current?.(), [])
 
   function set(next: number) {
     const clamped = clampWidth(next)
@@ -45,21 +48,27 @@ export function SidebarResizer({ width, onWidth, onResizing }: { width: number; 
     const selection = document.body.style.userSelect
     document.body.style.userSelect = 'none'
     const move = (ev: globalThis.PointerEvent) => {
+      // The button was let go where the page didn't hear it, outside the window for instance.
+      if (ev.buttons === 0) return end()
       latest = clampWidth(start + ev.clientX - startX)
       onWidth(latest)
     }
     const end = () => {
+      stop.current = null
       handle.removeEventListener('pointermove', move)
       handle.removeEventListener('pointerup', end)
       handle.removeEventListener('pointercancel', end)
+      handle.removeEventListener('lostpointercapture', end)
       if (handle.hasPointerCapture(pointer)) handle.releasePointerCapture(pointer)
       document.body.style.userSelect = selection
       onResizing(false)
       setLocalPref(PREF, latest)
     }
+    stop.current = end
     handle.addEventListener('pointermove', move)
     handle.addEventListener('pointerup', end)
     handle.addEventListener('pointercancel', end)
+    handle.addEventListener('lostpointercapture', end)
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {

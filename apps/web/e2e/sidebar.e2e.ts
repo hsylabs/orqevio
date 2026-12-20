@@ -69,10 +69,29 @@ test('a name cut short in the side panel shows whole in a tooltip', async ({ pag
 
   // Reached with the keyboard, the cut title shows too.
   await page.mouse.move(900, 450)
-  await nav.getByRole('link', { name: long }).focus()
+  await row.focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await expect(row).toBeFocused()
   await expect(tooltip).toHaveText(long)
   await page.keyboard.press('Escape')
   await expect(tooltip).toHaveCount(0)
+
+  // Opened, the row looks like the current page: the tooltip around it leaves its look alone.
+  await page.keyboard.press('Enter')
+  await expect(row).toHaveAttribute('aria-current', 'page')
+  await expect(row).toHaveClass(/(^|\s)group\/tree(\s|$)/)
+  await expect(row).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+
+  // With its menu open, the workspace's button stays highlighted, the pointer elsewhere.
+  // An open menu hides the rest of the page from screen readers, the button too.
+  const switcher = page.getByRole('button', { name: /^Títulos largos E2E/, includeHidden: true })
+  await switcher.click()
+  await page.mouse.move(900, 450)
+  await expect(switcher).toHaveAttribute('aria-expanded', 'true')
+  await expect(switcher).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await page.keyboard.press('Escape')
+  await expect(switcher).toHaveAttribute('aria-expanded', 'false')
 })
 
 // The side panel's right edge: dragged or with the keyboard, it sets the width between 220 and 480
