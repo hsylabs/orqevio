@@ -6,6 +6,9 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+### Added
+- **Agents know how to open an Orqevio address.** The MCP server's instructions now explain the addresses people copy from the browser (a page, a board, a card open on its board, a project, and the short `/card/` and `/doc/` links): which tool reads each, instead of opening the address on the web, which needs signing in. They also tell the agent that an id it can't find may belong to another workspace or another copy of Orqevio.
+
 ### Changed
 - **An OAuth refresh asking only for write access also gets read access.** When an application refreshes its access asking for fewer scopes, they are made consistent as when the access is created: `docs:write` brings `docs:read`, `tasks:write` brings `tasks:read`, never beyond what was granted. Before, a token with only `docs:write` could call `update_page` but not `read_page`, so it couldn't send the `base_version` replacing a page needs; the same with `update_card` and `get_card`.
   - `organize` needs a write beside it. With only read access, it is left out of the token and of the returned `scope` (it gave nothing there); asked for alone, it would give no access, so the refresh is refused with `invalid_scope`, and its refresh token still works.
