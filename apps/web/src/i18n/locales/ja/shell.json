@@ -15,7 +15,9 @@
     },
     "vaultLocked": "ロック中",
     "vaultUnlocked": "ロック解除中",
-    "trash": "ゴミ箱"
+    "trash": "ゴミ箱",
+    "resize": "サイドバーの幅を変更",
+    "resizeHint": "ドラッグで幅を変更。ダブルクリックで標準の幅に戻ります。"
   },
   "workspace": {
     "fallback": "ワークスペース",

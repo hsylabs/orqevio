@@ -15,7 +15,9 @@
     },
     "vaultLocked": "Bloqueada",
     "vaultUnlocked": "Desbloqueada",
-    "trash": "Papelera"
+    "trash": "Papelera",
+    "resize": "Cambiar el ancho de la barra lateral",
+    "resizeHint": "Arrastra para cambiar el ancho. Doble clic: ancho normal."
   },
   "workspace": {
     "fallback": "Espacio",

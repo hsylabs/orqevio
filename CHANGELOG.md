@@ -7,6 +7,7 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **Full names in the side panel, and a wider panel if you want it.** A page, board, project, workspace or user name cut short with an ellipsis shows whole in a tooltip beside it, on hover or when reached with the keyboard. On a wide window, drag the panel's right edge (or use the arrow keys on it) to set its width between 220 and 480 px; it is remembered on that device, and a double click brings back the normal width.
 - **Agents know how to open an Orqevio address.** The MCP server's instructions now explain the addresses people copy from the browser (a page, a board, a card open on its board, a project, and the short `/card/` and `/doc/` links): which tool reads each, instead of opening the address on the web, which needs signing in. They also tell the agent that an id it can't find may be in the trash, or belong to another workspace or another copy of Orqevio.
 
 ### Changed

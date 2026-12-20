@@ -15,7 +15,9 @@
     },
     "vaultLocked": "Bloccata",
     "vaultUnlocked": "Sbloccata",
-    "trash": "Cestino"
+    "trash": "Cestino",
+    "resize": "Cambia la larghezza della barra laterale",
+    "resizeHint": "Trascina per cambiare la larghezza. Doppio clic: larghezza normale."
   },
   "workspace": {
     "fallback": "Spazio",
