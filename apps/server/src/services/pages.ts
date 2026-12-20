@@ -172,6 +172,7 @@ export class PageService {
               boardName: boards.name,
               columnName: columns.name,
               dueAt: cards.dueAt,
+              completed: cards.completed,
               archivedAt: cards.archivedAt,
               source: cardPageLinks.source,
             })
@@ -198,6 +199,7 @@ export class PageService {
           boardName: r.boardName,
           columnName: r.columnName,
           dueAt: r.dueAt?.toISOString() ?? null,
+          completed: r.completed,
           archived: r.archivedAt !== null,
           sources: [r.source],
         })

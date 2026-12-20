@@ -8,7 +8,7 @@ Orqevio brings together four pieces, and only those four:
 
 | Module | What's included |
 | --- | --- |
-| **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, archive and attachments, in the order you choose. Cards move between boards, and boards between projects. |
+| **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, cards ticked off as completed, archive and attachments, in the order you choose. Cards move between boards, and boards between projects. |
 | **Docs** | Nested pages in a block editor that saves Markdown: tables, code, callouts, toggles, equations, Mermaid diagrams, emoji, images, video, audio, PDFs and files, and direct links to tasks. |
 | **Vault** | End-to-end-encrypted credentials and private notes, two-step verification codes (TOTP), import and export, a password generator, a recovery key and auto-lock. |
 | **Agents (MCP)** | An MCP server with per-workspace permissions, so agents can do nearly everything you do with tasks and docs: look things up, write, rearrange, attach files and tidy up. It connects with OAuth (for example, as a Claude connector) or with a token. |
@@ -401,8 +401,8 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | Permission | Tools |
 | --- | --- |
 | Any read permission | `list_projects`, `search`, `read_attachment` (text files as text, images as images) |
-| Tasks · read | `get_board`, `get_card` (with its latest ten comments), `list_comments` |
-| Tasks · write | `create_card`, `update_card` (`base_version` required to change the description), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
+| Tasks · read | `get_board`, `get_card` (with its latest ten comments; both say whether each card is `completed`), `list_comments` |
+| Tasks · write | `create_card`, `update_card` (`base_version` required to change the description; `completed` ticks a card off or back), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
 | Docs · read | `list_pages`, `read_page` |
 | Docs · write | `create_page`, `update_page` (title, icon and content: replace with the required `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
 | Read and write on both areas | `link_card_to_page` |

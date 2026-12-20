@@ -120,6 +120,7 @@ export class CardService {
         title: card.title,
         position: card.position,
         dueAt: card.dueAt?.toISOString() ?? null,
+        completed: card.completed,
         labelIds: labelRows.filter((l) => l.cardId === card.id).map((l) => l.labelId),
         hasDescription: card.description.trim().length > 0,
         version: card.version,
@@ -254,6 +255,7 @@ export class CardService {
           title: data.title,
           description: data.description ?? '',
           dueAt: data.dueAt ? new Date(data.dueAt) : null,
+          completed: data.completed ?? false,
           position,
           createdByUserId: actor.userId,
           createdByTokenId: actor.kind === 'agent' ? actor.tokenId : null,
@@ -265,6 +267,7 @@ export class CardService {
       this.change(tx, actor, row, { kind: 'card.created', meta: { title: row.title, column: column.name } })
       // A card made with a description starts its history with that version.
       if (row.description) this.change(tx, actor, row, { kind: 'card.description', before: '', after: row.description })
+      if (row.completed) this.change(tx, actor, row, { kind: 'card.completed', before: false, after: true })
       return row
     })
     await this.activity.record(
@@ -289,13 +292,20 @@ export class CardService {
       const description = data.description !== undefined && data.description !== prev.description ? data.description : undefined
       const due = data.dueAt === undefined ? undefined : data.dueAt ? new Date(data.dueAt) : null
       const dueChanged = due !== undefined && (due?.getTime() ?? null) !== (prev.dueAt?.getTime() ?? null)
+      const completed = data.completed !== undefined && data.completed !== prev.completed ? data.completed : undefined
       let labels: { ids: string[]; was: string[] } | undefined
       if (data.labelIds) {
         const ids = this.validLabelIds(tx, card.boardId, data.labelIds)
         const was = tx.select({ id: cardLabels.labelId }).from(cardLabels).where(eq(cardLabels.cardId, cardId)).all().map((l) => l.id)
         if ([...new Set(ids)].sort().join() !== [...was].sort().join()) labels = { ids, was }
       }
-      const changed = [title !== undefined && 'title', description !== undefined && 'description', dueChanged && 'dueAt', labels && 'labelIds'].filter((f): f is string => Boolean(f))
+      const changed = [
+        title !== undefined && 'title',
+        description !== undefined && 'description',
+        dueChanged && 'dueAt',
+        labels && 'labelIds',
+        completed !== undefined && 'completed',
+      ].filter((f): f is string => Boolean(f))
       // Nothing to change: neither a write nor an entry in the history or the activity.
       if (changed.length === 0) return { row: prev, changed }
 
@@ -308,6 +318,7 @@ export class CardService {
         patch.version = sql`${cards.version} + 1`
       }
       if (dueChanged) patch.dueAt = due
+      if (completed !== undefined) patch.completed = completed
       const guard = description !== undefined && data.baseVersion !== undefined ? and(eq(cards.id, cardId), eq(cards.version, data.baseVersion)) : eq(cards.id, cardId)
       const row = tx.update(cards).set(patch).where(guard).returning().get()
       if (!row) {
@@ -317,6 +328,7 @@ export class CardService {
       if (title !== undefined) this.change(tx, actor, row, { kind: 'card.title', before: prev.title, after: row.title })
       if (description !== undefined) this.change(tx, actor, row, { kind: 'card.description', before: prev.description, after: row.description })
       if (dueChanged) this.change(tx, actor, row, { kind: 'card.due', before: prev.dueAt?.toISOString() ?? null, after: row.dueAt?.toISOString() ?? null })
+      if (completed !== undefined) this.change(tx, actor, row, { kind: 'card.completed', before: prev.completed, after: row.completed })
       if (labels) {
         const { ids, was } = labels
         tx.delete(cardLabels).where(eq(cardLabels.cardId, cardId)).run()
@@ -332,7 +344,17 @@ export class CardService {
       }
       return { row, changed }
     })
-    if (changed.length > 0) {
+    // Ticking a card off reads as its own entry, like archiving it; the other fields are edits.
+    const edited = changed.filter((field) => field !== 'completed')
+    if (changed.includes('completed')) {
+      await this.activity.record(
+        actor,
+        card.workspaceId,
+        { action: updated.completed ? 'card.completed' : 'card.uncompleted', entityType: 'card', entityId: cardId, summary: updated.title },
+        { boardId: card.boardId, cardId },
+      )
+    }
+    if (edited.length > 0) {
       await this.activity.record(
         actor,
         card.workspaceId,
@@ -341,11 +363,11 @@ export class CardService {
           entityType: 'card',
           entityId: cardId,
           summary: updated.title,
-          meta: { fields: changed.join(',') },
+          meta: { fields: edited.join(',') },
           coalesce: true,
         },
         // Only changes to the description carry a version, so an open card refreshes its text only for those.
-        { boardId: card.boardId, cardId, ...(changed.includes('description') ? { version: updated.version } : {}) },
+        { boardId: card.boardId, cardId, ...(edited.includes('description') ? { version: updated.version } : {}) },
       )
     }
     const [summary] = await this.summarize([updated])

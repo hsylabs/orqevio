@@ -244,6 +244,8 @@ function describe(entry: HistoryEntryDTO): { key: KindKey; values: Record<string
     }
     case 'card.archived':
       return { key: after ? 'kinds.card.archived' : 'kinds.card.unarchived', values: {} }
+    case 'card.completed':
+      return { key: after ? 'kinds.card.completed' : 'kinds.card.uncompleted', values: {} }
     case 'item.done':
       return { key: after ? 'kinds.item.done' : 'kinds.item.undone', values: { text: text(meta.text) } }
     case 'item.moved':

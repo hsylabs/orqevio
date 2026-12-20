@@ -28,7 +28,7 @@ describe('export', () => {
     const list = (await client.post(`/api/cards/${card}/checklists`, { title: 'Pasos' })).body.id as string
     const step = (await client.post(`/api/checklists/${list}/items`, { text: 'Pedir precios' })).body.id as string
     await client.patch(`/api/checklist-items/${step}`, { done: true })
-    const archived = (await client.post(`/api/columns/${columns[1]!.id}/cards`, { title: 'Idea descartada' })).body.id as string
+    const archived = (await client.post(`/api/columns/${columns[1]!.id}/cards`, { title: 'Idea descartada', completed: true })).body.id as string
     await client.post(`/api/cards/${archived}/archive`)
     const inventory = (await client.post(`/api/projects/${projectId}/pages`, { title: 'Inventario', content: '# Inventario\n\n- Platos' })).body.id as string
     await client.post(`/api/projects/${projectId}/pages`, { title: 'Cocina', parentId: inventory, content: 'Sartenes' })
@@ -74,12 +74,13 @@ describe('export', () => {
       description: 'Comparar **tres** presupuestos.',
       labels: ['Urgente'],
       due: '2026-12-01',
+      completed: false,
       archived: false,
       checklists: [{ title: 'Pasos', items: [{ text: 'Pedir precios', done: true }] }],
       documents: ['documents/Lanzamiento/Inventario.md'],
       attachments: ['attachments/Contratar la furgoneta/presupuesto.pdf'],
     })
-    expect(board.columns[1].cards.map((c: { title: string; archived: boolean }) => [c.title, c.archived])).toEqual([['Idea descartada', true]])
+    expect(board.columns[1].cards.map((c: { title: string; completed: boolean; archived: boolean }) => [c.title, c.completed, c.archived])).toEqual([['Idea descartada', true, true]])
     const everything = names.map((n) => strFromU8(files[n]!)).join('\n')
     expect(everything).not.toContain('Borrada')
     expect(names.some((n) => /vault|history|trash/i.test(n))).toBe(false)

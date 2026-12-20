@@ -53,7 +53,10 @@ interface Filter {
   text: string
   labels: string[]
   due: DueFilter
+  /** Cards ticked off left out; all cards show until asked. */
+  hideCompleted: boolean
 }
+const NO_FILTER: Filter = { text: '', labels: [], due: 'all', hideCompleted: false }
 
 type DragMessage = 'picked' | 'over' | 'outside' | 'dropped' | 'droppedOutside' | 'cancelled'
 
@@ -87,7 +90,7 @@ export function BoardPage() {
   const [archivedOpen, setArchivedOpen] = useState(false)
   const [labelsOpen, setLabelsOpen] = useState(false)
   const [moving, setMoving] = useState(false)
-  const [filter, setFilter] = useState<Filter>({ text: '', labels: [], due: 'all' })
+  const [filter, setFilter] = useState<Filter>(NO_FILTER)
 
   const data = board.data
   const [columnOrder, setColumnOrder] = useState<string[]>([])
@@ -111,15 +114,20 @@ export function BoardPage() {
   const columnsById = useMemo(() => new Map((data?.columns ?? []).map((c) => [c.id, c])), [data])
   const labelsById = useMemo(() => new Map((data?.labels ?? []).map((l) => [l.id, l])), [data])
 
-  const filtering = filter.text.trim() !== '' || filter.labels.length > 0 || filter.due !== 'all'
+  // Hiding the cards ticked off still lets the rest move: a card goes where it is dropped among those
+  // shown, the hidden ones keeping their places. A search, labels or a date narrow the board too much.
+  const narrowing = filter.text.trim() !== '' || filter.labels.length > 0 || filter.due !== 'all'
+  const filtering = narrowing || filter.hideCompleted
   const matches = useCallback(
     (card: CardSummaryDTO) => {
+      if (filter.hideCompleted && card.completed) return false
       if (filter.text.trim() && !card.title.toLowerCase().includes(filter.text.trim().toLowerCase())) return false
       if (filter.labels.length && !filter.labels.some((l) => card.labelIds.includes(l))) return false
       if (filter.due === 'none' && card.dueAt) return false
-      if (filter.due === 'overdue' && (!card.dueAt || dueState(card.dueAt) !== 'overdue')) return false
+      // A card ticked off is not late.
+      if (filter.due === 'overdue' && (!card.dueAt || card.completed || dueState(card.dueAt) !== 'overdue')) return false
       if (filter.due === 'week') {
-        if (!card.dueAt) return false
+        if (!card.dueAt || card.completed) return false
         const days = (new Date(card.dueAt).getTime() - Date.now()) / 86_400_000
         if (days > 7) return false
       }
@@ -438,7 +446,7 @@ export function BoardPage() {
           {filtering && (
             <div className="animate-pop absolute top-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-surface py-1 pr-1 pl-3 text-[12px] text-ink-2 shadow-md">
               {t('board.filterActive')}
-              <button type="button" onClick={() => setFilter({ text: '', labels: [], due: 'all' })} className="grid size-5 place-items-center rounded-full hover:bg-hover" aria-label={t('board.removeFilter')}>
+              <button type="button" onClick={() => setFilter(NO_FILTER)} className="grid size-5 place-items-center rounded-full hover:bg-hover" aria-label={t('board.removeFilter')}>
                 <X className="size-3" />
               </button>
             </div>
@@ -468,7 +476,7 @@ export function BoardPage() {
                       column={column}
                       cards={filtering ? cards.filter(matches) : cards}
                       labels={labelsById}
-                      dragDisabled={filtering}
+                      dragDisabled={narrowing}
                       filtered={filtering}
                       onOpenCard={openCard}
                       onAddCard={addCard}
@@ -567,7 +575,7 @@ function AddColumn({ boardId }: { boardId: string }) {
 
 function FilterPopover({ filter, onChange, labels }: { filter: Filter; onChange: (f: Filter) => void; labels: LabelDTO[] }) {
   const { t } = useTranslation('boards')
-  const count = (filter.text.trim() ? 1 : 0) + filter.labels.length + (filter.due !== 'all' ? 1 : 0)
+  const count = (filter.text.trim() ? 1 : 0) + filter.labels.length + (filter.due !== 'all' ? 1 : 0) + (filter.hideCompleted ? 1 : 0)
   const dues: DueFilter[] = ['all', 'overdue', 'week', 'none']
   return (
     <Popover
@@ -588,6 +596,18 @@ function FilterPopover({ filter, onChange, labels }: { filter: Filter; onChange:
         className="field h-8.5"
         autoFocus
       />
+      <button
+        type="button"
+        role="switch"
+        aria-checked={filter.hideCompleted}
+        onClick={() => onChange({ ...filter, hideCompleted: !filter.hideCompleted })}
+        className="mt-3 flex w-full items-center justify-between gap-3 rounded-[8px] text-left text-[12.5px] font-medium text-ink-2 hover:text-ink"
+      >
+        {t('filter.hideCompleted')}
+        <span className={cn('relative h-4.5 w-8 shrink-0 rounded-full transition-colors', filter.hideCompleted ? 'bg-ink' : 'bg-ink-4')}>
+          <span className={cn('absolute top-0.5 left-0.5 size-3.5 rounded-full bg-sheet shadow-sm transition-transform', filter.hideCompleted && 'translate-x-3.5')} />
+        </span>
+      </button>
       <p className="mt-3 mb-1.5 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{t('filter.due')}</p>
       <div className="flex flex-wrap gap-1">
         {dues.map((due) => (
@@ -624,7 +644,7 @@ function FilterPopover({ filter, onChange, labels }: { filter: Filter; onChange:
         </>
       )}
       {count > 0 && (
-        <button type="button" onClick={() => onChange({ text: '', labels: [], due: 'all' })} className="mt-3 text-[12px] font-medium text-ink-3 hover:text-ink">
+        <button type="button" onClick={() => onChange(NO_FILTER)} className="mt-3 text-[12px] font-medium text-ink-3 hover:text-ink">
           {t('filter.clear')}
         </button>
       )}

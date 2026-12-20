@@ -532,6 +532,7 @@ export class ExportService {
                   .map((cl) => labelById.get(cl.labelId)?.name)
                   .filter(Boolean),
                 due: day(card.dueAt),
+                completed: card.completed,
                 archived: card.archivedAt !== null,
                 checklists: checklistsOf(card.id).map((list) => ({ title: list.title, items: itemsOf(list.id).map((i) => ({ text: i.text, done: i.done })) })),
                 // A document linked by hand and mentioned too is one document.

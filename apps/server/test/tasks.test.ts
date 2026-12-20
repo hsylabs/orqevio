@@ -63,6 +63,49 @@ describe('boards and cards', () => {
     expect((await client.get(`/api/boards/${boardId}`)).body.cards).toHaveLength(1)
   })
 
+  it('ticks a card off and back, leaving it where it is', async () => {
+    const { client, workspaceId } = await signUp(h)
+    const { boardId, columns } = await seedBoard(client, workspaceId)
+    const card = await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Llamar al cliente', dueAt: new Date(Date.now() + 86_400_000).toISOString() })
+    expect(card.body.completed).toBe(false)
+    const events: Array<{ action: string; cardId?: string; boardId?: string }> = []
+    const stop = h.bus.subscribe(workspaceId, (e) => events.push(e))
+
+    const done = await client.patch(`/api/cards/${card.body.id}`, { completed: true })
+    expect(done.status).toBe(200)
+    expect(done.body).toMatchObject({ completed: true, columnId: columns[0]!.id, version: 1 })
+    expect(events.at(-1)).toMatchObject({ action: 'card.completed', cardId: card.body.id, boardId })
+    const board = await client.get(`/api/boards/${boardId}`)
+    expect(board.body.cards[0]).toMatchObject({ id: card.body.id, completed: true, columnId: columns[0]!.id })
+    expect((await client.get(`/api/cards/${card.body.id}`)).body.completed).toBe(true)
+    // Ticked off, it is not due any more.
+    expect((await client.get(`/api/workspaces/${workspaceId}/home`)).body.dueCards.map((c: { id: string }) => c.id)).not.toContain(card.body.id)
+
+    // Moving it to the last column neither ticks nor unticks it.
+    const other = await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Sin marcar' })
+    const moved = await client.post(`/api/cards/${other.body.id}/move`, { columnId: columns[2]!.id, index: 0 })
+    expect(moved.body.completed).toBe(false)
+
+    // Sent again, the same value changes nothing; ticked off with other fields, each reads as itself.
+    events.length = 0
+    await client.patch(`/api/cards/${card.body.id}`, { completed: true })
+    expect(events).toHaveLength(0)
+    const back = await client.patch(`/api/cards/${card.body.id}`, { completed: false, title: 'Llamar al cliente hoy' })
+    expect(back.body).toMatchObject({ completed: false, title: 'Llamar al cliente hoy' })
+    expect(events.map((e) => e.action)).toEqual(['card.uncompleted', 'card.updated'])
+    expect((await client.get(`/api/workspaces/${workspaceId}/home`)).body.dueCards.map((c: { id: string }) => c.id)).toContain(card.body.id)
+    stop()
+
+    const activity = (await client.get(`/api/cards/${card.body.id}`)).body.activity as Array<{ action: string; meta: { fields?: string } }>
+    expect(activity.map((a) => a.action)).toEqual(expect.arrayContaining(['card.completed', 'card.uncompleted', 'card.updated']))
+    expect(activity.find((a) => a.action === 'card.updated')?.meta.fields).toBe('title')
+
+    // Made already ticked off.
+    const ready = await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Ya hecha', completed: true })
+    expect(ready.body.completed).toBe(true)
+    expect((await client.patch(`/api/cards/${card.body.id}`, { completed: 'yes' })).status).toBe(400)
+  })
+
   it('reaches every archived card a page at a time, and finds them when asked to', async () => {
     const { client, workspaceId } = await signUp(h)
     const { boardId, columns } = await seedBoard(client, workspaceId)

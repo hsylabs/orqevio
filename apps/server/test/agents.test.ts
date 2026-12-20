@@ -456,6 +456,19 @@ describe('MCP server', () => {
     expect(stale.isError).toBe(true)
     expect(data(await mcp.callTool({ name: 'get_card', arguments: { card_id: created.card_id } }))).toMatchObject({ description: 'Plazo: viernes', version: 2 })
 
+    // Ticked off and back by the agent: the card stays in its column, and its version is the description's.
+    expect(inProgress.cards[0].completed).toBe(false)
+    const ticked = data(await mcp.callTool({ name: 'update_card', arguments: { card_id: created.card_id, completed: true } }))
+    expect(ticked.version).toBe(2)
+    expect(data(await mcp.callTool({ name: 'get_card', arguments: { card_id: created.card_id } }))).toMatchObject({ completed: true, column: { id: columns[1]!.id } })
+    const ticks = data(await mcp.callTool({ name: 'get_board', arguments: { board_id: boardId } }))
+    expect(ticks.columns.find((c: { id: string }) => c.id === columns[1]!.id).cards[0]).toMatchObject({ id: created.card_id, completed: true })
+    await mcp.callTool({ name: 'update_card', arguments: { card_id: created.card_id, completed: false } })
+    expect(data(await mcp.callTool({ name: 'get_card', arguments: { card_id: created.card_id } })).completed).toBe(false)
+    const done = data(await mcp.callTool({ name: 'create_card', arguments: { column_id: columns[2]!.id, title: 'Ya hecha', completed: true } }))
+    expect((await client.get(`/api/cards/${done.card_id}`)).body.completed).toBe(true)
+    await mcp.callTool({ name: 'archive_card', arguments: { card_id: done.card_id } })
+
     const appended = data(await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: '## Anexo', mode: 'append' } }))
     expect(appended.version).toBe(2)
     const conflict = await mcp.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: 'x', base_version: 1 } })

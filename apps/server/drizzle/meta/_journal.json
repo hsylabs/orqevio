@@ -92,6 +92,13 @@
       "when": 1795788511902,
       "tag": "0012_search_trigram",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797805801239,
+      "tag": "0013_card_completed",
+      "breakpoints": true
     }
   ]
 }

@@ -23,7 +23,8 @@ import { replaceKeepingCursor } from '../docs/editor/lines'
 import { showTogglesAsBefore, togglesShown } from '../docs/editor/toggle'
 import { useWorkspace } from '../shell/workspace'
 import { Attachments } from './Attachments'
-import { DueChip } from './CardItem'
+import { CompletedMark, DueChip } from './CardItem'
+import { useSetCompleted } from './completed'
 import { Checklists } from './Checklists'
 import { Comments } from './Comments'
 import { DuePicker } from './DuePicker'
@@ -131,6 +132,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
   const { t } = useTranslation(['boards', 'common'])
   const { workspaceId, me, overview } = useWorkspace()
   const confirm = useConfirm()
+  const setCompleted = useSetCompleted()
   const agent = useAgentHighlight(card.id)
   const [title, setTitle] = useState(card.title)
   // For saving a title still being typed when the sheet goes away (the card moved to another board, say).
@@ -350,6 +352,20 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
             )}
           </MenuContent>
         </MenuRoot>
+        {/* Ticks the card off where it is: it stays in its column. */}
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={card.completed}
+          onClick={() => void setCompleted(card, !card.completed)}
+          className={cn(
+            'group/tick flex h-7.5 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12.5px] font-medium shadow-sm transition-colors',
+            card.completed ? 'border-transparent bg-[color-mix(in_oklab,var(--ok)_14%,transparent)] text-ok' : 'border-line bg-surface text-ink-2 hover:border-line-strong',
+          )}
+        >
+          <CompletedMark completed={card.completed} className={card.completed ? undefined : 'group-hover/tick:border-ok'} />
+          {t('sheet.completed')}
+        </button>
         {card.archivedAt && <span className="rounded-full bg-sunken px-2 py-0.5 text-[11.5px] font-medium text-ink-3">{t('sheet.archived')}</span>}
         {agent && (
           <span className="animate-pop inline-flex items-center gap-1 rounded-full bg-agent-soft px-2 py-0.5 text-[11.5px] font-medium text-agent">
@@ -486,7 +502,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
                 onChange={(dueAt) => void update({ dueAt })}
                 trigger={
                   <button type="button" className="flex h-8 items-center rounded-[8px] px-1.5 text-left hover:bg-hover">
-                    {card.dueAt ? <DueChip dueAt={card.dueAt} /> : <span className="text-[13px] text-ink-3">{t('sheet.noDate')}</span>}
+                    {card.dueAt ? <DueChip dueAt={card.dueAt} completed={card.completed} /> : <span className="text-[13px] text-ink-3">{t('sheet.noDate')}</span>}
                   </button>
                 }
               />

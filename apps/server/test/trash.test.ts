@@ -43,6 +43,7 @@ describe('the trash', () => {
     const { client, workspaceId } = await signUp(h)
     const c = await fullCard(client, workspaceId)
     const key = keyOf(c.attachmentId)
+    await client.patch(`/api/cards/${c.cardId}`, { completed: true })
 
     const deleted = await client.del(`/api/cards/${c.cardId}`)
     expect(deleted.status).toBe(200)
@@ -77,6 +78,7 @@ describe('the trash', () => {
     expect(restored.body).toMatchObject({ kind: 'card', entityId: c.cardId, movedTo: null, path: `b/${c.boardId}`, location: 'Lanzamiento › Producto › To do' })
     const card = (await client.get(`/api/cards/${c.cardId}`)).body
     expect(card.title).toBe('Revisar contrato')
+    expect(card.completed).toBe(true)
     expect(card.labelIds).toEqual([c.labelId])
     expect(card.checklists[0].items.map((i: { text: string }) => i.text)).toEqual(['Leer', 'Firmar'])
     expect(card.pages.map((p: { id: string }) => p.id)).toEqual([c.pageId])

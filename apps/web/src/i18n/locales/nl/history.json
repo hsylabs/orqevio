@@ -48,6 +48,8 @@
       "moved": "<actor>{{actor}}</actor> heeft haar verplaatst van ‘{{from}}’ naar ‘{{to}}’",
       "archived": "<actor>{{actor}}</actor> heeft haar gearchiveerd",
       "unarchived": "<actor>{{actor}}</actor> heeft haar uit het archief gehaald",
+      "completed": "<actor>{{actor}}</actor> heeft haar als voltooid gemarkeerd",
+      "uncompleted": "<actor>{{actor}}</actor> heeft haar weer als niet voltooid gemarkeerd",
       "deleted": "<actor>{{actor}}</actor> heeft haar naar de prullenbak verplaatst",
       "restored": "<actor>{{actor}}</actor> heeft haar uit de prullenbak teruggezet",
       "linked": "<actor>{{actor}}</actor> heeft haar gekoppeld aan de pagina ‘{{page}}’",

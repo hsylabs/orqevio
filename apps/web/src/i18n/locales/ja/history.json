@@ -43,6 +43,8 @@
       "moved": "<actor>{{actor}}</actor>が「{{from}}」から「{{to}}」に移動しました",
       "archived": "<actor>{{actor}}</actor>がアーカイブしました",
       "unarchived": "<actor>{{actor}}</actor>がアーカイブから戻しました",
+      "completed": "<actor>{{actor}}</actor>が完了にしました",
+      "uncompleted": "<actor>{{actor}}</actor>が未完了に戻しました",
       "deleted": "<actor>{{actor}}</actor>がゴミ箱に移動しました",
       "restored": "<actor>{{actor}}</actor>がゴミ箱から復元しました",
       "linked": "<actor>{{actor}}</actor>がページ「{{page}}」とリンクしました",

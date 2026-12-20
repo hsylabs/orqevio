@@ -598,7 +598,16 @@ export class UndoService {
     } else {
       const live = one(
         db
-          .select({ id: cards.id, title: cards.title, boardId: cards.boardId, columnId: cards.columnId, workspaceId: cards.workspaceId, dueAt: cards.dueAt, archivedAt: cards.archivedAt })
+          .select({
+            id: cards.id,
+            title: cards.title,
+            boardId: cards.boardId,
+            columnId: cards.columnId,
+            workspaceId: cards.workspaceId,
+            dueAt: cards.dueAt,
+            completed: cards.completed,
+            archivedAt: cards.archivedAt,
+          })
           .from(cards)
           .where(eq(cards.id, row.entityId)),
       )
@@ -610,6 +619,8 @@ export class UndoService {
         columnId: String(back.data.column_id),
         workspaceId: String(back.data.workspace_id),
         dueAt: date(back.data.due_at),
+        // A card put in the trash before cards could be ticked off has no such field.
+        completed: Boolean(back.data.completed),
         archivedAt: date(back.data.archived_at),
       })
       if (!card) return { status: 'impossible', reason: 'gone' }
@@ -684,6 +695,8 @@ export class UndoService {
         }
         case 'card.archived':
           return value(card.archivedAt !== null)
+        case 'card.completed':
+          return value(card.completed)
         case 'card.linked':
         case 'card.unlinked': {
           const link = () =>
@@ -800,6 +813,8 @@ export class UndoService {
       }
       case 'card.archived':
         return cardService.setArchived(actor, row.entityId, before === true)
+      case 'card.completed':
+        return cardService.update(actor, row.entityId, { completed: before === true })
       case 'card.created':
       case 'card.restored':
         return cardService.remove(actor, row.entityId)

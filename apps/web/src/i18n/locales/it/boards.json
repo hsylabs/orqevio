@@ -55,6 +55,7 @@
     "button": "Filtra",
     "search": "Cerca per titolo…",
     "searchLabel": "Cerca per titolo",
+    "hideCompleted": "Nascondi completate",
     "due": "Scadenza",
     "dues": {
       "all": "Tutte",
@@ -104,10 +105,12 @@
     "attachments": "Allegati",
     "comments": "Commenti",
     "createdByName": "Creata da {{name}}",
+    "completedFor": "Completata: {{title}}",
     "a11y": {
       "labels": "Etichette: {{list}}",
       "due": "Scadenza: {{date}}",
-      "checklist": "Checklist: {{done}} su {{total}} fatti"
+      "checklist": "Checklist: {{done}} su {{total}} fatti",
+      "completed": "Completata"
     }
   },
   "sheet": {
@@ -115,6 +118,7 @@
     "label": "Dettagli della scheda",
     "gone": "Questa scheda non esiste più",
     "archived": "Archiviata",
+    "completed": "Completata",
     "agentEditing": "{{name}} sta modificando",
     "agentUpdated": "{{name}} ha aggiornato la descrizione",
     "conflict": {
