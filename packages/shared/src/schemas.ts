@@ -156,6 +156,7 @@ export const cardCreateInput = z.object({
   description: z.string().max(MAX_MARKDOWN).optional(),
   dueAt: dueAt.nullable().optional(),
   labelIds: z.array(id).max(20).optional(),
+  completed: z.boolean().optional(),
   index: index.optional(),
 })
 export const cardUpdateInput = z.object({
@@ -165,6 +166,7 @@ export const cardUpdateInput = z.object({
   baseVersion: z.number().int().min(1).optional(),
   dueAt: dueAt.nullable().optional(),
   labelIds: z.array(id).max(20).optional(),
+  completed: z.boolean().optional(),
 })
 export const cardMoveInput = z.object({ columnId: id, index })
 export const checklistCreateInput = z.object({ title: name(120).default('Checklist') })

@@ -55,6 +55,7 @@
     "button": "Filteren",
     "search": "Zoeken op titel…",
     "searchLabel": "Zoeken op titel",
+    "hideCompleted": "Voltooide kaarten verbergen",
     "due": "Deadline",
     "dues": {
       "all": "Alle",
@@ -102,10 +103,12 @@
     "attachments": "Bijlagen",
     "comments": "Opmerkingen",
     "createdByName": "Aangemaakt door {{name}}",
+    "completedFor": "Voltooid: {{title}}",
     "a11y": {
       "labels": "Labels: {{list}}",
       "due": "Deadline: {{date}}",
-      "checklist": "Checklist: {{done}} van {{total}} gedaan"
+      "checklist": "Checklist: {{done}} van {{total}} gedaan",
+      "completed": "Voltooid"
     }
   },
   "sheet": {
@@ -113,6 +116,7 @@
     "label": "Kaartdetails",
     "gone": "Deze kaart bestaat niet meer",
     "archived": "Gearchiveerd",
+    "completed": "Voltooid",
     "agentEditing": "{{name}} is aan het bewerken",
     "agentUpdated": "{{name}} heeft de beschrijving bijgewerkt",
     "conflict": {

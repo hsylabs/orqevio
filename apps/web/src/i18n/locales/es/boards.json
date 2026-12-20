@@ -55,6 +55,7 @@
     "button": "Filtrar",
     "search": "Buscar por título…",
     "searchLabel": "Buscar por título",
+    "hideCompleted": "Ocultar completadas",
     "due": "Fecha",
     "dues": {
       "all": "Todas",
@@ -104,10 +105,12 @@
     "attachments": "Adjuntos",
     "comments": "Comentarios",
     "createdByName": "Creada por {{name}}",
+    "completedFor": "Completada: {{title}}",
     "a11y": {
       "labels": "Etiquetas: {{list}}",
       "due": "Fecha límite: {{date}}",
-      "checklist": "Checklist: {{done}} de {{total}} hechos"
+      "checklist": "Checklist: {{done}} de {{total}} hechos",
+      "completed": "Completada"
     }
   },
   "sheet": {
@@ -115,6 +118,7 @@
     "label": "Detalle de la tarjeta",
     "gone": "Esta tarjeta ya no existe",
     "archived": "Archivada",
+    "completed": "Completada",
     "agentEditing": "{{name}} está editando",
     "agentUpdated": "{{name}} ha actualizado la descripción",
     "conflict": {

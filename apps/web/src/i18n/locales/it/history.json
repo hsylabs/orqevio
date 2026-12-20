@@ -53,6 +53,8 @@
       "moved": "<actor>{{actor}}</actor> l’ha spostata da «{{from}}» a «{{to}}»",
       "archived": "<actor>{{actor}}</actor> l’ha archiviata",
       "unarchived": "<actor>{{actor}}</actor> l’ha tolta dall’archivio",
+      "completed": "<actor>{{actor}}</actor> l’ha segnata come completata",
+      "uncompleted": "<actor>{{actor}}</actor> l’ha segnata come da completare",
       "deleted": "<actor>{{actor}}</actor> l’ha spostata nel cestino",
       "restored": "<actor>{{actor}}</actor> l’ha recuperata dal cestino",
       "linked": "<actor>{{actor}}</actor> l’ha collegata alla pagina «{{page}}»",

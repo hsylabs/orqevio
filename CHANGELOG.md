@@ -7,6 +7,11 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **Cards can be ticked off, as on Trello.** Hovering a card on the board shows a ring beside its title: clicking it marks the card completed, with a green tick and its title in grey. The card sheet has a **Completed** box too. A completed card stays in its column, and moving a card never ticks it.
+  - A completed card is not late: its due date no longer shows in red, it leaves *Due soon* on Home and the *Overdue* filter. The board's filter can hide completed cards; all cards show until asked.
+  - Ticking a card off is in its history, which can undo it, and in the activity; other tabs see it at once.
+  - Agents: `create_card` and `update_card` take `completed`, and `get_board` and `get_card` return it. The REST API has `completed` on cards too.
+  - Backups and the ZIP export (`tasks.json`) carry it. A backup from an earlier version restores with every card unticked.
 - **Full names in the side panel, and a wider panel if you want it.** A page, board, project, workspace or user name cut short with an ellipsis shows whole in a tooltip beside it, on hover or when reached with the keyboard. On a wide window, drag the panel's right edge (or use the arrow keys on it) to set its width between 220 and 480 px; it is remembered on that device, and a double click brings back the normal width.
 - **Agents know how to open an Orqevio address.** The MCP server's instructions now explain the addresses people copy from the browser (a page, a board, a card open on its board, a project, and the short `/card/` and `/doc/` links): which tool reads each, instead of opening the address on the web, which needs signing in. They also tell the agent that an id it can't find may be in the trash, or belong to another workspace or another copy of Orqevio.
 

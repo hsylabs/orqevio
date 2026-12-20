@@ -214,6 +214,8 @@ export interface CardSummaryDTO {
   title: string
   position: string
   dueAt: string | null
+  /** Ticked off by hand; it says nothing about the column the card is in. */
+  completed: boolean
   labelIds: string[]
   hasDescription: boolean
   /** Version of the description: it goes up each time the description changes. */
@@ -697,6 +699,7 @@ export const HISTORY_KINDS = [
   'card.labels',
   'card.moved',
   'card.archived',
+  'card.completed',
   'card.deleted',
   'card.restored',
   'card.linked',

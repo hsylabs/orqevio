@@ -32,6 +32,7 @@ How to work with it:
 - To leave a note for people on a card (progress, a question, a result), use add_comment rather than editing its description. get_card shows the latest comments; list_comments pages through older ones. You can change or delete only the comments written with this same access.
 - Every change is recorded in the history of its card or page, and people can undo it from there.
 - When a card is done or no longer needed, prefer archive_card: it leaves the board but stays findable. Delete what was a mistake or a duplicate.
+- A card can also be ticked off: update_card with completed true (false to untick it). It stays in its column and shows as completed. Moving a card never ticks it, and ticking it never moves it; get_board and get_card say whether each card is completed.
 - Tokens allowed to delete and move also have delete_* tools, move_attachment, move_card to another board, and move_board and move_page to another project. Deleting always moves things to the trash, where a person can bring them back for ${TRASH_DAYS} days. Agents can never empty the trash or delete anything for good.
 - Attachments: get_card and read_page list them. read_attachment returns text files as text and images as images. upload_attachment takes text or base64, up to ${MCP_UPLOAD_MB} MB; rename_attachment renames one, and its link stays the same.
 - The user's password vault is end-to-end encrypted and is never accessible through this server. Do not ask for passwords or secrets.`
@@ -70,6 +71,7 @@ const CARD_COMMENTS = 10
 const dueDate = z
   .string()
   .describe('Due date: the day as YYYY-MM-DD (a full ISO 8601 date-time also works; its date is the day). Use null to clear it.')
+const completedFlag = z.boolean().describe('Whether the card is ticked off as completed. It stays in its column either way.')
 
 /** A due date as the day it names, stored at 12:00 UTC; anything else is refused, never guessed. */
 function normaliseDue(value: string | null | undefined): string | null | undefined {
@@ -262,6 +264,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
                 .map((card) => ({
                   id: card.id,
                   title: card.title,
+                  completed: card.completed,
                   due: card.dueAt,
                   labels: card.labelIds.map((id) => labelName.get(id) ?? id),
                   checklist: card.checklist.total ? `${card.checklist.done}/${card.checklist.total}` : null,
@@ -278,7 +281,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       {
         title: 'Get card',
         description:
-          `Returns a card in full: Markdown description and its version, labels, due date, checklists (with item ids), linked pages, attachments, its latest ${CARD_COMMENTS} comments (newest first; list_comments gives older ones) and recent activity.`,
+          `Returns a card in full: whether it is completed, Markdown description and its version, labels, due date, checklists (with item ids), linked pages, attachments, its latest ${CARD_COMMENTS} comments (newest first; list_comments gives older ones) and recent activity.`,
         inputSchema: { card_id: uuid },
         annotations: READ,
       },
@@ -290,6 +293,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
             title: card.title,
             board: { id: card.board.id, name: card.board.name },
             column: card.column,
+            completed: card.completed,
             archived: card.archivedAt !== null,
             due: card.dueAt,
             labels: card.labels.map((l) => ({ id: l.id, name: l.name, color: l.color })),
@@ -339,13 +343,14 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       'create_card',
       {
         title: 'Create card',
-        description: `Creates a card in a column. description is Markdown, up to ${MAX_MARKDOWN} characters.`,
+        description: `Creates a card in a column. description is Markdown, up to ${MAX_MARKDOWN} characters. completed true creates it already ticked off.`,
         inputSchema: {
           column_id: uuid,
           title: z.string().min(1).max(300),
           description: z.string().max(MAX_MARKDOWN).optional(),
           due_date: dueDate.optional(),
           label_ids: z.array(uuid).max(20).optional(),
+          completed: completedFlag.optional(),
           position: z.enum(['top', 'bottom']).default('bottom'),
         },
         annotations: WRITE,
@@ -357,6 +362,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
             description: args.description,
             dueAt: normaliseDue(args.due_date),
             labelIds: args.label_ids,
+            completed: args.completed,
             index: args.position === 'top' ? 0 : undefined,
           })
           return { created: true, card_id: card.id, title: card.title }
@@ -368,7 +374,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
       {
         title: 'Update card',
         description:
-          `Updates a card. Only the fields you send change. label_ids replaces the full label set. description is Markdown, up to ${MAX_MARKDOWN} characters; with it, base_version (the version from get_card) is required, so newer edits are never overwritten.`,
+          `Updates a card. Only the fields you send change. completed ticks the card off (true) or unticks it (false); it stays in its column. label_ids replaces the full label set. description is Markdown, up to ${MAX_MARKDOWN} characters; with it, base_version (the version from get_card) is required, so newer edits are never overwritten.`,
         inputSchema: {
           card_id: uuid,
           title: z.string().min(1).max(300).optional(),
@@ -376,6 +382,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
           base_version: z.number().int().min(1).optional(),
           due_date: dueDate.nullable().optional(),
           label_ids: z.array(uuid).max(20).optional(),
+          completed: completedFlag.optional(),
         },
         annotations: { ...WRITE, idempotentHint: true },
       },
@@ -390,6 +397,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
             baseVersion: args.base_version,
             dueAt: normaliseDue(args.due_date),
             labelIds: args.label_ids,
+            completed: args.completed,
           })
           return { updated: true, card_id: card.id, version: card.version }
         }),

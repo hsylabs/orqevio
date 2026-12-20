@@ -183,15 +183,18 @@ describe('backups', () => {
 
     const earlier = await copy({ migrationsDir: old, backupDir: shared })
     const before = await signUp(earlier, 'Lucía Martín')
-    const { boardId, columns } = await seedBoard(before.client, before.workspaceId)
-    // Written straight into the tables, as that version has them.
+    const project = await before.client.post(`/api/workspaces/${before.workspaceId}/projects`, { name: 'Lanzamiento', color: 'tomato' })
+    const boardId = (await before.client.post(`/api/projects/${project.body.id}/boards`, { name: 'Producto' })).body.id as string
+    // Read and written straight in the tables, as that version has them: today's code reads the
+    // columns a card has now, which the tables of that version may lack.
+    const [[column]] = [...earlier.sql.rows('SELECT id FROM board_columns WHERE board_id = ? ORDER BY position LIMIT 1', boardId)]
     const card = crypto.randomUUID()
     earlier.sql.run(
       'INSERT INTO cards (id, workspace_id, board_id, column_id, title, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       card,
       before.workspaceId,
       boardId,
-      columns[0]!.id,
+      column,
       'De la versión anterior',
       'a0',
       Date.now(),
@@ -208,7 +211,9 @@ describe('backups', () => {
     expect(restored.status, JSON.stringify(restored.body)).toBe(200)
     expect((await now.client.get('/api/auth/me')).body.user.name).toBe('Lucía Martín')
     expect((await now.client.get(`/api/cards/${card}`)).body.title).toBe('De la versión anterior')
-    // The migration the backup didn't have ran afterwards, and indexed what the backup brought.
+    // The migrations the backup didn't have ran afterwards: its cards come back unticked.
+    expect((await now.client.get(`/api/cards/${card}`)).body.completed).toBe(false)
+    expect([...fresh.sql.rows('SELECT name FROM pragma_table_info(?)', 'cards')].flat()).toContain('completed')
     expect([...fresh.sql.rows("SELECT name FROM sqlite_master WHERE type = 'table'")].flat()).toContain('cards_trigram')
     const found = (await now.client.get(`/api/workspaces/${before.workspaceId}/search?q=ersión`)).body as Array<{ title: string }>
     expect(found.map((r) => r.title)).toEqual(['De la versión anterior'])

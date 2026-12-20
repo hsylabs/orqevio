@@ -172,7 +172,8 @@ export class WorkspaceService {
       .innerJoin(boards, eq(boards.id, cards.boardId))
       .innerJoin(columns, eq(columns.id, cards.columnId))
       .innerJoin(projects, eq(projects.id, boards.projectId))
-      .where(and(eq(cards.workspaceId, workspaceId), isNull(cards.archivedAt), isNotNull(cards.dueAt), lte(cards.dueAt, horizon)))
+      // A card ticked off is not due any more.
+      .where(and(eq(cards.workspaceId, workspaceId), isNull(cards.archivedAt), eq(cards.completed, false), isNotNull(cards.dueAt), lte(cards.dueAt, horizon)))
       .orderBy(asc(cards.dueAt))
       .limit(12)
     const summaries = await this.cards.summarize(dueRows.map((r) => r.card))

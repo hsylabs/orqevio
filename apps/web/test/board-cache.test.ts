@@ -9,6 +9,7 @@ const card = (id: string, title = 'Revisar el informe'): CardSummaryDTO => ({
   title,
   position: 'a0',
   dueAt: null,
+  completed: false,
   labelIds: [],
   hasDescription: false,
   checklist: { done: 0, total: 0 },

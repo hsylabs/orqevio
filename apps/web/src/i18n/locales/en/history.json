@@ -48,6 +48,8 @@
       "moved": "<actor>{{actor}}</actor> moved it from “{{from}}” to “{{to}}”",
       "archived": "<actor>{{actor}}</actor> archived it",
       "unarchived": "<actor>{{actor}}</actor> took it out of the archive",
+      "completed": "<actor>{{actor}}</actor> marked it as completed",
+      "uncompleted": "<actor>{{actor}}</actor> marked it as not completed",
       "deleted": "<actor>{{actor}}</actor> moved it to the trash",
       "restored": "<actor>{{actor}}</actor> brought it back from the trash",
       "linked": "<actor>{{actor}}</actor> linked it to the page “{{page}}”",

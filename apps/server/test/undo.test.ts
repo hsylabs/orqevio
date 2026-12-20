@@ -44,6 +44,7 @@ describe('undo', () => {
       [() => bot.patch(`/api/cards/${card}`, { labelIds: [urgent] }), 'card.labels', async () => expect((await client.get(`/api/cards/${card}`)).body.labelIds).toEqual([])],
       [() => bot.post(`/api/cards/${card}/move`, { columnId: columns[1]!.id, index: 0 }), 'card.moved', async () => expect((await client.get(`/api/cards/${card}`)).body.columnId).toBe(columns[0]!.id)],
       [() => bot.post(`/api/cards/${card}/archive`), 'card.archived', async () => expect((await client.get(`/api/cards/${card}`)).body.archivedAt).toBeNull()],
+      [() => bot.patch(`/api/cards/${card}`, { completed: true }), 'card.completed', async () => expect((await client.get(`/api/cards/${card}`)).body.completed).toBe(false)],
       [() => bot.patch(`/api/checklists/${list}`, { title: 'Pasos a seguir' }), 'checklist.title', async () => expect((await client.get(`/api/cards/${card}`)).body.checklists[0].title).toBe('Pasos')],
       [() => bot.patch(`/api/checklist-items/${item}`, { text: 'Leerlo' }), 'item.text', async () => expect((await client.get(`/api/cards/${card}`)).body.checklists[0].items[0].text).toBe('Leer')],
       [() => bot.patch(`/api/checklist-items/${item}`, { done: true }), 'item.done', async () => expect((await client.get(`/api/cards/${card}`)).body.checklists[0].items[0].done).toBe(false)],

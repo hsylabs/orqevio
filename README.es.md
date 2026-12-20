@@ -8,7 +8,7 @@ Orqevio reúne cuatro piezas y solo esas cuatro:
 
 | Módulo | Qué incluye |
 | --- | --- |
-| **Tareas** | Espacios, proyectos, tableros Kanban, columnas, tarjetas, etiquetas, fechas, checklists, archivo y adjuntos, en el orden que elijas. Las tarjetas se mueven entre tableros, y los tableros entre proyectos. |
+| **Tareas** | Espacios, proyectos, tableros Kanban, columnas, tarjetas, etiquetas, fechas, checklists, tarjetas marcadas como completadas, archivo y adjuntos, en el orden que elijas. Las tarjetas se mueven entre tableros, y los tableros entre proyectos. |
 | **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, diagramas Mermaid, emoji, imágenes, vídeo, audio, PDF y archivos, y enlaces directos con tareas. |
 | **Bóveda** | Credenciales y notas privadas cifradas de extremo a extremo, códigos de verificación en dos pasos (TOTP), importación y exportación, generador de contraseñas, clave de recuperación y bloqueo automático. |
 | **Agentes (MCP)** | Servidor MCP con permisos diferenciados por espacio, para que los agentes hagan casi todo lo que haces tú con tareas y documentos: consultar, escribir, reorganizar, adjuntar archivos y poner orden. Se conecta con OAuth (por ejemplo, como conector de Claude) o con un token. |
@@ -401,8 +401,8 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 | Permiso | Herramientas |
 | --- | --- |
 | Cualquier lectura | `list_projects`, `search`, `read_attachment` (texto como texto, imágenes como imágenes) |
-| Tareas · lectura | `get_board`, `get_card` (con sus diez últimos comentarios), `list_comments` |
-| Tareas · escritura | `create_card`, `update_card` (`base_version` obligatorio para cambiar la descripción), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (también su puesto en su checklist), `add_comment`, `update_comment` (solo los comentarios escritos con su propio acceso) |
+| Tareas · lectura | `get_board`, `get_card` (con sus diez últimos comentarios; los dos dicen si cada tarjeta está `completed`), `list_comments` |
+| Tareas · escritura | `create_card`, `update_card` (`base_version` obligatorio para cambiar la descripción; `completed` marca o desmarca una tarjeta como completada), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (también su puesto en su checklist), `add_comment`, `update_comment` (solo los comentarios escritos con su propio acceso) |
 | Documentos · lectura | `list_pages`, `read_page` |
 | Documentos · escritura | `create_page`, `update_page` (título, icono y contenido: reemplazar con `base_version`, obligatorio, o añadir al final), `move_page` (dentro de su proyecto; a otro con **Puede borrar y mover**) |
 | Escritura + lectura de ambas áreas | `link_card_to_page` |

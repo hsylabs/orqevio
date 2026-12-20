@@ -55,6 +55,7 @@
     "button": "Filter",
     "search": "Search by title…",
     "searchLabel": "Search by title",
+    "hideCompleted": "Hide completed cards",
     "due": "Due date",
     "dues": {
       "all": "All",
@@ -102,10 +103,12 @@
     "attachments": "Attachments",
     "comments": "Comments",
     "createdByName": "Created by {{name}}",
+    "completedFor": "Completed: {{title}}",
     "a11y": {
       "labels": "Labels: {{list}}",
       "due": "Due: {{date}}",
-      "checklist": "Checklist: {{done}} of {{total}} done"
+      "checklist": "Checklist: {{done}} of {{total}} done",
+      "completed": "Completed"
     }
   },
   "sheet": {
@@ -113,6 +116,7 @@
     "label": "Card details",
     "gone": "This card no longer exists",
     "archived": "Archived",
+    "completed": "Completed",
     "agentEditing": "{{name}} is editing",
     "agentUpdated": "{{name}} updated the description",
     "conflict": {

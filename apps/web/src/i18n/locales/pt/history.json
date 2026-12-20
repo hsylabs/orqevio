@@ -53,6 +53,8 @@
       "moved": "<actor>{{actor}}</actor> moveu de “{{from}}” para “{{to}}”",
       "archived": "<actor>{{actor}}</actor> arquivou",
       "unarchived": "<actor>{{actor}}</actor> tirou do arquivo",
+      "completed": "<actor>{{actor}}</actor> marcou como concluído",
+      "uncompleted": "<actor>{{actor}}</actor> marcou como pendente",
       "deleted": "<actor>{{actor}}</actor> mandou para a lixeira",
       "restored": "<actor>{{actor}}</actor> trouxe de volta da lixeira",
       "linked": "<actor>{{actor}}</actor> vinculou à página “{{page}}”",

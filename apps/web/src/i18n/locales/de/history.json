@@ -48,6 +48,8 @@
       "moved": "<actor>{{actor}}</actor> hat sie von „{{from}}“ nach „{{to}}“ verschoben",
       "archived": "<actor>{{actor}}</actor> hat sie archiviert",
       "unarchived": "<actor>{{actor}}</actor> hat sie aus dem Archiv geholt",
+      "completed": "<actor>{{actor}}</actor> hat sie als erledigt markiert",
+      "uncompleted": "<actor>{{actor}}</actor> hat sie wieder als offen markiert",
       "deleted": "<actor>{{actor}}</actor> hat sie in den Papierkorb gelegt",
       "restored": "<actor>{{actor}}</actor> hat sie aus dem Papierkorb zurückgeholt",
       "linked": "<actor>{{actor}}</actor> hat sie mit der Seite „{{page}}“ verknüpft",
