@@ -15,7 +15,9 @@
     },
     "vaultLocked": "Locked",
     "vaultUnlocked": "Unlocked",
-    "trash": "Trash"
+    "trash": "Trash",
+    "resize": "Resize sidebar",
+    "resizeHint": "Drag to resize. Double-click: normal width."
   },
   "workspace": {
     "fallback": "Workspace",

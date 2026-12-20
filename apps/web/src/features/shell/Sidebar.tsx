@@ -23,7 +23,7 @@ import {
   Trash2,
   Pencil,
 } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, useLocation, useNavigate } from 'react-router'
 import { toast } from 'sonner'
@@ -33,7 +33,7 @@ import { Avatar } from '../../components/ui/Avatar'
 import { Kbd } from '../../components/ui/Kbd'
 import { MenuContent, MenuItem, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../components/ui/Menu'
 import { usePrompt } from '../../components/ui/prompt'
-import { Tooltip } from '../../components/ui/Tooltip'
+import { OverflowTooltip, Tooltip } from '../../components/ui/Tooltip'
 import { errorMessage, patch, post } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { monogram } from '../../lib/format'
@@ -164,6 +164,8 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
   const prompt = usePrompt()
   const queryClient = useQueryClient()
   const current = me.workspaces.find((w) => w.id === workspaceId)
+  const name = current?.name ?? t('workspace.fallback')
+  const nameRef = useRef<HTMLSpanElement>(null)
 
   async function createWorkspace() {
     const name = await prompt({ title: t('workspace.new'), description: t('workspace.newDescription'), label: t('workspace.name'), confirmLabel: t('workspace.create'), maxLength: 60 })
@@ -179,16 +181,20 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
 
   return (
     <MenuRoot>
-      <MenuTrigger asChild>
-        <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
-          <LogoMark size={28} live={live} />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13.5px] leading-tight font-semibold">{current?.name ?? t('workspace.fallback')}</span>
-            <span className="block text-[11.5px] leading-tight text-ink-3">Orqevio</span>
-          </span>
-          <ChevronsUpDown className="size-[14px] text-ink-3" />
-        </button>
-      </MenuTrigger>
+      <OverflowTooltip label={name} text={nameRef}>
+        <MenuTrigger asChild>
+          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
+            <LogoMark size={28} live={live} />
+            <span className="min-w-0 flex-1">
+              <span ref={nameRef} className="block truncate text-[13.5px] leading-tight font-semibold">
+                {name}
+              </span>
+              <span className="block text-[11.5px] leading-tight text-ink-3">Orqevio</span>
+            </span>
+            <ChevronsUpDown className="size-[14px] text-ink-3" />
+          </button>
+        </MenuTrigger>
+      </OverflowTooltip>
       <MenuContent align="start" className="w-[240px]">
         <MenuLabel>{t('workspace.heading')}</MenuLabel>
         {me.workspaces.map((w) => (
@@ -246,6 +252,8 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
   const active = location.pathname === `${base}/p/${project.id}`
   const sortable = useSidebarSortable({ kind: 'project', id: project.id, projectId: project.id })
   const drag = dragged(sortable)
+  const dragging = useDragging()
+  const nameRef = useRef<HTMLSpanElement>(null)
   const pageIds = useShownPages(project)
 
   return (
@@ -260,10 +268,14 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
         >
           <ChevronRight className={cn('size-[13px] transition-transform duration-200', open && 'rotate-90')} />
         </button>
-        <NavLink to={`${base}/p/${project.id}`} {...drag.link} className={cn('flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]', LIFTABLE)}>
-          <ProjectGlyph color={project.color} className="size-[18px] text-[10.5px]">{monogram(project.name)}</ProjectGlyph>
-          <span className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>{project.name}</span>
-        </NavLink>
+        <OverflowTooltip label={project.name} text={nameRef} disabled={dragging !== null}>
+          <NavLink to={`${base}/p/${project.id}`} {...drag.link} className={cn('flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]', LIFTABLE)}>
+            <ProjectGlyph color={project.color} className="size-[18px] text-[10.5px]">{monogram(project.name)}</ProjectGlyph>
+            <span ref={nameRef} className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>
+              {project.name}
+            </span>
+          </NavLink>
+        </OverflowTooltip>
         <MenuRoot>
           <MenuTrigger asChild>
             <button type="button" aria-label={t('project.actions', { name: project.name })} className="grid size-6 place-items-center rounded-[6px] text-ink-3 opacity-0 group-hover:opacity-100 hover:bg-press hover:text-ink focus-visible:opacity-100 data-[state=open]:opacity-100">
@@ -355,7 +367,10 @@ function TreeLink({
 }) {
   const { t } = useTranslation('shell')
   const drag = sortable ? dragged(sortable, shift) : null
+  const dragging = useDragging()
+  const labelRef = useRef<HTMLSpanElement>(null)
   const link = (
+    <OverflowTooltip label={label} text={labelRef} disabled={dragging !== null}>
     <NavLink
       to={to}
       {...drag?.link}
@@ -385,10 +400,13 @@ function TreeLink({
         </span>
       ) : null}
       {icon}
-      <span className="min-w-0 flex-1 truncate">{label}</span>
+      <span ref={labelRef} className="min-w-0 flex-1 truncate">
+        {label}
+      </span>
       {extra}
       {trailing}
     </NavLink>
+    </OverflowTooltip>
   )
   if (!menu && !drag) return link
   return (
@@ -468,6 +486,7 @@ function UserMenu() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [theme, setTheme] = useState(me.user.theme)
+  const nameRef = useRef<HTMLSpanElement>(null)
 
   async function changeTheme(value: string) {
     const next = value as typeof theme
@@ -494,15 +513,19 @@ function UserMenu() {
 
   return (
     <MenuRoot>
-      <MenuTrigger asChild>
-        <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
-          <span className="relative">
-            <Avatar name={me.user.name} size={26} />
-            {updateAvailable && <span aria-label={t('user.updateAvailable')} className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-accent ring-2 ring-desk" />}
-          </span>
-          <span className="min-w-0 flex-1 truncate text-[13px] leading-tight font-medium">{me.user.name}</span>
-        </button>
-      </MenuTrigger>
+      <OverflowTooltip label={me.user.name} text={nameRef}>
+        <MenuTrigger asChild>
+          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover data-[state=open]:bg-hover">
+            <span className="relative">
+              <Avatar name={me.user.name} size={26} />
+              {updateAvailable && <span aria-label={t('user.updateAvailable')} className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-accent ring-2 ring-desk" />}
+            </span>
+            <span ref={nameRef} className="min-w-0 flex-1 truncate text-[13px] leading-tight font-medium">
+              {me.user.name}
+            </span>
+          </button>
+        </MenuTrigger>
+      </OverflowTooltip>
       <MenuContent align="start" side="top" className="w-[240px]">
         <MenuItem icon={<Settings />} onSelect={() => navigate(`/w/${workspaceId}/settings`)}>
           <span className="flex items-center justify-between gap-2">

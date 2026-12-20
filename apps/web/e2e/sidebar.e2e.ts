@@ -1,4 +1,4 @@
-import { expect, openNewWorkspace, test } from './helpers'
+import { createProject, expect, openNewWorkspace, test } from './helpers'
 
 // Crossing 900 px: narrowing the window closes the side panel, as a phone opens with it closed, and
 // widening brings it back as it was left on a wide window. Each crossing checked here changes the
@@ -38,4 +38,89 @@ test('the side panel closes when the window narrows and comes back as it was whe
   await page.setViewportSize({ width: 1280, height: 800 })
   await expect.poll(closed).toBe(true)
   await expect.poll(focused).toBe('main')
+})
+
+// A name the side panel cuts short (an ellipsis) shows whole beside it, on hovering its row or
+// reaching it with the keyboard; one that fits shows nothing.
+test('a name cut short in the side panel shows whole in a tooltip', async ({ page }) => {
+  const wid = await openNewWorkspace(page, 'Títulos largos E2E')
+  await createProject(page, 'Guías')
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' })
+  const projectId = (await nav.getByRole('link', { name: 'Guías' }).getAttribute('href'))!.split('/p/')[1]!
+  const long = 'Cloudflare Workers — Bloqueos de IP y recuperación con AWS CloudFront'
+  for (const title of [long, 'Corta']) {
+    const res = await page.request.post(`/api/projects/${projectId}/pages`, { data: { title, parentId: null } })
+    expect(res.status(), await res.text()).toBe(201)
+  }
+  await page.goto(`/w/${wid}`)
+  const tooltip = page.getByRole('tooltip')
+
+  // Hovering the cut row: its whole title, beside the row rather than over the rows below it.
+  const row = nav.getByRole('link', { name: long })
+  await row.hover()
+  await expect(tooltip).toHaveText(long)
+  const link = (await row.boundingBox())!
+  expect((await page.locator('[data-radix-popper-content-wrapper]').boundingBox())!.x).toBeGreaterThanOrEqual(link.x + link.width)
+
+  // A title that fits: nothing, even after the tooltip's delay.
+  await nav.getByRole('link', { name: 'Corta' }).hover()
+  await page.waitForTimeout(800)
+  await expect(tooltip).toHaveCount(0)
+
+  // Reached with the keyboard, the cut title shows too.
+  await page.mouse.move(900, 450)
+  await nav.getByRole('link', { name: long }).focus()
+  await expect(tooltip).toHaveText(long)
+  await page.keyboard.press('Escape')
+  await expect(tooltip).toHaveCount(0)
+})
+
+// The side panel's right edge: dragged or with the keyboard, it sets the width between 220 and 480
+// px, remembered on this device; a double click brings back the normal 260. A phone keeps its drawer.
+test('the side panel can be widened and narrowed, and is remembered', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openNewWorkspace(page, 'Ancho del panel E2E')
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' })
+  const width = () => nav.evaluate((el) => Math.round(el.getBoundingClientRect().width))
+  const edge = page.getByRole('separator', { name: 'Cambiar el ancho de la barra lateral' })
+  await expect.poll(width).toBe(260)
+  await expect(edge).toHaveAttribute('aria-valuenow', '260')
+
+  // Dragged 100 px to the right, it follows the pointer, and a reload keeps it.
+  const box = (await edge.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 50, y, { steps: 5 })
+  await page.mouse.move(x + 100, y, { steps: 5 })
+  await page.mouse.up()
+  await expect.poll(width).toBe(360)
+  await page.reload()
+  await expect.poll(width).toBe(360)
+
+  // With the keyboard: small and large steps, and the two ends, never past them.
+  await edge.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect.poll(width).toBe(376)
+  await page.keyboard.press('Shift+ArrowRight')
+  await expect.poll(width).toBe(440)
+  await page.keyboard.press('End')
+  await page.keyboard.press('ArrowRight')
+  await expect.poll(width).toBe(480)
+  await expect(edge).toHaveAttribute('aria-valuenow', '480')
+  await page.keyboard.press('Home')
+  await page.keyboard.press('ArrowLeft')
+  await expect.poll(width).toBe(220)
+
+  // A double click: the normal width again, remembered too.
+  await edge.dblclick()
+  await expect.poll(width).toBe(260)
+  await page.reload()
+  await expect.poll(width).toBe(260)
+
+  // On a phone the drawer keeps its own width, with no edge to drag.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Alternar barra lateral' }).click()
+  await expect.poll(width).toBe(272)
+  await expect(edge).toBeHidden()
 })

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -13,6 +13,7 @@ import { applyTheme, localPref, setLocalPref, storedTheme } from '../../lib/them
 import { CommandPalette } from './CommandPalette'
 import { NewProjectDialog } from './NewProjectDialog'
 import { Sidebar } from './Sidebar'
+import { SidebarResizer, storedSidebarWidth } from './SidebarResizer'
 import { FullScreenLoader, NotFound } from './States'
 import { WorkspaceContext } from './workspace'
 
@@ -28,6 +29,8 @@ export function AppShell() {
   const location = useLocation()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(() => (isDesktop() ? localPref('sidebar', true) : false))
+  const [sidebarWidth, setSidebarWidth] = useState(storedSidebarWidth)
+  const [resizing, setResizing] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [newProjectOpen, setNewProjectOpen] = useState(false)
   const sidebar = useRef<HTMLDivElement>(null)
@@ -154,16 +157,20 @@ export function AppShell() {
           )}
         />
         <div
+          style={{ '--sidebar-w': `${sidebarWidth}px` } as CSSProperties}
           className={cn(
-            'z-40 shrink-0 transition-[width,transform] duration-300 ease-[var(--ease-out-quint)]',
+            'z-40 shrink-0 transition-[width,transform] duration-300 ease-[var(--ease-out-quint)] min-[900px]:relative',
             'max-[900px]:fixed max-[900px]:inset-y-0 max-[900px]:left-0 max-[900px]:w-[272px] max-[900px]:bg-desk max-[900px]:shadow-lg',
-            sidebarOpen ? 'max-[900px]:translate-x-0 min-[900px]:w-[260px]' : 'max-[900px]:-translate-x-full min-[900px]:w-0',
+            sidebarOpen ? 'max-[900px]:translate-x-0 min-[900px]:w-(--sidebar-w)' : 'max-[900px]:-translate-x-full min-[900px]:w-0',
+            // Dragging its edge, the panel follows the pointer at once.
+            resizing && 'transition-none',
           )}
         >
           {/* Closed, it is off the screen on a phone: inert, so Tab and screen readers skip it too. */}
-          <div ref={sidebar} className={cn('h-full w-[260px] max-[900px]:w-[272px]', !sidebarOpen && 'min-[900px]:invisible')} inert={!sidebarOpen}>
+          <div ref={sidebar} className={cn('h-full w-(--sidebar-w) max-[900px]:w-[272px]', !sidebarOpen && 'min-[900px]:invisible')} inert={!sidebarOpen}>
             <Sidebar />
           </div>
+          {sidebarOpen && <SidebarResizer width={sidebarWidth} onWidth={setSidebarWidth} onResizing={setResizing} />}
         </div>
         <main
           id="main"
