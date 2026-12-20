@@ -289,6 +289,11 @@ describe('MCP server', () => {
     expect(all).not.toContain('update_project')
     const instructions = full.getInstructions() ?? ''
     expect(instructions).toContain('never accessible')
+    // Addresses copied from the browser: which tool reads each, and what a miss may mean.
+    expect(instructions).toContain('/w/<workspace_id>/d/<page_id> is a page (read_page)')
+    expect(instructions).toContain('?card=<card_id>')
+    expect(instructions).toContain('another workspace')
+    expect(instructions).toContain('bring it back from the trash')
 
     // Allowed to delete and move: the tools to do it, marked as destructive, and never anything for good.
     const organizer = await connect((await createToken(client, workspaceId, ['tasks:write', 'docs:write', 'organize'])).token)
