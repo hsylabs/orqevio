@@ -70,4 +70,15 @@ test('a card is ticked off on the board or in its sheet, stays where it is, and 
   await expect(ticked()).not.toBeChecked()
   await expect(card.locator('.text-danger')).toHaveCount(1)
   await expect(ticked(other)).not.toBeChecked()
+
+  // A page that links to it, open in the other tab, follows: late, then not once it is ticked off.
+  const notes = (await (await page.request.post(`/api/projects/${project.id}/pages`, { data: { title: 'Notas de obra', content: `Ver [Enviar el presupuesto](/card/${late.id})` } })).json()) as { id: string }
+  await other.goto(`/w/${workspace.id}/d/${notes.id}`)
+  const linked = other.getByRole('link', { name: /Enviar el presupuesto/ }).filter({ has: other.locator('.text-danger') })
+  await expect(linked).toHaveCount(1)
+  await card.hover()
+  await card.locator('.card-tick').click()
+  await expect(ticked()).toBeChecked()
+  await expect(linked).toHaveCount(0)
+  await expect(other.getByRole('link', { name: /Enviar el presupuesto/ }).first()).toBeVisible()
 })
