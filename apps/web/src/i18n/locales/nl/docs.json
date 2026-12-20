@@ -313,7 +313,17 @@
       "rowMenu": "Rijopties",
       "columnMenu": "Kolomopties",
       "addRow": "Rij toevoegen",
-      "addColumn": "Kolom toevoegen"
+      "addColumn": "Kolom toevoegen",
+      "totals": {
+        "sum": "Som",
+        "average": "Gemiddelde",
+        "count": "Aantal",
+        "none": "Geen berekening",
+        "calculate": "Berekenen",
+        "label": "Berekening voor ‘{{column}}’: {{shown}}",
+        "menu": "Berekening voor ‘{{column}}’",
+        "column": "kolom {{n}}"
+      }
     },
     "block": {
       "handle": "Blokopties",

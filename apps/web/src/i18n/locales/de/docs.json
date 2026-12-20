@@ -313,7 +313,17 @@
       "rowMenu": "Zeilenoptionen",
       "columnMenu": "Spaltenoptionen",
       "addRow": "Zeile hinzufügen",
-      "addColumn": "Spalte hinzufügen"
+      "addColumn": "Spalte hinzufügen",
+      "totals": {
+        "sum": "Summe",
+        "average": "Mittelwert",
+        "count": "Anzahl",
+        "none": "Keine Berechnung",
+        "calculate": "Berechnen",
+        "label": "Berechnung für „{{column}}“: {{shown}}",
+        "menu": "Berechnung für „{{column}}“",
+        "column": "Spalte {{n}}"
+      }
     },
     "block": {
       "handle": "Blockoptionen",

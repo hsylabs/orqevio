@@ -315,7 +315,17 @@
       "rowMenu": "Opções da linha",
       "columnMenu": "Opções da coluna",
       "addRow": "Adicionar uma linha",
-      "addColumn": "Adicionar uma coluna"
+      "addColumn": "Adicionar uma coluna",
+      "totals": {
+        "sum": "Soma",
+        "average": "Média",
+        "count": "Contagem",
+        "none": "Sem cálculo",
+        "calculate": "Calcular",
+        "label": "Cálculo de “{{column}}”: {{shown}}",
+        "menu": "Cálculo de “{{column}}”",
+        "column": "coluna {{n}}"
+      }
     },
     "block": {
       "handle": "Opções do bloco",
