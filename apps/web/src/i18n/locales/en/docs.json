@@ -313,7 +313,17 @@
       "rowMenu": "Row options",
       "columnMenu": "Column options",
       "addRow": "Add a row",
-      "addColumn": "Add a column"
+      "addColumn": "Add a column",
+      "totals": {
+        "sum": "Sum",
+        "average": "Average",
+        "count": "Count",
+        "none": "None",
+        "calculate": "Calculate",
+        "label": "Calculation for “{{column}}”: {{shown}}",
+        "menu": "Calculation for “{{column}}”",
+        "column": "column {{n}}"
+      }
     },
     "block": {
       "handle": "Block options",

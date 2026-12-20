@@ -7,6 +7,7 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **Totals under a page's tables.** A column of numbers shows its sum under the table, as in Notion; its button there changes it to an average, a count or none. Under a column of text, the button can count its filled-in cells. Numbers are read as people write them: «1,5» or «1.5», thousands with a dot, a comma or a space, and one currency or unit for the whole column (`€`, `$`, `%`, `h`, `km`…); postcodes and phone numbers are not added up. The choice is remembered in that browser. Nothing is saved: the page keeps the same Markdown table that agents and GitHub read.
 - **Cards can be ticked off, as on Trello.** Hovering a card on the board shows a ring beside its title: clicking it marks the card completed, with a green tick and its title in grey. The card sheet has a **Completed** box too. A completed card stays in its column, and moving a card never ticks it.
   - A completed card is not late: its due date no longer shows in red, on its board or among a page's linked tasks, and it leaves *Due soon* on Home and the *Overdue* and *This week* filters. The board's filter can hide completed cards, and the rest can still be dragged; all cards show until asked. On a phone, a card is ticked off from its sheet.
   - Ticking a card off is in its history, which can undo it, and in the activity; other tabs see it at once.

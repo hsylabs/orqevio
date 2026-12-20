@@ -32,6 +32,8 @@ import { documentExtensions } from './markdown'
 import { AttachmentMedia, type Shown, playable, setPlayable, shownAs } from './media'
 import { SuggestionMenu } from './SuggestionMenu'
 import { TableControls } from './TableControls'
+import { TableTotals } from './table-totals'
+import { TableTotalsMenu } from './TableTotalsMenu'
 import { type MenuItem, createSuggestionStore } from './suggestion-store'
 import '../../../styles/editor.css'
 
@@ -430,6 +432,8 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
       EmojiShortcodes.configure({ find: emojiByShortcode }),
       MathKeys,
       AttachmentMedia,
+      // A page's tables add up their columns of numbers; a card's or a comment's are short.
+      ...(upload?.type === 'page' ? [TableTotals.configure({ scope: upload.id })] : []),
       ...(blockHandles ? [BlockKeys] : []),
     ],
     content,
@@ -522,6 +526,7 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
       <EditorContent editor={editor} />
       {editor && <FormatMenu editor={editor} />}
       {editor && <TableControls editor={editor} />}
+      {editor && upload?.type === 'page' && <TableTotalsMenu editor={editor} />}
       {editor && <CodeControls editor={editor} />}
       {editor && <CalloutControls editor={editor} />}
       {editor && <ImageControls editor={editor} />}

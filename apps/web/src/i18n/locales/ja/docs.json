@@ -311,7 +311,17 @@
       "rowMenu": "行のオプション",
       "columnMenu": "列のオプション",
       "addRow": "行を追加",
-      "addColumn": "列を追加"
+      "addColumn": "列を追加",
+      "totals": {
+        "sum": "合計",
+        "average": "平均",
+        "count": "件数",
+        "none": "計算なし",
+        "calculate": "計算",
+        "label": "「{{column}}」の計算：{{shown}}",
+        "menu": "「{{column}}」の計算",
+        "column": "{{n}}列目"
+      }
     },
     "block": {
       "handle": "ブロックのオプション",
