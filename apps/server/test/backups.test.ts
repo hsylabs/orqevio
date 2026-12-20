@@ -187,7 +187,8 @@ describe('backups', () => {
     const boardId = (await before.client.post(`/api/projects/${project.body.id}/boards`, { name: 'Producto' })).body.id as string
     // Read and written straight in the tables, as that version has them: today's code reads the
     // columns a card has now, which the tables of that version may lack.
-    const [[column]] = [...earlier.sql.rows('SELECT id FROM board_columns WHERE board_id = ? ORDER BY position LIMIT 1', boardId)]
+    const column = [...earlier.sql.rows('SELECT id FROM board_columns WHERE board_id = ? ORDER BY position LIMIT 1', boardId)][0]?.[0] as string
+    expect(column).toBeDefined()
     const card = crypto.randomUUID()
     earlier.sql.run(
       'INSERT INTO cards (id, workspace_id, board_id, column_id, title, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',

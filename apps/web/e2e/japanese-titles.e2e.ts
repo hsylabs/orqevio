@@ -134,17 +134,23 @@ test('Japanese titles break between their phrases in every browser', async ({ pa
     // At every width, each line starts where a phrase does; where only BudouX tells them apart, the
     // browser alone breaks inside a word at one of them at least (or this proves nothing).
     const card = title.locator('xpath=ancestor::p[1]')
+    // The title shares its row with the card's tick, taking the room left: given a width, it keeps it.
+    const setWidth = (p: HTMLElement, width: number | null) => {
+      if (width === null) p.style.removeProperty('width')
+      else p.style.width = `${width}px`
+      p.style.flex = width === null ? '' : 'none'
+    }
     const widths = Array.from({ length: 14 }, (_, i) => 260 - i * 10)
     let plainMisses = 0
     for (const width of widths) {
-      await card.evaluate((p, w) => (p.style.width = `${w}px`), width)
+      await card.evaluate(setWidth, width)
       const starts = await lineStarts(title)
       expect(starts.length, `${width}px`).toBeGreaterThan(0)
       for (const start of starts) expect(BOUNDARIES, `${width}px: a line starts at «${TITLE.slice(start)}»`).toContain(start)
       if (!native) plainMisses += (await plainStarts(page, title)).filter((start) => !BOUNDARIES.includes(start)).length
     }
     if (!native) expect(plainMisses).toBeGreaterThan(0)
-    await card.evaluate((p) => p.style.removeProperty('width'))
+    await card.evaluate(setWidth, null)
 
     // A year stays whole at every width: BudouX's places to break inside it are taken away.
     const dated = page.locator('.orq-phrases', { hasText: DATED })
@@ -164,10 +170,10 @@ test('Japanese titles break between their phrases in every browser', async ({ pa
     }
     const datedCard = dated.locator('xpath=ancestor::p[1]')
     for (const width of widths) {
-      await datedCard.evaluate((p, w) => (p.style.width = `${w}px`), width)
+      await datedCard.evaluate(setWidth, width)
       for (const start of await lineStarts(dated)) expect(start <= year || start >= year + 4, `${width}px: «${DATED.slice(start)}»`).toBe(true)
     }
-    await datedCard.evaluate((p) => p.style.removeProperty('width'))
+    await datedCard.evaluate(setWidth, null)
     // A word too long for its line still breaks, and nothing runs out of its card.
     for (const text of [TITLE, DATED, LONG]) {
       const p = page.locator('.orq-phrases', { hasText: text }).locator('xpath=ancestor::p[1]')

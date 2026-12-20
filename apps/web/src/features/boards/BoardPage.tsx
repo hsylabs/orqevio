@@ -114,7 +114,10 @@ export function BoardPage() {
   const columnsById = useMemo(() => new Map((data?.columns ?? []).map((c) => [c.id, c])), [data])
   const labelsById = useMemo(() => new Map((data?.labels ?? []).map((l) => [l.id, l])), [data])
 
-  const filtering = filter.text.trim() !== '' || filter.labels.length > 0 || filter.due !== 'all' || filter.hideCompleted
+  // Hiding the cards ticked off still lets the rest move: a card goes where it is dropped among those
+  // shown, the hidden ones keeping their places. A search, labels or a date narrow the board too much.
+  const narrowing = filter.text.trim() !== '' || filter.labels.length > 0 || filter.due !== 'all'
+  const filtering = narrowing || filter.hideCompleted
   const matches = useCallback(
     (card: CardSummaryDTO) => {
       if (filter.hideCompleted && card.completed) return false
@@ -124,7 +127,7 @@ export function BoardPage() {
       // A card ticked off is not late.
       if (filter.due === 'overdue' && (!card.dueAt || card.completed || dueState(card.dueAt) !== 'overdue')) return false
       if (filter.due === 'week') {
-        if (!card.dueAt) return false
+        if (!card.dueAt || card.completed) return false
         const days = (new Date(card.dueAt).getTime() - Date.now()) / 86_400_000
         if (days > 7) return false
       }
@@ -473,7 +476,7 @@ export function BoardPage() {
                       column={column}
                       cards={filtering ? cards.filter(matches) : cards}
                       labels={labelsById}
-                      dragDisabled={filtering}
+                      dragDisabled={narrowing}
                       filtered={filtering}
                       onOpenCard={openCard}
                       onAddCard={addCard}
@@ -601,7 +604,7 @@ function FilterPopover({ filter, onChange, labels }: { filter: Filter; onChange:
         className="mt-3 flex w-full items-center justify-between gap-3 rounded-[8px] text-left text-[12.5px] font-medium text-ink-2 hover:text-ink"
       >
         {t('filter.hideCompleted')}
-        <span className={cn('relative h-4.5 w-8 shrink-0 rounded-full transition-colors', filter.hideCompleted ? 'bg-ink' : 'bg-line-strong')}>
+        <span className={cn('relative h-4.5 w-8 shrink-0 rounded-full transition-colors', filter.hideCompleted ? 'bg-ink' : 'bg-ink-4')}>
           <span className={cn('absolute top-0.5 left-0.5 size-3.5 rounded-full bg-sheet shadow-sm transition-transform', filter.hideCompleted && 'translate-x-3.5')} />
         </span>
       </button>

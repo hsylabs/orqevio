@@ -36,7 +36,10 @@ describe('documents', () => {
     expect(renamed.body.version).toBe(2)
 
     const page = await client.get(`/api/pages/${root.body.id}`)
-    expect(page.body.cards).toEqual([expect.objectContaining({ id: card.body.id, sources: ['mention'] })])
+    expect(page.body.cards).toEqual([expect.objectContaining({ id: card.body.id, completed: false, sources: ['mention'] })])
+    // Ticked off on its board, the page says so: its due date no longer counts.
+    await client.patch(`/api/cards/${card.body.id}`, { completed: true })
+    expect((await client.get(`/api/pages/${root.body.id}`)).body.cards).toEqual([expect.objectContaining({ id: card.body.id, completed: true })])
     expect(page.body.children.map((c: { title: string }) => c.title)).toEqual(['Detalle'])
     const childPage = await client.get(`/api/pages/${child.body.id}`)
     expect(childPage.body.breadcrumbs.map((b: { title: string }) => b.title)).toEqual(['Especificación'])

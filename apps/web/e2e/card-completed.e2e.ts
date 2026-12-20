@@ -22,6 +22,7 @@ test('a card is ticked off on the board or in its sheet, stays where it is, and 
   const card = page.getByRole('button', { name: 'Enviar el presupuesto' })
   const ticked = (where = page, title = 'Enviar el presupuesto') => where.getByRole('checkbox', { name: `Completada: ${title}` })
   await expect(ticked()).not.toBeChecked()
+  await expect(ticked(other)).not.toBeChecked()
   await expect(card.locator('.text-danger')).toHaveCount(1)
   await card.hover()
   await card.locator('.card-tick').click()
@@ -41,6 +42,8 @@ test('a card is ticked off on the board or in its sheet, stays where it is, and 
   await expect(hide).toBeChecked()
   await expect(card).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Llamar al fontanero' })).toBeVisible()
+  // The rest can still be moved.
+  await expect(page.getByRole('button', { name: 'Llamar al fontanero' })).not.toHaveAttribute('aria-disabled', 'true')
   await hide.click()
   await expect(card).toBeVisible()
   await page.keyboard.press('Escape')

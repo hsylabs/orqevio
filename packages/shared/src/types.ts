@@ -348,6 +348,8 @@ export interface LinkedCardDTO {
   boardName: string
   columnName: string
   dueAt: string | null
+  /** Ticked off on its board: its due date no longer counts. */
+  completed: boolean
   archived: boolean
   sources: Array<'manual' | 'mention'>
 }

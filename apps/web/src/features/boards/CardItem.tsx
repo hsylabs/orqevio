@@ -129,7 +129,8 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
               onToggle()
             }}
             className={cn(
-              'card-tick mt-px flex shrink-0 cursor-pointer overflow-hidden transition-[width,margin,opacity] duration-150',
+              // A finger can't hover to bring it: on a touch screen the card's sheet ticks it, and a tap on it opens the card.
+              'card-tick mt-px flex shrink-0 cursor-pointer overflow-hidden transition-[width,margin,opacity] duration-150 pointer-coarse:pointer-events-none',
               card.completed ? 'mr-1.5 w-4' : 'mr-0 w-0 opacity-0 group-hover/sortable:mr-1.5 group-hover/sortable:w-4 group-hover/sortable:opacity-100',
             )}
           >
@@ -216,7 +217,7 @@ export function SortableCard({ card, labels, onOpen, disabled }: { card: CardSum
   const toggle = useCallback(() => void setCompleted({ id, boardId }, !completed), [setCompleted, id, boardId, completed])
   // An item of its column's list, with the card inside it: the drag attributes make whatever has them a button.
   return (
-    <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className="group/sortable list-none">
+    <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className="group/sortable relative list-none">
       <div
         ref={setActivatorNodeRef}
         {...attributes}
