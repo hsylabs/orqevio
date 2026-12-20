@@ -2,7 +2,7 @@ import { Client as McpClient } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
 import { createHash, randomBytes } from 'node:crypto'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { Client, type Harness, ORIGIN, createHarness, signUp } from './harness'
+import { Client, type Harness, ORIGIN, createHarness, seedBoard, signUp } from './harness'
 
 const REDIRECT = 'https://claude.ai/api/mcp/auth_callback'
 const RESOURCE = `${ORIGIN}/mcp`
@@ -204,6 +204,59 @@ describe('connecting an application with OAuth', () => {
     const whole = await token({ grant_type: 'refresh_token', refresh_token: narrowed.body.refresh_token, client_id: clientId })
     expect(whole.body.scope).toBe('tasks:read tasks:write')
     expect(await tools(whole.body.access_token)).toContain('create_card')
+  })
+
+  it('gives a token refreshed with only write access the read access it needs, as on creation', async () => {
+    const { projectId, columns } = await seedBoard(owner, workspaceId)
+    const { clientId, tokens } = await connectApp(['tasks:read', 'tasks:write', 'docs:read', 'docs:write', 'organize'])
+    const refresh = (refresh_token: string, scope: string) => token({ grant_type: 'refresh_token', refresh_token, client_id: clientId, scope })
+    const result = (r: unknown) => JSON.parse((r as { content: Array<{ text: string }> }).content[0]!.text)
+
+    // docs:write alone: the agent can read the page and send its version to replace the content.
+    const docs = await refresh(tokens.refresh_token, 'docs:write')
+    expect(docs.status).toBe(200)
+    expect(docs.body.scope).toBe('docs:read docs:write')
+    const writer = await mcp(docs.body.access_token)
+    const docTools = (await writer.listTools()).tools.map((t) => t.name)
+    expect(docTools).toEqual(expect.arrayContaining(['read_page', 'update_page']))
+    expect(docTools).not.toContain('get_card')
+    expect(docTools).not.toContain('delete_page')
+    const page = result(await writer.callTool({ name: 'create_page', arguments: { project_id: projectId, title: 'Acta', content: 'Primera versión' } }))
+    const read = await writer.callTool({ name: 'read_page', arguments: { page_id: page.page_id } })
+    expect(read.isError).toBeFalsy()
+    expect((read as { content: Array<{ text: string }> }).content[0]!.text).toContain('version: 1')
+    expect(result(await writer.callTool({ name: 'update_page', arguments: { page_id: page.page_id, content: 'Segunda versión', base_version: 1 } })).version).toBe(2)
+
+    // tasks:write alone: the same with get_card and a card description.
+    const tasks = await refresh(docs.body.refresh_token, 'tasks:write')
+    expect(tasks.status).toBe(200)
+    expect(tasks.body.scope).toBe('tasks:read tasks:write')
+    const tasker = await mcp(tasks.body.access_token)
+    const card = result(await tasker.callTool({ name: 'create_card', arguments: { column_id: columns[0]!.id, title: 'Revisar', description: 'Original' } }))
+    expect(result(await tasker.callTool({ name: 'get_card', arguments: { card_id: card.card_id } })).version).toBe(1)
+    expect(result(await tasker.callTool({ name: 'update_card', arguments: { card_id: card.card_id, description: 'Nueva', base_version: 1 } })).version).toBe(2)
+    expect((await tasker.listTools()).tools.map((t) => t.name)).not.toContain('read_page')
+
+    // organize needs a write: alone it gives no access and is refused, without using up the refresh token.
+    const organizeOnly = await refresh(tasks.body.refresh_token, 'organize')
+    expect(organizeOnly.status).toBe(400)
+    expect(organizeOnly.body.error).toBe('invalid_scope')
+    const organizing = await refresh(tasks.body.refresh_token, 'docs:write organize')
+    expect(organizing.status).toBe(200)
+    expect(organizing.body.scope).toBe('docs:read docs:write organize')
+    expect((await (await mcp(organizing.body.access_token)).listTools()).tools.map((t) => t.name)).toEqual(expect.arrayContaining(['read_page', 'delete_page']))
+  })
+
+  it('still refuses a refresh that asks for more than was granted, even when it is only write access', async () => {
+    const { clientId, tokens } = await connectApp(['docs:write'])
+    expect(tokens.scope).toBe('docs:read docs:write')
+    for (const scope of ['tasks:write', 'docs:write tasks:read', 'organize', 'docs:write organize']) {
+      const res = await token({ grant_type: 'refresh_token', refresh_token: tokens.refresh_token, client_id: clientId, scope })
+      expect(res.body.error, scope).toBe('invalid_scope')
+      expect(res.body.error_description, scope).toBe('The requested scope exceeds what was granted')
+    }
+    // None of those used up the refresh token.
+    expect((await token({ grant_type: 'refresh_token', refresh_token: tokens.refresh_token, client_id: clientId, scope: 'docs:write' })).body.scope).toBe('docs:read docs:write')
   })
 
   it('revokes the access when the same refresh token is exchanged twice at once', async () => {

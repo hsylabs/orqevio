@@ -6,6 +6,11 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+### Changed
+- **An OAuth refresh asking only for write access also gets read access.** When an application refreshes its access asking for fewer scopes, they are made consistent as when the access is created: `docs:write` brings `docs:read`, `tasks:write` brings `tasks:read`, never beyond what was granted. Before, a token with only `docs:write` could call `update_page` but not `read_page`, so it couldn't send the `base_version` replacing a page needs; the same with `update_card` and `get_card`.
+  - `organize` alone gives no access, so a refresh asking only for it is refused with `invalid_scope`, and its refresh token still works.
+  - Asking for a scope that wasn't granted is still refused with `invalid_scope`.
+
 ## [1.7.0] - 2026-12-05
 
 ### Changed
