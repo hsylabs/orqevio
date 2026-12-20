@@ -245,6 +245,13 @@ describe('connecting an application with OAuth', () => {
     expect(organizing.status).toBe(200)
     expect(organizing.body.scope).toBe('docs:read docs:write organize')
     expect((await (await mcp(organizing.body.access_token)).listTools()).tools.map((t) => t.name)).toEqual(expect.arrayContaining(['read_page', 'delete_page']))
+    // With only read access beside it, organize is left out of the token, which reads as asked.
+    const reading = await refresh(organizing.body.refresh_token, 'tasks:read organize')
+    expect(reading.status).toBe(200)
+    expect(reading.body.scope).toBe('tasks:read')
+    const readTools = (await (await mcp(reading.body.access_token)).listTools()).tools.map((t) => t.name)
+    expect(readTools).toContain('get_card')
+    expect(readTools.some((n) => n.startsWith('delete_') || n.startsWith('move_'))).toBe(false)
   })
 
   it('still refuses a refresh that asks for more than was granted, even when it is only write access', async () => {
