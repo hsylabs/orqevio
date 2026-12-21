@@ -275,10 +275,45 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
     setTimeout(() => window.removeEventListener('click', stop, { capture: true }), 50)
   }
 
-  /** Dropped with the keyboard, the row keeps the focus where it is drawn now, even drawn anew. */
+  /**
+   * Dropped with the keyboard, the row keeps the focus where it is drawn now, even drawn anew a
+   * moment later (once saved, or under a page that opens to show it). Not once the person has gone
+   * on to something else: a key or the pointer, or the focus on another element.
+   */
   function keepFocus(id: string) {
     if (!byKeyboard.current) return
-    setTimeout(() => requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-row="${id}"]`)?.focus()), 0)
+    const until = performance.now() + 2000
+    let frame = 0
+    const mine = (el: EventTarget | null) => el instanceof Element && el.getAttribute('data-row') === id
+    const lost = () => {
+      const now = document.activeElement
+      return !now || now === document.body || !now.isConnected
+    }
+    const refocus = () => document.querySelector<HTMLElement>(`[data-row="${id}"]`)?.focus()
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('keydown', key, true)
+      window.removeEventListener('pointerdown', stop, true)
+      window.removeEventListener('focusin', moved, true)
+    }
+    // A key goes on from the row, even when it was just drawn anew and the focus lost with it.
+    const key = () => {
+      if (lost()) refocus()
+      stop()
+    }
+    const moved = (event: FocusEvent) => {
+      if (!mine(event.target)) stop()
+    }
+    const keep = () => {
+      if (performance.now() > until) return stop()
+      if (lost()) refocus()
+      else if (!mine(document.activeElement)) return stop()
+      frame = requestAnimationFrame(keep)
+    }
+    window.addEventListener('keydown', key, true)
+    window.addEventListener('pointerdown', stop, true)
+    window.addEventListener('focusin', moved, true)
+    frame = requestAnimationFrame(keep)
   }
 
   function cancel() {

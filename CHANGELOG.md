@@ -23,6 +23,9 @@ To update your copy, see [Updates](README.md#updates) in the README.
   - `organize` needs a write beside it. With only read access, it is left out of the token and of the returned `scope` (it gave nothing there); asked for alone, it would give no access, so the refresh is refused with `invalid_scope`, and its refresh token still works.
   - Asking for a scope that wasn't granted is still refused with `invalid_scope`.
 
+### Fixed
+- **A row moved with the keyboard in the side panel keeps the focus.** On a slow or busy computer, the focus could be lost as the row was shown in its new place (a page put into another that opens to show it, say), or come back to it after you had gone on to another row.
+
 ## [1.7.0] - 2026-12-05
 
 ### Changed
