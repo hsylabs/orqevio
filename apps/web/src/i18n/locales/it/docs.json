@@ -315,7 +315,17 @@
       "rowMenu": "Opzioni della riga",
       "columnMenu": "Opzioni della colonna",
       "addRow": "Aggiungi una riga",
-      "addColumn": "Aggiungi una colonna"
+      "addColumn": "Aggiungi una colonna",
+      "totals": {
+        "sum": "Somma",
+        "average": "Media",
+        "count": "Conteggio",
+        "none": "Nessun calcolo",
+        "calculate": "Calcola",
+        "label": "Calcolo di «{{column}}»: {{shown}}",
+        "menu": "Calcolo di «{{column}}»",
+        "column": "colonna {{n}}"
+      }
     },
     "block": {
       "handle": "Opzioni del blocco",

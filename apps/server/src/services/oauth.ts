@@ -488,6 +488,11 @@ export class OAuthService {
     if (row.token.expiresAt <= now || grant.revokedAt || (grant.expiresAt && grant.expiresAt <= now)) throw invalidGrant()
     const requested = form.scope ? form.scope.split(' ').filter(Boolean) : []
     if (!requested.every((scope) => grant.scopes.includes(scope))) throw new OAuthError('invalid_scope', 'The requested scope exceeds what was granted')
+    // The access token gets what was asked for (RFC 6749 §6), made consistent as on creation (write access brings
+    // read access, organize needs a write) and never beyond the grant; the refresh token keeps the whole grant.
+    const scopes = requested.length ? withReads(requested).filter((scope) => grant.scopes.includes(scope)) : grant.scopes
+    // Checked before the refresh token is used up, so the client can ask again.
+    if (scopes.length === 0) throw new OAuthError('invalid_scope', 'The requested scope gives no access on its own: organize needs tasks:write or docs:write too')
     if (!(await this.member(grant.userId, grant.workspaceId))) throw invalidGrant()
     const [rotated] = await db
       .update(oauthTokens)
@@ -500,8 +505,6 @@ export class OAuthService {
       throw invalidGrant('This refresh token was already used, so the access has been revoked')
     }
     await db.update(apiTokens).set({ expiresAt: new Date(now.getTime() + REFRESH_TTL_MS) }).where(eq(apiTokens.id, grant.id))
-    // The access token gets what was asked for (RFC 6749 §6); the refresh token keeps the whole grant.
-    const scopes = requested.length ? grant.scopes.filter((scope) => requested.includes(scope)) : grant.scopes
     return this.issue(grant.id, scopes, scopes.length < grant.scopes.length)
   }
 

@@ -15,7 +15,9 @@
     },
     "vaultLocked": "Bloqueado",
     "vaultUnlocked": "Desbloqueado",
-    "trash": "Lixeira"
+    "trash": "Lixeira",
+    "resize": "Alterar a largura da barra lateral",
+    "resizeHint": "Arraste para alterar a largura. Duplo clique: largura normal."
   },
   "workspace": {
     "fallback": "Espaço",

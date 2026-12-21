@@ -55,6 +55,7 @@
     "button": "Filtrer",
     "search": "Rechercher par titre…",
     "searchLabel": "Rechercher par titre",
+    "hideCompleted": "Masquer les cartes terminées",
     "due": "Échéance",
     "dues": {
       "all": "Toutes",
@@ -104,10 +105,12 @@
     "attachments": "Pièces jointes",
     "comments": "Commentaires",
     "createdByName": "Créée par {{name}}",
+    "completedFor": "Terminée : {{title}}",
     "a11y": {
       "labels": "Étiquettes : {{list}}",
       "due": "Échéance : {{date}}",
-      "checklist": "Checklist : {{done}} sur {{total}} faits"
+      "checklist": "Checklist : {{done}} sur {{total}} faits",
+      "completed": "Terminée"
     }
   },
   "sheet": {
@@ -115,6 +118,7 @@
     "label": "Détails de la carte",
     "gone": "Cette carte n’existe plus",
     "archived": "Archivée",
+    "completed": "Terminée",
     "agentEditing": "{{name}} modifie la carte",
     "agentUpdated": "{{name}} a mis à jour la description",
     "conflict": {

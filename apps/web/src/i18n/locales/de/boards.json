@@ -55,6 +55,7 @@
     "button": "Filtern",
     "search": "Nach Titel suchen…",
     "searchLabel": "Nach Titel suchen",
+    "hideCompleted": "Erledigte ausblenden",
     "due": "Fälligkeit",
     "dues": {
       "all": "Alle",
@@ -102,10 +103,12 @@
     "attachments": "Anhänge",
     "comments": "Kommentare",
     "createdByName": "Erstellt von {{name}}",
+    "completedFor": "Erledigt: {{title}}",
     "a11y": {
       "labels": "Labels: {{list}}",
       "due": "Fällig: {{date}}",
-      "checklist": "Checkliste: {{done}} von {{total}} erledigt"
+      "checklist": "Checkliste: {{done}} von {{total}} erledigt",
+      "completed": "Erledigt"
     }
   },
   "sheet": {
@@ -113,6 +116,7 @@
     "label": "Kartendetails",
     "gone": "Diese Karte existiert nicht mehr",
     "archived": "Archiviert",
+    "completed": "Erledigt",
     "agentEditing": "{{name}} bearbeitet gerade",
     "agentUpdated": "{{name}} hat die Beschreibung aktualisiert",
     "conflict": {

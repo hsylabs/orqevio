@@ -88,6 +88,9 @@ describe('the history', () => {
     await client.post(`/api/cards/${card}/move`, { columnId: columns[1]!.id, index: 0 })
     await client.post(`/api/cards/${card}/archive`)
     await client.post(`/api/cards/${card}/restore`)
+    await client.patch(`/api/cards/${card}`, { completed: true })
+    await client.patch(`/api/cards/${card}`, { completed: true })
+    await client.patch(`/api/cards/${card}`, { completed: false })
     const list1 = (await client.post(`/api/cards/${card}/checklists`, { title: 'Pasos' })).body.id as string
     await client.patch(`/api/checklists/${list1}`, { title: 'Pasos a seguir' })
     const item = (await client.post(`/api/checklists/${list1}/items`, { text: 'Reproducir' })).body.id as string
@@ -113,6 +116,8 @@ describe('the history', () => {
       'card.moved',
       'card.archived',
       'card.archived',
+      'card.completed',
+      'card.completed',
       'checklist.created',
       'checklist.title',
       'item.created',
@@ -140,6 +145,11 @@ describe('the history', () => {
       meta: { from: columns[0]!.name, to: columns[1]!.name },
     })
     expect(by('card.archived').map((e) => [e.before, e.after])).toEqual([
+      [false, true],
+      [true, false],
+    ])
+    // Ticked off twice in a row is one change; unticked, another.
+    expect(by('card.completed').map((e) => [e.before, e.after])).toEqual([
       [false, true],
       [true, false],
     ])

@@ -609,7 +609,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                   <SquareKanban className="size-3.5 shrink-0 text-accent" />
                   <span className="truncate font-medium">{c.title}</span>
                   <span className="shrink-0 text-ink-3">{c.columnName}</span>
-                  {c.dueAt && <DueChip dueAt={c.dueAt} className="-mr-1" />}
+                  {c.dueAt && <DueChip dueAt={c.dueAt} completed={c.completed} className="-mr-1" />}
                 </Link>
               ))}
             </div>

@@ -15,7 +15,9 @@
     },
     "vaultLocked": "Gesperrt",
     "vaultUnlocked": "Entsperrt",
-    "trash": "Papierkorb"
+    "trash": "Papierkorb",
+    "resize": "Breite der Seitenleiste ändern",
+    "resizeHint": "Ziehen, um die Breite zu ändern. Doppelklick: normale Breite."
   },
   "workspace": {
     "fallback": "Arbeitsbereich",

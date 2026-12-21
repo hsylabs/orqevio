@@ -1,4 +1,4 @@
-import { LIVE_CLOSE, type LiveMessage, type MeDTO, type RealtimeEvent } from '@orqevio/shared'
+import { LIVE_CLOSE, type LiveMessage, type MeDTO, type PageDTO, type RealtimeEvent } from '@orqevio/shared'
 import type { QueryKey } from '@tanstack/react-query'
 import { useEffect, useSyncExternalStore } from 'react'
 import { createLiveRefresh } from './live-refresh'
@@ -91,6 +91,10 @@ function handle(workspaceId: string, event: RealtimeEvent, selfId: string | unde
     else for (const key of [keys.card(event.cardId), keys.history('card', event.cardId), keys.comments(event.cardId)]) live.forget(key)
     // Its comments, when one was written, changed, deleted or brought back (on its own or with the card).
     if (event.action.startsWith('card.comment') || event.action === 'trash.restored') live.refresh(keys.comments(event.cardId))
+    // A page that links to it shows its title, column, due date and tick: an open one reads them again.
+    for (const [key, page] of queryClient.getQueriesData<PageDTO>({ queryKey: ['page'] })) {
+      if (page?.cards?.some((card) => card.id === event.cardId)) live.refresh(key)
+    }
     for (const l of cardListeners) l(event)
   }
   // An open page also hears of its project, which may be deleted or restored with it inside.

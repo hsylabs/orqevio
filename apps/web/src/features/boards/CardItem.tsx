@@ -1,19 +1,21 @@
 import type { CardSummaryDTO, LabelDTO } from '@orqevio/shared'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Bot, Calendar, FileText, MessageSquare, Paperclip, TextAlignStart } from 'lucide-react'
-import { memo, useId } from 'react'
+import { Bot, Calendar, Check, FileText, MessageSquare, Paperclip, TextAlignStart } from 'lucide-react'
+import { type MouseEvent, type SyntheticEvent, memo, useCallback, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Phrases } from '../../components/Phrases'
 import { currentLocale } from '../../i18n'
 import { cn } from '../../lib/cn'
 import { dueLabel, dueState } from '../../lib/format'
 import { useAgentHighlight } from '../../lib/realtime'
+import { useSetCompleted } from './completed'
 
-export function DueChip({ dueAt, className }: { dueAt: string; className?: string }) {
+export function DueChip({ dueAt, completed = false, className }: { dueAt: string; completed?: boolean; className?: string }) {
   // Renders again when the language changes, as the label and date follow it.
   useTranslation()
-  const state = dueState(dueAt)
+  // A card ticked off is not late, nor due soon: its date stays, quietly.
+  const state = completed ? 'later' : dueState(dueAt)
   return (
     <span
       className={cn(
@@ -29,6 +31,17 @@ export function DueChip({ dueAt, className }: { dueAt: string; className?: strin
       <Calendar className="size-3" />
       {dueLabel(dueAt)}
     </span>
+  )
+}
+
+/** The round tick of a card ticked off, green; an empty ring where it can be ticked. */
+export function CompletedMark({ completed, className }: { completed: boolean; className?: string }) {
+  return completed ? (
+    <span className={cn('grid size-4 shrink-0 place-items-center rounded-full bg-ok text-surface', className)}>
+      <Check className="size-2.5" strokeWidth={3.5} />
+    </span>
+  ) : (
+    <span className={cn('block size-4 shrink-0 rounded-full border-[1.5px] border-ink-4 transition-colors hover:border-ok', className)} />
   )
 }
 
@@ -60,9 +73,17 @@ interface CardViewProps {
   labels: Map<string, LabelDTO>
   overlay?: boolean
   ghost?: boolean
+  /**
+   * Given on a board: the ring beside the title ticks the card off, shown on hovering the card. It
+   * is for the pointer only; screen readers and the keyboard have their own control beside the card.
+   */
+  onToggle?: () => void
 }
 
-export const CardView = memo(function CardView({ card, labels, overlay, ghost }: CardViewProps) {
+/** Kept from the card underneath: a press on the ring neither opens the card nor starts dragging it. */
+const keep = (e: SyntheticEvent) => e.stopPropagation()
+
+export const CardView = memo(function CardView({ card, labels, overlay, ghost, onToggle }: CardViewProps) {
   const { t } = useTranslation('boards')
   const agent = useAgentHighlight(card.id)
   const cardLabels = card.labelIds.map((id) => labels.get(id)).filter((l): l is LabelDTO => Boolean(l))
@@ -96,12 +117,36 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost }:
           )}
         </div>
       )}
-      <p className="text-[13.5px] leading-snug font-[520] text-ink [overflow-wrap:anywhere]">
-        <Phrases text={card.title} />
-      </p>
+      <div className="flex items-start">
+        {onToggle ? (
+          <span
+            aria-hidden="true"
+            onMouseDown={keep}
+            onTouchStart={keep}
+            onPointerDown={keep}
+            onClick={(e: MouseEvent) => {
+              e.stopPropagation()
+              onToggle()
+            }}
+            className={cn(
+              // A finger can't hover to bring it: on a touch screen the card's sheet ticks it, and a tap on it opens the card.
+              'card-tick mt-px flex shrink-0 cursor-pointer overflow-hidden transition-[width,margin,opacity] duration-150 pointer-coarse:pointer-events-none',
+              card.completed ? 'mr-1.5 w-4' : 'mr-0 w-0 opacity-0 group-hover/sortable:mr-1.5 group-hover/sortable:w-4 group-hover/sortable:opacity-100',
+            )}
+          >
+            <CompletedMark completed={card.completed} />
+          </span>
+        ) : (
+          card.completed && <CompletedMark completed className="mt-px mr-1.5" />
+        )}
+        <p className={cn('min-w-0 flex-1 text-[13.5px] leading-snug font-[520] [overflow-wrap:anywhere]', card.completed ? 'text-ink-3' : 'text-ink')}>
+          <Phrases text={card.title} />
+          {card.completed && !onToggle && <span className="sr-only"> · {t('card.a11y.completed')}</span>}
+        </p>
+      </div>
       {hasMeta ? (
         <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-ink-3">
-          {card.dueAt && <DueChip dueAt={card.dueAt} />}
+          {card.dueAt && <DueChip dueAt={card.dueAt} completed={card.completed} />}
           {card.checklist.total > 0 && (
             <span className={cn('inline-flex items-center gap-1 tabular', card.checklist.done === card.checklist.total && 'text-ok')} title={t('card.checklist')}>
               <ProgressRing done={card.checklist.done} total={card.checklist.total} />
@@ -143,6 +188,7 @@ function useCardDescription(card: CardSummaryDTO, labels: Map<string, LabelDTO>)
   const { t } = useTranslation('boards')
   const names = card.labelIds.map((id) => labels.get(id)).filter((l): l is LabelDTO => Boolean(l)).map((l) => l.name || t('labels.unnamed'))
   return [
+    card.completed && t('card.a11y.completed'),
     names.length && t('card.a11y.labels', { list: new Intl.ListFormat(currentLocale(), { type: 'conjunction' }).format(names) }),
     card.dueAt && t('card.a11y.due', { date: dueLabel(card.dueAt) }),
     card.checklist.total > 0 && t('card.a11y.checklist', { done: card.checklist.done, total: card.checklist.total }),
@@ -165,9 +211,13 @@ export function SortableCard({ card, labels, onOpen, disabled }: { card: CardSum
   })
   const described = useId()
   const description = useCardDescription(card, labels)
+  const setCompleted = useSetCompleted()
+  const { id, boardId, completed } = card
+  // The same function while the card stays as it is, so the card isn't drawn again for each step of a drag.
+  const toggle = useCallback(() => void setCompleted({ id, boardId }, !completed), [setCompleted, id, boardId, completed])
   // An item of its column's list, with the card inside it: the drag attributes make whatever has them a button.
   return (
-    <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className="list-none">
+    <li ref={setNodeRef} style={{ transform: CSS.Translate.toString(transform), transition }} className="group/sortable relative list-none">
       <div
         ref={setActivatorNodeRef}
         {...attributes}
@@ -183,8 +233,11 @@ export function SortableCard({ card, labels, onOpen, disabled }: { card: CardSum
         // Resting a finger on it starts a drag: no text selection or system menu instead.
         className="rounded-[11px] outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-sunken"
       >
-        <CardView card={card} labels={labels} ghost={isDragging} />
+        <CardView card={card} labels={labels} ghost={isDragging} onToggle={toggle} />
       </div>
+      {/* The same as the ring, for screen readers and voice control: beside the card, not inside the
+          button it is. Out of the Tab order, so each card is one stop; the keyboard ticks it in its sheet. */}
+      <button type="button" role="checkbox" aria-checked={card.completed} tabIndex={-1} aria-label={t('card.completedFor', { title: card.title })} onClick={toggle} className="sr-only" />
       {description && (
         <span id={described} className="sr-only">
           {description}

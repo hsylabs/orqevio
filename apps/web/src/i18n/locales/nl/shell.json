@@ -15,7 +15,9 @@
     },
     "vaultLocked": "Vergrendeld",
     "vaultUnlocked": "Ontgrendeld",
-    "trash": "Prullenbak"
+    "trash": "Prullenbak",
+    "resize": "Breedte van de zijbalk wijzigen",
+    "resizeHint": "Sleep om de breedte te wijzigen. Dubbelklik: normale breedte."
   },
   "workspace": {
     "fallback": "Werkruimte",

@@ -246,6 +246,8 @@ export const cards = sqliteTable(
     version: integer('version').notNull().default(1),
     position: position('position').notNull(),
     dueAt: timestamp('due_at'),
+    /** Ticked off by hand. The card stays in its column; moving it never sets this. */
+    completed: integer('completed', { mode: 'boolean' }).notNull().default(false),
     archivedAt: timestamp('archived_at'),
     createdByUserId: text('created_by_user_id').references(() => users.id, { onDelete: 'set null' }),
     createdByTokenId: text('created_by_token_id').references(() => apiTokens.id, { onDelete: 'set null' }),

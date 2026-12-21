@@ -8,7 +8,7 @@ Orqevio brings together four pieces, and only those four:
 
 | Module | What's included |
 | --- | --- |
-| **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, archive and attachments, in the order you choose. Cards move between boards, and boards between projects. |
+| **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, cards ticked off as completed, archive and attachments, in the order you choose. Cards move between boards, and boards between projects. |
 | **Docs** | Nested pages in a block editor that saves Markdown: tables, code, callouts, toggles, equations, Mermaid diagrams, emoji, images, video, audio, PDFs and files, and direct links to tasks. |
 | **Vault** | End-to-end-encrypted credentials and private notes, two-step verification codes (TOTP), import and export, a password generator, a recovery key and auto-lock. |
 | **Agents (MCP)** | An MCP server with per-workspace permissions, so agents can do nearly everything you do with tasks and docs: look things up, write, rearrange, attach files and tidy up. It connects with OAuth (for example, as a Claude connector) or with a token. |
@@ -24,7 +24,7 @@ And **nothing an agent does is final.** Every change can be undone for 30 days, 
 ## Highlights
 
 - **Tasks and documents, linked both ways.** Type `@` in a document to link a task, and the link shows up on both sides. You can also link documents from the card.
-- **An editor like Notion, in the Markdown GitHub reads.** Each block has a handle to move it or turn it into another, and a "+" to insert one below; `/` and the Markdown shortcuts work as you type. Tables you edit from a bar, code with its language and colors, GitHub's alerts, toggles, images with their width and caption, LaTeX equations and Mermaid diagrams; emoji by their name (`:rocket`), and video, audio and PDFs that play or show where they are linked. What is saved is still the Markdown your agents and GitHub read.
+- **An editor like Notion, in the Markdown GitHub reads.** Each block has a handle to move it or turn it into another, and a "+" to insert one below; `/` and the Markdown shortcuts work as you type. Tables you edit from a bar, with totals under their columns of numbers, code with its language and colors, GitHub's alerts, toggles, images with their width and caption, LaTeX equations and Mermaid diagrams; emoji by their name (`:rocket`), and video, audio and PDFs that play or show where they are linked. What is saved is still the Markdown your agents and GitHub read.
 - **Comments on cards.** You and your agents talk on a card in Markdown. Each edits only their own comments; you can delete any, an agent only its own. The board shows how many each card has.
 - **Pages you can take with you.** Download a page as Markdown, with its files and, if you want, its subpages, or print it or save it as PDF, dark on white.
 - **Watch your agents work.** When an agent creates or moves a card, you see it appear with a blue halo and the agent's name, and you get a notification. The dot in the logo turns blue while they work.
@@ -401,8 +401,8 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | Permission | Tools |
 | --- | --- |
 | Any read permission | `list_projects`, `search`, `read_attachment` (text files as text, images as images) |
-| Tasks · read | `get_board`, `get_card` (with its latest ten comments), `list_comments` |
-| Tasks · write | `create_card`, `update_card` (`base_version` required to change the description), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
+| Tasks · read | `get_board`, `get_card` (with its latest ten comments; both say whether each card is `completed`), `list_comments` |
+| Tasks · write | `create_card`, `update_card` (`base_version` required to change the description; `completed` ticks a card off or back), `move_card`, `archive_card`, `create_board`, `create_column`, `update_column`, `create_label`, `create_checklist`, `add_checklist_items`, `update_checklist_item` (also its place in its checklist), `add_comment`, `update_comment` (only the comments written with its own access) |
 | Docs · read | `list_pages`, `read_page` |
 | Docs · write | `create_page`, `update_page` (title, icon and content: replace with the required `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
 | Read and write on both areas | `link_card_to_page` |

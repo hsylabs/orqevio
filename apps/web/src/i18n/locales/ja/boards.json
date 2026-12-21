@@ -55,6 +55,7 @@
     "button": "フィルター",
     "search": "タイトルで検索…",
     "searchLabel": "タイトルで検索",
+    "hideCompleted": "完了したカードを隠す",
     "due": "期限",
     "dues": {
       "all": "すべて",
@@ -100,10 +101,12 @@
     "attachments": "添付ファイル",
     "comments": "コメント",
     "createdByName": "作成者：{{name}}",
+    "completedFor": "完了: {{title}}",
     "a11y": {
       "labels": "ラベル: {{list}}",
       "due": "期限: {{date}}",
-      "checklist": "チェックリスト: {{total}}件中{{done}}件完了"
+      "checklist": "チェックリスト: {{total}}件中{{done}}件完了",
+      "completed": "完了"
     }
   },
   "sheet": {
@@ -111,6 +114,7 @@
     "label": "カードの詳細",
     "gone": "このカードは存在しません",
     "archived": "アーカイブ済み",
+    "completed": "完了",
     "agentEditing": "{{name}}が編集中",
     "agentUpdated": "{{name}}が説明を更新しました",
     "conflict": {
