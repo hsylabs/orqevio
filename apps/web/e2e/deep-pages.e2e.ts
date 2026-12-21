@@ -45,7 +45,11 @@ test('a page 40 levels down says a page far above it went to the trash, and brin
   await page.keyboard.press('ControlOrMeta+k')
   const palette = page.getByRole('dialog', { name: 'Buscar' })
   await palette.getByRole('combobox', { name: 'Paleta de comandos' }).fill('Nivel 40')
-  await palette.getByRole('option', { name: /Nivel 40/ }).first().click()
+  // The page is listed by its name, and the search in titles and content answers a moment later
+  // with its own group on top. Each new row moves the list and makes it put its rows back in order;
+  // a click given meanwhile lands on no row and opens nothing. Wait for both, then click.
+  await expect(palette.getByRole('option', { name: /Nivel 40/ })).toHaveCount(2)
+  await palette.getByRole('group', { name: 'En el contenido' }).getByRole('option', { name: /Nivel 40/ }).click()
   await page.waitForURL(`**/d/${ids[39]}`)
   await expect(page.locator('.orq-prose')).toBeVisible()
 
