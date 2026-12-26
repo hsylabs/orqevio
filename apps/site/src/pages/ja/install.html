@@ -8,6 +8,7 @@
         <a href="#button">ボタンで</a>
         <a href="#docker">Dockerで</a>
         <a href="#access">初回ログイン</a>
+        <a href="#app">アプリとして</a>
         <a href="#backups">バックアップとエクスポート</a>
         <a href="#agents">エージェントの接続</a>
         <a href="#update">更新</a>
@@ -72,6 +73,15 @@
     <p>Orqevioは、セットアップしたときのブラウザの言語で表示されます。対応言語は英語、スペイン語、フランス語、ポルトガル語、イタリア語、ドイツ語、オランダ語、日本語で、<strong>設定</strong>からいつでも変更できます。</p>
     <p class="note"><strong>データの管理はご自身で。</strong>Orqevioは現状のまま提供され、保証はありません。アクセスキーと保管庫の回復キーを安全に保管し、バックアップは別の場所にも保管し、保管庫も定期的にエクスポートしてください。</p>
 
+    <h2 id="app">スマートフォンやパソコンでアプリとして使う</h2>
+    <p>お使いのコピーは、専用のアイコンとウィンドウを持つアプリとしてインストールできます。利用にはコピーへの接続が必要で、コピーと一緒に更新されます。コピーは HTTPS で公開されている必要があります。</p>
+    <ul>
+      <li><strong>iPhone と iPad：</strong>Safari でコピーを開き、<strong>共有</strong>をタップして<strong>ホーム画面に追加</strong>を選びます。</li>
+      <li><strong>Android：</strong>Chrome でコピーを開き、⋮ メニューから<strong>インストールしてショートカットを作成</strong> → <strong>インストール</strong>（または<strong>ホーム画面に追加</strong>）を選びます。</li>
+      <li><strong>パソコン：</strong>Chrome または Edge ではアドレスバーのインストールアイコンを、Mac の Safari では<strong>ファイル → Dock に追加</strong>を使います。</li>
+    </ul>
+    <p>初回はアクセスキーをもう一度求められることがあります。</p>
+
     <h2 id="backups">バックアップとエクスポート</h2>
     <p>Orqevioは毎日、保管庫・ゴミ箱・履歴・添付ファイルを含めて自動でバックアップを作成し、毎日のバックアップの最新7件、それとは別に手動で作成した最新7件、そして最後の復元の前に作成した1件を保持します。Dockerではボリュームの<code>backups</code>フォルダー、Cloudflareではアカウント内のR2バケット<code>&lt;名前&gt;-backups</code>に保存されます。<strong>設定 → バックアップ</strong>で一覧を確認し、<strong>今すぐバックアップ</strong>で作成でき、アクセスキーを入力すればどれでも復元できます。復元の前に、現在の状態もバックアップされるので、元に戻せます。</p>
     <p><strong>設定 → データのエクスポート</strong>では、Orqevioがなくても読めるZIPをダウンロードできます。各ワークスペースのタスクはJSON、ドキュメントはMarkdown、それに添付ファイルが含まれます。保管庫には専用の暗号化エクスポートがあります。</p>
@@ -104,21 +114,21 @@
     <p><strong>設定 → Orqevioのアンインストール</strong>で、ワークスペース、ドキュメント、添付ファイル、保管庫、エージェントのアクセスをすべて完全に削除します。アクセスキーとOrqevioの名前を入力して確定します。その後、残りを削除する方法が表示されます。</p>
     <p class="note"><strong>まず、残しておきたいものを取り出してください。</strong><strong>設定 → データのエクスポート</strong>でZIPをダウンロードできます。保管庫には専用の暗号化エクスポートがあります。</p>
     <h3>コマンドでインストールした場合</h3>
-    <p>お使いのコンピューターで<code>npx create-orqevio@latest uninstall</code>を実行すると、設定画面を使わずにすべて完了します。Orqevioの名前の入力と、バックアップも削除するかどうかを尋ね、添付ファイルが残っていれば、先に空にするためにOrqevioのアドレスを尋ねます。名前が<code>orqevio</code>でない場合は<code>--name &lt;名前&gt;</code>を付けてください。</p>
+    <p>お使いのコンピューターで<code>npx create-orqevio@latest uninstall</code>を実行すると、設定画面を使わずにすべて完了します。バックアップも削除するかどうかを尋ね、Orqevioの名前を入力させ、バケットにファイルが残っていれば、先に空にするためにOrqevioのアドレスを尋ねます。名前が<code>orqevio</code>でない場合は<code>--name &lt;名前&gt;</code>を付けてください。</p>
     <h3>ボタンでインストールした場合</h3>
     <p>次の順に行います：</p>
     <ol>
-      <li>Orqevioで<strong>設定 → Orqevioのアンインストール</strong>を実行します。データと添付ファイルが削除され、バックアップは残すか削除するかを選べます。</li>
+      <li>Orqevioで<strong>設定 → Orqevioのアンインストール</strong>を実行します。データと添付ファイルが削除され、バックアップは残すか削除するかを選べます。その後、残っているものがWorkerとバケットの名前とともに表示されます。</li>
       <li>CloudflareでWorkerを削除します：<strong>Workers &amp; Pages → 対象のWorker → Settings → Delete</strong>。</li>
-      <li>添付ファイル用とバックアップ用の2つのR2バケット（名前を変えていなければ<code>orqevio-uploads</code>と<code>orqevio-backups</code>）を削除します：<strong>R2 → バケット → Settings → Delete Bucket</strong>。先にバケットを空にする必要があります（同じ画面の<strong>Empty Bucket</strong>）。別のOrqevioで復元する可能性があれば、バックアップ用は残してください。</li>
+      <li>その画面に表示される添付ファイル用とバックアップ用の2つのR2バケットを削除します：<strong>R2 → バケット → Settings → Delete Bucket</strong>。先にバケットを空にする必要があります（同じ画面の<strong>Empty Bucket</strong>）。再びインストールして復元する可能性があれば、バックアップ用は残してください。</li>
       <li>GitHubまたはGitLabで、ボタンが作成したリポジトリを削除します。</li>
       <li>Cloudflareの<strong>My Profile → API Tokens</strong>で、ほかで使っていなければビルドトークンを削除します。</li>
     </ol>
     <h3>Dockerの場合</h3>
     <ol>
-      <li>バックアップを残す場合は、先にコピーします：<code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li>バックアップを残す場合は、先にインストールしたフォルダーの外へコピーします：<code>docker compose cp app:/data/backups ../orqevio-backups</code>（<code>BACKUP_DIR</code>に自分のフォルダーを指定した場合は、そこに残ります）</li>
       <li><code>docker compose down -v</code>で、コンテナーとボリュームを中身ごと削除します。</li>
-      <li>インストールしたフォルダーを削除します。</li>
+      <li>ダウンロードした<code>docker-compose.yml</code>と<code>.env</code>を削除します。</li>
     </ol>
 
     <h2 id="costs">費用</h2>

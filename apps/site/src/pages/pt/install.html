@@ -8,6 +8,7 @@
         <a href="#button">Com o botão</a>
         <a href="#docker">Com Docker</a>
         <a href="#access">Primeiro acesso</a>
+        <a href="#app">Como app</a>
         <a href="#backups">Backups e exportação</a>
         <a href="#agents">Conectar agentes</a>
         <a href="#update">Atualizar</a>
@@ -72,6 +73,15 @@
     <p>Sua cópia adota o idioma do seu navegador no momento em que você a configura: inglês, espanhol, francês, português, italiano, alemão, holandês ou japonês. Você pode mudá-lo quando quiser em <strong>Configurações</strong>.</p>
     <p class="note"><strong>Seus dados, sua responsabilidade.</strong> O Orqevio é fornecido como está, sem garantias. Guarde bem sua chave de acesso e a chave de recuperação do seu cofre, guarde seus backups também em outro lugar e exporte seu cofre de vez em quando.</p>
 
+    <h2 id="app">Como app no celular e no computador</h2>
+    <p>Sua cópia pode ser instalada como um app, com ícone e janela próprios. Ela continua precisando de conexão com a sua cópia e se atualiza junto com ela. Sua cópia precisa ser servida por HTTPS.</p>
+    <ul>
+      <li><strong>iPhone e iPad:</strong> abra sua cópia no Safari, toque em <strong>Compartilhar</strong> e escolha <strong>Adicionar à Tela de Início</strong>.</li>
+      <li><strong>Android:</strong> abra sua cópia no Chrome, abra o menu ⋮ e escolha <strong>Instalar e criar atalho</strong> → <strong>Instalar</strong> (ou <strong>Adicionar à tela inicial</strong>).</li>
+      <li><strong>Computador:</strong> no Chrome ou no Edge, use o ícone de instalar na barra de endereço; no Safari do Mac, <strong>Arquivo → Adicionar ao Dock</strong>.</li>
+    </ul>
+    <p>Na primeira vez, ele pode pedir sua chave de acesso de novo.</p>
+
     <h2 id="backups">Backups e exportação</h2>
     <p>Sua cópia faz um backup de si mesma todos os dias, com o cofre, a lixeira, o histórico e os anexos, e mantém os 7 backups diários mais recentes, os 7 mais recentes feitos à mão e o feito antes da última restauração: com Docker, na pasta <code>backups</code> do volume; na Cloudflare, no bucket R2 <code>&lt;nome&gt;-backups</code> da sua conta. Em <strong>Configurações → Backups</strong> você os vê, faz um com <strong>Fazer backup agora</strong> e restaura qualquer um deles depois de digitar sua chave de acesso. Antes de restaurar, sua cópia faz um backup de como está, para que você possa voltar.</p>
     <p><strong>Configurações → Exportar seus dados</strong> baixa um ZIP que você pode ler sem o Orqevio: as tarefas de cada espaço em JSON, os documentos em Markdown e os anexos. O cofre tem sua própria exportação criptografada.</p>
@@ -104,21 +114,21 @@
     <p><strong>Configurações → Desinstalar o Orqevio</strong> apaga tudo para sempre: espaços, documentos, anexos, o cofre e o acesso dos seus agentes. Você confirma com sua chave de acesso e digitando o nome da cópia. Depois, a cópia mostra como remover o que sobrou.</p>
     <p class="note"><strong>Antes, leve o que quiser guardar.</strong> <strong>Configurações → Exportar seus dados</strong> baixa um ZIP; o cofre tem a própria exportação criptografada.</p>
     <h3>Instalada com um comando</h3>
-    <p>No seu computador, <code>npx create-orqevio@latest uninstall</code> faz tudo, sem passar por Configurações: pede que você digite o nome da cópia, pergunta se apaga também os backups e, se sobrarem anexos, pede o endereço da sua cópia para esvaziá-la antes. Acrescente <code>--name &lt;nome&gt;</code> se a sua cópia não se chamar <code>orqevio</code>.</p>
+    <p>No seu computador, <code>npx create-orqevio@latest uninstall</code> faz tudo, sem passar por Configurações: pergunta se apaga também os backups, pede que você digite o nome da cópia e, se os buckets ainda tiverem arquivos, o endereço da sua cópia para esvaziá-los antes. Acrescente <code>--name &lt;nome&gt;</code> se a sua cópia não se chamar <code>orqevio</code>.</p>
     <h3>Instalada com o botão</h3>
     <p>Nesta ordem:</p>
     <ol>
-      <li>Na sua cópia, <strong>Configurações → Desinstalar o Orqevio</strong>: apaga seus dados e anexos e deixa você manter ou apagar os backups.</li>
+      <li>Na sua cópia, <strong>Configurações → Desinstalar o Orqevio</strong>: apaga seus dados e anexos e deixa você manter ou apagar os backups. Depois mostra o que sobrou, com os nomes do Worker e dos buckets.</li>
       <li>Na Cloudflare, apague o Worker: <strong>Workers &amp; Pages → seu Worker → Settings → Delete</strong>.</li>
-      <li>Apague os dois buckets do R2, o de anexos e o de backups (<code>orqevio-uploads</code> e <code>orqevio-backups</code>, se você não mudou os nomes): <strong>R2 → bucket → Settings → Delete Bucket</strong>. Antes, o bucket precisa estar vazio (<strong>Empty Bucket</strong>, no mesmo lugar). Guarde o de backups se talvez for restaurá-los em outra cópia.</li>
+      <li>Apague os dois buckets do R2 que essa tela indica, o de anexos e o de backups: <strong>R2 → bucket → Settings → Delete Bucket</strong>. Antes, o bucket precisa estar vazio (<strong>Empty Bucket</strong>, no mesmo lugar). Guarde o de backups se talvez for instalar de novo e restaurá-los.</li>
       <li>No GitHub ou GitLab, apague o repositório que o botão criou.</li>
       <li>Na Cloudflare, em <strong>My Profile → API Tokens</strong>, apague o token de build dela, se nada mais o usar.</li>
     </ol>
     <h3>Com Docker</h3>
     <ol>
-      <li>Para guardar os backups, copie-os antes: <code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li>Para guardar os backups, primeiro copie-os para fora da pasta de instalação: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (se você definiu em <code>BACKUP_DIR</code> uma pasta sua, eles ficam lá)</li>
       <li><code>docker compose down -v</code> apaga os contêineres e o volume, com tudo o que há nele.</li>
-      <li>Apague a pasta onde você a instalou.</li>
+      <li>Apague os arquivos que você baixou, <code>docker-compose.yml</code> e <code>.env</code>.</li>
     </ol>
 
     <h2 id="costs">Custos</h2>

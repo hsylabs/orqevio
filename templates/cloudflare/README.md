@@ -1,6 +1,6 @@
 # Your copy of Orqevio
 
-This repository deploys your own copy of [Orqevio](https://github.com/hsylabs/orqevio) to your Cloudflare account: a Worker with the web app, the API and MCP, a Durable Object with your SQLite database and an R2 bucket for attachments.
+This repository deploys your own copy of [Orqevio](https://github.com/hsylabs/orqevio) to your Cloudflare account: a Worker with the web app, the API and MCP, a Durable Object with your SQLite database and two R2 buckets, for attachments and for daily backups.
 
 Every change to the main branch deploys automatically (Workers Builds).
 
@@ -27,10 +27,10 @@ First, take what you want to keep: **Settings → Export your data** downloads a
 
 1. In your copy, **Settings → Uninstall Orqevio**: it deletes your data and attachments, and lets you keep or delete the backups.
 2. In the Cloudflare dashboard, delete the Worker: **Workers & Pages → your Worker → Settings → Delete**.
-3. Delete its two R2 buckets, the ones named in `wrangler.jsonc`: **R2 → bucket → Settings → Delete Bucket**. A bucket has to be empty first (**Empty Bucket**, in the same place). Keep the backups one if you may restore them in another copy.
-4. Delete this repository.
-5. In Cloudflare, **My Profile → API Tokens**: delete the build token, if nothing else uses it.
+3. Delete the two R2 buckets your copy names after uninstalling (they are also in `wrangler.jsonc`): **R2 → bucket → Settings → Delete Bucket**. A bucket has to be empty first (**Empty Bucket**, in the same place). Keep the backups one if you may install a copy again and restore them.
+4. In Cloudflare, **My Profile → API Tokens**: delete the build token, if nothing else uses it.
+5. Delete this repository.
 
 ## What to leave alone
 
-`wrangler.jsonc` only sets the name of the Worker and the name of the bucket: the rest of the configuration comes from the installed package, so updates arrive complete.
+`wrangler.jsonc` only sets the name of the Worker and the names of the buckets: the rest of the configuration comes from the installed package, so updates arrive complete.

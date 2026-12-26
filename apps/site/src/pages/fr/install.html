@@ -8,6 +8,7 @@
         <a href="#button">Avec le bouton</a>
         <a href="#docker">Avec Docker</a>
         <a href="#access">Première connexion</a>
+        <a href="#app">En application</a>
         <a href="#backups">Sauvegardes et export</a>
         <a href="#agents">Connecter des agents</a>
         <a href="#update">Mettre à jour</a>
@@ -72,6 +73,15 @@
     <p>Votre copie adopte la langue de votre navigateur au moment où vous en prenez possession : anglais, espagnol, français, portugais, italien, allemand, néerlandais ou japonais. Vous pouvez la changer à tout moment dans <strong>Paramètres</strong>.</p>
     <p class="note"><strong>Vos données, votre responsabilité.</strong> Orqevio est fourni tel quel, sans garantie. Conservez en lieu sûr votre clé d’accès et la clé de récupération de votre coffre-fort, gardez aussi vos sauvegardes ailleurs et exportez régulièrement votre coffre-fort.</p>
 
+    <h2 id="app">En application sur mobile et ordinateur</h2>
+    <p>Votre copie peut s’installer comme une application, avec son icône et sa fenêtre. Elle a toujours besoin de joindre votre copie et se met à jour avec elle. Votre copie doit être servie en HTTPS.</p>
+    <ul>
+      <li><strong>iPhone et iPad :</strong> ouvrez votre copie dans Safari, touchez <strong>Partager</strong> et choisissez <strong>Sur l’écran d’accueil</strong>.</li>
+      <li><strong>Android :</strong> ouvrez votre copie dans Chrome, ouvrez le menu ⋮ et choisissez <strong>Installer et créer un raccourci</strong> → <strong>Installer</strong> (ou <strong>Ajouter à l’écran d’accueil</strong>).</li>
+      <li><strong>Ordinateur :</strong> dans Chrome ou Edge, utilisez l’icône d’installation de la barre d’adresse ; dans Safari sur Mac, <strong>Fichier → Ajouter au Dock</strong>.</li>
+    </ul>
+    <p>La première fois, elle peut redemander votre clé d’accès.</p>
+
     <h2 id="backups">Sauvegardes et export</h2>
     <p>Votre copie se sauvegarde chaque jour, avec le coffre-fort, la corbeille, l’historique et les pièces jointes, et garde les 7 sauvegardes quotidiennes les plus récentes, les 7 plus récentes faites à la main et celle faite avant la dernière restauration : avec Docker, dans le dossier <code>backups</code> de son volume ; sur Cloudflare, dans le bucket R2 <code>&lt;nom&gt;-backups</code> de votre compte. Dans <strong>Paramètres → Sauvegardes</strong>, vous les voyez, en faites une avec <strong>Sauvegarder maintenant</strong> et restaurez celle de votre choix après avoir saisi votre clé d’accès. Avant de restaurer, votre copie se sauvegarde telle qu’elle est, pour que vous puissiez y revenir.</p>
     <p><strong>Paramètres → Exporter vos données</strong> télécharge un ZIP lisible sans Orqevio : les tâches de chaque espace en JSON, ses documents en Markdown et les pièces jointes. Le coffre-fort a son propre export chiffré.</p>
@@ -104,21 +114,21 @@
     <p><strong>Paramètres → Désinstaller Orqevio</strong> supprime tout définitivement : espaces, documents, pièces jointes, coffre-fort et accès de vos agents. Vous confirmez avec votre clé d’accès et en saisissant le nom de la copie. La copie vous montre ensuite comment retirer ce qui reste.</p>
     <p class="note"><strong>Avant tout, emportez ce que vous voulez garder.</strong> <strong>Paramètres → Exporter vos données</strong> télécharge un ZIP ; le coffre-fort a son propre export chiffré.</p>
     <h3>Installée avec une commande</h3>
-    <p>Depuis votre ordinateur, <code>npx create-orqevio@latest uninstall</code> fait tout, sans passer par Paramètres : la commande vous demande de saisir le nom de la copie, s’il faut aussi supprimer les sauvegardes et, s’il reste des pièces jointes, l’adresse de votre copie pour la vider d’abord. Ajoutez <code>--name &lt;nom&gt;</code> si votre copie ne s’appelle pas <code>orqevio</code>.</p>
+    <p>Depuis votre ordinateur, <code>npx create-orqevio@latest uninstall</code> fait tout, sans passer par Paramètres : la commande demande s’il faut aussi supprimer les sauvegardes, vous fait saisir le nom de la copie et, si ses buckets contiennent encore des fichiers, l’adresse de votre copie pour les vider d’abord. Ajoutez <code>--name &lt;nom&gt;</code> si votre copie ne s’appelle pas <code>orqevio</code>.</p>
     <h3>Installée avec le bouton</h3>
     <p>Dans cet ordre :</p>
     <ol>
-      <li>Dans votre copie, <strong>Paramètres → Désinstaller Orqevio</strong> : vos données et pièces jointes sont supprimées, et vous choisissez de garder ou non les sauvegardes.</li>
+      <li>Dans votre copie, <strong>Paramètres → Désinstaller Orqevio</strong> : vos données et pièces jointes sont supprimées, et vous choisissez de garder ou non les sauvegardes. La copie affiche ensuite ce qui reste, avec les noms de son Worker et de ses buckets.</li>
       <li>Dans Cloudflare, supprimez le Worker : <strong>Workers &amp; Pages → votre Worker → Settings → Delete</strong>.</li>
-      <li>Supprimez ses deux buckets R2, pour les pièces jointes et pour les sauvegardes (<code>orqevio-uploads</code> et <code>orqevio-backups</code>, sauf si vous les avez renommés) : <strong>R2 → bucket → Settings → Delete Bucket</strong>. Un bucket doit d’abord être vide (<strong>Empty Bucket</strong>, au même endroit). Gardez celui des sauvegardes si vous comptez peut-être les restaurer dans une autre copie.</li>
+      <li>Supprimez les deux buckets R2 que cet écran nomme, pour les pièces jointes et pour les sauvegardes : <strong>R2 → bucket → Settings → Delete Bucket</strong>. Un bucket doit d’abord être vide (<strong>Empty Bucket</strong>, au même endroit). Gardez celui des sauvegardes si vous comptez peut-être réinstaller une copie et les restaurer.</li>
       <li>Dans GitHub ou GitLab, supprimez le dépôt créé par le bouton.</li>
       <li>Dans Cloudflare, <strong>My Profile → API Tokens</strong> : supprimez son jeton de build, si rien d’autre ne l’utilise.</li>
     </ol>
     <h3>Avec Docker</h3>
     <ol>
-      <li>Pour garder les sauvegardes, copiez-les d’abord : <code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li>Pour garder les sauvegardes, sortez-les d’abord du dossier d’installation : <code>docker compose cp app:/data/backups ../orqevio-backups</code> (si vous avez mis dans <code>BACKUP_DIR</code> un dossier à vous, elles y restent)</li>
       <li><code>docker compose down -v</code> supprime les conteneurs et le volume, avec tout son contenu.</li>
-      <li>Supprimez le dossier où vous l’avez installée.</li>
+      <li>Supprimez les fichiers téléchargés, <code>docker-compose.yml</code> et <code>.env</code>.</li>
     </ol>
 
     <h2 id="costs">Coûts</h2>

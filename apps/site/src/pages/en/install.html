@@ -8,6 +8,7 @@
         <a href="#button">With the button</a>
         <a href="#docker">With Docker</a>
         <a href="#access">First sign-in</a>
+        <a href="#app">As an app</a>
         <a href="#backups">Backups and export</a>
         <a href="#agents">Connect agents</a>
         <a href="#update">Update</a>
@@ -72,6 +73,15 @@
     <p>Your copy speaks the language your browser uses when you claim it, in English, Spanish, French, Portuguese, Italian, German, Dutch or Japanese. You can change it at any time in <strong>Settings</strong>.</p>
     <p class="note"><strong>Your data, your responsibility.</strong> Orqevio is provided as is, without warranty. Keep your access key and your vault’s recovery key safe, keep your backups somewhere else too, and export your vault from time to time.</p>
 
+    <h2 id="app">As an app on your phone and computer</h2>
+    <p>Your copy can be installed as an app, with its own icon and window. It still needs to reach your copy, and it is updated with it. Your copy must be served over HTTPS.</p>
+    <ul>
+      <li><strong>iPhone and iPad:</strong> open your copy in Safari, tap <strong>Share</strong> and choose <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Android:</strong> open your copy in Chrome, open the ⋮ menu and choose <strong>Install and create shortcut</strong> → <strong>Install</strong> (or <strong>Add to Home screen</strong>).</li>
+      <li><strong>Computer:</strong> in Chrome or Edge, use the install icon in the address bar; in Safari on a Mac, <strong>File → Add to Dock</strong>.</li>
+    </ul>
+    <p>The first time, it may ask for your access key again.</p>
+
     <h2 id="backups">Backups and export</h2>
     <p>Your copy backs itself up every day, with the vault, the trash, the history and the attachments, and keeps the 7 newest daily backups, the 7 newest made by hand and the one made before the last restore: with Docker, in the <code>backups</code> folder of its volume; on Cloudflare, in the R2 bucket <code>&lt;name&gt;-backups</code> of your account. In <strong>Settings → Backups</strong> you see them, make one with <strong>Back up now</strong> and restore any of them after typing your access key. Before restoring, your copy backs itself up as it is, so you can go back.</p>
     <p><strong>Settings → Export your data</strong> downloads a ZIP you can read without Orqevio: each workspace’s tasks in JSON, its documents in Markdown and the attachments. The vault has its own encrypted export.</p>
@@ -104,21 +114,21 @@
     <p><strong>Settings → Uninstall Orqevio</strong> deletes everything for good: workspaces, documents, attachments, the vault and your agents’ access. You confirm with your access key and by typing the copy’s name. Then the copy shows how to remove what’s left.</p>
     <p class="note"><strong>First, take what you want to keep.</strong> <strong>Settings → Export your data</strong> downloads a ZIP; the vault has its own encrypted export.</p>
     <h3>Installed with a command</h3>
-    <p>From your computer, <code>npx create-orqevio@latest uninstall</code> does it all, without going through Settings: it asks you to type the copy’s name and whether to delete the backups too and, if attachments are left, asks for your copy’s address to empty it first. Add <code>--name &lt;name&gt;</code> if your copy isn’t called <code>orqevio</code>.</p>
+    <p>From your computer, <code>npx create-orqevio@latest uninstall</code> does it all, without going through Settings: it asks whether to delete the backups too, has you type the copy’s name and, if its buckets still hold files, asks for your copy’s address to empty them first. Add <code>--name &lt;name&gt;</code> if your copy isn’t called <code>orqevio</code>.</p>
     <h3>Installed with the button</h3>
     <p>In this order:</p>
     <ol>
-      <li>In your copy, <strong>Settings → Uninstall Orqevio</strong>: it deletes your data and attachments, and lets you keep or delete the backups.</li>
+      <li>In your copy, <strong>Settings → Uninstall Orqevio</strong>: it deletes your data and attachments, and lets you keep or delete the backups. It then shows what is left, with the names of its Worker and buckets.</li>
       <li>In Cloudflare, delete the Worker: <strong>Workers &amp; Pages → your Worker → Settings → Delete</strong>.</li>
-      <li>Delete its two R2 buckets, for attachments and for backups (<code>orqevio-uploads</code> and <code>orqevio-backups</code> unless you renamed them): <strong>R2 → bucket → Settings → Delete Bucket</strong>. A bucket has to be empty first (<strong>Empty Bucket</strong>, in the same place). Keep the backups one if you may restore them in another copy.</li>
+      <li>Delete the two R2 buckets that screen names, for attachments and for backups: <strong>R2 → bucket → Settings → Delete Bucket</strong>. A bucket has to be empty first (<strong>Empty Bucket</strong>, in the same place). Keep the backups one if you may install a copy again and restore them.</li>
       <li>In GitHub or GitLab, delete the repository the button created.</li>
       <li>In Cloudflare, <strong>My Profile → API Tokens</strong>: delete its build token, if nothing else uses it.</li>
     </ol>
     <h3>With Docker</h3>
     <ol>
-      <li>To keep the backups, copy them out first: <code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li>To keep the backups, first copy them out of the folder you installed in: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (if you set <code>BACKUP_DIR</code> to a folder of your own, they stay there)</li>
       <li><code>docker compose down -v</code> deletes the containers and the volume, with everything in it.</li>
-      <li>Delete the folder where you installed it.</li>
+      <li>Delete the files you downloaded, <code>docker-compose.yml</code> and <code>.env</code>.</li>
     </ol>
 
     <h2 id="costs">Costs</h2>

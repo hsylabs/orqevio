@@ -441,7 +441,7 @@ function UninstalledBackups({ backups, docker }: { backups: NonNullable<Uninstal
       <p>
         <Trans t={t} i18nKey={`uninstalled.backups.${key}`} values={{ name: where.name }} components={{ code }} />
       </p>
-      {kept && where.kind === 'folder' && docker && <CommandLine value={`docker compose cp app:${where.name} ./orqevio-backups`} />}
+      {kept && where.kind === 'folder' && docker && <CommandLine value={`docker compose cp app:${where.name} ../orqevio-backups`} />}
     </div>
   )
 }

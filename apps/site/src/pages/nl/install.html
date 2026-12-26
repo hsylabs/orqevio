@@ -8,6 +8,7 @@
         <a href="#button">Met de knop</a>
         <a href="#docker">Met Docker</a>
         <a href="#access">Eerste keer inloggen</a>
+        <a href="#app">Als app</a>
         <a href="#backups">Back-ups en export</a>
         <a href="#agents">Agents koppelen</a>
         <a href="#update">Bijwerken</a>
@@ -72,6 +73,15 @@
     <p>Je installatie spreekt de taal die je browser gebruikt op het moment dat je hem instelt: Engels, Spaans, Frans, Portugees, Italiaans, Duits, Nederlands of Japans. Je kunt de taal altijd wijzigen in <strong>Instellingen</strong>.</p>
     <p class="note"><strong>Jouw gegevens, jouw verantwoordelijkheid.</strong> Orqevio wordt geleverd zoals het is, zonder garantie. Bewaar je toegangssleutel en de herstelsleutel van je kluis goed, bewaar je back-ups ook ergens anders en exporteer je kluis af en toe.</p>
 
+    <h2 id="app">Als app op telefoon en computer</h2>
+    <p>Je kopie kun je als app installeren, met een eigen pictogram en venster. Ze heeft nog steeds verbinding met je kopie nodig en wordt samen met haar bijgewerkt. Je kopie moet via HTTPS bereikbaar zijn.</p>
+    <ul>
+      <li><strong>iPhone en iPad:</strong> open je kopie in Safari, tik op <strong>Deel</strong> en kies <strong>Zet op beginscherm</strong>.</li>
+      <li><strong>Android:</strong> open je kopie in Chrome, open het menu ⋮ en kies <strong>Installeren en snelkoppeling maken</strong> → <strong>Installeren</strong> (of <strong>Toevoegen aan startscherm</strong>).</li>
+      <li><strong>Computer:</strong> in Chrome of Edge via het installatiepictogram in de adresbalk; in Safari op een Mac via <strong>Archief → Voeg toe aan Dock</strong>.</li>
+    </ul>
+    <p>De eerste keer kan ze opnieuw om je toegangssleutel vragen.</p>
+
     <h2 id="backups">Back-ups en export</h2>
     <p>Je installatie maakt elke dag een back-up van zichzelf, met de kluis, de prullenbak, de geschiedenis en de bijlagen, en bewaart de 7 nieuwste dagelijkse back-ups, de 7 nieuwste die je zelf maakt en die van voor het laatste terugzetten: met Docker in de map <code>backups</code> van haar volume, op Cloudflare in de R2-bucket <code>&lt;naam&gt;-backups</code> van je account. In <strong>Instellingen → Back-ups</strong> zie je ze, maak je er een met <strong>Nu een back-up maken</strong> en zet je er een terug nadat je je toegangssleutel hebt ingetypt. Voor het terugzetten maakt je installatie een back-up van hoe ze nu is, zodat je terug kunt.</p>
     <p><strong>Instellingen → Je gegevens exporteren</strong> downloadt een ZIP die je zonder Orqevio kunt lezen: de taken van elke werkruimte in JSON, de documenten in Markdown en de bijlagen. De kluis heeft een eigen versleutelde export.</p>
@@ -104,21 +114,21 @@
     <p><strong>Instellingen → Orqevio verwijderen</strong> wist alles definitief: werkruimtes, documenten, bijlagen, de kluis en de toegang van je agents. Je bevestigt met je toegangssleutel en door de naam van de installatie te typen. Daarna laat de installatie zien hoe je de rest weghaalt.</p>
     <p class="note"><strong>Neem eerst mee wat je wilt bewaren.</strong> <strong>Instellingen → Je gegevens exporteren</strong> downloadt een ZIP; de kluis heeft een eigen versleutelde export.</p>
     <h3>Geïnstalleerd met een opdracht</h3>
-    <p>Op je computer doet <code>npx create-orqevio@latest uninstall</code> alles, zonder Instellingen: je typt de naam van de installatie, het vraagt of ook de back-ups weg mogen en, als er nog bijlagen zijn, naar het adres van je installatie om die eerst te legen. Voeg <code>--name &lt;naam&gt;</code> toe als je installatie niet <code>orqevio</code> heet.</p>
+    <p>Op je computer doet <code>npx create-orqevio@latest uninstall</code> alles, zonder Instellingen: het vraagt of ook de back-ups weg mogen, laat je de naam van de installatie typen en vraagt, als de buckets nog bestanden bevatten, naar het adres van je installatie om ze eerst te legen. Voeg <code>--name &lt;naam&gt;</code> toe als je installatie niet <code>orqevio</code> heet.</p>
     <h3>Geïnstalleerd met de knop</h3>
     <p>In deze volgorde:</p>
     <ol>
-      <li>In je installatie, <strong>Instellingen → Orqevio verwijderen</strong>: wist je gegevens en bijlagen en laat je de back-ups bewaren of verwijderen.</li>
+      <li>In je installatie, <strong>Instellingen → Orqevio verwijderen</strong>: wist je gegevens en bijlagen en laat je de back-ups bewaren of verwijderen. Daarna toont hij wat er overblijft, met de namen van de Worker en de buckets.</li>
       <li>Verwijder in Cloudflare de Worker: <strong>Workers &amp; Pages → je Worker → Settings → Delete</strong>.</li>
-      <li>Verwijder de twee R2-buckets, voor bijlagen en voor back-ups (<code>orqevio-uploads</code> en <code>orqevio-backups</code>, tenzij je ze hernoemde): <strong>R2 → bucket → Settings → Delete Bucket</strong>. Een bucket moet eerst leeg zijn (<strong>Empty Bucket</strong>, op dezelfde plek). Bewaar die met de back-ups als je ze misschien in een andere installatie terugzet.</li>
+      <li>Verwijder de twee R2-buckets die dat scherm noemt, voor bijlagen en voor back-ups: <strong>R2 → bucket → Settings → Delete Bucket</strong>. Een bucket moet eerst leeg zijn (<strong>Empty Bucket</strong>, op dezelfde plek). Bewaar die met de back-ups als je misschien opnieuw installeert en ze wilt terugzetten.</li>
       <li>Verwijder in GitHub of GitLab de repository die de knop maakte.</li>
       <li>Verwijder in Cloudflare onder <strong>My Profile → API Tokens</strong> het build-token, als niets anders het gebruikt.</li>
     </ol>
     <h3>Met Docker</h3>
     <ol>
-      <li>Wil je de back-ups bewaren, kopieer ze dan eerst: <code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li>Wil je de back-ups bewaren, haal ze dan eerst uit de installatiemap: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (heb je <code>BACKUP_DIR</code> op een eigen map gezet, dan blijven ze daar)</li>
       <li><code>docker compose down -v</code> verwijdert de containers en het volume, met alles erin.</li>
-      <li>Verwijder de map waarin je hem installeerde.</li>
+      <li>Verwijder de gedownloade bestanden <code>docker-compose.yml</code> en <code>.env</code>.</li>
     </ol>
 
     <h2 id="costs">Kosten</h2>
