@@ -6,6 +6,8 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-26
+
 ### Added
 - **Eight more languages: Arabic, Russian, Turkish, Hindi, Indonesian, Vietnamese, Thai and Swedish.** The app, the installer (`--lang`), the website and the default columns and workspace of a new copy speak them, which makes twenty.
   - **Arabic reads from right to left**: the whole app and the website’s Arabic pages are mirrored.
@@ -37,6 +39,9 @@ To update your copy, see [Updates](README.md#updates) in the README.
   - Each section is ordered on its own by dragging.
   - Agents: `list_projects` says which projects are documentation, and `create_project` takes `documentation`. The REST API has `documentation` on projects, and so does the ZIP export (`tasks.json`).
   - Existing projects are unchanged.
+
+### Changed
+- **`POST /api/uninstall`, which `npx create-orqevio uninstall` calls, takes one more request on an uninstalled copy:** deleting the backups it kept, with the installer's authorization. Every other request there still answers `410`.
 
 ### Fixed
 - **Search ignores the stroke of Polish «ł» and Vietnamese «đ»**, as it already ignored accents:

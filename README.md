@@ -113,7 +113,7 @@ vault key ── AES-256-GCM, associated data = user + item id ──► encrypt
 - The `/api/vault/*` routes reject any request that carries an agent or OAuth token (`Authorization: Bearer …`) before reading any data, and the MCP server has no vault tools. Other credentials, such as those of a reverse proxy that asks for a password, leave the request to your session.
 
 **Agents**
-- Each token belongs to a single workspace and has permissions per area, for tasks and for docs: no access, read, or read and write. It's shown only once, and only its hash is stored.
+- Each token belongs to a single workspace and has permissions per area, for tasks and for docs: no access, read, or read and write. It reaches all of the workspace's projects, or only those you choose. It's shown only once, and only its hash is stored.
 - Each agent sees only the tools its token allows. With **Can delete and move**, which you can turn on or off for each token and connection, an agent deletes what it can write and moves cards to another board and files to another card or page. What it deletes goes to the **trash**, which only people see, restore or empty, and you can undo any of its changes from the history.
 - No agent can empty the trash, delete anything for good, delete a workspace or the account, or touch the tokens, the settings or the vault.
 - Every action is logged with its author (a person or an agent) and shows up in the app. You can revoke a token instantly, and make tokens expire after 30, 90 or 365 days.
