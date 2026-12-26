@@ -9,6 +9,8 @@
     "agentLive": "Agente activo",
     "projects": "Proyectos",
     "newProject": "Nuevo proyecto",
+    "documentation": "Documentación",
+    "newDocumentation": "Nueva documentación",
     "firstProject": {
       "title": "Crea tu primer proyecto",
       "body": "Agrupa tableros y documentos en un mismo lugar."
@@ -36,6 +38,8 @@
     "newPage": "Nueva página",
     "newPageIn": "Nueva página en {{name}}",
     "rename": "Nombre y color",
+    "toDocumentation": "Pasar a Documentación",
+    "toProjects": "Pasar a Proyectos",
     "delete": "Eliminar proyecto",
     "empty": "Vacío"
   },
@@ -73,14 +77,20 @@
     "startWithBoard": "Empezar con un tablero",
     "boardHint": "Columnas {{columns}}. Puedes cambiarlas cuando quieras.",
     "boardName": "Tareas",
-    "create": "Crear proyecto"
+    "create": "Crear proyecto",
+    "documentationTitle": "Nueva documentación general",
+    "documentation": "Documentación general",
+    "documentationHint": "Sale en «Documentación», encima de los proyectos.",
+    "documentationPlaceholder": "p. ej. Manual del equipo"
   },
   "projectSettings": {
     "title": "Proyecto",
     "name": "Nombre",
     "description": "Descripción",
     "optional": "Opcional",
-    "color": "Color"
+    "color": "Color",
+    "documentation": "Documentación general",
+    "documentationHint": "Sale en «Documentación», encima de los proyectos."
   },
   "actions": {
     "newBoard": {

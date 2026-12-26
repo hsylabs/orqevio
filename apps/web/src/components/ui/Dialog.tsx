@@ -15,9 +15,11 @@ interface DialogProps {
   footer?: ReactNode
   width?: string
   hideClose?: boolean
+  /** Where the focus goes on closing when what had it is gone, as a bar that left with it. */
+  fallbackFocus?: () => void
 }
 
-export function Dialog({ open, onOpenChange, title, description, children, footer, width = 'max-w-[460px]', hideClose }: DialogProps) {
+export function Dialog({ open, onOpenChange, title, description, children, footer, width = 'max-w-[460px]', hideClose, fallbackFocus }: DialogProps) {
   const { t } = useTranslation()
   const returnFocus = useReturnFocus(open)
   return (
@@ -34,7 +36,12 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
             field.focus()
           }}
           // Closing, the focus goes back to what had it; opened from a menu, to the menu's button.
-          onCloseAutoFocus={returnFocus}
+          onCloseAutoFocus={(e) => {
+            returnFocus(e)
+            if (e.defaultPrevented || !fallbackFocus) return
+            e.preventDefault()
+            fallbackFocus()
+          }}
           onEscapeKeyDown={keepOpenOnOwnEscape}
           // A notice's action (undo what was just deleted in it) leaves the dialog open, as a sheet.
           onPointerDownOutside={(e) => {
@@ -55,7 +62,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
               )}
             </div>
             {!hideClose && (
-              <D.Close className="-mr-2 grid size-8 shrink-0 place-items-center rounded-[9px] text-ink-3 hover:bg-hover hover:text-ink" aria-label={t('actions.close')}>
+              <D.Close className="-me-2 grid size-8 shrink-0 place-items-center rounded-[9px] text-ink-3 hover:bg-hover hover:text-ink" aria-label={t('actions.close')}>
                 <X className="size-4" />
               </D.Close>
             )}

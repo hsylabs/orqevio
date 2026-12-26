@@ -13,6 +13,7 @@ COPY apps/web/package.json apps/web/
 COPY packages/shared/package.json packages/shared/
 COPY packages/orqevio/package.json packages/orqevio/
 COPY packages/create-orqevio/package.json packages/create-orqevio/
+COPY patches/ patches/
 RUN pnpm install --frozen-lockfile
 
 COPY . .

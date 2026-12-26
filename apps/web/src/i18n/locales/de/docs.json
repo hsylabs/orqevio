@@ -323,6 +323,28 @@
         "label": "Berechnung für „{{column}}“: {{shown}}",
         "menu": "Berechnung für „{{column}}“",
         "column": "Spalte {{n}}"
+      },
+      "view": {
+        "open": "Ansehen, sortieren und filtern",
+        "title": "Tabelle ansehen",
+        "description": "Nur die Ansicht ändert sich: die Seite bleibt, wie sie ist.",
+        "as": "Ansicht",
+        "rows": "Zeilen",
+        "months": "Nach Monat",
+        "calendar": "Kalender",
+        "search": "Zeilen filtern…",
+        "dateColumn": "Datumsspalte",
+        "month": "Monat",
+        "allMonths": "Alle Monate",
+        "noDate": "Ohne Datum",
+        "sortBy": "Nach „{{column}}“ sortieren",
+        "empty": "Keine Zeile passt.",
+        "previousMonth": "Voriger Monat",
+        "nextMonth": "Nächster Monat",
+        "shown_one": "{{shown}} von {{count}} Zeile",
+        "shown_other": "{{shown}} von {{count}} Zeilen",
+        "day_one": "{{day}}: {{count}} Zeile",
+        "day_other": "{{day}}: {{count}} Zeilen"
       }
     },
     "block": {

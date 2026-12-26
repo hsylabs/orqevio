@@ -1,0 +1,38 @@
+{
+  "title": "Ana sayfa",
+  "greeting": "{{greeting}}, <name>{{name}}</name>.",
+  "onboarding": {
+    "title": "Başlarken",
+    "dismiss": "Başlarken bölümünü gizle",
+    "progress": "{{done}}/{{total}} tamamlandı",
+    "project": {
+      "title": "Proje oluşturun",
+      "body": "Panoları ve belgeleri bir araya toplayın."
+    },
+    "page": {
+      "title": "Sayfa yazın",
+      "body": "“/” ve “@” kullanarak Markdown ile belgeleyin."
+    },
+    "vault": {
+      "title": "Kasayı kurun",
+      "body": "Uçtan uca şifreli."
+    },
+    "agent": {
+      "title": "Ajan bağlayın",
+      "body": "MCP üzerinden Claude, Cursor veya VS Code."
+    }
+  },
+  "due": {
+    "title": "Son tarihi yaklaşanlar",
+    "empty": "Önümüzdeki 7 gün içinde son tarihi dolan bir şey yok."
+  },
+  "recent": {
+    "title": "Son belgeler",
+    "empty": "Henüz belge yok."
+  },
+  "activity": {
+    "title": "Etkinlik",
+    "agents": "Ajan etkinliği",
+    "empty": "Sizin ve ajanlarınızın yaptıkları burada görünecek."
+  }
+}

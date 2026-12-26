@@ -7,6 +7,7 @@ import { usePrompt } from '../../components/ui/prompt'
 import { del, errorMessage, patch, post } from '../../lib/api'
 import { keys, queryClient } from '../../lib/queries'
 import { toastTrashed, trashNote } from '../../lib/trash'
+import { refocusRow } from './row-focus'
 
 /** Shared flows to create, rename and delete, used by the sidebar, the project page, the rows of every list and the palette. */
 export function useStructureActions(workspaceId: string) {
@@ -61,6 +62,16 @@ export function useStructureActions(workspaceId: string) {
       try {
         await patch(`/pages/${page.id}`, { icon })
         await refreshPages()
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
+    /** Moves a project to the documentation list, or back. */
+    async markDocumentation(project: { id: string }, documentation: boolean) {
+      refocusRow(project.id)
+      try {
+        await patch(`/projects/${project.id}`, { documentation })
+        await refresh()
       } catch (error) {
         toast.error(errorMessage(error))
       }

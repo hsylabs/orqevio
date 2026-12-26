@@ -1,0 +1,168 @@
+{
+  "title": "‘{{name}}’ 기록",
+  "intro_other": "지난 {{count}}일 동안의 모든 변경 사항과 변경한 사람이에요.",
+  "empty_other": "지난 {{count}}일 동안 변경 사항이 없어요.",
+  "list": "변경 사항",
+  "entry": "{{name}}, {{when}}",
+  "older": "이전 변경 사항 보기",
+  "showChanges": "변경 내용 보기",
+  "hideChanges": "변경 내용 숨기기",
+  "lines": "추가된 줄: {{added}}. 삭제된 줄: {{removed}}.",
+  "loadFailed": "변경 내용을 불러오지 못했어요. 다시 시도하세요.",
+  "diff": "줄 단위 변경 내용",
+  "added": "추가됨: ",
+  "removed": "삭제됨: ",
+  "unchanged_other": "변경 없는 줄 {{count}}개",
+  "noLineChanges": "바뀐 줄이 없어요.",
+  "movedTo": "원래 위치가 없어져 다음 위치로 옮겼어요: {{place}}",
+  "quoted": "‘{{name}}’",
+  "unnamedLabel": "(이름 없음)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor>님이 이 페이지를 만들었어요",
+      "title": "<actor>{{actor}}</actor>님이 이름을 바꿨어요: ‘{{before}}’ → ‘{{after}}’",
+      "iconSet": "<actor>{{actor}}</actor>님이 아이콘을 바꿨어요: {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor>님이 아이콘을 제거했어요",
+      "content": "<actor>{{actor}}</actor>님이 내용을 수정했어요",
+      "movedInto": "<actor>{{actor}}</actor>님이 ‘{{to}}’ 안으로 옮겼어요",
+      "movedTop": "<actor>{{actor}}</actor>님이 프로젝트 최상위로 옮겼어요",
+      "movedToProject": "<actor>{{actor}}</actor>님이 ‘{{project}}’ 프로젝트로 옮겼어요",
+      "movedIntoProject": "<actor>{{actor}}</actor>님이 ‘{{project}}’ 프로젝트의 ‘{{to}}’ 안으로 옮겼어요",
+      "deleted": "<actor>{{actor}}</actor>님이 휴지통으로 옮겼어요",
+      "restored": "<actor>{{actor}}</actor>님이 휴지통에서 복원했어요"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor>님이 ‘{{column}}’ 열에 이 카드를 만들었어요",
+      "title": "<actor>{{actor}}</actor>님이 이름을 바꿨어요: ‘{{before}}’ → ‘{{after}}’",
+      "description": "<actor>{{actor}}</actor>님이 설명을 수정했어요",
+      "dueSet": "<actor>{{actor}}</actor>님이 마감일을 설정했어요: {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor>님이 마감일을 삭제했어요",
+      "labelsAdded_other": "<actor>{{actor}}</actor>님이 {{added}} 라벨을 추가했어요",
+      "labelsRemoved_other": "<actor>{{actor}}</actor>님이 {{removed}} 라벨을 제거했어요",
+      "labelsChanged": "<actor>{{actor}}</actor>님이 {{added}} 라벨을 추가하고 {{removed}} 라벨을 제거했어요",
+      "moved": "<actor>{{actor}}</actor>님이 ‘{{from}}’ 열에서 ‘{{to}}’ 열로 옮겼어요",
+      "archived": "<actor>{{actor}}</actor>님이 아카이브했어요",
+      "unarchived": "<actor>{{actor}}</actor>님이 아카이브에서 꺼냈어요",
+      "completed": "<actor>{{actor}}</actor>님이 완료로 표시했어요",
+      "uncompleted": "<actor>{{actor}}</actor>님이 미완료로 표시했어요",
+      "deleted": "<actor>{{actor}}</actor>님이 휴지통으로 옮겼어요",
+      "restored": "<actor>{{actor}}</actor>님이 휴지통에서 복원했어요",
+      "linked": "<actor>{{actor}}</actor>님이 ‘{{page}}’ 페이지에 연결했어요",
+      "unlinked": "<actor>{{actor}}</actor>님이 ‘{{page}}’ 페이지와의 연결을 해제했어요",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor>님이 ‘{{from}}’ 열에서 ‘{{to}}’ 열로 옮기고, 다른 보드에 속한 {{removed}} 라벨을 제거했어요"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor>님이 ‘{{title}}’ 체크리스트를 추가했어요",
+      "title": "<actor>{{actor}}</actor>님이 체크리스트 이름을 바꿨어요: ‘{{before}}’ → ‘{{after}}’",
+      "moved": "<actor>{{actor}}</actor>님이 ‘{{title}}’ 체크리스트를 {{from}}번째에서 {{to}}번째로 옮겼어요",
+      "deleted": "<actor>{{actor}}</actor>님이 ‘{{title}}’ 체크리스트를 휴지통으로 옮겼어요",
+      "restored": "<actor>{{actor}}</actor>님이 ‘{{title}}’ 체크리스트를 복원했어요"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor>님이 ‘{{checklist}}’에 ‘{{text}}’ 항목을 추가했어요",
+      "text": "<actor>{{actor}}</actor>님이 항목을 수정했어요: ‘{{before}}’ → ‘{{after}}’",
+      "done": "<actor>{{actor}}</actor>님이 ‘{{text}}’ 항목을 체크했어요",
+      "undone": "<actor>{{actor}}</actor>님이 ‘{{text}}’ 항목의 체크를 해제했어요",
+      "moved": "<actor>{{actor}}</actor>님이 ‘{{text}}’ 항목을 {{from}}번째에서 {{to}}번째로 옮겼어요",
+      "deleted": "<actor>{{actor}}</actor>님이 ‘{{text}}’ 항목을 휴지통으로 옮겼어요",
+      "restored": "<actor>{{actor}}</actor>님이 ‘{{text}}’ 항목을 복원했어요"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor>님이 댓글을 남겼어요: ‘{{text}}’",
+      "body": "<actor>{{actor}}</actor>님이 댓글을 수정했어요. 수정한 내용: ‘{{text}}’",
+      "deleted": "<actor>{{actor}}</actor>님이 댓글을 휴지통으로 옮겼어요: ‘{{text}}’",
+      "restored": "<actor>{{actor}}</actor>님이 댓글을 복원했어요: ‘{{text}}’"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor>님이 ‘{{name}}’ 파일을 첨부했어요",
+      "deleted": "<actor>{{actor}}</actor>님이 ‘{{name}}’ 파일을 휴지통으로 옮겼어요",
+      "restored": "<actor>{{actor}}</actor>님이 ‘{{name}}’ 파일을 복원했어요",
+      "moved": "<actor>{{actor}}</actor>님이 ‘{{name}}’ 파일을 옮겼어요: ‘{{from}}’ → ‘{{to}}’",
+      "name": "<actor>{{actor}}</actor>님이 파일 이름을 바꿨어요: ‘{{before}}’ → ‘{{after}}’"
+    }
+  },
+  "actions": {
+    "undo": "실행 취소",
+    "undoSince": "{{name}}님이 여기부터 한 작업 모두 실행 취소",
+    "restore": "이 버전 복원"
+  },
+  "note": {
+    "undoOf": "이전 변경을 실행 취소함",
+    "restoredFrom": "이전 버전을 복원함"
+  },
+  "undo": {
+    "done_other": "변경 {{count}}건을 실행 취소했어요",
+    "nothing": "이미 이전과 같은 상태였어요.",
+    "skipped_other": "그 뒤에 수정된 변경 {{count}}건은 건너뛰었어요.",
+    "failed_other": "변경 {{count}}건은 실행 취소하지 못했어요.",
+    "versionRestored": "버전을 복원했어요",
+    "impossible": {
+      "gone": "‘{{title}}’ 항목이 더 이상 없어요.",
+      "place_gone": "‘{{title}}’ 항목이 있던 곳이 더 이상 없어요.",
+      "place_in_trash": "‘{{title}}’ 항목이 있던 곳이 휴지통에 있어요.",
+      "trash_gone": "‘{{title}}’ 항목은 휴지통에서 영구 삭제됐어요.",
+      "refused": "‘{{title}}’ 항목은 실행 취소하지 못했어요."
+    },
+    "one": {
+      "title": "그 뒤에 다른 사람이 수정했어요",
+      "body": "이 변경 뒤에 {{name}}님이 수정했어요. 지금 실행 취소하면 그 작업 내용이 사라져요.",
+      "bodyUnknown": "이 변경 뒤에 내용이 바뀌었어요. 지금 실행 취소하면 이후 변경 내용이 사라져요.",
+      "current": "현재: ‘{{value}}’",
+      "confirm": "그래도 실행 취소"
+    },
+    "bulk": {
+      "title_other": "{{name}}님의 변경 {{count}}건을 실행 취소할까요?",
+      "body": "각 항목은 해당 변경 전 상태로 돌아가며, 최신 변경부터 처리해요. 실행 취소도 기록에 남아요.",
+      "nothing": "실행 취소할 것이 더 없어요",
+      "conflicts_other": "{{count}}건은 그 뒤에 다른 사람이 수정했어요:",
+      "conflictsList": "이후 수정된 항목",
+      "conflict": "‘{{title}}’: 이후 {{name}}님이 수정함",
+      "conflictUnknown": "‘{{title}}’: 이후 수정됨",
+      "impossible_other": "{{count}}건은 실행 취소할 수 없어요:",
+      "skip_other": "{{count}}건 실행 취소, 나머지는 건너뛰기",
+      "force": "그래도 모두 실행 취소",
+      "confirm_other": "변경 {{count}}건 실행 취소",
+      "nothingInBatch": "이번 묶음에는 실행 취소할 것이 없어요",
+      "next_other": "이전 {{count}}건 보기",
+      "undoneBefore_other": "변경 {{count}}건은 이미 실행 취소됐어요. 다음 묶음이에요.",
+      "remaining_other": "한 번에 최대 500건까지 실행 취소해요. 선택한 변경을 포함해 이전 변경 {{count}}건이 남아 있고, 이번 묶음이 끝나면 표시돼요."
+    },
+    "left": {
+      "title": "여기에서 실행 취소되지 않는 것",
+      "body": "프로젝트, 보드, 열, 라벨은 기록이 없어요. {{name}}님이 바꾼 내용은 그대로 남아요.",
+      "item": {
+        "project": "‘{{title}}’ 프로젝트: {{actions}}",
+        "board": "‘{{title}}’ 보드: {{actions}}",
+        "column": "‘{{title}}’ 열: {{actions}}",
+        "label": "‘{{title}}’ 라벨: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "생성",
+          "updated": "변경",
+          "moved": "이동",
+          "deleted": "삭제"
+        },
+        "board": {
+          "created": "생성",
+          "updated": "변경",
+          "moved": "이동",
+          "deleted": "삭제"
+        },
+        "column": {
+          "created": "생성",
+          "updated": "변경",
+          "moved": "이동",
+          "deleted": "삭제"
+        },
+        "label": {
+          "created": "생성",
+          "updated": "변경",
+          "moved": "이동",
+          "deleted": "삭제"
+        }
+      },
+      "more_other": "그 밖에 {{count}}개."
+    }
+  }
+}

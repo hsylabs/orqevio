@@ -16,14 +16,14 @@ beforeAll(() => {
 
 describe('the public website', () => {
   it('is built in all eight languages of Orqevio, English at the root', () => {
-    expect(LANGUAGES).toEqual(['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja'])
+    expect(LANGUAGES).toEqual(['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'sv', 'ru', 'tr', 'id', 'vi', 'ar', 'hi', 'th', 'ja', 'ko', 'zh-Hans', 'zh-Hant'])
     expect(fileOf('en', 'install')).toBe('install/index.html')
     expect(fileOf('ja', 'privacy')).toBe('ja/privacy/index.html')
   })
 
   it.each(pages)('$file is a complete page in its language without inline code', ({ lang, file }) => {
     const html = read(file)
-    expect(html).toMatch(new RegExp(`^<!doctype html>\\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}">`))
+    expect(html).toMatch(new RegExp(`^<!doctype html>\\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`))
     expect(html).toMatch(/<title>[^<]+<\/title>/)
     expect(html).toMatch(/<meta name="description" content="[^"]{40,}" \/>/)
     expect(html).toContain('<meta name="viewport"')
@@ -85,12 +85,14 @@ describe('the public website', () => {
     }
   })
 
-  it('serves its own fonts, Latin subsets only', () => {
+  it('serves its own fonts, Latin and Vietnamese subsets only', () => {
     const css = read('fonts.css')
     const files = readdirSync(path.join(dist, 'fonts'))
     expect(files.length).toBeGreaterThanOrEqual(6)
     for (const file of files) expect(css).toContain(`url(/fonts/${file})`)
-    expect(files.every((file) => /-latin(-ext)?-/.test(file))).toBe(true)
+    expect(files.every((file) => /-(?:latin(?:-ext)?|vietnamese)-/.test(file))).toBe(true)
+    // The headings are written in Fraunces in Vietnamese too.
+    expect(files).toContain('fraunces-vietnamese-soft-normal.woff2')
     expect(read('index.html')).toContain('href="/fonts/fraunces-latin-soft-normal.woff2"')
   })
 
@@ -103,6 +105,9 @@ describe('the public website', () => {
       'npx create-orqevio',
       'npx create-orqevio@latest update',
       'npx create-orqevio@latest recover',
+      'npx create-orqevio@latest uninstall',
+      'docker compose down -v',
+      'docker compose cp app:/data/backups ../orqevio-backups',
       'docker compose exec app node dist/cli.js reset-access',
       'docker compose exec app node dist/cli.js backup /data/backup.db',
       'docker compose cp app:/data/uploads',
@@ -123,10 +128,10 @@ describe('the public website', () => {
     }
   })
 
-  it('builds the Japanese pages with a place to break between phrases, and only them', () => {
+  it('builds the Japanese and Chinese pages with a place to break between phrases, and only them', () => {
     for (const { lang, file } of pages) {
       const html = read(file)
-      if (lang !== 'ja') {
+      if (lang !== 'ja' && !lang.startsWith('zh')) {
         expect(html, file).not.toContain('<wbr>')
         continue
       }

@@ -83,7 +83,7 @@ export function PrintView({ title, icon, markdown }: { title: string; icon: stri
   return createPortal(
     <div className="orq-print-root">
       <article className="orq-print">
-        <h1 className="orq-print-title">
+        <h1 dir="auto" className="orq-print-title">
           {icon ? `${icon} ` : ''}
           <Phrases text={title} />
         </h1>

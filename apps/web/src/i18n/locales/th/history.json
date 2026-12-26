@@ -1,0 +1,168 @@
+{
+  "title": "ประวัติของ “{{name}}”",
+  "intro_other": "การเปลี่ยนแปลงทั้งหมดในช่วง {{count}} วันที่ผ่านมา พร้อมชื่อผู้ที่ทำ",
+  "empty_other": "ไม่มีการเปลี่ยนแปลงในช่วง {{count}} วันที่ผ่านมา",
+  "list": "การเปลี่ยนแปลง",
+  "entry": "{{name}}, {{when}}",
+  "older": "แสดงการเปลี่ยนแปลงที่เก่ากว่า",
+  "showChanges": "ดูสิ่งที่เปลี่ยน",
+  "hideChanges": "ซ่อนสิ่งที่เปลี่ยน",
+  "lines": "บรรทัดที่เพิ่ม: {{added}} บรรทัดที่นำออก: {{removed}}",
+  "loadFailed": "โหลดสิ่งที่เปลี่ยนไม่ได้ ลองอีกครั้ง",
+  "diff": "สิ่งที่เปลี่ยน ทีละบรรทัด",
+  "added": "เพิ่ม: ",
+  "removed": "นำออก: ",
+  "unchanged_other": "{{count}} บรรทัดไม่เปลี่ยนแปลง",
+  "noLineChanges": "ไม่มีบรรทัดใดเปลี่ยน",
+  "movedTo": "ตำแหน่งเดิมไม่มีแล้ว จึงย้ายไปที่ {{place}}",
+  "quoted": "“{{name}}”",
+  "unnamedLabel": "(ไม่มีชื่อ)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> สร้างหน้านี้",
+      "title": "<actor>{{actor}}</actor> เปลี่ยนชื่อจาก “{{before}}” เป็น “{{after}}”",
+      "iconSet": "<actor>{{actor}}</actor> เปลี่ยนไอคอนเป็น {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor> นำไอคอนออก",
+      "content": "<actor>{{actor}}</actor> แก้ไขเนื้อหา",
+      "movedInto": "<actor>{{actor}}</actor> ย้ายเข้าไปใน “{{to}}”",
+      "movedTop": "<actor>{{actor}}</actor> ย้ายไปบนสุดของโปรเจกต์",
+      "movedToProject": "<actor>{{actor}}</actor> ย้ายไปยังโปรเจกต์ “{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor> ย้ายเข้าไปใน “{{to}}” ในโปรเจกต์ “{{project}}”",
+      "deleted": "<actor>{{actor}}</actor> ย้ายไปถังขยะ",
+      "restored": "<actor>{{actor}}</actor> นำกลับจากถังขยะ"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> สร้างการ์ดนี้ใน “{{column}}”",
+      "title": "<actor>{{actor}}</actor> เปลี่ยนชื่อจาก “{{before}}” เป็น “{{after}}”",
+      "description": "<actor>{{actor}}</actor> แก้ไขคำอธิบาย",
+      "dueSet": "<actor>{{actor}}</actor> ตั้งวันครบกำหนดเป็น {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor> นำวันครบกำหนดออก",
+      "labelsAdded_other": "<actor>{{actor}}</actor> เพิ่มป้ายกำกับ {{added}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> นำป้ายกำกับ {{removed}} ออก",
+      "labelsChanged": "<actor>{{actor}}</actor> เพิ่ม {{added}} และนำ {{removed}} ออก",
+      "moved": "<actor>{{actor}}</actor> ย้ายจาก “{{from}}” ไป “{{to}}”",
+      "archived": "<actor>{{actor}}</actor> เก็บถาวร",
+      "unarchived": "<actor>{{actor}}</actor> นำออกจากที่เก็บถาวร",
+      "completed": "<actor>{{actor}}</actor> ทำเครื่องหมายว่าเสร็จแล้ว",
+      "uncompleted": "<actor>{{actor}}</actor> ทำเครื่องหมายว่ายังไม่เสร็จ",
+      "deleted": "<actor>{{actor}}</actor> ย้ายไปถังขยะ",
+      "restored": "<actor>{{actor}}</actor> นำกลับจากถังขยะ",
+      "linked": "<actor>{{actor}}</actor> ลิงก์กับหน้า “{{page}}”",
+      "unlinked": "<actor>{{actor}}</actor> นำลิงก์กับหน้า “{{page}}” ออก",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> ย้ายจาก “{{from}}” ไป “{{to}}” และถอดป้ายกำกับ {{removed}} ซึ่งเป็นของบอร์ดเดิมออก"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> เพิ่มเช็กลิสต์ “{{title}}”",
+      "title": "<actor>{{actor}}</actor> เปลี่ยนชื่อเช็กลิสต์ “{{before}}” เป็น “{{after}}”",
+      "moved": "<actor>{{actor}}</actor> ย้ายเช็กลิสต์ “{{title}}” จากตำแหน่ง {{from}} ไป {{to}}",
+      "deleted": "<actor>{{actor}}</actor> ย้ายเช็กลิสต์ “{{title}}” ไปถังขยะ",
+      "restored": "<actor>{{actor}}</actor> นำเช็กลิสต์ “{{title}}” กลับมา"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> เพิ่ม “{{text}}” ใน “{{checklist}}”",
+      "text": "<actor>{{actor}}</actor> เปลี่ยนรายการ “{{before}}” เป็น “{{after}}”",
+      "done": "<actor>{{actor}}</actor> ติ๊ก “{{text}}”",
+      "undone": "<actor>{{actor}}</actor> ยกเลิกการติ๊ก “{{text}}”",
+      "moved": "<actor>{{actor}}</actor> ย้ายรายการ “{{text}}” จากตำแหน่ง {{from}} ไป {{to}}",
+      "deleted": "<actor>{{actor}}</actor> ย้ายรายการ “{{text}}” ไปถังขยะ",
+      "restored": "<actor>{{actor}}</actor> นำรายการ “{{text}}” กลับมา"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> แสดงความคิดเห็น “{{text}}”",
+      "body": "<actor>{{actor}}</actor> แก้ไขความคิดเห็นเป็น “{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> ย้ายความคิดเห็น “{{text}}” ไปถังขยะ",
+      "restored": "<actor>{{actor}}</actor> นำความคิดเห็น “{{text}}” กลับมา"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> แนบ “{{name}}”",
+      "deleted": "<actor>{{actor}}</actor> ย้ายไฟล์ “{{name}}” ไปถังขยะ",
+      "restored": "<actor>{{actor}}</actor> นำไฟล์ “{{name}}” กลับมา",
+      "moved": "<actor>{{actor}}</actor> ย้ายไฟล์ “{{name}}” จาก “{{from}}” ไป “{{to}}”",
+      "name": "<actor>{{actor}}</actor> เปลี่ยนชื่อไฟล์ “{{before}}” เป็น “{{after}}”"
+    }
+  },
+  "actions": {
+    "undo": "เลิกทำ",
+    "undoSince": "เลิกทำทุกอย่างที่ {{name}} ทำตั้งแต่จุดนี้",
+    "restore": "กู้คืนเวอร์ชันนี้"
+  },
+  "note": {
+    "undoOf": "เลิกทำการเปลี่ยนแปลงก่อนหน้า",
+    "restoredFrom": "กู้คืนเวอร์ชันก่อนหน้า"
+  },
+  "undo": {
+    "done_other": "เลิกทำการเปลี่ยนแปลง {{count}} รายการแล้ว",
+    "nothing": "เป็นแบบเดิมอยู่แล้ว",
+    "skipped_other": "ข้ามการเปลี่ยนแปลง {{count}} รายการที่ถูกแก้ไขหลังจากนั้น",
+    "failed_other": "เลิกทำการเปลี่ยนแปลงไม่ได้ {{count}} รายการ",
+    "versionRestored": "กู้คืนเวอร์ชันแล้ว",
+    "impossible": {
+      "gone": "ไม่มี “{{title}}” แล้ว",
+      "place_gone": "ตำแหน่งเดิมของ “{{title}}” ไม่มีแล้ว",
+      "place_in_trash": "ตำแหน่งเดิมของ “{{title}}” อยู่ในถังขยะ",
+      "trash_gone": "“{{title}}” ถูกลบถาวรจากถังขยะแล้ว",
+      "refused": "เลิกทำ “{{title}}” ไม่ได้"
+    },
+    "one": {
+      "title": "มีคนเปลี่ยนรายการนี้หลังจากนั้น",
+      "body": "{{name}} เปลี่ยนรายการนี้หลังการเปลี่ยนแปลงดังกล่าว หากเลิกทำตอนนี้ สิ่งที่ผู้นั้นทำไว้จะหายไป",
+      "bodyUnknown": "รายการนี้มีการเปลี่ยนแปลงหลังจากนั้น หากเลิกทำตอนนี้ สิ่งที่เปลี่ยนไปหลังจากนั้นจะหายไป",
+      "current": "ตอนนี้: “{{value}}”",
+      "confirm": "ยืนยันเลิกทำ"
+    },
+    "bulk": {
+      "title_other": "เลิกทำการเปลี่ยนแปลง {{count}} รายการของ {{name}} ใช่ไหม",
+      "body": "แต่ละรายการจะกลับไปเป็นเหมือนก่อนการเปลี่ยนแปลง โดยเริ่มจากรายการใหม่สุด การเลิกทำจะถูกบันทึกในประวัติด้วย",
+      "nothing": "ไม่มีอะไรให้เลิกทำแล้ว",
+      "conflicts_other": "มี {{count}} รายการที่ผู้อื่นเปลี่ยนหลังจากนั้น:",
+      "conflictsList": "เปลี่ยนหลังจากนั้น",
+      "conflict": "“{{title}}”: {{name}} เปลี่ยนหลังจากนั้น",
+      "conflictUnknown": "“{{title}}”: มีการเปลี่ยนหลังจากนั้น",
+      "impossible_other": "มี {{count}} รายการที่เลิกทำไม่ได้:",
+      "skip_other": "เลิกทำ {{count}} รายการ และข้ามที่เหลือ",
+      "force": "ยืนยันเลิกทำทั้งหมด",
+      "confirm_other": "เลิกทำการเปลี่ยนแปลง {{count}} รายการ",
+      "nothingInBatch": "ชุดนี้ไม่มีอะไรให้เลิกทำแล้ว",
+      "next_other": "แสดง {{count}} รายการก่อนหน้า",
+      "undoneBefore_other": "เลิกทำการเปลี่ยนแปลงไปแล้ว {{count}} รายการ นี่คือชุดถัดไป",
+      "remaining_other": "เลิกทำได้ครั้งละไม่เกิน 500 รายการ ยังเหลือรายการที่เก่ากว่าอีก {{count}} รายการ รวมรายการที่คุณเลือก ซึ่งจะแสดงเมื่อชุดนี้เสร็จแล้ว"
+    },
+    "left": {
+      "title": "สิ่งที่ไม่ได้เลิกทำที่นี่",
+      "body": "โปรเจกต์ บอร์ด คอลัมน์ และป้ายกำกับไม่มีประวัติ สิ่งที่ {{name}} เปลี่ยนในรายการเหล่านี้จึงคงอยู่ตามเดิม",
+      "item": {
+        "project": "โปรเจกต์ “{{title}}”: {{actions}}",
+        "board": "บอร์ด “{{title}}”: {{actions}}",
+        "column": "คอลัมน์ “{{title}}”: {{actions}}",
+        "label": "ป้ายกำกับ “{{title}}”: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "สร้าง",
+          "updated": "เปลี่ยนแปลง",
+          "moved": "ย้าย",
+          "deleted": "ลบ"
+        },
+        "board": {
+          "created": "สร้าง",
+          "updated": "เปลี่ยนแปลง",
+          "moved": "ย้าย",
+          "deleted": "ลบ"
+        },
+        "column": {
+          "created": "สร้าง",
+          "updated": "เปลี่ยนแปลง",
+          "moved": "ย้าย",
+          "deleted": "ลบ"
+        },
+        "label": {
+          "created": "สร้าง",
+          "updated": "เปลี่ยนแปลง",
+          "moved": "ย้าย",
+          "deleted": "ลบ"
+        }
+      },
+      "more_other": "และอีก {{count}} รายการ"
+    }
+  }
+}

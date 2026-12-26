@@ -1,0 +1,20 @@
+{
+  "edit": "編輯",
+  "delete": "刪除專案",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_other": "{{count}} 個看板",
+  "pageCount_other": "{{count}} 個頁面",
+  "boards": {
+    "title": "看板",
+    "new": "新增看板",
+    "openCards_other": "{{count}} 張未完成的卡片",
+    "empty": "建立看板來安排這個專案的任務。"
+  },
+  "docs": {
+    "title": "文件",
+    "new": "新增頁面",
+    "subpages_other": "{{count}} 個子頁面",
+    "empty": "撰寫頁面來記錄這個專案，例如規格、決策或會議紀錄。"
+  },
+  "recent": "最近編輯"
+}

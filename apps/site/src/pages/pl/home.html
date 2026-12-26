@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Twoja przestrzeń robocza, we własnej instancji</span>
+        <h1>Porządkuj.<br />Dokumentuj.<br /><em>Chroń.</em></h1>
+        <p class="lead">Zadania, dokumentacja i sejf szyfrowany end-to-end w instancji, która działa na Twoim koncie Cloudflare lub na Twoim serwerze. Twoi agenci AI pracują w niej przez MCP, z uprawnieniami, które im nadasz.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">Zainstaluj swoją instancję</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">Zobacz kod</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">Jedno polecenie i kilka minut: logujesz się do Cloudflare, wybierasz nazwę i dostajesz adres swojej instancji. Darmowy plan Cloudflare wystarczy do użytku osobistego.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Cztery elementy, które ze sobą współpracują</h2>
+      <p class="lead">Wszystko, czego potrzebujesz do prowadzenia projektów, w jednym miejscu, ze zmianami widocznymi na żywo.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · Zadania</span>
+          <h3>Tablice, które nie stoją w miejscu</h3>
+          <p>Projekty z tablicami Kanban, etykietami, terminami, listami kontrolnymi, załącznikami i komentarzami, Twoimi i Twoich agentów. Przeciągaj myszą lub klawiaturą, przenoś karty między tablicami, a tablice między projektami, i archiwizuj to, czego już nie potrzebujesz.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · Dokumentacja</span>
+          <h3>Powiązana wiedza</h3>
+          <p>Zagnieżdżone strony Markdown z edytorem blokowym: tabele, kod, ramki, sekcje zwijane, równania, diagramy, emoji, obrazy, wideo i audio, z uchwytem i „+” przy każdym bloku. Linkuj zadania w dokumentach i przeszukuj wszystko bez martwienia się o znaki diakrytyczne i wielkość liter. Pobierz stronę jako Markdown, wydrukuj ją lub zapisz jako PDF.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · Sejf</span>
+          <h3>Hasła, które przeczytasz tylko Ty</h3>
+          <p>Loginy i notatki szyfrowane w przeglądarce, zanim ją opuszczą, z generatorem haseł, kodami weryfikacji dwuetapowej i automatyczną blokadą. Importuj z przeglądarki lub z Bitwarden.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · Agenci</span>
+          <h3>Twoi agenci, z jasnymi uprawnieniami</h3>
+          <p>Serwer MCP, dzięki któremu Claude i inni asystenci mogą czytać dokumentację, tworzyć zadania i porządkować tablice. Widzisz na żywo, co robią, a sejf zawsze pozostaje poza ich zasięgiem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">Jedna instancja na osobę. Twoje dane u Ciebie.</h2>
+      <p class="lead">Orqevio to nie cudza usługa w chmurze: każdy instaluje własną instancję, a orqevio.com nie przechowuje niczyich danych.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>Gdzie działa Twoja instancja</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>Na Twoim koncie Cloudflare</strong><span>Worker, baza danych SQLite oraz buckety na załączniki i kopie zapasowe.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>Albo na Twoim serwerze, w Dockerze</strong><span>Jeden kontener i jeden plik SQLite.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>Łączą się z nią Twoi agenci</strong><span>Przez MCP, z OAuth lub tokenem dla każdej przestrzeni roboczej.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Bez kont i haseł</h3>
+          <p>Bez rejestracji i bez e-maila. Przypisujesz instancję do siebie raz, kodem konfiguracyjnym, i logujesz się losowym, 160-bitowym kluczem, który masz tylko Ty. Jeśli go zgubisz, wygenerujesz nowy z konta Cloudflare lub z serwera.</p>
+          <ul>
+            <li>Aktualizacja to jedno polecenie albo scalenie pull requestu.</li>
+            <li>Instancja sama powiadamia o nowej wersji.</li>
+            <li>Dane, klucz i sejf są zawsze zachowywane.</li>
+            <li>Codziennie tworzy własną kopię zapasową i eksportuje wszystko jako ZIP, który odczytasz wszędzie.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">Bezpieczeństwo bez drobnego druku</h2>
+      <ul class="checks">
+        <li><strong>Sejf zero-knowledge.</strong> Argon2id i AES-256-GCM w przeglądarce: serwer przechowuje tylko zaszyfrowane dane, z tytułami włącznie.</li>
+        <li><strong>Agenci z ograniczeniami.</strong> Każde połączenie należy do jednej przestrzeni roboczej i ma uprawnienia dla poszczególnych obszarów. To, co agenci usuwają, trafia do kosza, który opróżniasz tylko Ty.</li>
+        <li><strong>Wszystko jest rejestrowane.</strong> Przy każdej zmianie widać, kto ją wprowadził, człowiek czy agent, a dostęp możesz odebrać od ręki. Każdą zmianę można cofnąć przez 30 dni, pojedynczo albo wszystko, co agent zrobił od wybranego momentu, a usunięte rzeczy wracają na swoje miejsce.</li>
+        <li><strong>Bezpieczne domyślnie.</strong> Bezpieczne ciasteczka, ochrona przed CSRF, rygorystyczna polityka bezpieczeństwa treści i limity liczby żądań.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">Dostępny kod źródłowy, darmowe korzystanie</h2>
+      <p class="lead">Orqevio jest udostępniane na licencji <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. Możesz z niego korzystać, zmieniać je i hostować własną instancję, także w pracy. Licencja nie pozwala tylko na jedno: oferowanie go jako komercyjnego produktu lub usługi konkurującej z Orqevio. Każda wersja po dwóch latach od wydania przechodzi na licencję Apache 2.0.</p>
+      <p>Orqevio jest udostępniane w stanie, w jakim jest, bez żadnej gwarancji. O swoją instancję i jej dane dbasz samodzielnie: trzymaj jej kopie zapasowe także gdzie indziej i od czasu do czasu eksportuj sejf.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">Zainstaluj swoją instancję</a>
+      </div>
+    </div>
+  </section>

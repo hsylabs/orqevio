@@ -1,0 +1,203 @@
+{
+  "title": "Agenci",
+  "connect": "Podłącz agenta",
+  "intro": {
+    "title": "Twoi agenci, z jasnymi uprawnieniami",
+    "body": "Podłącz dowolnego klienta zgodnego z MCP, aby przeglądać dokumentację, tworzyć zadania i porządkować tablice. Każdy token należy do jednej przestrzeni roboczej i może tylko tyle, na ile pozwolisz.",
+    "endpoint": "Endpoint",
+    "copyEndpoint": "Kopiuj endpoint",
+    "endpointCopied": "Skopiowano endpoint",
+    "oauth": "W Claude (w przeglądarce, na komputerze i na telefonie) dodaj własny łącznik z tym endpointem. Token nie jest potrzebny: o zgodę zapytamy tutaj. Każdy klient obsługujący OAuth działa tak samo."
+  },
+  "vault": {
+    "title": "Sejf jest poza ich zasięgiem",
+    "unreadable": "Żaden token nie może odczytać sejfu, nawet zaszyfrowanego: serwer odrzuca żądanie, zanim dotknie jakichkolwiek danych.",
+    "noDeletes": "To, co usuwają agenci, trafia do kosza: opróżniasz go tylko Ty, a każdą zmianę możesz cofnąć z historii.",
+    "logged": "Każde działanie jest rejestrowane i możesz je śledzić na żywo w aplikacji."
+  },
+  "tokens": {
+    "active": "Aktywne połączenia",
+    "emptyTitle": "Nie masz jeszcze żadnych podłączonych agentów",
+    "emptyBody": "Utwórz token i wklej konfigurację do Claude Code, Cursor, VS Code lub Claude Desktop.",
+    "inactive_one": "{{count}} unieważniony lub wygasły",
+    "inactive_few": "{{count}} unieważnione lub wygasłe",
+    "inactive_many": "{{count}} unieważnionych lub wygasłych",
+    "inactive_other": "{{count}} unieważnionego lub wygasłego",
+    "elsewhere": "Masz też dostępy w innych przestrzeniach roboczych:",
+    "elsewhereLink": "{{name}} ({{count}})"
+  },
+  "activity": {
+    "title": "Aktywność agentów",
+    "titleFor": "Aktywność: „{{name}}”",
+    "showAll": "Pokaż wszystko",
+    "loading": "Wczytywanie…",
+    "empty": "Gdy agent zacznie pracować w tej przestrzeni roboczej, zobaczysz to tutaj.",
+    "older": "Pokaż wcześniejszą aktywność"
+  },
+  "tools": {
+    "title": "Narzędzia MCP",
+    "show_one": "Pokaż {{count}} narzędzie",
+    "show_few": "Pokaż wszystkie {{count}} narzędzia",
+    "show_many": "Pokaż wszystkie {{count}} narzędzi",
+    "show_other": "Pokaż wszystkie {{count}} narzędzia",
+    "hide": "Ukryj narzędzia",
+    "footnote": "Każdy agent widzi tylko te narzędzia, na które pozwalają jego uprawnienia.",
+    "scopes": {
+      "read": "Odczyt",
+      "write": "Zapis",
+      "tasksRead": "Zadania · odczyt",
+      "tasksWrite": "Zadania · zapis",
+      "docsRead": "Dokumenty · odczyt",
+      "docsWrite": "Dokumenty · zapis",
+      "organize": "Może usuwać i przenosić"
+    },
+    "descriptions": {
+      "listProjects": "Projekty, tablice i struktura stron",
+      "search": "Wyszukiwanie w kartach i stronach",
+      "readAttachments": "Odczyt załączników tekstowych i graficznych",
+      "readBoards": "Kolumny, karty, komentarze, listy kontrolne i powiązania",
+      "editCards": "Tworzenie, edycja i przenoszenie kart",
+      "archiveCard": "Archiwizowanie (można przywrócić z aplikacji)",
+      "comments": "Komentowanie kart i edycja własnych komentarzy",
+      "organizeBoards": "Porządkowanie tablic",
+      "labels": "Etykiety i listy kontrolne",
+      "readPages": "Drzewo stron i treść w Markdown",
+      "writePages": "Tworzenie i aktualizacja z kontrolą wersji",
+      "movePage": "Przenoszenie stron w obrębie projektu",
+      "uploadAttachment": "Dołączanie plików do kart i stron oraz zmiana ich nazw",
+      "linkCard": "Łączenie zadań z dokumentami",
+      "createProject": "Tworzenie projektów",
+      "deleteTasks": "Usuwanie kart, tablic, kolumn, etykiet, list kontrolnych i własnych komentarzy (do kosza)",
+      "deleteDocs": "Usuwanie stron, projektów i załączników (do kosza)",
+      "moveElsewhere": "Przenoszenie tablic i stron do innego projektu, przenoszenie załączników i odłączanie kart od stron"
+    }
+  },
+  "revoke": {
+    "action": "Unieważnij",
+    "title": "Unieważnić „{{name}}”?",
+    "description": "Agent natychmiast traci dostęp. Jego dotychczasowa aktywność zostaje zachowana.",
+    "confirm": "Unieważnij dostęp",
+    "done": "Dostęp unieważniony"
+  },
+  "rename": {
+    "action": "Zmień nazwę „{{name}}”",
+    "title": "Zmień nazwę dostępu",
+    "done": "Zmieniono nazwę dostępu"
+  },
+  "token": {
+    "oauth": {
+      "plain": "Połączono przez OAuth · powrót do: {{name}}",
+      "computer": "Połączono przez OAuth · powrót do: {{name}} na tym komputerze",
+      "app": "Połączono przez OAuth · powrót do aplikacji „{{name}}” na tym komputerze"
+    },
+    "access": {
+      "tasks": {
+        "none": "Zadania: brak dostępu",
+        "read": "Zadania: odczyt",
+        "write": "Zadania: odczyt i zapis"
+      },
+      "docs": {
+        "none": "Dokumenty: brak dostępu",
+        "read": "Dokumenty: odczyt",
+        "write": "Dokumenty: odczyt i zapis"
+      }
+    },
+    "vaultNever": "Sejf: nigdy",
+    "lastUsed": "Ostatnie użycie",
+    "created": "Utworzono",
+    "revoked": "Unieważniono",
+    "expires": "Wygasa",
+    "expiresUnused": "Wygaśnie bez użycia",
+    "never": "Nigdy",
+    "idle": "Nieużywany od {{days}} dni",
+    "showActivity": "Zobacz aktywność",
+    "organize": {
+      "pill": "Usuwanie i przenoszenie",
+      "hint": "Do kosza; to Ty decydujesz, czy coś wróci.",
+      "on": "{{name}} może teraz usuwać i przenosić",
+      "off": "{{name}} nie może już usuwać ani przenosić"
+    },
+    "expired": "Wygasł",
+    "projects": {
+      "all": "Wszystkie projekty",
+      "noneLeft": "Jego projektów już nie ma: nie widzi niczego.",
+      "change": "Zmień",
+      "changeOf": "Zmień projekty dla „{{name}}”",
+      "title": "Projekty „{{name}}”",
+      "saved": "Zaktualizowano projekty",
+      "noCreate": "Nie tworzy projektów"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "Brak dostępu",
+      "read": "Odczyt",
+      "write": "Odczyt i zapis"
+    },
+    "tasks": {
+      "label": "Zadania",
+      "hint": "Tablice, kolumny, karty i listy kontrolne",
+      "group": "Dostęp do zadań"
+    },
+    "docs": {
+      "label": "Dokumenty",
+      "hint": "Strony i ich treść w Markdown",
+      "group": "Dostęp do dokumentów"
+    },
+    "vault": {
+      "label": "Sejf",
+      "hint": "Nigdy niedostępny dla agentów",
+      "blocked": "Zablokowany"
+    },
+    "atLeastOne": "Przyznaj dostęp do odczytu co najmniej jednego obszaru.",
+    "organize": {
+      "label": "Może usuwać i przenosić",
+      "hint": "To, co usunie, trafia do kosza, skąd możesz to przywrócić. Przenoszenie obejmuje tablice i strony do innego projektu, karty na inną tablicę oraz załączniki na inną kartę lub stronę.",
+      "needsWrite": "Wymaga dostępu do odczytu i zapisu w którymś obszarze."
+    },
+    "projects": {
+      "label": "Projekty",
+      "group": "Projekty, do których ma dostęp",
+      "all": "Wszystkie",
+      "some": "Tylko wybrane",
+      "hintAll": "Wszystkie, także te utworzone później.",
+      "hintSome": "Tylko zaznaczone. Utworzone później nie są uwzględniane.",
+      "list": "Projekty do wyboru",
+      "empty": "Ta przestrzeń robocza nie ma jeszcze projektów.",
+      "pickOne": "Wybierz co najmniej jeden projekt.",
+      "documentation": "Dokumentacja",
+      "create": "Może tworzyć projekty",
+      "createHintAll": "Także nową dokumentację.",
+      "createHintSome": "Te, które utworzy, trafiają na jego listę."
+    }
+  },
+  "kit": {
+    "clients": "Klient MCP",
+    "terminal": "Terminal",
+    "copy": "Kopiuj konfigurację",
+    "copied": "Skopiowano konfigurację",
+    "desktopNote": "Claude Desktop korzysta z mostu mcp-remote (Node.js), aby wysłać nagłówek uwierzytelniający.",
+    "httpNote": "Transport Streamable HTTP z uwierzytelnianiem Bearer. Jeśli klient nie znajduje serwera, uruchom go ponownie."
+  },
+  "create": {
+    "description": "Utwórz token dla „{{workspace}}”. Będzie miał dostęp tylko do tej przestrzeni roboczej i tylko do tego, na co tu pozwolisz.",
+    "descriptionFallback": "Utwórz token dla tej przestrzeni roboczej. Będzie miał dostęp tylko do niej i tylko do tego, na co tu pozwolisz.",
+    "name": "Nazwa agenta",
+    "namePlaceholder": "np. Claude Code, Cursor, Asystent wsparcia",
+    "expiry": "Ważność",
+    "expiries": {
+      "30": "30 dni",
+      "90": "90 dni",
+      "365": "1 rok",
+      "never": "Bezterminowo"
+    },
+    "submit": "Utwórz token"
+  },
+  "created": {
+    "title": "„{{name}}” — gotowe",
+    "description": "Skopiuj token teraz. Ze względów bezpieczeństwa przechowujemy tylko jego odcisk, więc nie zobaczysz go ponownie.",
+    "copy": "Kopiuj token",
+    "copied": "Skopiowano token",
+    "done": "Gotowe"
+  }
+}

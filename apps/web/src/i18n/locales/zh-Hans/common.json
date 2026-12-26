@@ -1,0 +1,71 @@
+{
+  "language": "语言",
+  "skipToContent": "跳到正文",
+  "loading": "正在加载",
+  "actions": {
+    "cancel": "取消",
+    "confirm": "确认",
+    "save": "保存",
+    "close": "关闭",
+    "copy": "复制",
+    "view": "查看",
+    "backHome": "返回首页"
+  },
+  "dialog": {
+    "fallbackTitle": "对话框",
+    "details": "详情"
+  },
+  "copyFailed": "无法复制到剪贴板",
+  "clipboard": {
+    "stillThere": "你从保险库复制的内容可能还在剪贴板里。",
+    "clear": "清除",
+    "cleared": "剪贴板已清除",
+    "clearFailed": "无法清除剪贴板"
+  },
+  "crash": {
+    "title": "出了点问题",
+    "body": "无法显示此界面。重新加载页面即可继续：已经保存的内容不会丢失。",
+    "reload": "重新加载",
+    "details": "错误详情"
+  },
+  "notFound": {
+    "title": "这里什么也没有",
+    "body": "页面不存在，或者你无权访问。"
+  },
+  "gone": {
+    "card": "此卡片已不存在",
+    "page": "此页面已不存在",
+    "cardBody": "它已被永久删除，或者位于你无权访问的工作区。",
+    "pageBody": "它已被永久删除，或者位于你无权访问的工作区。"
+  },
+  "time": {
+    "justNow": "刚刚"
+  },
+  "due": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天"
+  },
+  "greeting": {
+    "night": "晚上好",
+    "morning": "上午好",
+    "afternoon": "下午好",
+    "evening": "晚上好"
+  },
+  "color": "颜色",
+  "colors": {
+    "tomato": "柿红",
+    "amber": "琥珀色",
+    "lime": "青柠色",
+    "jade": "翡翠绿",
+    "teal": "绿松石色",
+    "cobalt": "钴蓝",
+    "iris": "鸢尾紫",
+    "rose": "粉色",
+    "slate": "岩板灰",
+    "custom": "自定义颜色",
+    "customValue": "自定义颜色（{{value}}）"
+  },
+  "untitled": "无标题",
+  "quoted": "“{{text}}”"
+}

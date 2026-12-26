@@ -1,0 +1,197 @@
+{
+  "title": "Agen",
+  "connect": "Hubungkan agen",
+  "intro": {
+    "title": "Agen Anda, dengan izin yang jelas",
+    "body": "Hubungkan klien apa pun yang kompatibel dengan MCP untuk mencari dokumentasi, membuat tugas, dan menata ulang papan. Setiap token milik satu ruang kerja dan hanya bisa melakukan apa yang Anda izinkan.",
+    "endpoint": "Endpoint",
+    "copyEndpoint": "Salin endpoint",
+    "endpointCopied": "Endpoint disalin",
+    "oauth": "Di Claude (web, desktop, dan seluler), tambahkan konektor khusus dengan endpoint ini. Tidak perlu token: Anda akan diminta memberi izin di sini. Klien apa pun yang mendukung OAuth bekerja dengan cara yang sama."
+  },
+  "vault": {
+    "title": "Brankas berada di luar jangkauan mereka",
+    "unreadable": "Tidak ada token yang bisa membaca brankas, bahkan dalam bentuk terenkripsi: server menolak permintaan sebelum menyentuh data apa pun.",
+    "noDeletes": "Yang dihapus agen masuk ke Sampah: hanya Anda yang bisa mengosongkannya, dan Anda bisa mengurungkan perubahan apa pun dari riwayat.",
+    "logged": "Setiap tindakan dicatat, dan Anda bisa memantaunya secara langsung di aplikasi."
+  },
+  "tokens": {
+    "active": "Koneksi aktif",
+    "emptyTitle": "Anda belum menghubungkan agen mana pun",
+    "emptyBody": "Buat token lalu tempelkan konfigurasinya ke Claude Code, Cursor, VS Code, atau Claude Desktop.",
+    "inactive_other": "{{count}} dicabut atau kedaluwarsa",
+    "elsewhere": "Anda juga punya akses di ruang kerja lain:",
+    "elsewhereLink": "{{name}} ({{count}})"
+  },
+  "activity": {
+    "title": "Aktivitas agen",
+    "titleFor": "Aktivitas “{{name}}”",
+    "showAll": "Tampilkan semua",
+    "loading": "Memuat…",
+    "empty": "Saat agen bekerja di ruang kerja ini, Anda akan melihatnya di sini.",
+    "older": "Tampilkan aktivitas sebelumnya"
+  },
+  "tools": {
+    "title": "Alat MCP",
+    "show_other": "Tampilkan semua alat ({{count}})",
+    "hide": "Sembunyikan alat",
+    "footnote": "Setiap agen hanya melihat alat yang sesuai dengan izinnya.",
+    "scopes": {
+      "read": "Baca",
+      "write": "Tulis",
+      "tasksRead": "Tugas · baca",
+      "tasksWrite": "Tugas · tulis",
+      "docsRead": "Dokumen · baca",
+      "docsWrite": "Dokumen · tulis",
+      "organize": "Boleh menghapus dan memindahkan"
+    },
+    "descriptions": {
+      "listProjects": "Proyek, papan, dan kerangka halaman",
+      "search": "Pencarian di kartu dan halaman",
+      "readAttachments": "Membaca lampiran teks dan gambar",
+      "readBoards": "Kolom, kartu, komentar, daftar periksa, dan tautan",
+      "editCards": "Membuat, mengedit, dan memindahkan kartu",
+      "archiveCard": "Mengarsipkan (bisa dipulihkan dari aplikasi)",
+      "comments": "Mengomentari kartu dan mengedit komentarnya sendiri",
+      "organizeBoards": "Menata ulang papan",
+      "labels": "Label dan daftar periksa",
+      "readPages": "Pohon halaman dan konten Markdown",
+      "writePages": "Membuat dan memperbarui, dengan kontrol versi",
+      "movePage": "Memindahkan halaman di dalam proyeknya",
+      "uploadAttachment": "Melampirkan file ke kartu dan halaman, serta mengganti namanya",
+      "linkCard": "Menautkan tugas dan dokumen",
+      "createProject": "Membuat proyek",
+      "deleteTasks": "Menghapus kartu, papan, kolom, label, daftar periksa, dan komentarnya sendiri (ke Sampah)",
+      "deleteDocs": "Menghapus halaman, proyek, dan lampiran (ke Sampah)",
+      "moveElsewhere": "Memindahkan papan dan halaman ke proyek lain, memindahkan lampiran, dan melepas tautan kartu dari halaman"
+    }
+  },
+  "revoke": {
+    "action": "Cabut",
+    "title": "Cabut “{{name}}”?",
+    "description": "Agen langsung kehilangan akses. Aktivitas sebelumnya tetap disimpan.",
+    "confirm": "Cabut akses",
+    "done": "Akses dicabut"
+  },
+  "rename": {
+    "action": "Ganti nama “{{name}}”",
+    "title": "Ganti nama akses",
+    "done": "Nama akses diubah"
+  },
+  "token": {
+    "oauth": {
+      "plain": "Terhubung dengan OAuth · kembali ke {{name}}",
+      "computer": "Terhubung dengan OAuth · kembali ke {{name}} di komputer ini",
+      "app": "Terhubung dengan OAuth · kembali ke aplikasi “{{name}}” di komputer ini"
+    },
+    "access": {
+      "tasks": {
+        "none": "Tugas: Tanpa akses",
+        "read": "Tugas: Baca",
+        "write": "Tugas: Baca dan tulis"
+      },
+      "docs": {
+        "none": "Dokumen: Tanpa akses",
+        "read": "Dokumen: Baca",
+        "write": "Dokumen: Baca dan tulis"
+      }
+    },
+    "vaultNever": "Brankas: tidak pernah",
+    "lastUsed": "Terakhir dipakai",
+    "created": "Dibuat",
+    "revoked": "Dicabut",
+    "expires": "Kedaluwarsa",
+    "expiresUnused": "Kedaluwarsa jika tidak dipakai",
+    "never": "Tidak pernah",
+    "idle": "Tidak dipakai selama {{days}} hari",
+    "showActivity": "Lihat aktivitasnya",
+    "organize": {
+      "pill": "Hapus dan pindahkan",
+      "hint": "Ke Sampah; Anda yang memutuskan apakah dikembalikan.",
+      "on": "{{name}} kini bisa menghapus dan memindahkan",
+      "off": "{{name}} tidak lagi bisa menghapus atau memindahkan"
+    },
+    "expired": "Kedaluwarsa",
+    "projects": {
+      "all": "Semua proyek",
+      "noneLeft": "Proyek-proyeknya sudah tidak ada: tidak ada yang bisa dilihatnya.",
+      "change": "Ubah",
+      "changeOf": "Ubah proyek untuk “{{name}}”",
+      "title": "Proyek untuk “{{name}}”",
+      "saved": "Proyek diperbarui",
+      "noCreate": "Tidak membuat proyek"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "Tanpa akses",
+      "read": "Baca",
+      "write": "Baca dan tulis"
+    },
+    "tasks": {
+      "label": "Tugas",
+      "hint": "Papan, kolom, kartu, dan daftar periksa",
+      "group": "Akses ke tugas"
+    },
+    "docs": {
+      "label": "Dokumen",
+      "hint": "Halaman dan konten Markdown-nya",
+      "group": "Akses ke dokumen"
+    },
+    "vault": {
+      "label": "Brankas",
+      "hint": "Tidak pernah bisa diakses agen",
+      "blocked": "Diblokir"
+    },
+    "atLeastOne": "Berikan akses baca ke setidaknya satu area.",
+    "organize": {
+      "label": "Boleh menghapus dan memindahkan",
+      "hint": "Yang dihapusnya masuk ke Sampah, dan bisa Anda kembalikan. Memindahkan mencakup papan dan halaman ke proyek lain, kartu ke papan lain, dan lampiran ke kartu atau halaman lain.",
+      "needsWrite": "Memerlukan akses baca dan tulis ke suatu area."
+    },
+    "projects": {
+      "label": "Proyek",
+      "group": "Proyek yang bisa dijangkaunya",
+      "all": "Semua",
+      "some": "Hanya sebagian",
+      "hintAll": "Semuanya, termasuk yang Anda buat nanti.",
+      "hintSome": "Hanya yang dicentang. Yang Anda buat nanti tidak termasuk.",
+      "list": "Proyek yang bisa dipilih",
+      "empty": "Ruang kerja ini belum punya proyek.",
+      "pickOne": "Pilih setidaknya satu proyek.",
+      "documentation": "Dokumentasi",
+      "create": "Boleh membuat proyek",
+      "createHintAll": "Termasuk dokumentasi baru.",
+      "createHintSome": "Yang dibuatnya masuk ke daftarnya."
+    }
+  },
+  "kit": {
+    "clients": "Klien MCP",
+    "terminal": "Terminal",
+    "copy": "Salin konfigurasi",
+    "copied": "Konfigurasi disalin",
+    "desktopNote": "Claude Desktop memakai jembatan mcp-remote (Node.js) untuk mengirim header autentikasi.",
+    "httpNote": "Transport Streamable HTTP dengan autentikasi Bearer. Mulai ulang klien jika server tidak ditemukan."
+  },
+  "create": {
+    "description": "Buat token untuk “{{workspace}}”. Token hanya bisa menjangkau ruang kerja ini, dan hanya untuk yang Anda izinkan di sini.",
+    "descriptionFallback": "Buat token untuk ruang kerja ini. Token hanya bisa menjangkau ruang kerja ini, dan hanya untuk yang Anda izinkan di sini.",
+    "name": "Nama agen",
+    "namePlaceholder": "mis. Claude Code, Cursor, Asisten dukungan",
+    "expiry": "Masa berlaku",
+    "expiries": {
+      "30": "30 hari",
+      "90": "90 hari",
+      "365": "1 tahun",
+      "never": "Tidak pernah"
+    },
+    "submit": "Buat token"
+  },
+  "created": {
+    "title": "“{{name}}” sudah siap",
+    "description": "Salin token sekarang. Demi keamanan, kami hanya menyimpan sidik jarinya, jadi Anda tidak akan bisa melihatnya lagi.",
+    "copy": "Salin token",
+    "copied": "Token disalin",
+    "done": "Selesai"
+  }
+}

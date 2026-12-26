@@ -1,0 +1,38 @@
+{
+  "problems": {
+    "unknown_client": "Orqevio bu uygulamayı tanımıyor veya uygulamanın yayımladığı açıklama geçerli değil.",
+    "bad_redirect": "Geri dönmek istediği adres bu uygulamaya ait değil. Güvenliğiniz için oraya hiçbir şey gönderilmiyor."
+  },
+  "problem": {
+    "title": "Bu uygulama bağlanamıyor",
+    "home": "Orqevio’ya git"
+  },
+  "leaving": {
+    "title": "Uygulamaya dönülüyor…",
+    "subtitle": {
+      "plain": "{{name}} uygulamasına dönüyorsunuz.",
+      "computer": "Bu bilgisayardaki {{name}} uygulamasına dönüyorsunuz.",
+      "app": "Bu bilgisayardaki “{{name}}” uygulamasına dönüyorsunuz."
+    }
+  },
+  "consent": {
+    "title": "{{name}} uygulamasını bağla",
+    "subtitle": "Bir uygulama, MCP üzerinden Orqevio kurulumunuzda çalışmak istiyor. Nelere erişebileceğini seçin.",
+    "app": "Uygulama",
+    "returnsTo": {
+      "plain": "İşiniz bittiğinde {{name}} uygulamasına döneceksiniz",
+      "computer": "İşiniz bittiğinde bu bilgisayardaki {{name}} uygulamasına döneceksiniz",
+      "app": "İşiniz bittiğinde bu bilgisayardaki “{{name}}” uygulamasına döneceksiniz"
+    },
+    "publishedBy": "Açıklamasını yayımlayan: {{publisher}}.",
+    "unverified": "Uygulama kendi kendini kaydettiği için adı doğrulanmadı. Yalnızca az önce kendiniz bağladıysanız devam edin.",
+    "local": "Erişimi bu bilgisayardaki bir program alacak.",
+    "workspace": "Çalışma alanı",
+    "existing": "{{name}} bu çalışma alanına zaten erişebiliyor (son kullanım: {{when}}).",
+    "existingUnused": "{{name}} henüz kullanmamış olsa da bu çalışma alanına zaten erişebiliyor.",
+    "replace": "Önceki erişimin yerine geçsin",
+    "replaceHint": "Yenisi bağlanır bağlanmaz eskisi çalışmayı bırakır. Başka bir {{name}} hesabı bağlıyorsanız işareti kaldırın.",
+    "allow": "Erişime izin ver",
+    "revokeLater": "Bu erişimi istediğiniz zaman Ajanlar bölümünden iptal edebilirsiniz."
+  }
+}

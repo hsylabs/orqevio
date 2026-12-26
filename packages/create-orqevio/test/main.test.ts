@@ -65,25 +65,32 @@ async function run(argv: string[], answers: string[] | null = null, language: La
  * Stands in for a running copy in a Cloudflare account. It uninstalls only with the token the
  * installer deployed as its Worker secret in that same account (read back from the fake Wrangler's
  * state), and uninstalling empties the fake Wrangler's bucket, as the real copy empties R2.
- * `lagging` answers are refused as if the secret had not reached the copy yet.
+ * `lagging` answers are refused as if the secret had not reached the copy yet; past `allowed` of
+ * them, the copy says there have been too many attempts.
  */
-function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0 } = {}) {
+function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0, allowed = Number.POSITIVE_INFINITY, keptBackups = false, old = false } = {}) {
   const requests: Array<{ origin: string; path: string; body: Record<string, unknown> | null }> = []
   const respond = (status: number, data: unknown) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } })
-  let uninstalled = false
+  // `keptBackups`: already uninstalled from Settings, keeping them. `old`: a version that then only answers 410.
+  let uninstalled = keptBackups
+  let kept = keptBackups
   let refused = 0
   const impl = (async (input: string | URL | Request, init: RequestInit = {}) => {
     const url = new URL(String(input))
     const body = init.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null
     requests.push({ origin: url.origin, path: url.pathname, body })
     if (url.pathname === '/api/auth/session') {
-      return respond(200, { user: null, workspaces: [], claimed: !uninstalled, recoverable: false, install: 'cli', copyName: name, ...(uninstalled ? { uninstalled: { install: 'cli' } } : {}) })
+      return respond(200, { user: null, workspaces: [], claimed: !uninstalled, recoverable: false, install: 'cli', copyName: name, ...(uninstalled ? { uninstalled: { install: 'cli', backups: { kept } } } : {}) })
     }
     if (url.pathname === '/api/uninstall') {
-      if (uninstalled) return respond(410, { error: { code: 'uninstalled' } })
+      if (uninstalled && old) return respond(410, { error: { code: 'uninstalled' } })
       const secret = deployedSecrets(account, name).ORQEVIO_UNINSTALL_TOKEN
-      if (!secret || body?.token !== secret || refused++ < lagging) return respond(403, { error: { code: 'uninstall_not_authorized' } })
+      if (!secret || body?.token !== secret || refused++ < lagging) {
+        if (refused > allowed) return respond(429, { error: { code: 'rate_limited' } })
+        return respond(403, { error: { code: 'uninstall_not_authorized' } })
+      }
       uninstalled = true
+      kept = !body?.deleteBackups
       // Like the copy: the attachments go, and its backups only when asked.
       const current = JSON.parse(readFileSync(state, 'utf8'))
       writeFileSync(state, JSON.stringify({ ...current, bucket: 'empty', ...(body?.deleteBackups && current.backups ? { backups: 'empty' } : {}) }))
@@ -315,6 +322,22 @@ describe('create-orqevio', () => {
     expect(alone.err).toContain('Vacíalo en el panel de Cloudflare (R2 → ana-backups → Settings → Empty Bucket)')
   })
 
+  it('deletes the backups an uninstall from Settings kept, and says so when the copy is too old to', async () => {
+    const answers = ['s', 'ana', 'ana.ana.workers.dev']
+    setState({ exists: true, bucket: 'empty', backups: 'full' })
+    const copy = fakeCopy({ keptBackups: true })
+    const result = await run(['uninstall', '--name', 'ana'], [...answers], 'es', { fetch: copy.impl })
+    expect(result.code).toBe(0)
+    expect(copy.calls.find((c) => c.path === '/api/uninstall')!.body).toMatchObject({ deleteBackups: true })
+    expect(JSON.parse(readFileSync(state, 'utf8')).backups).toBeUndefined()
+
+    setState({ exists: true, bucket: 'empty', backups: 'full' })
+    const old = await run(['uninstall', '--name', 'ana'], [...answers], 'es', { fetch: fakeCopy({ keptBackups: true, old: true }).impl })
+    expect(old.code).toBe(1)
+    expect(old.err).toContain('R2 → ana-backups → Settings → Empty Bucket')
+    expect(old.err).not.toContain('No se ha borrado nada')
+  })
+
   it('never deletes anything without the name typed, or without a terminal to type it', async () => {
     setState({ exists: true, bucket: 'empty' })
     const wrong = await run(['uninstall', '--name', 'ana'], ['orqevio'])
@@ -338,6 +361,19 @@ describe('create-orqevio', () => {
     expect(result.err).toContain('npx create-orqevio@latest uninstall --name ana')
     expect(commands()).not.toContain('delete --name')
     expect(JSON.parse(readFileSync(state, 'utf8'))).toMatchObject({ exists: true, bucket: 'full' })
+  })
+
+  it('says nothing was deleted only when it is so', async () => {
+    setState({ exists: true, bucket: 'full' })
+    const kept = await run(['uninstall', '--name', 'ana'], ['ana'])
+    expect(kept.err).toContain('No se ha borrado nada.')
+
+    // The empty attachments bucket goes before the full backups one is found out.
+    setState({ exists: false, bucket: 'empty', backups: 'full' })
+    const partly = await run(['uninstall', '--name', 'ana'], ['s', 'ana'])
+    expect(partly.code).toBe(1)
+    expect(partly.err).toContain('todavía guarda copias de seguridad')
+    expect(partly.err).not.toContain('No se ha borrado nada')
   })
 
   it('has the copy delete its attachments, authorized from the account, then removes everything in one go', async () => {
@@ -393,8 +429,18 @@ describe('create-orqevio', () => {
     const result = await run(['uninstall', '--name', 'ana'], ['ana', 'ana.ana.workers.dev'], 'es', { fetch: copy.impl })
     expect(result.code).toBe(0)
     expect(result.out.match(/todavía no ha recibido la autorización/g)).toHaveLength(1)
-    expect(result.out).toContain('Sigo esperando (hasta 1 minutos); no se ha borrado nada todavía')
+    expect(result.out).toContain('Sigo esperando (hasta 1 minutos).')
     expect(copy.calls.filter((c) => c.path === '/api/uninstall')).toHaveLength(7)
+    expect(JSON.parse(readFileSync(state, 'utf8'))).toMatchObject({ exists: false })
+  })
+
+  it('goes on waiting when the copy says there were too many attempts', async () => {
+    setState({ exists: true, bucket: 'full' })
+    const copy = fakeCopy({ lagging: 4, allowed: 2 })
+    const result = await run(['uninstall', '--name', 'ana'], ['ana', 'ana.ana.workers.dev'], 'es', { fetch: copy.impl })
+    expect(result.code).toBe(0)
+    expect(result.err).not.toContain('HTTP 429')
+    expect(copy.calls.filter((c) => c.path === '/api/uninstall')).toHaveLength(5)
     expect(JSON.parse(readFileSync(state, 'utf8'))).toMatchObject({ exists: false })
   })
 

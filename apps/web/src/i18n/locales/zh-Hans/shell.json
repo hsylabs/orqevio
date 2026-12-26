@@ -1,0 +1,182 @@
+{
+  "notifications": "通知",
+  "nav": {
+    "label": "主导航",
+    "search": "搜索或跳转到…",
+    "home": "首页",
+    "vault": "保险库",
+    "agents": "智能体",
+    "agentLive": "智能体活动中",
+    "projects": "项目",
+    "newProject": "新建项目",
+    "documentation": "文档库",
+    "newDocumentation": "新建文档库",
+    "firstProject": {
+      "title": "创建你的第一个项目",
+      "body": "把看板和文档归在一处。"
+    },
+    "vaultLocked": "已锁定",
+    "vaultUnlocked": "已解锁",
+    "trash": "回收站",
+    "resize": "调整侧边栏宽度",
+    "resizeHint": "拖动调整宽度。双击恢复默认宽度。"
+  },
+  "workspace": {
+    "fallback": "工作区",
+    "heading": "工作区",
+    "new": "新建工作区",
+    "newDescription": "工作区用于区分不同场景，比如个人和工作。每个智能体令牌只属于一个工作区。",
+    "name": "名称",
+    "create": "创建工作区",
+    "settings": "设置"
+  },
+  "project": {
+    "collapse": "折叠 {{name}}",
+    "expand": "展开 {{name}}",
+    "actions": "{{name}} 的操作",
+    "newBoard": "新建看板",
+    "newPage": "新建页面",
+    "newPageIn": "在 {{name}} 中新建页面",
+    "rename": "名称和颜色",
+    "toDocumentation": "移到“文档库”",
+    "toProjects": "移到“项目”",
+    "delete": "删除项目",
+    "empty": "空"
+  },
+  "tree": {
+    "collapse": "折叠",
+    "expand": "展开",
+    "newSubpage": "新建子页面"
+  },
+  "user": {
+    "updateAvailable": "Orqevio 有新版本可用",
+    "settings": "设置",
+    "newVersion": "有新版本",
+    "appearance": "外观",
+    "theme": {
+      "system": "跟随系统",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "signOut": "退出登录"
+  },
+  "header": {
+    "hideSidebar": "隐藏侧边栏",
+    "showSidebar": "显示侧边栏",
+    "toggleSidebar": "显示或隐藏侧边栏",
+    "breadcrumb": "面包屑导航",
+    "moreCrumbs": "显示中间层级"
+  },
+  "newProject": {
+    "title": "新建项目",
+    "description": "项目用来归集相关的看板和文档。",
+    "name": "名称",
+    "namePlaceholder": "例如：网站上线",
+    "color": "颜色",
+    "withBoard": "创建看板",
+    "startWithBoard": "从一个看板开始",
+    "boardHint": "列：{{columns}}。你可以随时修改。",
+    "boardName": "任务",
+    "create": "创建项目",
+    "documentationTitle": "新建通用文档库",
+    "documentation": "通用文档库",
+    "documentationHint": "显示在“文档库”下，位于项目上方。",
+    "documentationPlaceholder": "例如：团队手册"
+  },
+  "projectSettings": {
+    "title": "项目",
+    "name": "名称",
+    "description": "描述",
+    "optional": "选填",
+    "color": "颜色",
+    "documentation": "通用文档库",
+    "documentationHint": "显示在“文档库”下，位于项目上方。"
+  },
+  "actions": {
+    "newBoard": {
+      "title": "新建看板",
+      "label": "看板名称",
+      "placeholder": "例如：发布冲刺",
+      "confirm": "创建看板"
+    },
+    "deleteBoard": {
+      "title": "删除“{{name}}”？",
+      "body": "其中的列和卡片会一起移入回收站。",
+      "confirm": "删除看板",
+      "done": "看板已移入回收站"
+    },
+    "deletePage": {
+      "title": "删除“{{name}}”？",
+      "body": "它的子页面和附件会一起移入回收站。",
+      "confirm": "删除页面",
+      "done": "页面已移入回收站"
+    },
+    "deleteProject": {
+      "title": "删除项目“{{name}}”？",
+      "body": "其中的所有看板、卡片、页面和附件会一起移入回收站。",
+      "confirm": "删除项目",
+      "done": "项目已移入回收站"
+    },
+    "renamePage": {
+      "title": "重命名页面",
+      "label": "页面标题"
+    },
+    "renameBoard": {
+      "title": "重命名看板",
+      "label": "名称"
+    }
+  },
+  "palette": {
+    "label": "命令面板",
+    "title": "搜索",
+    "description": "搜索项目、看板、页面和卡片，或执行操作。",
+    "placeholder": "搜索任务、文档或操作…",
+    "searching": "正在搜索…",
+    "noResults": "没有结果。换个关键词试试。",
+    "inContent": "正文匹配",
+    "navigate": "前往",
+    "structure": "项目、看板和页面",
+    "project": "项目",
+    "actions": "操作",
+    "newProject": "新建项目",
+    "lightTheme": "切换到浅色主题",
+    "darkTheme": "切换到深色主题",
+    "lockVault": "锁定保险库",
+    "hintNavigate": "选择",
+    "hintOpen": "打开",
+    "keywords": {
+      "home": "首页 主页 home",
+      "vault": "保险库 密码 vault password",
+      "agents": "智能体 MCP 令牌 agent token",
+      "settings": "设置 账户 settings account",
+      "project": "项目",
+      "board": "看板",
+      "page": "页面",
+      "newProject": "新建项目 创建",
+      "theme": "切换主题 浅色 深色 外观",
+      "lockVault": "锁定保险库",
+      "trash": "回收站 废纸篓 已删除 恢复"
+    },
+    "includeArchived": "包含已归档",
+    "archived": "已归档"
+  },
+  "row": {
+    "actions": "{{name}} 的操作",
+    "rename": "重命名",
+    "icon": "更换图标",
+    "newSubpage": "新建子页面",
+    "move": "移动到…",
+    "deletePage": "删除页面",
+    "deleteBoard": "删除看板"
+  },
+  "order": {
+    "at": "“{{name}}”：第 {{position}} 位，共 {{total}} 位。",
+    "atIn": "“{{name}}”：在“{{parent}}”内，第 {{position}} 位，共 {{total}} 位。",
+    "atTop": "“{{name}}”：在顶层，第 {{position}} 位，共 {{total}} 位。",
+    "dropped": "已放下“{{name}}”。",
+    "cancelled": "已取消移动“{{name}}”。",
+    "moved": "已移动“{{name}}”",
+    "undo": "撤销",
+    "instructions": "要更改顺序，请按空格键。用上下方向键移动；用左右方向键将页面移入或移出另一个页面。再按一次空格键放下。按 Esc 取消，按 Enter 打开。"
+  }
+}

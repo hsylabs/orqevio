@@ -41,7 +41,7 @@ export function CopyVersion() {
           </p>
           <p className="text-[13px] leading-relaxed text-ink-2">{t(`version.how.${update.how}`)}</p>
           {update.command && (
-            <div className="flex items-center gap-2 rounded-[10px] border border-line bg-surface py-1 pr-1 pl-3">
+            <div className="flex items-center gap-2 rounded-[10px] border border-line bg-surface py-1 pe-1 ps-3">
               <code className="min-w-0 flex-1 truncate font-mono text-[12.5px]">{update.command}</code>
               <CopyButton value={update.command} label={t('version.copy')} message={t('version.copied')} />
             </div>

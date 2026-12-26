@@ -1,0 +1,182 @@
+{
+  "notifications": "Powiadomienia",
+  "nav": {
+    "label": "Nawigacja główna",
+    "search": "Szukaj lub przejdź do…",
+    "home": "Start",
+    "vault": "Sejf",
+    "agents": "Agenci",
+    "agentLive": "Agent aktywny",
+    "projects": "Projekty",
+    "newProject": "Nowy projekt",
+    "documentation": "Dokumentacja",
+    "newDocumentation": "Nowa dokumentacja",
+    "firstProject": {
+      "title": "Utwórz pierwszy projekt",
+      "body": "Zbierz tablice i dokumenty w jednym miejscu."
+    },
+    "vaultLocked": "Zablokowany",
+    "vaultUnlocked": "Odblokowany",
+    "trash": "Kosz",
+    "resize": "Zmień szerokość panelu bocznego",
+    "resizeHint": "Przeciągnij, aby zmienić szerokość. Dwukrotne kliknięcie: szerokość domyślna."
+  },
+  "workspace": {
+    "fallback": "Przestrzeń robocza",
+    "heading": "Przestrzenie robocze",
+    "new": "Nowa przestrzeń robocza",
+    "newDescription": "Przestrzenie robocze rozdzielają konteksty, np. prywatne i służbowe. Każdy token agenta należy do jednej przestrzeni roboczej.",
+    "name": "Nazwa",
+    "create": "Utwórz przestrzeń roboczą",
+    "settings": "Ustawienia"
+  },
+  "project": {
+    "collapse": "Zwiń: {{name}}",
+    "expand": "Rozwiń: {{name}}",
+    "actions": "Działania: {{name}}",
+    "newBoard": "Nowa tablica",
+    "newPage": "Nowa strona",
+    "newPageIn": "Nowa strona w: {{name}}",
+    "rename": "Nazwa i kolor",
+    "toDocumentation": "Przenieś do Dokumentacji",
+    "toProjects": "Przenieś do Projektów",
+    "delete": "Usuń projekt",
+    "empty": "Pusto"
+  },
+  "tree": {
+    "collapse": "Zwiń",
+    "expand": "Rozwiń",
+    "newSubpage": "Nowa podstrona"
+  },
+  "user": {
+    "updateAvailable": "Dostępna jest nowa wersja Orqevio",
+    "settings": "Ustawienia",
+    "newVersion": "Nowa wersja",
+    "appearance": "Wygląd",
+    "theme": {
+      "system": "Systemowy",
+      "light": "Jasny",
+      "dark": "Ciemny"
+    },
+    "signOut": "Wyloguj się"
+  },
+  "header": {
+    "hideSidebar": "Ukryj panel boczny",
+    "showSidebar": "Pokaż panel boczny",
+    "toggleSidebar": "Pokaż lub ukryj panel boczny",
+    "breadcrumb": "Ścieżka nawigacji",
+    "moreCrumbs": "Pokaż poziomy pośrednie"
+  },
+  "newProject": {
+    "title": "Nowy projekt",
+    "description": "Projekt grupuje powiązane tablice i dokumenty.",
+    "name": "Nazwa",
+    "namePlaceholder": "np. Start strony internetowej",
+    "color": "Kolor",
+    "withBoard": "Utwórz tablicę",
+    "startWithBoard": "Zacznij od tablicy",
+    "boardHint": "Kolumny: {{columns}}. Możesz je zmienić w każdej chwili.",
+    "boardName": "Zadania",
+    "create": "Utwórz projekt",
+    "documentationTitle": "Nowa dokumentacja ogólna",
+    "documentation": "Dokumentacja ogólna",
+    "documentationHint": "Widoczna w sekcji „Dokumentacja”, nad projektami.",
+    "documentationPlaceholder": "np. Poradnik zespołu"
+  },
+  "projectSettings": {
+    "title": "Projekt",
+    "name": "Nazwa",
+    "description": "Opis",
+    "optional": "Opcjonalnie",
+    "color": "Kolor",
+    "documentation": "Dokumentacja ogólna",
+    "documentationHint": "Widoczna w sekcji „Dokumentacja”, nad projektami."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "Nowa tablica",
+      "label": "Nazwa tablicy",
+      "placeholder": "np. Sprint przed premierą",
+      "confirm": "Utwórz tablicę"
+    },
+    "deleteBoard": {
+      "title": "Usunąć „{{name}}”?",
+      "body": "Jej kolumny i karty trafią razem z nią do kosza.",
+      "confirm": "Usuń tablicę",
+      "done": "Tablicę przeniesiono do kosza"
+    },
+    "deletePage": {
+      "title": "Usunąć „{{name}}”?",
+      "body": "Jej podstrony i załączniki trafią razem z nią do kosza.",
+      "confirm": "Usuń stronę",
+      "done": "Stronę przeniesiono do kosza"
+    },
+    "deleteProject": {
+      "title": "Usunąć projekt „{{name}}”?",
+      "body": "Wszystkie jego tablice, karty, strony i załączniki trafią razem z nim do kosza.",
+      "confirm": "Usuń projekt",
+      "done": "Projekt przeniesiono do kosza"
+    },
+    "renamePage": {
+      "title": "Zmień nazwę strony",
+      "label": "Tytuł strony"
+    },
+    "renameBoard": {
+      "title": "Zmień nazwę tablicy",
+      "label": "Nazwa"
+    }
+  },
+  "palette": {
+    "label": "Paleta poleceń",
+    "title": "Szukaj",
+    "description": "Przeszukuj projekty, tablice, strony i karty albo uruchom działanie.",
+    "placeholder": "Szukaj zadań, dokumentów lub działań…",
+    "searching": "Szukam…",
+    "noResults": "Brak wyników. Spróbuj innych słów.",
+    "inContent": "W treści",
+    "navigate": "Przejdź do",
+    "structure": "Projekty, tablice i strony",
+    "project": "Projekt",
+    "actions": "Działania",
+    "newProject": "Nowy projekt",
+    "lightTheme": "Przełącz na jasny motyw",
+    "darkTheme": "Przełącz na ciemny motyw",
+    "lockVault": "Zablokuj sejf",
+    "hintNavigate": "nawigacja",
+    "hintOpen": "otwórz",
+    "keywords": {
+      "home": "Start strona główna",
+      "vault": "Sejf hasła",
+      "agents": "Agenci MCP tokeny",
+      "settings": "Ustawienia konto",
+      "project": "projekt",
+      "board": "tablica",
+      "page": "strona",
+      "newProject": "Nowy projekt utwórz",
+      "theme": "Zmień motyw jasny ciemny wygląd",
+      "lockVault": "Zablokuj sejf",
+      "trash": "kosz usunięte przywróć"
+    },
+    "includeArchived": "Uwzględnij zarchiwizowane",
+    "archived": "Zarchiwizowana"
+  },
+  "row": {
+    "actions": "Działania: {{name}}",
+    "rename": "Zmień nazwę",
+    "icon": "Zmień ikonę",
+    "newSubpage": "Nowa podstrona",
+    "move": "Przenieś do…",
+    "deletePage": "Usuń stronę",
+    "deleteBoard": "Usuń tablicę"
+  },
+  "order": {
+    "at": "„{{name}}”: pozycja {{position}} z {{total}}.",
+    "atIn": "„{{name}}”: wewnątrz „{{parent}}”, pozycja {{position}} z {{total}}.",
+    "atTop": "„{{name}}”: na najwyższym poziomie, pozycja {{position}} z {{total}}.",
+    "dropped": "Upuszczono „{{name}}”.",
+    "cancelled": "Anulowano przenoszenie „{{name}}”.",
+    "moved": "Przeniesiono „{{name}}”",
+    "undo": "Cofnij",
+    "instructions": "Aby zmienić kolejność, naciśnij spację. Strzałkami w górę i w dół przesuwasz; strzałki w lewo i w prawo wsuwają stronę do innej lub wysuwają ją z niej. Naciśnij spację ponownie, aby upuścić. Escape anuluje. Enter otwiera."
+  }
+}

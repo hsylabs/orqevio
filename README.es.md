@@ -9,7 +9,7 @@ Orqevio reúne cuatro piezas y solo esas cuatro:
 | Módulo | Qué incluye |
 | --- | --- |
 | **Tareas** | Espacios, proyectos, tableros Kanban, columnas, tarjetas, etiquetas, fechas, checklists, tarjetas marcadas como completadas, archivo y adjuntos, en el orden que elijas. Las tarjetas se mueven entre tableros, y los tableros entre proyectos. |
-| **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, diagramas Mermaid, emoji, imágenes, vídeo, audio, PDF y archivos, y enlaces directos con tareas. |
+| **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, diagramas Mermaid, emoji, imágenes, vídeo, audio, PDF y archivos, y enlaces directos con tareas. Un proyecto puede marcarse como documentación general, con su propio apartado en el panel lateral. |
 | **Bóveda** | Credenciales y notas privadas cifradas de extremo a extremo, códigos de verificación en dos pasos (TOTP), importación y exportación, generador de contraseñas, clave de recuperación y bloqueo automático. |
 | **Agentes (MCP)** | Servidor MCP con permisos diferenciados por espacio, para que los agentes hagan casi todo lo que haces tú con tareas y documentos: consultar, escribir, reorganizar, adjuntar archivos y poner orden. Se conecta con OAuth (por ejemplo, como conector de Claude) o con un token. |
 
@@ -24,7 +24,7 @@ Y **nada de lo que hace un agente es definitivo.** Cualquier cambio se puede des
 ## Experiencia
 
 - **Relación directa entre tareas y documentos.** Escribe `@` en un documento para enlazar una tarea: el vínculo aparece en ambos lados. También puedes vincular documentos desde la tarjeta.
-- **Un editor como Notion, en el Markdown que lee GitHub.** Cada bloque tiene un asa para moverlo o convertirlo en otro, y un «+» para insertar uno debajo; la `/` y los atajos de Markdown funcionan mientras escribes. Tablas que se editan desde una barra, con totales bajo sus columnas de números, código con su lenguaje y sus colores, las alertas de GitHub, desplegables, imágenes con su ancho y su pie, fórmulas en LaTeX y diagramas Mermaid; emoji por su nombre (`:cohete`), y vídeo, audio y PDF que se reproducen o se ven donde están enlazados. Lo que se guarda sigue siendo el Markdown que leen tus agentes y GitHub.
+- **Un editor como Notion, en el Markdown que lee GitHub.** Cada bloque tiene un asa para moverlo o convertirlo en otro, y un «+» para insertar uno debajo; la `/` y los atajos de Markdown funcionan mientras escribes. Tablas que se editan desde una barra, con totales bajo sus columnas de números y una vista para ordenar, filtrar, sumar por mes o ver en calendario, código con su lenguaje y sus colores, las alertas de GitHub, desplegables, imágenes con su ancho y su pie, fórmulas en LaTeX y diagramas Mermaid; emoji por su nombre (`:cohete`), y vídeo, audio y PDF que se reproducen o se ven donde están enlazados. Lo que se guarda sigue siendo el Markdown que leen tus agentes y GitHub.
 - **Comentarios en las tarjetas.** Conversa con tus agentes en una tarjeta, en Markdown. Cada uno edita solo sus comentarios; tú puedes borrar cualquiera, y un agente solo los suyos. El tablero muestra cuántos tiene cada tarjeta.
 - **Páginas que te puedes llevar.** Descarga una página en Markdown, con sus archivos y, si quieres, sus subpáginas, o imprímela o guárdala en PDF, en negro sobre blanco.
 - **Tus agentes, en directo.** Cuando un agente crea o mueve una tarjeta, la ves aparecer con un halo azul y su nombre, y recibes un aviso. El punto del logotipo se vuelve azul mientras trabajan.
@@ -34,7 +34,7 @@ Y **nada de lo que hace un agente es definitivo.** Cualquier cambio se puede des
 - **Tus datos, a salvo y tuyos.** Tu copia hace una copia de seguridad de sí misma cada día, aparte de sus datos, y restauras cualquiera de las 7 últimas diarias, de las 7 últimas que hiciste tú o la hecha antes de tu última restauración, desde **Ajustes**. **Exportar tus datos** te da todo en un ZIP que puedes leer sin Orqevio: tareas en JSON, documentos en Markdown y los adjuntos.
 - **Teclado primero.** `⌘K`/`Ctrl K` abre la paleta para buscar y saltar a cualquier sitio; `⌘\` oculta la barra lateral; el Kanban se puede reorganizar entero con teclado (espacio para coger, flechas, espacio para soltar), con anuncios para lector de pantalla.
 - **Identidad propia.** Papel cálido, tinta y dos señales de color: caqui para ti, ultramar para los agentes. Tipografía editorial (Fraunces) sobre una interfaz sobria (Instrument Sans). Tema claro y oscuro, con los tonos de texto ajustados a contraste WCAG AA.
-- **En tu idioma.** La app y el instalador hablan inglés, español, francés, portugués, italiano, alemán, neerlandés y japonés. Tu copia toma el idioma del navegador al reclamarla y puedes cambiarlo cuando quieras en **Ajustes**.
+- **En tu idioma.** La app y el instalador hablan inglés, español, francés, portugués, italiano, alemán, neerlandés, polaco, sueco, ruso, turco, indonesio, vietnamita, árabe, hindi, tailandés, japonés, coreano y chino (simplificado y tradicional). Tu copia toma el idioma del navegador al reclamarla y puedes cambiarlo cuando quieras en **Ajustes**.
 
 ## Deshacer y recuperar
 
@@ -113,7 +113,7 @@ clave de la bóveda ── AES-256-GCM, datos asociados = usuario + id del eleme
 - Las rutas `/api/vault/*` rechazan cualquier petición que lleve un token de agente u OAuth (`Authorization: Bearer …`) antes de leer datos, y el servidor MCP no expone ninguna herramienta de bóveda. Otras credenciales, como las de un proxy inverso que pide contraseña, dejan la petición a tu sesión.
 
 **Agentes**
-- Cada token pertenece a un único espacio y tiene permisos por área: tareas y documentos (sin acceso, lectura, o lectura y escritura). Se muestra una sola vez y se guarda su hash.
+- Cada token pertenece a un único espacio y tiene permisos por área: tareas y documentos (sin acceso, lectura, o lectura y escritura). Llega a todos los proyectos del espacio, o solo a los que elijas. Se muestra una sola vez y se guarda su hash.
 - Cada agente solo ve las herramientas que permite su token. Con **Puede borrar y mover**, que activas o quitas en cada token y conexión, un agente borra lo que puede escribir y mueve tarjetas a otro tablero y archivos a otra tarjeta o página. Lo que borra va a la **papelera**, que solo las personas ven, restauran o vacían, y cualquier cambio suyo se puede deshacer desde el historial.
 - Ningún agente puede vaciar la papelera, borrar nada para siempre, borrar un espacio o la cuenta, ni tocar los tokens, los ajustes o la bóveda.
 - Toda acción queda registrada con su autor (persona o agente) y es visible en la app. Los tokens se pueden revocar al instante y caducar a los 30, 90 o 365 días.
@@ -214,7 +214,7 @@ Borra tu copia y todo lo que contiene, en un solo paso, después de que escribas
 
 - **Varias copias:** añade `--name <nombre>` a cualquiera de las órdenes.
 - **Varias cuentas de Cloudflare:** el instalador te pregunta cuál usar; también puedes indicarla con `--account <id>` o `CLOUDFLARE_ACCOUNT_ID`.
-- **Idioma:** el instalador habla el idioma de tu terminal; elige otro con `--lang <código>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl` o `ja`).
+- **Idioma:** el instalador habla el idioma de tu terminal; elige otro con `--lang <código>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl`, `pl`, `sv`, `ru`, `tr`, `id`, `vi`, `ar`, `hi`, `th`, `ja`, `ko`, `zh-Hans` o `zh-Hant`).
 - **Copias de seguridad:** tu copia hace una copia de seguridad de sí misma cada día en su bucket de copias, y conserva las 7 últimas copias diarias, las 7 últimas hechas a mano y la hecha antes de la última restauración. **Ajustes → Copias de seguridad** las muestra, hace una en el momento y restaura cualquiera de ellas; **Ajustes → Exportar tus datos** descarga todo en un ZIP legible. Las copias instaladas antes de la 1.2.0 reciben el bucket con su siguiente actualización y hacen su primera copia antes de una hora. Una copia que vuelvas a instalar con el mismo nombre encuentra las copias de seguridad de la anterior, si las conservaste al desinstalar, y puede restaurarlas desde **Ajustes → Copias de seguridad**.
 - **Tus ajustes se conservan:** las variables que pongas en el panel de Cloudflare (`APP_URL`, `MAX_UPLOAD_MB`) sobreviven a las actualizaciones.
 - **Privacidad:** el instalador desactiva la telemetría anónima de Wrangler, salvo que tú la hayas activado.
@@ -319,6 +319,16 @@ También puedes definir un `SETUP_CODE` nuevo, reiniciar la copia y usar **«¿H
 
 `status` (`docker compose exec app node dist/cli.js status`, o `pnpm cli status` sin Docker) muestra si la copia está reclamada y por quién. Nada de esto afecta a la bóveda: su contraseña maestra nunca la conoce el servidor.
 
+### Como app
+
+Tu copia se puede instalar como app en un móvil, una tableta o un ordenador, con su icono y su propia ventana. Sigue necesitando conexión con tu copia y se actualiza con ella. Tu copia tiene que servirse por HTTPS.
+
+- **iPhone y iPad:** abre tu copia en Safari, pulsa **Compartir** y elige **Añadir a pantalla de inicio**.
+- **Android:** abre tu copia en Chrome, abre el menú ⋮ y elige **Instalar y crear acceso directo** → **Instalar** (o **Añadir a pantalla de inicio**).
+- **Ordenador:** en Chrome o Edge, usa el icono de instalar de la barra de direcciones; en Safari para Mac, **Archivo → Añadir al Dock**.
+
+La primera vez puede pedirte la clave de acceso otra vez.
+
 ## Actualizaciones
 
 Cada versión tiene número y notas (`CHANGELOG.md`, en inglés, y las releases de GitHub), y se publica a la vez en npm y como imagen Docker. Al arrancar, cada copia aplica sus migraciones. Las migraciones siempre son compatibles hacia atrás y nunca se modifican una vez publicadas; un test lo vigila.
@@ -337,16 +347,29 @@ Cada versión tiene número y notas (`CHANGELOG.md`, en inglés, y las releases 
 
 ## Desinstalar
 
+Antes, llévate lo que quieras conservar: **Ajustes → Exportar tus datos** descarga un ZIP, y la bóveda tiene su propia exportación cifrada.
+
 **Ajustes → Desinstalar Orqevio** lo borra todo para siempre: espacios, documentos, adjuntos, la bóveda, los agentes y las sesiones. Lo confirmas con tu clave de acceso y escribiendo el nombre de la copia. Desde ese momento, la copia solo muestra cómo quitar lo que queda, que depende de cómo la instalaste:
 
 | Instalación | Qué queda y cómo quitarlo |
 | --- | --- |
-| Comando (Cloudflare) | El Worker y su bucket de R2: `npx create-orqevio@latest uninstall` (con `--name <nombre>` si no se llama `orqevio`) |
-| Botón (Cloudflare) | El Worker y su bucket de R2, que borras en el panel; después, el repositorio que creó el botón y, si nada más lo usa, su token de compilación |
-| Docker | Los contenedores y el volumen `orqevio-data`: `docker compose down -v`; después, la carpeta donde la instalaste |
+| Comando (Cloudflare) | El Worker y sus buckets de R2: `npx create-orqevio@latest uninstall` (con `--name <nombre>` si no se llama `orqevio`) |
+| Botón (Cloudflare) | El Worker, sus buckets de R2, el repositorio y el token de compilación: [en este orden](#copias-instaladas-con-el-botón) |
+| Docker | Los contenedores y el volumen `orqevio-data`: `docker compose down -v`; después, la carpeta donde la instalaste. Por defecto, ese volumen guarda también las copias de seguridad: para conservarlas, ejecuta antes `docker compose cp app:/data/backups ../orqevio-backups`, que las deja fuera de esa carpeta. Si cambiaste `BACKUP_DIR`, copia esa carpeta, salvo que sea una carpeta de tu servidor que montaste en el contenedor |
 | Desde el código | La carpeta `DATA_DIR`, con el servidor parado |
 
-**En un solo paso, para las copias instaladas con el comando.** `npx create-orqevio@latest uninstall` hace los dos pasos desde tu ordenador, sin pasar por la app:
+### Copias instaladas con el botón
+
+1. En tu copia, **Ajustes → Desinstalar Orqevio**: borra tus datos y adjuntos, y te deja conservar o borrar las copias de seguridad. Después muestra lo que queda, con los nombres de su Worker y sus buckets.
+2. En Cloudflare, borra el Worker: **Workers & Pages → tu Worker → Settings → Delete**.
+3. Borra los dos buckets de R2 que nombra esa pantalla, el de adjuntos y el de copias de seguridad: **R2 → bucket → Settings → Delete Bucket**. Antes, el bucket tiene que estar vacío (**Empty Bucket**, en el mismo sitio). Conserva el de copias si quizá vuelvas a instalarla y quieras restaurarlas.
+4. En GitHub o GitLab, borra el repositorio que creó el botón.
+5. En Cloudflare, **My Profile → API Tokens**: borra su token de compilación, si no lo usa nada más.
+
+### Copias instaladas con el comando
+
+**En un solo paso.** `npx create-orqevio@latest uninstall` hace los dos pasos desde tu ordenador, sin pasar por la app:
+- Pregunta si borrar también las copias de seguridad: si no respondes que sí, su bucket se conserva.
 - Te pide que escribas el nombre de la copia.
 - Borra el bucket y, después, el Worker con todos sus datos.
 - Cloudflare solo borra buckets vacíos. Si el tuyo aún guarda adjuntos, el instalador te pide la dirección de tu copia y le pide que borre antes sus datos, como hace el botón. La autoriza desde tu cuenta de Cloudflare con un token de un solo uso (un secreto del Worker que caduca en 15 minutos): no necesita tu clave de acceso, y una copia de otra cuenta, aunque se llame igual, no se puede borrar por error.
@@ -358,7 +381,7 @@ Hay dos formas de conectar un cliente: con OAuth, sin copiar nada, o con un toke
 
 ### Con OAuth (Claude en la web, el escritorio y el móvil)
 
-Los clientes que admiten la autorización OAuth de MCP solo necesitan la dirección `https://tu-dominio/mcp`. En Claude, añade un **conector personalizado** con esa dirección. Al conectar, tu copia muestra una pantalla de consentimiento donde eliges el espacio y los permisos, igual que al crear un token. El acceso aparece en **Agentes** y puedes revocarlo cuando quieras.
+Los clientes que admiten la autorización OAuth de MCP solo necesitan la dirección `https://tu-dominio/mcp`. En Claude, añade un **conector personalizado** con esa dirección. Al conectar, tu copia muestra una pantalla de consentimiento donde eliges el espacio, los permisos y los proyectos, igual que al crear un token. El acceso aparece en **Agentes** y puedes revocarlo cuando quieras.
 
 - **Autorización.** Sigue la especificación de autorización de MCP (revisión 2026-07-28): OAuth 2.1 con PKCE `S256`, metadatos del recurso protegido (RFC 9728) y del servidor de autorización (RFC 8414), indicadores de recurso (RFC 8707) y parámetro `iss` en la respuesta (RFC 9207).
 - **Registro de clientes.** Los clientes se identifican con un Client ID Metadata Document, una URL `https` que tu copia lee sin seguir redirecciones. También pueden registrarse con Dynamic Client Registration (RFC 7591), que no guarda nada: el `client_id` lleva firmadas sus direcciones de vuelta.
@@ -367,7 +390,7 @@ Los clientes que admiten la autorización OAuth de MCP solo necesitan la direcci
 
 ### Con un token
 
-1. En Orqevio, ve a **Agentes → Conectar un agente**, elige permisos y caducidad, y copia el token.
+1. En Orqevio, ve a **Agentes → Conectar un agente**, elige permisos, proyectos y caducidad, y copia el token.
 2. Pega la configuración que te ofrece la propia app. Ejemplos:
 
 **Claude Code**
@@ -396,6 +419,8 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 }
 ```
 
+**Qué proyectos.** Un acceso llega a **todos** los proyectos del espacio, también los que se creen después, o **solo a algunos** que elijas, como un token detallado de GitHub. Un acceso limitado no encuentra, lee ni cambia nada fuera de ellos, ni por MCP ni por la API REST, y no puede sacar nada de ellos. Si **puede crear proyectos** se decide aparte; el que cree entra en su lista. Puedes cambiar ambas cosas cuando quieras en **Agentes**.
+
 **Herramientas disponibles** (cada token ve solo las que permite):
 
 | Permiso | Herramientas |
@@ -406,7 +431,7 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 | Documentos · lectura | `list_pages`, `read_page` |
 | Documentos · escritura | `create_page`, `update_page` (título, icono y contenido: reemplazar con `base_version`, obligatorio, o añadir al final), `move_page` (dentro de su proyecto; a otro con **Puede borrar y mover**) |
 | Escritura + lectura de ambas áreas | `link_card_to_page` |
-| Escritura en cualquiera de las dos áreas | `create_project` (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB), `rename_attachment` |
+| Escritura en cualquiera de las dos áreas | `create_project` si puede crear proyectos (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB), `rename_attachment` |
 | **Puede borrar y mover**, con escritura en tareas | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (solo los comentarios escritos con su propio acceso), `move_card` a otro tablero (la tarjeta pierde las etiquetas del tablero anterior) y `move_board` a otro proyecto |
 | **Puede borrar y mover**, con escritura en documentos | `delete_page` |
 | **Puede borrar y mover**, con escritura en cualquiera de las dos | `delete_attachment`, `move_attachment`; `unlink_card_from_page` con lectura de ambas áreas; `delete_project` con escritura en ambas |

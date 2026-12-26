@@ -9,6 +9,8 @@
     "agentLive": "Agent actief",
     "projects": "Projecten",
     "newProject": "Nieuw project",
+    "documentation": "Documentatie",
+    "newDocumentation": "Nieuwe documentatie",
     "firstProject": {
       "title": "Maak je eerste project",
       "body": "Bundel borden en documenten op één plek."
@@ -36,6 +38,8 @@
     "newPage": "Nieuwe pagina",
     "newPageIn": "Nieuwe pagina in {{name}}",
     "rename": "Naam en kleur",
+    "toDocumentation": "Naar Documentatie verplaatsen",
+    "toProjects": "Naar Projecten verplaatsen",
     "delete": "Project verwijderen",
     "empty": "Leeg"
   },
@@ -73,14 +77,20 @@
     "startWithBoard": "Beginnen met een bord",
     "boardHint": "Kolommen {{columns}}. Je kunt ze altijd aanpassen.",
     "boardName": "Taken",
-    "create": "Project maken"
+    "create": "Project maken",
+    "documentationTitle": "Nieuwe algemene documentatie",
+    "documentation": "Algemene documentatie",
+    "documentationHint": "Staat onder ‘Documentatie’, boven de projecten.",
+    "documentationPlaceholder": "bijv. Teamhandboek"
   },
   "projectSettings": {
     "title": "Project",
     "name": "Naam",
     "description": "Beschrijving",
     "optional": "Optioneel",
-    "color": "Kleur"
+    "color": "Kleur",
+    "documentation": "Algemene documentatie",
+    "documentationHint": "Staat onder ‘Documentatie’, boven de projecten."
   },
   "actions": {
     "newBoard": {

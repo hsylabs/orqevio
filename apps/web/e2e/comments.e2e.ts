@@ -129,6 +129,42 @@ test('on a phone, a comment is written with the button and earlier ones come on 
 // progress when the card closes, and the cursor is at its end. The empty line the editor keeps
 // after the list came with the cursor: it counted as an edit, and in Safari it threw ("Applying a
 // mismatched transaction").
+test('what is typed as soon as a comment opens for editing goes after its text', async ({ page }) => {
+  // While held, as on a very busy machine: the frames, the editor's own short timer and the news
+  // that the caret moved. The box has to take the focus, caret at the end, without them.
+  await page.addInitScript(() => {
+    const held = window as unknown as { holding?: boolean; late: Array<() => void> }
+    held.late = []
+    const frame = window.requestAnimationFrame.bind(window)
+    const timer = window.setTimeout.bind(window)
+    window.requestAnimationFrame = (callback) => (held.holding ? held.late.push(() => frame(callback)) : frame(callback))
+    window.setTimeout = ((callback: TimerHandler, after?: number, ...rest: unknown[]) =>
+      held.holding && after === 20 ? held.late.push(() => timer(callback, after, ...rest)) : timer(callback, after, ...rest)) as typeof window.setTimeout
+    document.addEventListener('selectionchange', (event) => held.holding && event.stopImmediatePropagation(), true)
+  })
+  const { workspaceId, boardId, cardId } = await setup(page, 'Comentarios cursor E2E')
+  const posted = await page.request.post(`/api/cards/${cardId}/comments`, { data: { body: 'Lo que falta:\n\n- cajas\n- cinta' } })
+  expect(posted.status(), await posted.text()).toBe(201)
+  await page.goto(`/w/${workspaceId}/b/${boardId}`)
+  await page.getByRole('button', { name: 'Contratar la furgoneta' }).click()
+  const sheet = page.getByRole('dialog')
+  const comment = sheet.getByRole('list', { name: 'Comentarios' }).getByRole('listitem').filter({ hasText: 'Lo que falta' })
+  const editor = sheet.getByRole('textbox', { name: 'Editar el comentario' })
+  await comment.getByRole('button', { name: 'Acciones del comentario' }).click()
+  await page.evaluate(() => ((window as unknown as { holding: boolean }).holding = true))
+  await page.getByRole('menuitem', { name: 'Editar' }).click()
+  await expect(editor).toBeFocused()
+  await page.keyboard.type(' y tijeras')
+  await expect(editor.getByRole('listitem').last()).toHaveText('cinta y tijeras')
+  await page.evaluate(() => {
+    const held = window as unknown as { holding: boolean; late: Array<() => void> }
+    held.holding = false
+    held.late.splice(0).forEach((run) => run())
+  })
+  await sheet.getByRole('button', { name: 'Guardar' }).click()
+  await expect(comment.getByRole('listitem').last()).toHaveText('cinta y tijeras')
+})
+
 test('a comment that ends in a list is edited from its end, and left as it was is not kept in edition', async ({ page }) => {
   const { workspaceId, boardId, cardId } = await setup(page, 'Comentarios edición E2E')
   const posted = await page.request.post(`/api/cards/${cardId}/comments`, { data: { body: 'Lo que falta:\n\n- cajas\n- cinta' } })

@@ -14,7 +14,7 @@ Utilisation :
 Options :
   --name <nom>      Nom de la copie (${defaultName} par défaut). Il fait partie de son adresse.
   --account <id>    Compte Cloudflare à utiliser, si vous en avez plusieurs (ou CLOUDFLARE_ACCOUNT_ID)
-  --lang <code>     Langue de ces messages : en, es, fr, pt, it, de, nl ou ja
+  --lang <code>     Langue de ces messages : en, es, fr, pt, it, de, nl, pl, sv, ru, tr, id, vi, ar, hi, th, ja, ko, zh-Hans ou zh-Hant
   -h, --help        Affiche cette aide
   -v, --version     Affiche la version d’Orqevio installée
 
@@ -102,7 +102,7 @@ navigateur s’ouvre pour que vous puissiez vous connecter.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Le bucket « ${bucket} » contient encore des pièces jointes, et Cloudflare ne supprime que les buckets vides. Rien n’a été supprimé.`,
+      `Le bucket « ${bucket} » contient encore des pièces jointes, et Cloudflare ne supprime que les buckets vides.`,
       `Videz-le de l’une de ces deux façons, puis relancez ${retryCommand} :`,
       '  · dans votre copie : Paramètres → Désinstaller Orqevio, qui supprime aussi le reste de ses données ;',
       `  · dans le tableau de bord Cloudflare : R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -133,7 +133,7 @@ navigateur s’ouvre pour que vous puissiez vous connecter.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Le bucket « ${bucket} » contient encore des sauvegardes, et Cloudflare ne supprime que les buckets vides. Rien n’a été supprimé.`,
+      `Le bucket « ${bucket} » contient encore des sauvegardes, et Cloudflare ne supprime que les buckets vides.`,
       `Videz-le dans le tableau de bord Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), puis relancez ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -145,10 +145,10 @@ navigateur s’ouvre pour que vous puissiez vous connecter.`,
   badAddress: (address) => `« ${address} » n’est pas une adresse : utilisez celle que vous ouvrez dans le navigateur.`,
   notOrqevio: (origin) => `Aucune copie d’Orqevio ne répond à ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} est la copie « ${other} », pas « ${name} ».`,
-  copyUnreachable: (origin, detail) => `Impossible de joindre votre copie à ${origin} (${detail}). Rien n’a été supprimé.`,
+  copyUnreachable: (origin, detail) => `Impossible de joindre votre copie à ${origin} (${detail}).`,
   authorizingCopy: 'Autorisation de votre copie depuis votre compte Cloudflare, en attente de sa réponse (quelques secondes)…',
-  waitingForCopy: (minutes) => `Votre copie n’a pas encore reçu l’autorisation : Cloudflare met parfois quelques minutes. Toujours en attente (jusqu’à ${minutes} minutes) ; rien n’a encore été supprimé.`,
-  notThisAccount: (origin, name) => `${origin} n’est pas la copie « ${name} » de ce compte Cloudflare : elle n’a pas reçu l’autorisation. Rien n’a été supprimé.`,
+  waitingForCopy: (minutes) => `Votre copie n’a pas encore reçu l’autorisation : Cloudflare met parfois quelques minutes. Toujours en attente (jusqu’à ${minutes} minutes).`,
+  notThisAccount: (origin, name) => `${origin} n’est pas la copie « ${name} » de ce compte Cloudflare : elle n’a pas reçu l’autorisation.`,
   copyTooOld: (updateCommand) => `Votre copie est d’une version antérieure qui ne sait pas le faire. Mettez-la à jour avec ${updateCommand} puis relancez cette commande, ou videz le bucket depuis l’app ou le tableau de bord.`,
   copyEmptied: 'Votre copie a supprimé ses données et ses pièces jointes.',
 }

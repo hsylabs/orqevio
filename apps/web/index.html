@@ -2,12 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Orqevio: organize projects, document knowledge and protect credentials. Open to you and your AI agents." />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Installable as an app. With credentials, so a copy behind a sign-in wall can serve it too. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Orqevio</title>
     <script src="/theme-init.js"></script>
     <script src="/zod-init.js"></script>

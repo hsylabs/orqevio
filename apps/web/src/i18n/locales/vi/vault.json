@@ -1,0 +1,305 @@
+{
+  "title": "Kho bảo mật",
+  "back": "← Quay lại",
+  "reveal": {
+    "show": "Hiện",
+    "hide": "Ẩn"
+  },
+  "types": {
+    "login": "Đăng nhập",
+    "note": "Ghi chú bảo mật"
+  },
+  "untitled": {
+    "login": "Chưa đặt tên",
+    "note": "Ghi chú chưa đặt tên"
+  },
+  "master": {
+    "label": "Mật khẩu chính",
+    "new": "Mật khẩu chính mới",
+    "repeatNew": "Nhập lại mật khẩu mới",
+    "newTooShort": "Mật khẩu mới cần ít nhất 12 ký tự.",
+    "mismatch": "Hai mật khẩu không khớp.",
+    "wrong": "Sai mật khẩu chính."
+  },
+  "unsupported": {
+    "insecureTitle": "Kho bảo mật cần kết nối an toàn",
+    "browserTitle": "Kho bảo mật không hoạt động trên trình duyệt này",
+    "blockers": {
+      "secure_context": "Bạn đang mở Orqevio qua kết nối không mã hóa (http://). Trình duyệt chỉ cho phép kho bảo mật mã hóa trên kết nối an toàn: hãy mở bản Orqevio của bạn qua https:// (ví dụ, đặt sau Caddy, Nginx hoặc Traefik) hoặc, trên cùng máy tính, tại http://localhost.",
+      "webcrypto": "Trình duyệt này không có WebCrypto, thứ kho bảo mật dùng để mã hóa dữ liệu của bạn.",
+      "workers": "Trình duyệt này không hỗ trợ Web Workers, thứ kho bảo mật dùng để tạo khóa mà không làm đơ trang.",
+      "webassembly": "Trình duyệt này không hỗ trợ WebAssembly, thứ kho bảo mật dùng để tạo khóa bằng Argon2id."
+    },
+    "updateBrowser": "Hãy dùng phiên bản mới của Chrome, Edge, Firefox hoặc Safari.",
+    "restWorks": "Công việc và tài liệu của bạn vẫn hoạt động bình thường."
+  },
+  "toolbar": {
+    "autoLockTimer": "Tự khóa khi không hoạt động",
+    "generator": "Tạo mật khẩu",
+    "options": "Tùy chọn kho",
+    "changeMaster": "Đổi mật khẩu chính",
+    "import": "Nhập…",
+    "export": "Xuất…",
+    "autoLock": "Tự động khóa",
+    "autoLockMinutes_other": "Sau {{count}} phút không hoạt động",
+    "autoLockHours_other": "Sau {{count}} giờ không hoạt động",
+    "lock": "Khóa",
+    "generatorTitle": "Trình tạo mật khẩu",
+    "generatorDescription": "Tính ngẫu nhiên mật mã không thiên lệch từ trình duyệt của bạn."
+  },
+  "list": {
+    "search": "Tìm trong kho",
+    "new": "Mới",
+    "filter": "Lọc",
+    "filters": {
+      "all": "Tất cả",
+      "logins": "Đăng nhập",
+      "notes": "Ghi chú",
+      "favorites": "Yêu thích"
+    },
+    "label": "Các mục trong kho",
+    "noMatches": "Không có kết quả.",
+    "empty": "Kho của bạn đang trống.",
+    "footer_other": "{{count}} mục · chỉ giải mã trong trình duyệt này"
+  },
+  "empty": {
+    "select": "Chọn một mục",
+    "first": "Lưu thông tin đăng nhập đầu tiên",
+    "newLogin": "Đăng nhập mới",
+    "body": "Mọi thứ được mã hóa trong trình duyệt trước khi gửi đến máy chủ. Cả máy chủ lẫn agent của bạn đều không đọc được."
+  },
+  "delete": {
+    "title": "Xóa “{{title}}”?",
+    "description": "Mục này sẽ bị xóa vĩnh viễn khỏi kho của bạn.",
+    "confirm": "Xóa"
+  },
+  "detail": {
+    "updatedLogin": "Đăng nhập · cập nhật {{time}}",
+    "updatedNote": "Ghi chú bảo mật · cập nhật {{time}}",
+    "favorite": "Đánh dấu yêu thích",
+    "unfavorite": "Bỏ khỏi yêu thích",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "username": "Tên người dùng",
+    "copyUsername": "Sao chép tên người dùng",
+    "usernameCopied": "Đã sao chép tên người dùng",
+    "password": "Mật khẩu",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "copyPassword": "Sao chép mật khẩu",
+    "passwordCopied": "Đã sao chép mật khẩu · bảng nhớ tạm được xóa sau 30 giây, nếu không bạn sẽ được nhắc",
+    "website": "Website",
+    "openWebsite": "Mở website",
+    "copyUrl": "Sao chép URL",
+    "urlCopied": "Đã sao chép URL",
+    "content": "Nội dung",
+    "notes": "Ghi chú",
+    "copyNotes": "Sao chép ghi chú",
+    "notesCopied": "Đã sao chép",
+    "clipboardClears": "Khi bạn sao chép mật khẩu, ghi chú hoặc mã, bảng nhớ tạm sẽ được xóa sau 30 giây. Nếu trình duyệt không cho phép, chẳng hạn vì bạn đang ở tab khác, bạn có thể xóa bằng một cú nhấp khi quay lại."
+  },
+  "totp": {
+    "label": "Mã xác minh",
+    "copy": "Sao chép mã",
+    "copied": "Đã sao chép mã · bảng nhớ tạm được xóa sau 30 giây, nếu không bạn sẽ được nhắc",
+    "current": "Mã xác minh hiện tại",
+    "changesIn_other": "Đổi sau {{count}} giây",
+    "problems": {
+      "empty": "Nhập khóa bí mật hoặc liên kết otpauth://.",
+      "not_totp": "Chỉ hỗ trợ mã theo thời gian (TOTP).",
+      "bad_secret": "Khóa bí mật chỉ được chứa các chữ cái từ A đến Z và các chữ số từ 2 đến 7.",
+      "too_short": "Khóa bí mật quá ngắn.",
+      "bad_parameters": "Liên kết otpauth:// có tham số không hợp lệ."
+    },
+    "seconds": "{{count}} giây"
+  },
+  "editor": {
+    "editTitle": "Sửa mục",
+    "changedElsewhere": "Mục này đã thay đổi ở một tab hoặc thiết bị khác. Thay đổi của bạn vẫn còn đây: lưu lại lần nữa để ghi đè các thay đổi kia.",
+    "newLogin": "Đăng nhập mới",
+    "newNote": "Ghi chú bảo mật mới",
+    "name": "Tên",
+    "namePlaceholderLogin": "vd: Ngân hàng, GitHub, Wi-Fi văn phòng",
+    "namePlaceholderNote": "vd: Mã dự phòng",
+    "username": "Tên người dùng hoặc email",
+    "password": "Mật khẩu",
+    "generate": "Tạo mật khẩu",
+    "website": "Website",
+    "websitePlaceholder": "example.com",
+    "totp": "Xác minh hai bước (TOTP)",
+    "totpPlaceholder": "Khóa bí mật hoặc liên kết otpauth://",
+    "totpHint": "Khóa mà dịch vụ hiển thị cạnh mã QR khi bạn bật xác minh hai bước.",
+    "content": "Nội dung",
+    "notes": "Ghi chú",
+    "save": "Mã hóa và lưu"
+  },
+  "changeMaster": {
+    "title": "Đổi mật khẩu chính",
+    "description": "Các mục không bị mã hóa lại: chỉ khóa của kho được bảo vệ bằng mật khẩu mới. Khóa khôi phục của bạn vẫn dùng được.",
+    "current": "Mật khẩu chính hiện tại",
+    "submit": "Đổi",
+    "wrongCurrent": "Mật khẩu chính hiện tại không đúng.",
+    "done": "Đã cập nhật mật khẩu chính"
+  },
+  "strength": {
+    "emptyHint": "Dùng ít nhất 12 ký tự. Một cụm vài từ vừa dễ nhớ vừa khó đoán.",
+    "tooShort": "Quá ngắn",
+    "tooShortHint": "Cần ít nhất 12 ký tự.",
+    "fair": "Có thể mạnh hơn",
+    "fairHint": "Thêm từ hoặc kết hợp nhiều loại ký tự hơn.",
+    "good": "Tốt",
+    "veryGood": "Rất tốt",
+    "rememberHint": "Lưu ý: nếu quên mật khẩu này, chỉ khóa khôi phục mới mở được kho.",
+    "labelled": "{{label}}. "
+  },
+  "generator": {
+    "regenerate": "Tạo mật khẩu khác",
+    "copied": "Đã sao chép · bảng nhớ tạm được xóa sau 30 giây, nếu không bạn sẽ được nhắc",
+    "entropy": "≈ {{bits}} bit entropy",
+    "length": "Độ dài",
+    "sets": {
+      "upper": "Chữ hoa",
+      "lower": "Chữ thường",
+      "digits": "Chữ số",
+      "symbols": "Ký hiệu"
+    },
+    "avoidAmbiguous": "Tránh ký tự dễ nhầm (I, l, 1, O, 0)",
+    "use": "Dùng mật khẩu này",
+    "rating": {
+      "weak": "Yếu",
+      "fair": "Trung bình",
+      "strong": "Mạnh",
+      "excellent": "Xuất sắc"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "Mã hóa AES-256-GCM ngay trong trình duyệt",
+      "kdf": "Khóa được tạo bằng Argon2id",
+      "agents": "Agent và MCP không có quyền truy cập"
+    },
+    "decryptFailed_other": "Không giải mã được {{count}} mục nên đã bỏ qua.",
+    "setup": {
+      "title": "Thiết lập kho bảo mật",
+      "subtitle": "Chọn mật khẩu chính. Mật khẩu này được dùng trong trình duyệt để mã hóa các bí mật của bạn và không bao giờ được gửi đến máy chủ.",
+      "tooShort": "Dùng ít nhất 12 ký tự.",
+      "failed": "Không tạo được kho trên trình duyệt này.",
+      "repeat": "Nhập lại mật khẩu chính",
+      "busy": "Đang tạo khóa…",
+      "submit": "Tạo kho",
+      "ready": "Kho của bạn đã sẵn sàng. Chỉ bạn mới mở được.",
+      "elsewhere": "Kho đã được thiết lập trước ở một tab hoặc thiết bị khác, nên khóa khôi phục hiển thị ở đây không mở được gì. Hãy dùng khóa hiển thị ở nơi đó, cùng mật khẩu chính của nó."
+    },
+    "recoveryKey": {
+      "title": "Lưu khóa khôi phục",
+      "subtitle": "Đây là cách duy nhất để khôi phục kho nếu bạn quên mật khẩu chính. Khóa chỉ hiển thị một lần.",
+      "copied": "Đã sao chép khóa khôi phục",
+      "download": "Tải tệp .txt",
+      "fileName": "orqevio-recovery-key.txt",
+      "fileText": "Orqevio — Khóa khôi phục kho bảo mật\n\n{{recoveryKey}}\n\nHãy cất khóa này bên ngoài Orqevio (ví dụ in ra giấy hoặc lưu trong trình quản lý mật khẩu khác).\nKhóa này cho phép bạn đặt lại mật khẩu chính. Không ai khác có thể khôi phục giúp bạn.\n",
+      "saved": "Tôi đã lưu khóa ở nơi an toàn, bên ngoài Orqevio.",
+      "open": "Mở kho của tôi"
+    },
+    "unlock": {
+      "title": "Kho đã khóa",
+      "subtitle": "Nhập mật khẩu chính để giải mã thông tin đăng nhập trong trình duyệt này.",
+      "busy": "Đang giải mã…",
+      "submit": "Mở khóa",
+      "forgot": "Quên mật khẩu chính?"
+    },
+    "recover": {
+      "title": "Khôi phục kho",
+      "subtitle": "Dùng khóa khôi phục bạn đã lưu khi tạo kho để chọn mật khẩu chính mới.",
+      "recoveryKey": "Khóa khôi phục",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "Đặt lại và mở",
+      "noKey": "Tôi không có khóa",
+      "invalidKey": "Khóa khôi phục không hợp lệ.",
+      "done": "Đã đặt lại mật khẩu chính"
+    },
+    "reset": {
+      "title": "Đặt lại kho",
+      "description": "Không có mật khẩu chính hoặc khóa khôi phục thì không ai giải mã được dữ liệu của bạn, kể cả chúng tôi. Đặt lại sẽ xóa vĩnh viễn mọi mục.",
+      "accessKey": "Khóa truy cập",
+      "accessKeyHint": "Xác nhận đó là bạn bằng khóa truy cập của bản Orqevio này (không phải mật khẩu chính).",
+      "submit": "Xóa và đặt lại",
+      "done": "Đã đặt lại kho. Bạn có thể thiết lập lại."
+    }
+  },
+  "import": {
+    "title": "Nhập vào kho",
+    "description": "Tệp được đọc và mã hóa trong trình duyệt này: máy chủ chỉ nhận các mục đã được mã hóa.",
+    "formats": "Hỗ trợ tệp CSV do Chrome, Edge, Firefox và Safari xuất ra, tệp CSV và JSON không mã hóa của Bitwarden, cùng tệp xuất đã mã hóa của Orqevio.",
+    "choose": "Chọn tệp",
+    "fileLabel": "Tệp cần nhập",
+    "tooLarge": "Tệp quá lớn (hơn {{size}} MB).",
+    "problems": {
+      "empty": "Tệp trống.",
+      "unknown_format": "Orqevio không nhận ra tệp này. Hãy dùng tệp CSV do Chrome, Edge, Firefox hoặc Safari xuất ra, tệp CSV hoặc JSON của Bitwarden, hoặc tệp xuất của Orqevio.",
+      "bitwarden_encrypted": "Đây là tệp xuất đã mã hóa của Bitwarden. Hãy xuất lại dưới dạng “.json” hoặc “.csv” không mã hóa rồi nhập vào đây.",
+      "no_items": "Tệp không có thông tin đăng nhập hay ghi chú nào.",
+      "unclosed_quote": "Dấu ngoặc kép mở ở dòng {{line}} không được đóng, nên tệp bị cắt cụt hoặc hỏng. Hãy mở bằng phần mềm bảng tính, kiểm tra rồi lưu lại dưới dạng CSV."
+    },
+    "encrypted_other": "Đây là tệp xuất đã mã hóa của Orqevio gồm {{count}} mục. Nhập mật khẩu chính bạn dùng lúc xuất tệp.",
+    "exportPassword": "Mật khẩu của tệp xuất",
+    "decrypt": "Giải mã",
+    "wrongPassword": "Đó không phải mật khẩu đã dùng để tạo tệp xuất này.",
+    "sources": {
+      "chromeOrEdge": "Từ Chrome hoặc Edge:",
+      "firefox": "Từ Firefox:",
+      "safari": "Từ Safari:",
+      "bitwardenCsv": "Từ Bitwarden (CSV):",
+      "bitwardenJson": "Từ Bitwarden (JSON):",
+      "csv": "Từ tệp CSV:",
+      "orqevio": "Từ Orqevio (đã mã hóa):"
+    },
+    "newLogins_other": "{{count}} thông tin đăng nhập mới",
+    "newNotes_other": "{{count}} ghi chú mới",
+    "nothingNew": "Không có gì mới để nhập",
+    "duplicates_other": "{{count}} mục đã có trong kho và sẽ được bỏ qua",
+    "room_other": "Chỉ đủ chỗ cho {{count}} trong số {{total}} mục: kho chứa tối đa {{max}} mục. {{count}} mục đầu tiên sẽ được nhập.",
+    "full_other": "Kho đã đầy (tối đa {{max}} mục): {{count}} mục chưa được nhập. Hãy xóa bớt để có chỗ rồi nhập lại tệp: những mục đã nhập sẽ được bỏ qua.",
+    "folders_other": "{{count}} mục nằm trong thư mục: tên thư mục của từng mục sẽ được đưa vào ghi chú của nó",
+    "reprompt_other": "{{count}} mục yêu cầu nhập lại mật khẩu chính trước khi Bitwarden hiển thị; ở đây, kho đã mở khóa sẽ hiển thị luôn",
+    "noRoom": "Kho đã đầy: kho chứa tối đa {{max}} mục. Hãy xóa bớt để có chỗ.",
+    "extras_other": "{{count}} mục có trường tùy chỉnh, địa chỉ khác hoặc mật khẩu cũ: chúng sẽ được đưa vào ghi chú",
+    "passkeys_other": "{{count}} thông tin đăng nhập có passkey không nhập được; phần còn lại của từng mục vẫn nhập được",
+    "unsupported_other": "{{count}} mục không được hỗ trợ (thẻ thanh toán, danh tính hoặc khóa SSH) và sẽ không được nhập",
+    "tooLong_other": "{{count}} mục lớn hơn mức kho có thể chứa và sẽ không được nhập: {{titles}}",
+    "latin1": "Tệp không ở dạng UTF-8 nên được đọc theo Windows-1252 (Latin-1), bảng mã của các bảng tính cũ. Hãy kiểm tra chữ có dấu và ký tự đặc biệt trước khi nhập.",
+    "unencryptedWarning": "Tệp bạn chọn không được mã hóa: hãy xóa nó khỏi máy tính khi đã xong.",
+    "chooseAnother": "Chọn tệp khác",
+    "progress": "Đang mã hóa {{done}}/{{total}}…",
+    "submit_other": "Nhập {{count}} mục",
+    "failed_other": "Không nhập được {{count}} mục. Hãy nhập lại tệp: những mục đã nhập sẽ được bỏ qua.",
+    "done_other": "Đã nhập {{count}} mục",
+    "locked": "Kho đã khóa trước khi nhập xong. Hãy mở khóa và nhập lại tệp: những gì đã nhập sẽ được bỏ qua.",
+    "untitledNote": "Ghi chú",
+    "untitledLogin": "Chưa đặt tên",
+    "damaged": "Tệp xuất này bị hỏng và không đọc được.",
+    "extra": {
+      "fields": "Trường tùy chỉnh:",
+      "uris": "Địa chỉ khác:",
+      "history": "Mật khẩu cũ:",
+      "folder": "Thư mục:"
+    }
+  },
+  "export": {
+    "title": "Xuất kho",
+    "description": "Tải toàn bộ mục của bạn xuống thành một tệp, được tạo ngay trong trình duyệt này.",
+    "kind": "Kiểu xuất",
+    "kinds": {
+      "encrypted": "Mã hóa",
+      "plain": "Không mã hóa"
+    },
+    "encryptedInfo": "Chỉ mật khẩu chính hiện tại của bạn mới mở được. Dùng làm bản sao lưu hoặc để chuyển các mục sang một bản Orqevio khác.",
+    "plainInfo": "Theo định dạng JSON của Bitwarden, hầu hết trình quản lý mật khẩu đều nhập được. Bất cứ ai có tệp đều đọc được.",
+    "understood": "Tôi hiểu rằng tệp không được mã hóa và bất cứ ai có tệp đều đọc được mọi mật khẩu của tôi.",
+    "submitPlain": "Xuất không mã hóa",
+    "submitEncrypted": "Xuất có mã hóa",
+    "fileNameEncrypted": "orqevio-vault-encrypted-{{date}}.json",
+    "fileNamePlain": "orqevio-vault-unencrypted-{{date}}.json",
+    "done_other": "Đã xuất {{count}} mục",
+    "tooLarge": "Tệp xuất lớn hơn {{size}} MB: Orqevio sẽ không nhập lại được."
+  }
+}

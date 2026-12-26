@@ -1,0 +1,197 @@
+{
+  "title": "代理程式",
+  "connect": "連接代理程式",
+  "intro": {
+    "title": "你的代理程式，權限清清楚楚",
+    "body": "連接任何相容 MCP 的用戶端，讓它查閱文件、建立任務、整理看板。每個權杖只屬於一個工作區，而且只能做你允許的事。",
+    "endpoint": "端點",
+    "copyEndpoint": "複製端點",
+    "endpointCopied": "已複製端點",
+    "oauth": "在 Claude（網頁版、桌面版和行動版）中，用這個端點新增自訂連接器即可。不需要權杖：系統會在這裡向你請求授權。任何支援 OAuth 的用戶端做法都相同。"
+  },
+  "vault": {
+    "title": "代理程式碰不到保險庫",
+    "unreadable": "任何權杖都讀不到保險庫，連加密內容也讀不到：伺服器會在接觸任何資料之前就拒絕請求。",
+    "noDeletes": "代理程式刪除的內容會進垃圾桶：只有你能清空垃圾桶，任何變更也都能從歷史紀錄復原。",
+    "logged": "每個動作都會留下紀錄，你可以在應用程式中即時查看。"
+  },
+  "tokens": {
+    "active": "使用中的連線",
+    "emptyTitle": "你還沒有連接任何代理程式",
+    "emptyBody": "建立權杖，然後把設定貼到 Claude Code、Cursor、VS Code 或 Claude Desktop。",
+    "inactive_other": "{{count}} 個已撤銷或過期",
+    "elsewhere": "你在其他工作區也有存取權：",
+    "elsewhereLink": "{{name}}（{{count}}）"
+  },
+  "activity": {
+    "title": "代理程式動態",
+    "titleFor": "「{{name}}」的動態",
+    "showAll": "顯示全部",
+    "loading": "載入中…",
+    "empty": "代理程式在這個工作區作業時，你會在這裡看到。",
+    "older": "顯示更早的動態"
+  },
+  "tools": {
+    "title": "MCP 工具",
+    "show_other": "顯示全部 {{count}} 個工具",
+    "hide": "隱藏工具",
+    "footnote": "每個代理程式只看得到其權限允許的工具。",
+    "scopes": {
+      "read": "讀取",
+      "write": "寫入",
+      "tasksRead": "任務 · 讀取",
+      "tasksWrite": "任務 · 寫入",
+      "docsRead": "文件 · 讀取",
+      "docsWrite": "文件 · 寫入",
+      "organize": "可刪除和移動"
+    },
+    "descriptions": {
+      "listProjects": "專案、看板與頁面大綱",
+      "search": "搜尋卡片和頁面",
+      "readAttachments": "讀取文字和圖片附件",
+      "readBoards": "欄位、卡片、留言、檢查清單與連結",
+      "editCards": "建立、編輯和移動卡片",
+      "archiveCard": "封存（可在應用程式中還原）",
+      "comments": "在卡片上留言，並編輯自己的留言",
+      "organizeBoards": "整理看板",
+      "labels": "標籤與檢查清單",
+      "readPages": "頁面樹狀結構與 Markdown 內容",
+      "writePages": "建立與更新，附版本控管",
+      "movePage": "在專案內移動頁面",
+      "uploadAttachment": "將檔案附加到卡片和頁面，並可重新命名",
+      "linkCard": "連結任務與文件",
+      "createProject": "建立專案",
+      "deleteTasks": "刪除卡片、看板、欄位、標籤、檢查清單和自己的留言（移到垃圾桶）",
+      "deleteDocs": "刪除頁面、專案和附件（移到垃圾桶）",
+      "moveElsewhere": "將看板和頁面移到其他專案、移動附件，以及取消卡片與頁面的連結"
+    }
+  },
+  "revoke": {
+    "action": "撤銷",
+    "title": "要撤銷「{{name}}」嗎？",
+    "description": "代理程式會立即失去存取權。過去的動態仍會保留。",
+    "confirm": "撤銷存取權",
+    "done": "已撤銷存取權"
+  },
+  "rename": {
+    "action": "重新命名「{{name}}」",
+    "title": "重新命名存取權",
+    "done": "已重新命名存取權"
+  },
+  "token": {
+    "oauth": {
+      "plain": "以 OAuth 連接 · 返回 {{name}}",
+      "computer": "以 OAuth 連接 · 返回這台電腦上的 {{name}}",
+      "app": "以 OAuth 連接 · 返回這台電腦上的「{{name}}」應用程式"
+    },
+    "access": {
+      "tasks": {
+        "none": "任務：無權限",
+        "read": "任務：讀取",
+        "write": "任務：讀寫"
+      },
+      "docs": {
+        "none": "文件：無權限",
+        "read": "文件：讀取",
+        "write": "文件：讀寫"
+      }
+    },
+    "vaultNever": "保險庫：永不開放",
+    "lastUsed": "上次使用",
+    "created": "建立日期",
+    "revoked": "撤銷日期",
+    "expires": "到期日",
+    "expiresUnused": "閒置到期日",
+    "never": "無",
+    "idle": "已 {{days}} 天未使用",
+    "showActivity": "查看它的動態",
+    "organize": {
+      "pill": "刪除和移動",
+      "hint": "移到垃圾桶；要不要救回由你決定。",
+      "on": "{{name}} 現在可以刪除和移動",
+      "off": "{{name}} 不能再刪除或移動"
+    },
+    "expired": "已過期",
+    "projects": {
+      "all": "所有專案",
+      "noneLeft": "它的專案都已不存在：它什麼都看不到。",
+      "change": "變更",
+      "changeOf": "變更「{{name}}」的專案",
+      "title": "「{{name}}」的專案",
+      "saved": "已更新專案",
+      "noCreate": "不能建立專案"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "無權限",
+      "read": "讀取",
+      "write": "讀寫"
+    },
+    "tasks": {
+      "label": "任務",
+      "hint": "看板、欄位、卡片與檢查清單",
+      "group": "任務存取權"
+    },
+    "docs": {
+      "label": "文件",
+      "hint": "頁面及其 Markdown 內容",
+      "group": "文件存取權"
+    },
+    "vault": {
+      "label": "保險庫",
+      "hint": "代理程式一律無法存取",
+      "blocked": "已封鎖"
+    },
+    "atLeastOne": "請至少開放一個範圍的讀取權限。",
+    "organize": {
+      "label": "可刪除和移動",
+      "hint": "它刪除的內容會移到垃圾桶，你可以從那裡救回。移動包括：將看板和頁面移到其他專案、將卡片移到其他看板，以及將附件移到其他卡片或頁面。",
+      "needsWrite": "需要某個範圍的讀寫權限。"
+    },
+    "projects": {
+      "label": "專案",
+      "group": "可存取的專案",
+      "all": "全部",
+      "some": "僅部分",
+      "hintAll": "所有專案，包括你之後建立的。",
+      "hintSome": "僅限勾選的專案。之後建立的不包含在內。",
+      "list": "可選擇的專案",
+      "empty": "這個工作區還沒有任何專案。",
+      "pickOne": "請至少選擇一個專案。",
+      "documentation": "文件庫",
+      "create": "可建立專案",
+      "createHintAll": "也可建立新的文件庫。",
+      "createHintSome": "它建立的專案會加入它的清單。"
+    }
+  },
+  "kit": {
+    "clients": "MCP 用戶端",
+    "terminal": "終端機",
+    "copy": "複製設定",
+    "copied": "已複製設定",
+    "desktopNote": "Claude Desktop 透過 mcp-remote 橋接程式（Node.js）傳送驗證標頭。",
+    "httpNote": "Streamable HTTP 傳輸，採用 Bearer 驗證。如果用戶端找不到伺服器，請重新啟動用戶端。"
+  },
+  "create": {
+    "description": "為「{{workspace}}」建立權杖。它只能存取這個工作區，而且只能做你在這裡允許的事。",
+    "descriptionFallback": "為這個工作區建立權杖。它只能存取這個工作區，而且只能做你在這裡允許的事。",
+    "name": "代理程式名稱",
+    "namePlaceholder": "例如：Claude Code、Cursor、客服助理",
+    "expiry": "有效期限",
+    "expiries": {
+      "30": "30 天",
+      "90": "90 天",
+      "365": "1 年",
+      "never": "永不過期"
+    },
+    "submit": "建立權杖"
+  },
+  "created": {
+    "title": "「{{name}}」已就緒",
+    "description": "請立即複製權杖。基於安全考量，我們只保留它的指紋，所以之後無法再次查看。",
+    "copy": "複製權杖",
+    "copied": "已複製權杖",
+    "done": "完成"
+  }
+}

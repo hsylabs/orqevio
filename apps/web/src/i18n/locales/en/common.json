@@ -22,6 +22,12 @@
     "cleared": "Clipboard cleared",
     "clearFailed": "Couldn’t clear the clipboard"
   },
+  "crash": {
+    "title": "Something went wrong",
+    "body": "This screen couldn’t be shown. Reload the page to carry on: what was already saved stays saved.",
+    "reload": "Reload",
+    "details": "Error details"
+  },
   "notFound": {
     "title": "Nothing here",
     "body": "The page doesn’t exist or you don’t have access to it."

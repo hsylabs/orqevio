@@ -13,7 +13,7 @@ export const ja: Messages = {
 オプション：
   --name <名前>     Orqevioの名前（既定は${defaultName}）。アドレスの一部になります。
   --account <id>    使用するCloudflareアカウント（複数ある場合。CLOUDFLARE_ACCOUNT_IDでも指定可）
-  --lang <コード>   メッセージの言語：en、es、fr、pt、it、de、nl、ja
+  --lang <コード>   メッセージの言語：en、es、fr、pt、it、de、nl、pl、sv、ru、tr、id、vi、ar、hi、th、ja、ko、zh-Hans、zh-Hant
   -h, --help        このヘルプを表示
   -v, --version     インストールされるOrqevioのバージョンを表示
 
@@ -102,7 +102,7 @@ Cloudflareアカウントが必要です（無料プランで十分です）。�
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `バケット「${bucket}」にはまだ添付ファイルがあり、Cloudflareは空のバケットしか削除できません。何も削除していません。`,
+      `バケット「${bucket}」にはまだ添付ファイルがあり、Cloudflareは空のバケットしか削除できません。`,
       `次のいずれかの方法で空にしてから、もう一度 ${retryCommand} を実行してください：`,
       '  ・Orqevioで：設定 → Orqevioのアンインストール（残りのデータも削除されます）',
       `  ・Cloudflareのダッシュボードで：R2 → ${bucket} → Settings → Empty Bucket`,
@@ -133,7 +133,7 @@ Cloudflareアカウントが必要です（無料プランで十分です）。�
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `バケット「${bucket}」にはまだバックアップがあり、Cloudflareは空のバケットしか削除できません。何も削除していません。`,
+      `バケット「${bucket}」にはまだバックアップがあり、Cloudflareは空のバケットしか削除できません。`,
       `Cloudflareのダッシュボード（R2 → ${bucket} → Settings → Empty Bucket）で空にしてから、もう一度 ${retryCommand} を実行してください。`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -145,10 +145,10 @@ Cloudflareアカウントが必要です（無料プランで十分です）。�
   badAddress: (address) => `「${address}」はアドレスではありません。ブラウザーで開いているアドレスを使ってください。`,
   notOrqevio: (origin) => `${origin}ではOrqevioが応答しません。`,
   otherCopy: (origin, other, name) => `${origin}は「${other}」で、「${name}」ではありません。`,
-  copyUnreachable: (origin, detail) => `${origin}のOrqevioに接続できませんでした（${detail}）。何も削除していません。`,
+  copyUnreachable: (origin, detail) => `${origin}のOrqevioに接続できませんでした（${detail}）。`,
   authorizingCopy: 'CloudflareアカウントからOrqevioに許可を与え、応答を待っています（数秒かかります）…',
-  waitingForCopy: (minutes) => `Orqevioにまだ許可が届いていません。Cloudflareでは数分かかることがあります。最大${minutes}分まで待ちます。まだ何も削除していません。`,
-  notThisAccount: (origin, name) => `${origin}はこのCloudflareアカウントの「${name}」ではありません（許可が届きませんでした）。何も削除していません。`,
+  waitingForCopy: (minutes) => `Orqevioにまだ許可が届いていません。Cloudflareでは数分かかることがあります。最大${minutes}分まで待ちます。`,
+  notThisAccount: (origin, name) => `${origin}はこのCloudflareアカウントの「${name}」ではありません（許可が届きませんでした）。`,
   copyTooOld: (updateCommand) => `お使いのOrqevioは以前のバージョンのため、この操作に対応していません。${updateCommand}で更新してからもう一度このコマンドを実行するか、アプリまたはダッシュボードでバケットを空にしてください。`,
   copyEmptied: 'Orqevioがデータと添付ファイルを削除しました。',
 }

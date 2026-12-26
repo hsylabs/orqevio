@@ -1,0 +1,182 @@
+{
+  "notifications": "Thông báo",
+  "nav": {
+    "label": "Điều hướng chính",
+    "search": "Tìm hoặc chuyển đến…",
+    "home": "Trang chủ",
+    "vault": "Kho bảo mật",
+    "agents": "Agent",
+    "agentLive": "Agent đang hoạt động",
+    "projects": "Dự án",
+    "newProject": "Dự án mới",
+    "documentation": "Tài liệu",
+    "newDocumentation": "Bộ tài liệu mới",
+    "firstProject": {
+      "title": "Tạo dự án đầu tiên",
+      "body": "Gom bảng và tài liệu vào một nơi."
+    },
+    "vaultLocked": "Đã khóa",
+    "vaultUnlocked": "Đã mở khóa",
+    "trash": "Thùng rác",
+    "resize": "Đổi độ rộng thanh bên",
+    "resizeHint": "Kéo để đổi độ rộng. Nhấp đúp: độ rộng mặc định."
+  },
+  "workspace": {
+    "fallback": "Không gian làm việc",
+    "heading": "Không gian làm việc",
+    "new": "Không gian làm việc mới",
+    "newDescription": "Không gian làm việc giúp tách biệt các bối cảnh, như cá nhân và công việc. Mỗi token của agent thuộc về một không gian làm việc duy nhất.",
+    "name": "Tên",
+    "create": "Tạo không gian làm việc",
+    "settings": "Cài đặt"
+  },
+  "project": {
+    "collapse": "Thu gọn {{name}}",
+    "expand": "Mở rộng {{name}}",
+    "actions": "Thao tác với {{name}}",
+    "newBoard": "Bảng mới",
+    "newPage": "Trang mới",
+    "newPageIn": "Trang mới trong {{name}}",
+    "rename": "Tên và màu",
+    "toDocumentation": "Chuyển sang Tài liệu",
+    "toProjects": "Chuyển sang Dự án",
+    "delete": "Xóa dự án",
+    "empty": "Trống"
+  },
+  "tree": {
+    "collapse": "Thu gọn",
+    "expand": "Mở rộng",
+    "newSubpage": "Trang con mới"
+  },
+  "user": {
+    "updateAvailable": "Đã có phiên bản Orqevio mới",
+    "settings": "Cài đặt",
+    "newVersion": "Phiên bản mới",
+    "appearance": "Giao diện",
+    "theme": {
+      "system": "Hệ thống",
+      "light": "Sáng",
+      "dark": "Tối"
+    },
+    "signOut": "Đăng xuất"
+  },
+  "header": {
+    "hideSidebar": "Ẩn thanh bên",
+    "showSidebar": "Hiện thanh bên",
+    "toggleSidebar": "Ẩn/hiện thanh bên",
+    "breadcrumb": "Đường dẫn phân cấp",
+    "moreCrumbs": "Hiện các cấp ở giữa"
+  },
+  "newProject": {
+    "title": "Dự án mới",
+    "description": "Dự án gom các bảng và tài liệu liên quan.",
+    "name": "Tên",
+    "namePlaceholder": "vd: Ra mắt website",
+    "color": "Màu",
+    "withBoard": "Tạo một bảng",
+    "startWithBoard": "Bắt đầu với một bảng",
+    "boardHint": "Gồm các cột {{columns}}. Bạn có thể đổi bất cứ lúc nào.",
+    "boardName": "Công việc",
+    "create": "Tạo dự án",
+    "documentationTitle": "Bộ tài liệu chung mới",
+    "documentation": "Tài liệu chung",
+    "documentationHint": "Hiển thị trong mục “Tài liệu”, phía trên các dự án.",
+    "documentationPlaceholder": "vd: Sổ tay nhóm"
+  },
+  "projectSettings": {
+    "title": "Dự án",
+    "name": "Tên",
+    "description": "Mô tả",
+    "optional": "Không bắt buộc",
+    "color": "Màu",
+    "documentation": "Tài liệu chung",
+    "documentationHint": "Hiển thị trong mục “Tài liệu”, phía trên các dự án."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "Bảng mới",
+      "label": "Tên bảng",
+      "placeholder": "vd: Sprint ra mắt",
+      "confirm": "Tạo bảng"
+    },
+    "deleteBoard": {
+      "title": "Xóa “{{name}}”?",
+      "body": "Các cột và thẻ của bảng cũng vào thùng rác.",
+      "confirm": "Xóa bảng",
+      "done": "Đã chuyển bảng vào thùng rác"
+    },
+    "deletePage": {
+      "title": "Xóa “{{name}}”?",
+      "body": "Các trang con và tệp đính kèm của trang cũng vào thùng rác.",
+      "confirm": "Xóa trang",
+      "done": "Đã chuyển trang vào thùng rác"
+    },
+    "deleteProject": {
+      "title": "Xóa dự án “{{name}}”?",
+      "body": "Toàn bộ bảng, thẻ, trang và tệp đính kèm của dự án cũng vào thùng rác.",
+      "confirm": "Xóa dự án",
+      "done": "Đã chuyển dự án vào thùng rác"
+    },
+    "renamePage": {
+      "title": "Đổi tên trang",
+      "label": "Tiêu đề trang"
+    },
+    "renameBoard": {
+      "title": "Đổi tên bảng",
+      "label": "Tên"
+    }
+  },
+  "palette": {
+    "label": "Bảng lệnh",
+    "title": "Tìm kiếm",
+    "description": "Tìm dự án, bảng, trang và thẻ, hoặc chạy một thao tác.",
+    "placeholder": "Tìm công việc, tài liệu hoặc thao tác…",
+    "searching": "Đang tìm…",
+    "noResults": "Không có kết quả. Hãy thử từ khác.",
+    "inContent": "Trong nội dung",
+    "navigate": "Đi đến",
+    "structure": "Dự án, bảng và trang",
+    "project": "Dự án",
+    "actions": "Thao tác",
+    "newProject": "Dự án mới",
+    "lightTheme": "Chuyển sang giao diện sáng",
+    "darkTheme": "Chuyển sang giao diện tối",
+    "lockVault": "Khóa kho bảo mật",
+    "hintNavigate": "di chuyển",
+    "hintOpen": "mở",
+    "keywords": {
+      "home": "Trang chủ",
+      "vault": "Kho bảo mật mật khẩu",
+      "agents": "Agent MCP token",
+      "settings": "Cài đặt tài khoản",
+      "project": "dự án",
+      "board": "bảng",
+      "page": "trang",
+      "newProject": "Dự án mới tạo",
+      "theme": "Đổi giao diện chủ đề sáng tối",
+      "lockVault": "Khóa kho bảo mật",
+      "trash": "thùng rác đã xóa khôi phục"
+    },
+    "includeArchived": "Gồm cả mục đã lưu trữ",
+    "archived": "Đã lưu trữ"
+  },
+  "row": {
+    "actions": "Thao tác với {{name}}",
+    "rename": "Đổi tên",
+    "icon": "Đổi biểu tượng",
+    "newSubpage": "Trang con mới",
+    "move": "Chuyển đến…",
+    "deletePage": "Xóa trang",
+    "deleteBoard": "Xóa bảng"
+  },
+  "order": {
+    "at": "“{{name}}”: vị trí {{position}}/{{total}}.",
+    "atIn": "“{{name}}”: bên trong “{{parent}}”, vị trí {{position}}/{{total}}.",
+    "atTop": "“{{name}}”: ở cấp cao nhất, vị trí {{position}}/{{total}}.",
+    "dropped": "Bạn đã thả “{{name}}”.",
+    "cancelled": "Đã hủy di chuyển “{{name}}”.",
+    "moved": "Đã di chuyển “{{name}}”",
+    "undo": "Hoàn tác",
+    "instructions": "Để đổi thứ tự, nhấn phím cách. Dùng mũi tên lên và xuống để di chuyển; bằng mũi tên trái và phải, trang sẽ vào trong hoặc ra ngoài một trang khác. Nhấn phím cách lần nữa để thả. Esc để hủy. Enter để mở."
+  }
+}

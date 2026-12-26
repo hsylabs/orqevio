@@ -1,0 +1,182 @@
+{
+  "notifications": "الإشعارات",
+  "nav": {
+    "label": "التنقل الرئيسي",
+    "search": "ابحث أو انتقل إلى…",
+    "home": "الرئيسية",
+    "vault": "الخزنة",
+    "agents": "الوكلاء",
+    "agentLive": "وكيل نشط",
+    "projects": "المشاريع",
+    "newProject": "مشروع جديد",
+    "documentation": "التوثيق",
+    "newDocumentation": "توثيق جديد",
+    "firstProject": {
+      "title": "أنشئ مشروعك الأول",
+      "body": "اجمع اللوحات والمستندات في مكان واحد."
+    },
+    "vaultLocked": "مقفلة",
+    "vaultUnlocked": "مفتوحة",
+    "trash": "سلة المهملات",
+    "resize": "تغيير حجم الشريط الجانبي",
+    "resizeHint": "اسحب لتغيير الحجم. نقر مزدوج: العرض العادي."
+  },
+  "workspace": {
+    "fallback": "مساحة العمل",
+    "heading": "مساحات العمل",
+    "new": "مساحة عمل جديدة",
+    "newDescription": "تفصل مساحات العمل بين السياقات، مثل الشخصي والعمل. ينتمي كل رمز مميّز لوكيل إلى مساحة عمل واحدة.",
+    "name": "الاسم",
+    "create": "إنشاء مساحة العمل",
+    "settings": "الإعدادات"
+  },
+  "project": {
+    "collapse": "طيّ {{name}}",
+    "expand": "توسيع {{name}}",
+    "actions": "إجراءات {{name}}",
+    "newBoard": "لوحة جديدة",
+    "newPage": "صفحة جديدة",
+    "newPageIn": "صفحة جديدة في {{name}}",
+    "rename": "الاسم واللون",
+    "toDocumentation": "نقل إلى التوثيق",
+    "toProjects": "نقل إلى المشاريع",
+    "delete": "حذف المشروع",
+    "empty": "فارغ"
+  },
+  "tree": {
+    "collapse": "طيّ",
+    "expand": "توسيع",
+    "newSubpage": "صفحة فرعية جديدة"
+  },
+  "user": {
+    "updateAvailable": "يتوفر إصدار جديد من Orqevio",
+    "settings": "الإعدادات",
+    "newVersion": "إصدار جديد",
+    "appearance": "المظهر",
+    "theme": {
+      "system": "النظام",
+      "light": "فاتح",
+      "dark": "داكن"
+    },
+    "signOut": "تسجيل الخروج"
+  },
+  "header": {
+    "hideSidebar": "إخفاء الشريط الجانبي",
+    "showSidebar": "إظهار الشريط الجانبي",
+    "toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",
+    "breadcrumb": "مسار التنقل",
+    "moreCrumbs": "إظهار المستويات الوسيطة"
+  },
+  "newProject": {
+    "title": "مشروع جديد",
+    "description": "يجمع المشروع اللوحات والمستندات المترابطة.",
+    "name": "الاسم",
+    "namePlaceholder": "مثال: إطلاق الموقع",
+    "color": "اللون",
+    "withBoard": "إنشاء لوحة",
+    "startWithBoard": "البدء بلوحة",
+    "boardHint": "الأعمدة: {{columns}}. يمكنك تغييرها في أي وقت.",
+    "boardName": "المهام",
+    "create": "إنشاء المشروع",
+    "documentationTitle": "توثيق عام جديد",
+    "documentation": "توثيق عام",
+    "documentationHint": "يظهر ضمن «التوثيق»، فوق المشاريع.",
+    "documentationPlaceholder": "مثال: دليل الفريق"
+  },
+  "projectSettings": {
+    "title": "المشروع",
+    "name": "الاسم",
+    "description": "الوصف",
+    "optional": "اختياري",
+    "color": "اللون",
+    "documentation": "توثيق عام",
+    "documentationHint": "يظهر ضمن «التوثيق»، فوق المشاريع."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "لوحة جديدة",
+      "label": "اسم اللوحة",
+      "placeholder": "مثال: دفعة الإطلاق",
+      "confirm": "إنشاء اللوحة"
+    },
+    "deleteBoard": {
+      "title": "حذف «{{name}}»؟",
+      "body": "تنتقل أعمدتها وبطاقاتها معها إلى سلة المهملات.",
+      "confirm": "حذف اللوحة",
+      "done": "نُقلت اللوحة إلى سلة المهملات"
+    },
+    "deletePage": {
+      "title": "حذف «{{name}}»؟",
+      "body": "تنتقل صفحاتها الفرعية ومرفقاتها معها إلى سلة المهملات.",
+      "confirm": "حذف الصفحة",
+      "done": "نُقلت الصفحة إلى سلة المهملات"
+    },
+    "deleteProject": {
+      "title": "حذف المشروع «{{name}}»؟",
+      "body": "تنتقل معه إلى سلة المهملات كل لوحاته وبطاقاته وصفحاته ومرفقاته.",
+      "confirm": "حذف المشروع",
+      "done": "نُقل المشروع إلى سلة المهملات"
+    },
+    "renamePage": {
+      "title": "إعادة تسمية الصفحة",
+      "label": "عنوان الصفحة"
+    },
+    "renameBoard": {
+      "title": "إعادة تسمية اللوحة",
+      "label": "الاسم"
+    }
+  },
+  "palette": {
+    "label": "لوحة الأوامر",
+    "title": "بحث",
+    "description": "ابحث في المشاريع واللوحات والصفحات والبطاقات، أو نفّذ إجراءً.",
+    "placeholder": "ابحث في المهام أو المستندات أو الإجراءات…",
+    "searching": "جارٍ البحث…",
+    "noResults": "لا توجد نتائج. جرّب كلمات أخرى.",
+    "inContent": "في المحتوى",
+    "navigate": "الانتقال إلى",
+    "structure": "المشاريع واللوحات والصفحات",
+    "project": "مشروع",
+    "actions": "الإجراءات",
+    "newProject": "مشروع جديد",
+    "lightTheme": "التبديل إلى السمة الفاتحة",
+    "darkTheme": "التبديل إلى السمة الداكنة",
+    "lockVault": "قفل الخزنة",
+    "hintNavigate": "للتنقل",
+    "hintOpen": "للفتح",
+    "keywords": {
+      "home": "الرئيسية home",
+      "vault": "الخزنة كلمات المرور vault",
+      "agents": "الوكلاء وكيل MCP رموز agents token",
+      "settings": "الإعدادات الحساب settings",
+      "project": "مشروع project",
+      "board": "لوحة board",
+      "page": "صفحة page",
+      "newProject": "مشروع جديد إنشاء new project",
+      "theme": "تغيير السمة المظهر فاتح داكن theme",
+      "lockVault": "قفل الخزنة lock vault",
+      "trash": "سلة المهملات محذوف استعادة trash"
+    },
+    "includeArchived": "تضمين المؤرشفة",
+    "archived": "مؤرشف"
+  },
+  "row": {
+    "actions": "إجراءات {{name}}",
+    "rename": "إعادة التسمية",
+    "icon": "تغيير الأيقونة",
+    "newSubpage": "صفحة فرعية جديدة",
+    "move": "نقل إلى…",
+    "deletePage": "حذف الصفحة",
+    "deleteBoard": "حذف اللوحة"
+  },
+  "order": {
+    "at": "«{{name}}»: الموضع {{position}} من {{total}}.",
+    "atIn": "«{{name}}»: داخل «{{parent}}»، الموضع {{position}} من {{total}}.",
+    "atTop": "«{{name}}»: في المستوى الأعلى، الموضع {{position}} من {{total}}.",
+    "dropped": "أفلتّ «{{name}}».",
+    "cancelled": "أُلغي نقل «{{name}}».",
+    "moved": "تم نقل «{{name}}»",
+    "undo": "تراجع",
+    "instructions": "لتغيير الترتيب، اضغط على مفتاح المسافة. استخدم سهمي الأعلى والأسفل للتحريك؛ وبسهمي اليمين واليسار تدخل صفحة داخل أخرى أو تخرج منها. اضغط على المسافة مجددًا للإفلات. مفتاح Escape للإلغاء، ومفتاح Enter للفتح."
+  }
+}

@@ -46,7 +46,8 @@ export function createApp(env: Env, services: Services, platform: Platform = {})
     // The path as routed, decoded: `/%61pi/auth/claim` is routed as `/api/auth/claim`.
     const path = c.req.path
     const api = path === '/mcp' || path.startsWith('/api/') || path.startsWith('/.well-known/') || /^\/oauth\/(?:register|token|revoke)$/.test(path)
-    if (!api || path === '/api/auth/session') return next()
+    // The installer's request still gets through: it deletes the backups an uninstall kept.
+    if (!api || path === '/api/auth/session' || path === '/api/uninstall') return next()
     if (!(await services.accounts.uninstalled())) return next()
     return c.json({ error: { code: 'uninstalled', message: 'This copy of Orqevio was uninstalled' } }, 410)
   })

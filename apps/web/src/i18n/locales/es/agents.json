@@ -115,7 +115,16 @@
       "on": "{{name}} ya puede borrar y mover",
       "off": "{{name}} ya no puede borrar ni mover"
     },
-    "expired": "Caducó"
+    "expired": "Caducó",
+    "projects": {
+      "all": "Todos los proyectos",
+      "noneLeft": "Sus proyectos ya no están: no ve nada.",
+      "change": "Cambiar",
+      "changeOf": "Cambiar los proyectos de «{{name}}»",
+      "title": "Proyectos de «{{name}}»",
+      "saved": "Proyectos actualizados",
+      "noCreate": "No crea proyectos"
+    }
   },
   "access": {
     "levels": {
@@ -143,6 +152,21 @@
       "label": "Puede borrar y mover",
       "hint": "Lo borrado va a la papelera, de donde puedes recuperarlo. Mover incluye llevar tableros y páginas a otro proyecto, tarjetas a otro tablero y adjuntos a otra tarjeta o página.",
       "needsWrite": "Necesita leer y escribir en algún área."
+    },
+    "projects": {
+      "label": "Proyectos",
+      "group": "Proyectos a los que llega",
+      "all": "Todos",
+      "some": "Solo algunos",
+      "hintAll": "Todos, también los que crees después.",
+      "hintSome": "Solo los que marques. Los que crees después no entran.",
+      "list": "Proyectos para elegir",
+      "empty": "Este espacio aún no tiene proyectos.",
+      "pickOne": "Marca al menos un proyecto.",
+      "documentation": "Documentación",
+      "create": "Puede crear proyectos",
+      "createHintAll": "También documentación nueva.",
+      "createHintSome": "Los que cree entran en su lista."
     }
   },
   "kit": {

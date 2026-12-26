@@ -1,9 +1,11 @@
 import { createHash, randomBytes } from 'node:crypto'
-import { mkdtemp, rm } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import type { BackupDTO } from '@orqevio/shared'
 import { afterAll, describe, expect, it } from 'vitest'
+import { sha256 } from '../src/auth/crypto'
+import { runMigrations } from '../src/db/client'
 import { Client, type Harness, ORIGIN, createHarness, signUp } from './harness'
 
 const harnesses: Harness[] = []
@@ -194,5 +196,52 @@ describe('restoring a backup', () => {
     const [made] = (await now.client.get('/api/backups')).body.backups as BackupDTO[]
     await restore(now.client, made!.id, now.accessKey!)
     expect(await works(after, kept.token, old.workspaceId)).toBe(true)
+  })
+
+  it('leaves what each agent reaches as it is now, not as it was', async () => {
+    const h = await copy()
+    const { client, workspaceId, accessKey: key0 } = await signUp(h)
+    const projectId = (await client.post(`/api/workspaces/${workspaceId}/projects`, { name: 'Uno' })).body.id as string
+    await client.post(`/api/workspaces/${workspaceId}/projects`, { name: 'Dos' })
+    const limitedLater = await agent(client, workspaceId, 'Limitado después')
+    const made = await backup(client)
+    expect((await client.patch(`/api/tokens/${limitedLater.id}`, { projectIds: [projectId], createProjects: false })).status).toBe(200)
+
+    await restore(client, made.id, key0!)
+
+    const projects = (await new Client(h, limitedLater.token).get(`/api/workspaces/${workspaceId}/overview`)).body.projects as Array<{ name: string }>
+    expect(projects.map((p) => p.name)).toEqual(['Uno'])
+    expect((await client.get('/api/tokens')).body[0]).toMatchObject({ projectIds: [projectId], createProjects: false })
+  })
+
+  it('revokes a limited agent rather than give it everything, restoring a backup made before limits existed', async () => {
+    // The same copy, first as the version before limits wrote it, then updated.
+    const current = path.join(import.meta.dirname, '../drizzle')
+    const old = await mkdtemp(path.join(tmpdir(), 'orqevio-old-migrations-'))
+    folders.push(old)
+    await cp(current, old, { recursive: true })
+    const journal = JSON.parse(await readFile(path.join(current, 'meta/_journal.json'), 'utf8')) as { entries: Array<{ tag: string }> }
+    const at = journal.entries.findIndex((e) => e.tag === '0015_agent_projects')
+    await writeFile(path.join(old, 'meta/_journal.json'), JSON.stringify({ ...journal, entries: journal.entries.slice(0, at) }))
+    const h = await copy({ migrationsDir: old })
+    const { client, workspaceId, accessKey: key0 } = await signUp(h)
+    // Written straight in the table, as that version has it.
+    const access = (name: string) => {
+      const [id, token] = [crypto.randomUUID(), `orq_${randomBytes(32).toString('base64url')}`]
+      h.sql.run('INSERT INTO api_tokens (id, user_id, workspace_id, name, token_hash, prefix, scopes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', id, h.owner!.userId, workspaceId, name, sha256(token), token.slice(0, 12), '["tasks:read"]', Date.now())
+      return { id, token }
+    }
+    const limitedLater = access('Limitado después')
+    const free = access('Sin límite')
+    const made = await backup(client)
+    h.env.migrationsDir = current
+    runMigrations(h.db, current)
+    const projectId = (await client.post(`/api/workspaces/${workspaceId}/projects`, { name: 'Uno' })).body.id as string
+    expect((await client.patch(`/api/tokens/${limitedLater.id}`, { projectIds: [projectId] })).status).toBe(200)
+
+    await restore(client, made.id, key0!)
+
+    expect(await works(h, limitedLater.token, workspaceId)).toBe(false)
+    expect(await works(h, free.token, workspaceId)).toBe(true)
   })
 })

@@ -1,0 +1,441 @@
+{
+  "page": {
+    "status": {
+      "saving": "सेव हो रहा है…",
+      "pending": "बदलाव सेव नहीं हुए",
+      "saved": "सेव हो गया",
+      "error": "सेव नहीं हुआ"
+    },
+    "actions": "पेज के विकल्प",
+    "newSubpage": "नया सब-पेज",
+    "move": "कहीं और मूव करें…",
+    "delete": "पेज डिलीट करें",
+    "titleLabel": "पेज का शीर्षक",
+    "editedBy": "<name>{{name}}</name> ने एडिट किया · {{time}}",
+    "agentWorking": "{{name}} यहाँ काम कर रहे हैं",
+    "agentUpdated": "{{name}} ने यह पेज अपडेट किया",
+    "linkedTasks": "लिंक किए गए टास्क",
+    "conflict": {
+      "byName": "जब आप एडिट कर रहे थे, तब <strong>{{name}}</strong> ने यह पेज बदल दिया। आपके ताज़ा बदलाव सेव नहीं हुए।",
+      "byOtherSession": "जब आप एडिट कर रहे थे, तब <strong>किसी दूसरे सेशन</strong> ने यह पेज बदल दिया। आपके ताज़ा बदलाव सेव नहीं हुए।",
+      "loadTheirs": "उनका वर्शन लोड करें",
+      "keepMine": "मेरा वर्शन रखें"
+    },
+    "content": "पेज का कॉन्टेंट",
+    "subpages": "सब-पेज",
+    "attachments": "अटैचमेंट",
+    "history": "इतिहास",
+    "download": "Markdown के रूप में डाउनलोड करें",
+    "print": "प्रिंट करें या PDF के रूप में सेव करें",
+    "downloadUnsaved": "आपके ताज़ा बदलाव सेव होने तक डाउनलोड नहीं किया जा सकता।",
+    "downloadAsk": {
+      "title": "“{{title}}” को डाउनलोड करें",
+      "description": "इस पेज के सब-पेज हैं। क्या उन्हें भी डाउनलोड में शामिल करें?",
+      "only": "सिर्फ़ यह पेज",
+      "withSubpages": "सब-पेज के साथ"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> ने यह पेज डिलीट कर दिया।",
+      "byYou": "आपने किसी दूसरे टैब या सेशन में यह पेज डिलीट कर दिया।",
+      "withByName": "<strong>{{name}}</strong> ने “{{title}}” को डिलीट किया, और उसके साथ इस पेज को भी।",
+      "withByYou": "आपने किसी दूसरे टैब या सेशन में “{{title}}” को डिलीट किया, और उसके साथ इस पेज को भी।",
+      "unknown": "यह पेज डिलीट कर दिया गया।",
+      "inTrash": "यह ट्रैश में है।",
+      "unsaved": "आपके ताज़ा बदलाव सेव नहीं हुए: इसे रिस्टोर करते ही वे सेव हो जाएँगे।",
+      "unsavedLost": "आपके ताज़ा बदलाव सेव नहीं हुए और अब सेव हो भी नहीं सकते: जाने से पहले उन्हें कॉपी कर लें।",
+      "restore": "रिस्टोर करें"
+    },
+    "problem": {
+      "tooLong": "इस दस्तावेज़ में {{length}} कैरेक्टर हैं और सीमा {{max}} की है। इसे सेव करने के लिए छोटा करें: तब तक आपके बदलाव सेव नहीं होंगे।",
+      "retrying": "आपके ताज़ा बदलाव सेव नहीं हो सके। {{reason}} यह अपने-आप फिर कोशिश करेगा।",
+      "refused": "आपके ताज़ा बदलाव सेव नहीं हो सके। {{reason}}",
+      "retry": "फिर कोशिश करें"
+    },
+    "leave": {
+      "title": "बिना सेव किए बाहर जाएँ?",
+      "body": "इस पेज में आपके ताज़ा बदलाव सेव नहीं हुए हैं और वे खो जाएँगे।",
+      "confirm": "बिना सेव किए बाहर जाएँ"
+    },
+    "subpage": {
+      "title": "नया पेज",
+      "label": "पेज का नाम",
+      "placeholder": "जैसे, नोट",
+      "confirm": "पेज बनाएँ"
+    }
+  },
+  "editor": {
+    "placeholder": "लिखें, या कुछ डालने के लिए “/” दबाएँ…",
+    "lineHint": "कुछ डालने के लिए “/” दबाएँ…",
+    "headingPlaceholder": "हेडिंग",
+    "label": "कॉन्टेंट",
+    "uploading": "अपलोड जारी है: {{name}}…",
+    "uploaded": "फ़ाइल अटैच हो गई",
+    "noBlocks": "कोई ब्लॉक मेल नहीं खाता",
+    "mentionHint": "टास्क और पेज खोजने के लिए टाइप करें",
+    "groups": {
+      "blocks": "ब्लॉक",
+      "lists": "लिस्ट",
+      "insert": "इन्सर्ट",
+      "tasks": "टास्क",
+      "pages": "पेज",
+      "suggested": "सुझाव",
+      "recent": "हाल के",
+      "emoji": "इमोजी"
+    },
+    "slash": {
+      "p": {
+        "title": "टेक्स्ट",
+        "subtitle": "सादा पैराग्राफ़",
+        "keywords": "टेक्स्ट पैराग्राफ़ text paragraph body",
+        "hint": "सादा टेक्स्ट। बस लिखना शुरू करें।"
+      },
+      "h1": {
+        "title": "हेडिंग 1",
+        "subtitle": "बड़ी हेडिंग",
+        "keywords": "हेडिंग शीर्षक heading title h1",
+        "hint": "सबसे बड़ी हेडिंग, पेज के मुख्य हिस्सों के लिए।"
+      },
+      "h2": {
+        "title": "हेडिंग 2",
+        "subtitle": "सेक्शन की हेडिंग",
+        "keywords": "हेडिंग शीर्षक heading title h2",
+        "hint": "किसी सेक्शन की हेडिंग।"
+      },
+      "h3": {
+        "title": "हेडिंग 3",
+        "subtitle": "उप-सेक्शन",
+        "keywords": "हेडिंग शीर्षक heading title h3",
+        "hint": "किसी उप-सेक्शन की हेडिंग।"
+      },
+      "h4": {
+        "title": "हेडिंग 4",
+        "subtitle": "छोटी हेडिंग",
+        "keywords": "हेडिंग शीर्षक heading title h4",
+        "hint": "उप-सेक्शन के अंदर एक छोटी हेडिंग।"
+      },
+      "h5": {
+        "title": "हेडिंग 5",
+        "subtitle": "और छोटी हेडिंग",
+        "keywords": "हेडिंग शीर्षक heading title h5",
+        "hint": "इससे भी छोटी हेडिंग।"
+      },
+      "h6": {
+        "title": "हेडिंग 6",
+        "subtitle": "सबसे छोटी हेडिंग",
+        "keywords": "हेडिंग शीर्षक heading title h6",
+        "hint": "सबसे छोटी हेडिंग।"
+      },
+      "ul": {
+        "title": "लिस्ट",
+        "subtitle": "बुलेट वाली लिस्ट",
+        "keywords": "लिस्ट सूची बुलेट list bullet bulleted ul",
+        "hint": "बिंदुओं की लिस्ट, हर बिंदु के आगे एक बुलेट।"
+      },
+      "ol": {
+        "title": "नंबर वाली लिस्ट",
+        "subtitle": "1, 2, 3…",
+        "keywords": "लिस्ट नंबर क्रम list numbered ordered ol",
+        "hint": "चरणों की लिस्ट, क्रम से नंबर लगी हुई।"
+      },
+      "todo": {
+        "title": "टू-डू लिस्ट",
+        "subtitle": "टिक करने के लिए चेकबॉक्स",
+        "keywords": "टू-डू टास्क चेकलिस्ट todo task checklist check",
+        "hint": "टास्क की लिस्ट, हर टास्क के साथ एक बॉक्स जिसे पूरा होने पर टिक करें।"
+      },
+      "quote": {
+        "title": "कोट",
+        "subtitle": "किसी अंश को उभारें",
+        "keywords": "कोट उद्धरण quote blockquote",
+        "hint": "किसी अंश को उद्धरण के रूप में अलग दिखाता है।"
+      },
+      "callout": {
+        "title": "कॉलआउट",
+        "subtitle": "हाइलाइट किया हुआ बॉक्स: नोट, सुझाव, चेतावनी…",
+        "keywords": "कॉलआउट अलर्ट नोट सुझाव महत्वपूर्ण चेतावनी सावधानी callout alert admonition note tip important warning caution",
+        "hint": "रंगीन बॉक्स में किसी नोट, सुझाव या चेतावनी की ओर ध्यान खींचता है।"
+      },
+      "toggle": {
+        "title": "टॉगल",
+        "subtitle": "ऐसा शीर्षक जो अपने नीचे का हिस्सा दिखाता या छिपाता है",
+        "keywords": "टॉगल विवरण फैलाएँ समेटें दिखाएँ छिपाएँ toggle details collapse expand fold hide show accordion",
+        "hint": "ऐसा शीर्षक जो खोले जाने तक अपने नीचे का हिस्सा छिपाए रखता है।"
+      },
+      "toggleH1": {
+        "title": "टॉगल हेडिंग 1",
+        "subtitle": "बड़ी हेडिंग जो अपने नीचे का हिस्सा समेटती है",
+        "keywords": "टॉगल हेडिंग toggle heading h1 details collapse expand fold",
+        "hint": "पेज के किसी मुख्य हिस्से की हेडिंग, जो अपने नीचे का हिस्सा दिखाती या छिपाती है।"
+      },
+      "toggleH2": {
+        "title": "टॉगल हेडिंग 2",
+        "subtitle": "मध्यम हेडिंग जो अपने नीचे का हिस्सा समेटती है",
+        "keywords": "टॉगल हेडिंग toggle heading h2 details collapse expand fold",
+        "hint": "किसी सेक्शन की हेडिंग, जो अपने नीचे का हिस्सा दिखाती या छिपाती है।"
+      },
+      "toggleH3": {
+        "title": "टॉगल हेडिंग 3",
+        "subtitle": "छोटी हेडिंग जो अपने नीचे का हिस्सा समेटती है",
+        "keywords": "टॉगल हेडिंग toggle heading h3 details collapse expand fold",
+        "hint": "छोटी हेडिंग, जो अपने नीचे का हिस्सा दिखाती या छिपाती है।"
+      },
+      "code": {
+        "title": "कोड",
+        "subtitle": "कोड ब्लॉक",
+        "keywords": "कोड स्निपेट code snippet",
+        "hint": "फ़िक्स्ड-विड्थ फ़ॉन्ट में कोड, उसकी भाषा के हिसाब से रंगा हुआ।"
+      },
+      "mermaid": {
+        "title": "Mermaid डायग्राम",
+        "subtitle": "अपने कोड से बना डायग्राम",
+        "keywords": "डायग्राम फ़्लोचार्ट चार्ट सीक्वेंस ग्राफ़ diagram mermaid flowchart chart sequence gantt graph",
+        "hint": "Mermaid में लिखा डायग्राम, जैसा GitHub बनाता है: उसका कोड सेव होता है और उसका चित्र दिखता है।"
+      },
+      "math": {
+        "title": "समीकरण",
+        "subtitle": "अलग पंक्ति में LaTeX समीकरण",
+        "keywords": "समीकरण सूत्र गणित equation formula math maths latex katex tex block",
+        "hint": "समीकरण को अलग पंक्ति में बीचोंबीच दिखाता है। इसे LaTeX में लिखें।"
+      },
+      "inlineMath": {
+        "title": "इनलाइन समीकरण",
+        "subtitle": "टेक्स्ट के बीच LaTeX समीकरण",
+        "keywords": "समीकरण सूत्र गणित equation formula math maths latex katex tex inline text",
+        "hint": "टेक्स्ट की पंक्ति के अंदर एक समीकरण, LaTeX में लिखा हुआ।"
+      },
+      "table": {
+        "title": "टेबल",
+        "subtitle": "हेडर पंक्ति के साथ 3 × 3",
+        "keywords": "टेबल तालिका table grid",
+        "hint": "पंक्तियाँ और कॉलम, हेडर पंक्ति के साथ।"
+      },
+      "hr": {
+        "title": "डिवाइडर",
+        "subtitle": "आड़ी रेखा",
+        "keywords": "डिवाइडर विभाजक रेखा divider separator hr line rule",
+        "hint": "पेज के दो हिस्सों के बीच एक रेखा।"
+      },
+      "mention": {
+        "title": "टास्क या पेज लिंक करें",
+        "subtitle": "@ टाइप करें और खोजें",
+        "keywords": "मेंशन लिंक टास्क पेज mention link task page",
+        "hint": "किसी टास्क या पेज का लिंक: @ और उसका नाम टाइप करें।"
+      },
+      "emoji": {
+        "title": "इमोजी",
+        "subtitle": ": और उसका नाम टाइप करें",
+        "keywords": "इमोजी स्माइली आइकन चेहरा emoji emoticon smiley icon face",
+        "hint": "टेक्स्ट में इमोजी। आप : और उसका नाम, या उसका पूरा कोड भी टाइप कर सकते हैं, जैसे :rocket:।"
+      },
+      "date": {
+        "title": "तारीख",
+        "subtitle": "आज या कोई और दिन, टेक्स्ट के रूप में",
+        "keywords": "तारीख आज कल दिन कैलेंडर date today tomorrow yesterday day calendar",
+        "hint": "ऐप की भाषा में टेक्स्ट के रूप में लिखी तारीख: आज, आने वाला कल, बीता कल या आपका चुना हुआ दिन।"
+      },
+      "page": {
+        "title": "पेज",
+        "subtitle": "इस पेज के अंदर एक पेज",
+        "keywords": "पेज सब-पेज दस्तावेज़ नया page subpage document child new",
+        "hint": "इस पेज के अंदर एक पेज बनाता है और यहाँ उसका लिंक जोड़ता है।"
+      },
+      "image": {
+        "title": "इमेज",
+        "subtitle": "PNG, JPG, GIF, WebP या AVIF अपलोड करें",
+        "keywords": "इमेज फ़ोटो तस्वीर image photo picture",
+        "hint": "आपके डिवाइस से अपलोड की गई तस्वीर, जो पेज में दिखती है।"
+      },
+      "video": {
+        "title": "वीडियो",
+        "subtitle": "MP4, WebM या MOV अपलोड करें",
+        "keywords": "वीडियो फ़िल्म रिकॉर्डिंग क्लिप video movie recording clip mp4 webm mov",
+        "hint": "आपके डिवाइस से अपलोड किया गया वीडियो, जो पेज में चलता है। Markdown में उसका लिंक रहता है।"
+      },
+      "audio": {
+        "title": "ऑडियो",
+        "subtitle": "MP3, M4A, WAV, Ogg या FLAC अपलोड करें",
+        "keywords": "ऑडियो आवाज़ संगीत रिकॉर्डिंग पॉडकास्ट audio sound music recording voice podcast mp3",
+        "hint": "आपके डिवाइस से अपलोड की गई ऑडियो फ़ाइल, जो पेज में चलती है। Markdown में उसका लिंक रहता है।"
+      },
+      "file": {
+        "title": "फ़ाइल",
+        "subtitle": "कोई भी फ़ाइल अटैच करें",
+        "keywords": "फ़ाइल अटैचमेंट अपलोड file attachment upload",
+        "hint": "कोई भी फ़ाइल, जो अटैच होकर पेज से लिंक हो जाती है।"
+      }
+    },
+    "mention": {
+      "card": "टास्क · {{board}} · {{column}}",
+      "page": "पेज · {{project}}"
+    },
+    "menu": {
+      "slash": "ब्लॉक डालें",
+      "mention": "टास्क या पेज लिंक करें",
+      "emoji": "इमोजी डालें",
+      "searching": "खोजा जा रहा है…",
+      "noMatches": "कोई मेल नहीं",
+      "shortcut": "Markdown शॉर्टकट: {{keys}}",
+      "close": "मेन्यू बंद करें"
+    },
+    "format": {
+      "linkPlaceholder": "https://… या /doc/…",
+      "linkLabel": "लिंक का पता",
+      "openLink": "लिंक खोलें",
+      "editLink": "लिंक एडिट करें",
+      "removeLink": "लिंक हटाएँ",
+      "bold": "बोल्ड",
+      "italic": "इटैलिक",
+      "strike": "स्ट्राइकथ्रू",
+      "code": "कोड",
+      "link": "लिंक",
+      "math": "समीकरण"
+    },
+    "table": {
+      "toolbar": "टेबल",
+      "hint": "टेबल। इसकी पंक्तियाँ और कॉलम एडिट करने के लिए Alt+F10 दबाएँ।",
+      "rowAbove": "ऊपर पंक्ति डालें",
+      "rowBelow": "नीचे पंक्ति डालें",
+      "columnLeft": "बाईं ओर कॉलम डालें",
+      "columnRight": "दाईं ओर कॉलम डालें",
+      "alignLeft": "कॉलम बाईं ओर अलाइन करें",
+      "alignCenter": "कॉलम बीच में अलाइन करें",
+      "alignRight": "कॉलम दाईं ओर अलाइन करें",
+      "more": "टेबल के और विकल्प",
+      "moveRowUp": "पंक्ति ऊपर ले जाएँ",
+      "moveRowDown": "पंक्ति नीचे ले जाएँ",
+      "moveColumnLeft": "कॉलम बाईं ओर ले जाएँ",
+      "moveColumnRight": "कॉलम दाईं ओर ले जाएँ",
+      "deleteRows_one": "पंक्ति डिलीट करें",
+      "deleteRows_other": "{{count}} पंक्तियाँ डिलीट करें",
+      "deleteColumns_one": "कॉलम डिलीट करें",
+      "deleteColumns_other": "{{count}} कॉलम डिलीट करें",
+      "deleteTable": "टेबल डिलीट करें",
+      "rowMenu": "पंक्ति के विकल्प",
+      "columnMenu": "कॉलम के विकल्प",
+      "addRow": "पंक्ति जोड़ें",
+      "addColumn": "कॉलम जोड़ें",
+      "totals": {
+        "sum": "जोड़",
+        "average": "औसत",
+        "count": "गिनती",
+        "none": "कोई नहीं",
+        "calculate": "गणना करें",
+        "label": "“{{column}}” की गणना: {{shown}}",
+        "menu": "“{{column}}” की गणना",
+        "column": "कॉलम {{n}}"
+      },
+      "view": {
+        "open": "देखें, क्रम लगाएँ और फ़िल्टर करें",
+        "title": "टेबल देखें",
+        "description": "सिर्फ़ देखने का तरीका बदलता है: पेज वैसा ही रहता है।",
+        "as": "इस रूप में देखें",
+        "rows": "पंक्तियाँ",
+        "months": "महीने के हिसाब से",
+        "calendar": "कैलेंडर",
+        "search": "पंक्तियाँ फ़िल्टर करें…",
+        "dateColumn": "तारीख वाला कॉलम",
+        "month": "महीना",
+        "allMonths": "सभी महीने",
+        "noDate": "कोई तारीख नहीं",
+        "sortBy": "“{{column}}” के हिसाब से क्रम लगाएँ",
+        "empty": "कोई पंक्ति मेल नहीं खाती।",
+        "previousMonth": "पिछला महीना",
+        "nextMonth": "अगला महीना",
+        "shown_one": "{{count}} में से {{shown}} पंक्ति",
+        "shown_other": "{{count}} में से {{shown}} पंक्तियाँ",
+        "day_one": "{{day}}: {{count}} पंक्ति",
+        "day_other": "{{day}}: {{count}} पंक्तियाँ"
+      }
+    },
+    "block": {
+      "handle": "ब्लॉक के विकल्प",
+      "handleHint": "मूव करने के लिए खींचें। विकल्पों के लिए क्लिक करें, या {{key}} दबाएँ।",
+      "insertBelow": "नीचे डालें",
+      "insertHint": "नीचे ब्लॉक डालने के लिए क्लिक करें।",
+      "turnInto": "इसमें बदलें",
+      "duplicate": "डुप्लिकेट करें",
+      "moveUp": "ऊपर ले जाएँ",
+      "moveDown": "नीचे ले जाएँ",
+      "language": "भाषा…",
+      "delete": "डिलीट करें"
+    },
+    "callout": {
+      "note": "नोट",
+      "tip": "सुझाव",
+      "important": "महत्वपूर्ण",
+      "warning": "चेतावनी",
+      "caution": "सावधानी",
+      "typeOf": "कॉलआउट का प्रकार: {{type}}",
+      "menu": "कॉलआउट का प्रकार",
+      "remove": "कॉलआउट हटाएँ"
+    },
+    "toggle": {
+      "expand": "कॉन्टेंट दिखाएँ",
+      "collapse": "कॉन्टेंट छिपाएँ",
+      "title": "टॉगल का शीर्षक"
+    },
+    "image": {
+      "toolbar": "इमेज",
+      "hint": "इमेज। इसकी चौड़ाई या कैप्शन बदलने के लिए Alt+F10 दबाएँ।",
+      "width": "चौड़ाई: {{size}}",
+      "original": "मूल आकार",
+      "caption": "कैप्शन",
+      "captionPlaceholder": "कैप्शन लिखें",
+      "resize": "चौड़ाई बदलने के लिए खींचें"
+    },
+    "math": {
+      "field": "LaTeX में समीकरण",
+      "placeholder": "जैसे: E = mc^2",
+      "done": "हो गया",
+      "keysInline": "सेव के लिए Enter · रद्द के लिए Esc",
+      "keysBlock": "सेव के लिए Enter · नई पंक्ति के लिए Shift+Enter · रद्द के लिए Esc",
+      "empty": "खाली समीकरण",
+      "error": "समीकरण में गड़बड़ी",
+      "hint": "समीकरण। इसे एडिट करने के लिए Enter दबाएँ।",
+      "dialog": "समीकरण एडिट करें",
+      "preview": "प्रीव्यू"
+    },
+    "code": {
+      "plain": "सादा टेक्स्ट",
+      "language": "भाषा: {{name}}",
+      "copy": "कोड कॉपी करें",
+      "copied": "कोड कॉपी हो गया",
+      "search": "भाषा खोजें…",
+      "picker": "कोड ब्लॉक की भाषा",
+      "noResults": "कोई भाषा मेल नहीं खाती",
+      "use": "“{{name}}” इस्तेमाल करें"
+    },
+    "diagram": {
+      "views": "डायग्राम इस रूप में दिखाएँ",
+      "diagram": "डायग्राम",
+      "code": "कोड",
+      "both": "दोनों",
+      "empty": "डायग्राम Mermaid में लिखें।",
+      "error": "डायग्राम नहीं बन सका:",
+      "slow": "डायग्राम बनाने में बहुत ज़्यादा समय लगा।"
+    },
+    "media": {
+      "video": "वीडियो: {{name}}",
+      "audio": "ऑडियो: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "तारीख डालें"
+    },
+    "taskCheckbox": "टू-डू: {{text}}",
+    "taskCheckboxEmpty": "खाली टू-डू"
+  },
+  "icon": {
+    "change": "आइकन बदलें",
+    "add": "आइकन जोड़ें",
+    "use": "{{icon}} इस्तेमाल करें",
+    "remove": "आइकन हटाएँ"
+  },
+  "move": {
+    "title": "पेज मूव करें",
+    "description": "चुनें कि इसे कहाँ रखना है, इसी प्रोजेक्ट में या किसी दूसरे में। इसके सब-पेज भी साथ जाएँगे।",
+    "root": "प्रोजेक्ट का सबसे ऊपरी स्तर",
+    "moved": "पेज मूव किया गया",
+    "movedToProject": "पेज को “{{project}}” में मूव किया गया"
+  }
+}

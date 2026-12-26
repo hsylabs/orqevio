@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> skapade kortet <target>”{{target}}”</target>",
+      "created_self": "<actor>{{actor}}</actor> skapade det här kortet",
+      "updated": "<actor>{{actor}}</actor> redigerade kortet <target>”{{target}}”</target>",
+      "updated_self": "<actor>{{actor}}</actor> redigerade det här kortet",
+      "moved": "<actor>{{actor}}</actor> flyttade kortet <target>”{{target}}”</target>",
+      "moved_self": "<actor>{{actor}}</actor> flyttade det här kortet",
+      "reordered": "<actor>{{actor}}</actor> ändrade ordningen på kortet <target>”{{target}}”</target>",
+      "reordered_self": "<actor>{{actor}}</actor> ändrade ordningen på det här kortet",
+      "archived": "<actor>{{actor}}</actor> arkiverade kortet <target>”{{target}}”</target>",
+      "archived_self": "<actor>{{actor}}</actor> arkiverade det här kortet",
+      "restored": "<actor>{{actor}}</actor> återställde kortet <target>”{{target}}”</target>",
+      "restored_self": "<actor>{{actor}}</actor> återställde det här kortet",
+      "completed": "<actor>{{actor}}</actor> markerade kortet <target>”{{target}}”</target> som slutfört",
+      "completed_self": "<actor>{{actor}}</actor> markerade det här kortet som slutfört",
+      "uncompleted": "<actor>{{actor}}</actor> markerade kortet <target>”{{target}}”</target> som inte slutfört",
+      "uncompleted_self": "<actor>{{actor}}</actor> markerade det här kortet som inte slutfört",
+      "deleted": "<actor>{{actor}}</actor> raderade kortet <target>”{{target}}”</target>",
+      "deleted_self": "<actor>{{actor}}</actor> raderade det här kortet",
+      "checklist": "<actor>{{actor}}</actor> uppdaterade checklistan i <target>”{{target}}”</target>",
+      "checklist_self": "<actor>{{actor}}</actor> uppdaterade checklistan",
+      "linked": "<actor>{{actor}}</actor> länkade ett dokument till <target>”{{target}}”</target>",
+      "linked_self": "<actor>{{actor}}</actor> länkade ett dokument",
+      "unlinked": "<actor>{{actor}}</actor> kopplade bort ett dokument från <target>”{{target}}”</target>",
+      "unlinked_self": "<actor>{{actor}}</actor> kopplade bort ett dokument",
+      "commented": "<actor>{{actor}}</actor> kommenterade kortet <target>”{{target}}”</target>",
+      "commented_self": "<actor>{{actor}}</actor> kommenterade",
+      "comment_edited": "<actor>{{actor}}</actor> redigerade en kommentar på <target>”{{target}}”</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor> redigerade en kommentar",
+      "comment_deleted": "<actor>{{actor}}</actor> raderade en kommentar på <target>”{{target}}”</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor> raderade en kommentar"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> skapade kolumnen <target>”{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> bytte namn på kolumnen <target>”{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> ändrade ordningen på kolumnen <target>”{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> raderade kolumnen <target>”{{target}}”</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> skapade tavlan <target>”{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> bytte namn på tavlan <target>”{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> flyttade tavlan <target>”{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> ändrade ordningen på tavlan <target>”{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> raderade tavlan <target>”{{target}}”</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> skapade sidan <target>”{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> redigerade sidan <target>”{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> flyttade sidan <target>”{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> raderade sidan <target>”{{target}}”</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> skapade projektet <target>”{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> uppdaterade projektet <target>”{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> ändrade ordningen på projektet <target>”{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> raderade projektet <target>”{{target}}”</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> skapade en etikett",
+      "updated": "<actor>{{actor}}</actor> redigerade en etikett",
+      "deleted": "<actor>{{actor}}</actor> raderade en etikett"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> återställde <target>”{{target}}”</target> från papperskorgen",
+      "purged": "<actor>{{actor}}</actor> raderade <target>”{{target}}”</target> permanent",
+      "restoredComment": "<actor>{{actor}}</actor> återställde en kommentar på <target>”{{target}}”</target> från papperskorgen",
+      "purgedComment": "<actor>{{actor}}</actor> raderade en kommentar på <target>”{{target}}”</target> permanent"
+    },
+    "other": "<actor>{{actor}}</actor> gjorde en ändring"
+  },
+  "detail": {
+    "movedTo": "till {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "i {{column}}",
+    "linkedPage": "”{{page}}”"
+  },
+  "viaMcp": "via MCP",
+  "inTrash": "i papperskorgen"
+}

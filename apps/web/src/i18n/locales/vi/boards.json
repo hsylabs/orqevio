@@ -1,0 +1,280 @@
+{
+  "actions": {
+    "delete": "Xóa",
+    "restore": "Khôi phục",
+    "archive": "Lưu trữ",
+    "rename": "Đổi tên",
+    "back": "Quay lại",
+    "undo": "Hoàn tác"
+  },
+  "board": {
+    "region": "Bảng {{name}}",
+    "archived": "Đã lưu trữ",
+    "actions": "Thao tác với bảng",
+    "rename": "Đổi tên bảng",
+    "delete": "Xóa bảng",
+    "empty": {
+      "title": "Bảng này chưa có cột nào",
+      "body": "Tạo cột cho các giai đoạn công việc của bạn."
+    },
+    "filterActive": "Đang lọc · đã tắt kéo thả",
+    "removeFilter": "Bỏ bộ lọc"
+  },
+  "drag": {
+    "instructions": "Để nhấc một mục, nhấn phím cách. Dùng các phím mũi tên để di chuyển, rồi nhấn phím cách lần nữa để thả. Nhấn Esc để hủy.",
+    "card": {
+      "picked": "Bạn đã nhấc thẻ “{{title}}”. Cột “{{column}}”, vị trí {{position}}/{{total}}.",
+      "over": "Thẻ “{{title}}” đang ở cột “{{column}}”, vị trí {{position}}/{{total}}.",
+      "outside": "Thẻ “{{title}}” không nằm trên vùng thả hợp lệ.",
+      "dropped": "Bạn đã thả thẻ “{{title}}”. Cột “{{column}}”, vị trí {{position}}/{{total}}.",
+      "droppedOutside": "Bạn đã thả thẻ “{{title}}”.",
+      "cancelled": "Đã hủy di chuyển thẻ “{{title}}”."
+    },
+    "column": {
+      "picked": "Bạn đã nhấc cột “{{title}}”. Vị trí {{position}}/{{total}}.",
+      "over": "Cột “{{title}}” đang ở vị trí {{position}}/{{total}}.",
+      "outside": "Cột “{{title}}” không nằm trên vùng thả hợp lệ.",
+      "dropped": "Bạn đã thả cột “{{title}}”. Vị trí {{position}}/{{total}}.",
+      "droppedOutside": "Bạn đã thả cột “{{title}}”.",
+      "cancelled": "Đã hủy di chuyển cột “{{title}}”."
+    },
+    "item": {
+      "picked": "Bạn đã nhấc mục “{{title}}”. Vị trí {{position}}/{{total}}.",
+      "over": "Mục “{{title}}” đang ở vị trí {{position}}/{{total}}.",
+      "dropped": "Bạn đã thả mục “{{title}}”. Vị trí {{position}}/{{total}}.",
+      "cancelled": "Đã hủy di chuyển mục “{{title}}”."
+    },
+    "checklist": {
+      "picked": "Bạn đã nhấc danh sách kiểm tra “{{title}}”. Vị trí {{position}}/{{total}}.",
+      "over": "Danh sách kiểm tra “{{title}}” đang ở vị trí {{position}}/{{total}}.",
+      "dropped": "Bạn đã thả danh sách kiểm tra “{{title}}”. Vị trí {{position}}/{{total}}.",
+      "cancelled": "Đã hủy di chuyển danh sách kiểm tra “{{title}}”."
+    }
+  },
+  "filter": {
+    "button": "Lọc",
+    "search": "Tìm theo tiêu đề…",
+    "searchLabel": "Tìm theo tiêu đề",
+    "hideCompleted": "Ẩn thẻ đã hoàn thành",
+    "due": "Ngày đến hạn",
+    "dues": {
+      "all": "Tất cả",
+      "overdue": "Quá hạn",
+      "week": "Tuần này",
+      "none": "Không có ngày"
+    },
+    "labels": "Nhãn",
+    "clear": "Xóa bộ lọc"
+  },
+  "column": {
+    "region": "Cột {{name}}",
+    "roleDescription": "cột",
+    "handle": "{{name}}. Nhấp đúp để đổi tên, nhấn phím cách để di chuyển",
+    "name": "Tên cột",
+    "add": "Thêm cột",
+    "addCardTo": "Thêm thẻ vào {{name}}",
+    "actions": "Thao tác với {{name}}",
+    "addCard": "Thêm thẻ",
+    "delete": "Xóa cột",
+    "cards": "Các thẻ trong {{name}}",
+    "noMatches": "Không có thẻ nào khớp bộ lọc",
+    "dropHere": "Thả thẻ vào đây",
+    "deleteConfirm": {
+      "title": "Xóa cột “{{name}}”?",
+      "empty": "Cột đang trống.",
+      "withCards_other": "{{count}} thẻ trong cột cũng vào thùng rác.",
+      "withArchived_other": "{{count}} thẻ đã lưu trữ của cột cũng vào thùng rác."
+    },
+    "deleted": "Đã chuyển cột “{{name}}” vào thùng rác"
+  },
+  "composer": {
+    "placeholder": "Cần làm gì?",
+    "hint": "<kbd>↵</kbd> thêm · <kbd>esc</kbd> đóng",
+    "submit": "Thêm"
+  },
+  "card": {
+    "title": "Tiêu đề thẻ",
+    "roleDescription": "thẻ",
+    "checklist": "Danh sách kiểm tra",
+    "hasDescription": "Có mô tả",
+    "linkedDocs": "Tài liệu liên kết",
+    "attachments": "Tệp đính kèm",
+    "comments": "Bình luận",
+    "createdByName": "Do {{name}} tạo",
+    "completedFor": "Đã hoàn thành: {{title}}",
+    "a11y": {
+      "labels": "Nhãn: {{list}}",
+      "due": "Đến hạn: {{date}}",
+      "checklist": "Danh sách kiểm tra: xong {{done}}/{{total}}",
+      "completed": "Đã hoàn thành"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "Thẻ",
+    "label": "Chi tiết thẻ",
+    "gone": "Thẻ này không còn tồn tại",
+    "archived": "Đã lưu trữ",
+    "completed": "Đã hoàn thành",
+    "agentEditing": "{{name}} đang chỉnh sửa",
+    "agentUpdated": "{{name}} đã cập nhật mô tả",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> đã sửa mô tả trong khi bạn đang chỉnh sửa. Những thay đổi mới nhất của bạn chưa được lưu.",
+      "byOtherSession": "<strong>Một phiên khác</strong> đã sửa mô tả trong khi bạn đang chỉnh sửa. Những thay đổi mới nhất của bạn chưa được lưu.",
+      "loadTheirs": "Tải nội dung của họ",
+      "keepMine": "Giữ của tôi",
+      "notSaved": "Thay đổi của bạn ở phần mô tả chưa được lưu: có người khác sửa cùng lúc."
+    },
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu",
+    "actions": "Thao tác với thẻ",
+    "archivedToast": "Đã lưu trữ thẻ",
+    "deleteConfirm": {
+      "title": "Xóa thẻ này?",
+      "description": "Thẻ sẽ vào thùng rác cùng danh sách kiểm tra, bình luận và tệp đính kèm. Nếu chỉ muốn ẩn đi, hãy lưu trữ thẻ."
+    },
+    "labels": "Nhãn",
+    "addLabels": "Thêm nhãn",
+    "due": "Đến hạn",
+    "noDate": "Không có ngày",
+    "createdBy": "Người tạo",
+    "unknownCreator": "Không rõ",
+    "description": "Mô tả",
+    "descriptionPlaceholder": "Thêm bối cảnh, tiêu chí nghiệm thu hoặc ghi chú. Nhấn “/” để chèn.",
+    "descriptionLabel": "Mô tả thẻ",
+    "checklists": "Danh sách kiểm tra",
+    "addChecklist": "+ Thêm",
+    "newChecklistTitle": "Danh sách kiểm tra",
+    "checklistsEmpty": "Chia công việc thành các bước để đánh dấu khi xong.",
+    "linkedDocs": "Tài liệu liên kết",
+    "attachments": "Tệp đính kèm",
+    "comments": {
+      "title": "Bình luận",
+      "titleCount_other": "Bình luận · {{count}}",
+      "list": "Bình luận",
+      "empty": "Chưa có bình luận. Ghi tiến độ, câu hỏi hoặc quyết định ở đây; agent cũng viết được ở đây.",
+      "placeholder": "Viết bình luận, hoặc nhấn “/” để chèn… Dùng được Markdown.",
+      "label": "Bình luận mới",
+      "hint": "<kbd>{{mod}}</kbd>+<kbd>Enter</kbd> để gửi",
+      "submit": "Bình luận",
+      "edit": "Sửa",
+      "editLabel": "Sửa bình luận",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "delete": "Xóa",
+      "deleted": "Đã chuyển bình luận vào thùng rác",
+      "edited": "(đã sửa)",
+      "actions": "Thao tác với bình luận của {{name}}",
+      "older": "Hiện bình luận cũ hơn",
+      "tooLong_other": "Vượt {{count}} ký tự so với giới hạn {{max}}."
+    },
+    "activity": "Hoạt động",
+    "deleted": "Đã chuyển thẻ vào thùng rác",
+    "history": "Lịch sử",
+    "moveUp": "Chuyển lên",
+    "moveDown": "Chuyển xuống",
+    "moveBoard": "Chuyển sang bảng khác…"
+  },
+  "checklist": {
+    "titleLabel": "Tiêu đề danh sách kiểm tra",
+    "actions": "Thao tác với danh sách kiểm tra",
+    "delete": "Xóa danh sách kiểm tra",
+    "progress": "Tiến độ",
+    "item": "Mục",
+    "deleteItem": "Xóa “{{text}}”",
+    "addItem": "Thêm mục",
+    "newItemPlaceholder": "Mục mới, rồi nhấn Enter",
+    "newItem": "Mục mới",
+    "deleted": "Đã chuyển danh sách kiểm tra “{{name}}” vào thùng rác",
+    "itemDeleted": "Đã chuyển “{{text}}” vào thùng rác",
+    "move": "Di chuyển danh sách kiểm tra “{{title}}”",
+    "moveItem": "Di chuyển “{{text}}”"
+  },
+  "due": {
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "monday": "Thứ Hai",
+    "inAWeek": "Sau một tuần",
+    "remove": "Bỏ ngày"
+  },
+  "labels": {
+    "title": "Nhãn",
+    "newTitle": "Nhãn mới",
+    "editTitle": "Sửa nhãn",
+    "namePlaceholder": "Tên (không bắt buộc)",
+    "nameLabel": "Tên nhãn",
+    "empty": "Bảng này chưa có nhãn nào.",
+    "unnamed": "Chưa đặt tên",
+    "editNamed": "Sửa {{name}}",
+    "editUnnamed": "Sửa nhãn",
+    "create": "Tạo nhãn",
+    "deleted": "Đã chuyển nhãn “{{name}}” vào thùng rác",
+    "deletedUnnamed": "Đã chuyển nhãn chưa đặt tên vào thùng rác",
+    "manage": "Nhãn…",
+    "manageTitle": "Nhãn của bảng",
+    "manageDescription": "Mọi thẻ trên bảng này dùng chung các nhãn.",
+    "cards_other": "{{count}} thẻ",
+    "deleteNamed": "Xóa {{name}}",
+    "deleteUnnamed": "Xóa nhãn",
+    "deleteConfirm": "Xóa nhãn “{{name}}”?",
+    "deleteConfirmUnnamed": "Xóa nhãn chưa đặt tên?",
+    "deleteUsed_other": "Nhãn sẽ bị gỡ khỏi {{count}} thẻ đang gắn nó.",
+    "changed": "Đã thay đổi nhãn “{{name}}”",
+    "changedUnnamed": "Đã thay đổi nhãn chưa đặt tên"
+  },
+  "linked": {
+    "mentioned": "được nhắc đến",
+    "unlinkNamed": "Bỏ liên kết {{title}}",
+    "unlinkUntitled": "Bỏ liên kết trang",
+    "link": "Liên kết tài liệu",
+    "search": "Tìm trang…",
+    "searchLabel": "Tìm trang",
+    "noResults": "Không có kết quả.",
+    "hint": "Gõ để tìm trong toàn bộ không gian làm việc.",
+    "unlinked": "Đã chuyển liên kết vào thùng rác"
+  },
+  "archived": {
+    "sheetTitle": "Thẻ đã lưu trữ",
+    "heading": "Đã lưu trữ",
+    "emptyTitle": "Chưa lưu trữ gì",
+    "emptyBody": "Thẻ do bạn hoặc agent lưu trữ sẽ hiện ở đây, và bạn có thể khôi phục.",
+    "deleteConfirm": "Chuyển “{{title}}” vào thùng rác?",
+    "loadMore": "Tải thêm",
+    "showing": "{{shown}}/{{total}}"
+  },
+  "attachments": {
+    "deleteConfirm": "Xóa “{{name}}”?",
+    "download": "Tải xuống {{name}}",
+    "actions": "Thao tác với {{name}}",
+    "move": "Chuyển đến…",
+    "renameTitle": "Đổi tên tệp",
+    "renameLabel": "Tên tệp",
+    "moveTitle": "Di chuyển tệp",
+    "moveDescription": "Chọn thẻ hoặc trang để chuyển “{{name}}” đến. Các liên kết đã có vẫn hoạt động.",
+    "moveSearch": "Tìm thẻ hoặc trang",
+    "moveHint": "Gõ để tìm trong các thẻ và trang.",
+    "moveNone": "Không có thẻ hay trang nào chứa nội dung đó.",
+    "moveCards": "Thẻ",
+    "movePages": "Trang",
+    "moved": "Đã chuyển “{{name}}” đến “{{to}}”",
+    "uploading": "Đang tải lên…",
+    "attach": "Đính kèm tệp",
+    "deleted": "Đã chuyển “{{name}}” vào thùng rác"
+  },
+  "moveBoard": {
+    "title": "Chuyển sang bảng khác",
+    "pickBoard": "Chọn bảng. Thẻ sẽ nằm ở cuối cột bạn chọn.",
+    "pickColumn": "Chọn cột. Thẻ sẽ nằm ở cuối cột.",
+    "back": "Bảng khác",
+    "labels": "Nhãn của thẻ thuộc về bảng này: chúng sẽ không được thêm vào bảng kia. Hoàn tác việc chuyển sẽ đưa nhãn trở lại.",
+    "none": "Không gian làm việc này không có bảng nào khác.",
+    "moved": "Đã chuyển thẻ sang “{{board}}”",
+    "noColumns": "Bảng này chưa có cột nào."
+  },
+  "toProject": {
+    "menu": "Chuyển sang dự án khác…",
+    "title": "Chuyển sang dự án khác",
+    "description": "“{{name}}” sẽ được chuyển cùng các cột, thẻ và nhãn.",
+    "empty": "Không có dự án nào khác.",
+    "moved": "Đã chuyển bảng sang “{{project}}”"
+  }
+}

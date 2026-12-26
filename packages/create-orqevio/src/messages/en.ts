@@ -12,7 +12,7 @@ Usage:
 Options:
   --name <name>     Name of the copy (${defaultName} by default). It becomes part of its address.
   --account <id>    Cloudflare account to use, if you have several (or CLOUDFLARE_ACCOUNT_ID)
-  --lang <code>     Language of these messages: en, es, fr, pt, it, de, nl or ja
+  --lang <code>     Language of these messages: en, es, fr, pt, it, de, nl, pl, sv, ru, tr, id, vi, ar, hi, th, ja, ko, zh-Hans or zh-Hant
   -h, --help        Show this help
   -v, --version     Show the version of Orqevio it installs
 
@@ -99,7 +99,7 @@ opens so you can sign in.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `The bucket “${bucket}” still holds attachments, and Cloudflare only deletes empty buckets. Nothing was deleted.`,
+      `The bucket “${bucket}” still holds attachments, and Cloudflare only deletes empty buckets.`,
       `Empty it in one of these two ways, then run ${retryCommand} again:`,
       '  · in your copy: Settings → Uninstall Orqevio, which also deletes the rest of its data;',
       `  · in the Cloudflare dashboard: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ opens so you can sign in.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `The bucket “${bucket}” still holds backups, and Cloudflare only deletes empty buckets. Nothing was deleted.`,
+      `The bucket “${bucket}” still holds backups, and Cloudflare only deletes empty buckets.`,
       `Empty it in the Cloudflare dashboard (R2 → ${bucket} → Settings → Empty Bucket), then run ${retryCommand} again.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ opens so you can sign in.`,
   badAddress: (address) => `“${address}” isn’t an address: use the one you open in the browser.`,
   notOrqevio: (origin) => `There’s no copy of Orqevio answering at ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} is the copy “${other}”, not “${name}”.`,
-  copyUnreachable: (origin, detail) => `Couldn’t reach your copy at ${origin} (${detail}). Nothing was deleted.`,
+  copyUnreachable: (origin, detail) => `Couldn’t reach your copy at ${origin} (${detail}).`,
   authorizingCopy: 'Authorizing your copy from your Cloudflare account and waiting for it to answer (a few seconds)…',
-  waitingForCopy: (minutes) => `Your copy hasn’t received the authorization yet: Cloudflare sometimes takes a few minutes. Still waiting (up to ${minutes} minutes); nothing has been deleted yet.`,
-  notThisAccount: (origin, name) => `${origin} isn’t the copy “${name}” of this Cloudflare account: it didn’t receive the authorization. Nothing was deleted.`,
+  waitingForCopy: (minutes) => `Your copy hasn’t received the authorization yet: Cloudflare sometimes takes a few minutes. Still waiting (up to ${minutes} minutes).`,
+  notThisAccount: (origin, name) => `${origin} isn’t the copy “${name}” of this Cloudflare account: it didn’t receive the authorization.`,
   copyTooOld: (updateCommand) => `Your copy is from an earlier version that can’t do this. Update it with ${updateCommand} and run this command again, or empty the bucket from the app or the dashboard.`,
   copyEmptied: 'Your copy deleted its data and its attachments.',
 }

@@ -1,0 +1,38 @@
+{
+  "problems": {
+    "unknown_client": "Orqevio không nhận ra ứng dụng này, hoặc phần mô tả do ứng dụng công bố không hợp lệ.",
+    "bad_redirect": "Địa chỉ mà ứng dụng muốn quay về không thuộc về ứng dụng này. Để bảo vệ bạn, không có gì được gửi đến đó."
+  },
+  "problem": {
+    "title": "Không thể kết nối ứng dụng này",
+    "home": "Đến Orqevio"
+  },
+  "leaving": {
+    "title": "Đang quay lại ứng dụng…",
+    "subtitle": {
+      "plain": "Đang đưa bạn trở lại {{name}}.",
+      "computer": "Đang đưa bạn trở lại {{name}} trên máy tính này.",
+      "app": "Đang đưa bạn trở lại ứng dụng “{{name}}” trên máy tính này."
+    }
+  },
+  "consent": {
+    "title": "Kết nối {{name}}",
+    "subtitle": "Một ứng dụng muốn làm việc trong bản Orqevio của bạn qua MCP. Chọn những gì ứng dụng được truy cập.",
+    "app": "Ứng dụng",
+    "returnsTo": {
+      "plain": "Khi xong, bạn sẽ quay lại {{name}}",
+      "computer": "Khi xong, bạn sẽ quay lại {{name}} trên máy tính này",
+      "app": "Khi xong, bạn sẽ quay lại ứng dụng “{{name}}” trên máy tính này"
+    },
+    "publishedBy": "Phần mô tả của ứng dụng do {{publisher}} công bố.",
+    "unverified": "Ứng dụng tự đăng ký nên tên của nó chưa được xác minh. Chỉ tiếp tục nếu chính bạn vừa kết nối nó.",
+    "local": "Một chương trình trên máy tính này sẽ nhận quyền truy cập.",
+    "workspace": "Không gian làm việc",
+    "existing": "{{name}} đã có quyền truy cập không gian làm việc này (dùng lần cuối {{when}}).",
+    "existingUnused": "{{name}} đã có quyền truy cập không gian làm việc này, dù chưa dùng lần nào.",
+    "replace": "Thay thế quyền truy cập trước đó",
+    "replaceHint": "Quyền cũ ngừng hoạt động ngay khi quyền mới được kết nối. Bỏ chọn nếu bạn đang kết nối một tài khoản {{name}} khác.",
+    "allow": "Cho phép truy cập",
+    "revokeLater": "Bạn có thể thu hồi quyền truy cập này bất cứ lúc nào trong mục Agent."
+  }
+}

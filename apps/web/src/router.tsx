@@ -9,7 +9,7 @@ import { localPref } from './lib/theme'
 import { useMe } from './lib/queries'
 import { AuthPage } from './features/auth/AuthPage'
 import { AppShell } from './features/shell/AppShell'
-import { FullScreenLoader, NotFound } from './features/shell/States'
+import { Crash, FullScreenLoader, NotFound } from './features/shell/States'
 
 function RootRedirect() {
   const me = useMe()
@@ -73,30 +73,36 @@ function ReferenceRedirect({ type }: { type: 'card' | 'doc' }) {
 }
 
 export const router = createBrowserRouter([
-  { path: '/', element: <RootRedirect /> },
-  { path: '/login', element: <AuthPage mode="login" /> },
-  { path: '/setup', element: <AuthPage mode="setup" /> },
-  { path: '/register', element: <Navigate to="/setup" replace /> },
-  { path: '/card/:id', element: <ReferenceRedirect type="card" /> },
-  { path: '/doc/:id', element: <ReferenceRedirect type="doc" /> },
-  // OAuth authorization endpoint: the consent screen for MCP clients such as Claude.
-  { path: '/oauth/authorize', lazy: async () => ({ Component: (await import('./features/oauth/ConsentPage')).ConsentPage }), hydrateFallbackElement: <FullScreenLoader /> },
   {
-    path: '/w/:wid',
-    element: <AppShell />,
-    hydrateFallbackElement: <FullScreenLoader />,
+    // A screen that fails to draw or to load says so here, instead of the router's own message.
+    errorElement: <Crash />,
     children: [
-      // Route-level code splitting keeps the editor, the vault crypto and the board out of the first load.
-      { index: true, lazy: async () => ({ Component: (await import('./features/home/HomePage')).HomePage }) },
-      { path: 'p/:projectId', lazy: async () => ({ Component: (await import('./features/projects/ProjectPage')).ProjectPage }) },
-      { path: 'b/:boardId', lazy: async () => ({ Component: (await import('./features/boards/BoardPage')).BoardRoute }) },
-      { path: 'd/:pageId', lazy: async () => ({ Component: (await import('./features/docs/DocPage')).DocPage }) },
-      { path: 'vault', lazy: async () => ({ Component: (await import('./features/vault/VaultPage')).VaultPage }) },
-      { path: 'agents', lazy: async () => ({ Component: (await import('./features/agents/AgentsPage')).AgentsPage }) },
-      { path: 'settings', lazy: async () => ({ Component: (await import('./features/settings/SettingsPage')).SettingsPage }) },
-      { path: 'trash', lazy: async () => ({ Component: (await import('./features/trash/TrashPage')).TrashPage }) },
-      { path: '*', element: <NotFound /> },
+      { path: '/', element: <RootRedirect /> },
+      { path: '/login', element: <AuthPage mode="login" /> },
+      { path: '/setup', element: <AuthPage mode="setup" /> },
+      { path: '/register', element: <Navigate to="/setup" replace /> },
+      { path: '/card/:id', element: <ReferenceRedirect type="card" /> },
+      { path: '/doc/:id', element: <ReferenceRedirect type="doc" /> },
+      // OAuth authorization endpoint: the consent screen for MCP clients such as Claude.
+      { path: '/oauth/authorize', lazy: async () => ({ Component: (await import('./features/oauth/ConsentPage')).ConsentPage }), hydrateFallbackElement: <FullScreenLoader /> },
+      {
+        path: '/w/:wid',
+        element: <AppShell />,
+        hydrateFallbackElement: <FullScreenLoader />,
+        children: [
+          // Route-level code splitting keeps the editor, the vault crypto and the board out of the first load.
+          { index: true, lazy: async () => ({ Component: (await import('./features/home/HomePage')).HomePage }) },
+          { path: 'p/:projectId', lazy: async () => ({ Component: (await import('./features/projects/ProjectPage')).ProjectPage }) },
+          { path: 'b/:boardId', lazy: async () => ({ Component: (await import('./features/boards/BoardPage')).BoardRoute }) },
+          { path: 'd/:pageId', lazy: async () => ({ Component: (await import('./features/docs/DocPage')).DocPage }) },
+          { path: 'vault', lazy: async () => ({ Component: (await import('./features/vault/VaultPage')).VaultPage }) },
+          { path: 'agents', lazy: async () => ({ Component: (await import('./features/agents/AgentsPage')).AgentsPage }) },
+          { path: 'settings', lazy: async () => ({ Component: (await import('./features/settings/SettingsPage')).SettingsPage }) },
+          { path: 'trash', lazy: async () => ({ Component: (await import('./features/trash/TrashPage')).TrashPage }) },
+          { path: '*', element: <NotFound /> },
+        ],
+      },
+      { path: '*', element: <NotFound standalone /> },
     ],
   },
-  { path: '*', element: <NotFound standalone /> },
 ])

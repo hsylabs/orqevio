@@ -1,0 +1,437 @@
+{
+  "page": {
+    "status": {
+      "saving": "저장 중…",
+      "pending": "저장 안 된 변경 사항",
+      "saved": "저장됨",
+      "error": "저장 안 됨"
+    },
+    "actions": "페이지 메뉴",
+    "newSubpage": "새 하위 페이지",
+    "move": "이동…",
+    "delete": "페이지 삭제",
+    "titleLabel": "페이지 제목",
+    "editedBy": "<name>{{name}}</name>님이 수정 · {{time}}",
+    "agentWorking": "{{name}}님이 여기에서 작업 중이에요",
+    "agentUpdated": "{{name}}님이 이 페이지를 업데이트했어요",
+    "linkedTasks": "연결된 작업",
+    "conflict": {
+      "byName": "편집하는 동안 <strong>{{name}}</strong>님이 이 페이지를 바꿨어요. 최근 변경 내용은 저장되지 않았어요.",
+      "byOtherSession": "편집하는 동안 <strong>다른 세션</strong>에서 이 페이지가 바뀌었어요. 최근 변경 내용은 저장되지 않았어요.",
+      "loadTheirs": "상대방 버전 불러오기",
+      "keepMine": "내 버전 유지"
+    },
+    "content": "페이지 본문",
+    "subpages": "하위 페이지",
+    "attachments": "첨부 파일",
+    "history": "기록",
+    "download": "Markdown으로 다운로드",
+    "print": "인쇄 또는 PDF로 저장",
+    "downloadUnsaved": "최근 변경 내용이 저장되어야 다운로드할 수 있어요.",
+    "downloadAsk": {
+      "title": "‘{{title}}’ 다운로드",
+      "description": "이 페이지에는 하위 페이지가 있어요. 다운로드에 함께 포함할까요?",
+      "only": "이 페이지만",
+      "withSubpages": "하위 페이지 포함"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong>님이 이 페이지를 삭제했어요.",
+      "byYou": "다른 탭이나 세션에서 직접 삭제한 페이지예요.",
+      "withByName": "<strong>{{name}}</strong>님이 ‘{{title}}’ 페이지를 삭제해서 이 페이지도 함께 삭제됐어요.",
+      "withByYou": "다른 탭이나 세션에서 직접 ‘{{title}}’ 페이지를 삭제해서 이 페이지도 함께 삭제됐어요.",
+      "unknown": "이 페이지는 삭제됐어요.",
+      "inTrash": "휴지통에 있어요.",
+      "unsaved": "최근 변경 내용이 저장되지 않았어요. 복원하면 저장돼요.",
+      "unsavedLost": "최근 변경 내용은 저장되지 않았고 더는 저장할 수 없어요. 나가기 전에 복사해 두세요.",
+      "restore": "복원"
+    },
+    "problem": {
+      "tooLong": "이 문서는 {{length}}자이고 한도는 {{max}}자예요. 저장하려면 분량을 줄여 주세요. 그전까지는 변경 내용이 저장되지 않아요.",
+      "retrying": "최근 변경 내용을 저장하지 못했어요. {{reason}} 자동으로 다시 시도할게요.",
+      "refused": "최근 변경 내용을 저장하지 못했어요. {{reason}}",
+      "retry": "다시 시도"
+    },
+    "leave": {
+      "title": "저장하지 않고 나갈까요?",
+      "body": "이 페이지의 최근 변경 내용이 저장되지 않아 사라져요.",
+      "confirm": "저장하지 않고 나가기"
+    },
+    "subpage": {
+      "title": "새 페이지",
+      "label": "페이지 이름",
+      "placeholder": "예: 메모",
+      "confirm": "페이지 만들기"
+    }
+  },
+  "editor": {
+    "placeholder": "내용을 입력하거나 ‘/’ 키로 삽입…",
+    "lineHint": "‘/’ 키로 삽입…",
+    "headingPlaceholder": "제목",
+    "label": "본문",
+    "uploading": "{{name}} 업로드 중…",
+    "uploaded": "파일을 첨부했어요",
+    "noBlocks": "일치하는 블록이 없어요",
+    "mentionHint": "입력하면 작업과 페이지를 검색해요",
+    "groups": {
+      "blocks": "블록",
+      "lists": "목록",
+      "insert": "삽입",
+      "tasks": "작업",
+      "pages": "페이지",
+      "suggested": "추천",
+      "recent": "최근",
+      "emoji": "이모지"
+    },
+    "slash": {
+      "p": {
+        "title": "텍스트",
+        "subtitle": "일반 단락",
+        "keywords": "텍스트 단락 본문 text paragraph body",
+        "hint": "일반 텍스트예요. 바로 입력해 보세요."
+      },
+      "h1": {
+        "title": "제목 1",
+        "subtitle": "큰 제목",
+        "keywords": "제목 헤딩 heading title h1",
+        "hint": "페이지의 주요 섹션에 쓰는 가장 큰 제목이에요."
+      },
+      "h2": {
+        "title": "제목 2",
+        "subtitle": "섹션 제목",
+        "keywords": "제목 헤딩 heading title h2",
+        "hint": "섹션에 쓰는 제목이에요."
+      },
+      "h3": {
+        "title": "제목 3",
+        "subtitle": "하위 섹션",
+        "keywords": "제목 헤딩 heading title h3",
+        "hint": "하위 섹션에 쓰는 제목이에요."
+      },
+      "h4": {
+        "title": "제목 4",
+        "subtitle": "작은 제목",
+        "keywords": "제목 헤딩 heading title h4",
+        "hint": "하위 섹션 안에 쓰는 작은 제목이에요."
+      },
+      "h5": {
+        "title": "제목 5",
+        "subtitle": "더 작은 제목",
+        "keywords": "제목 헤딩 heading title h5",
+        "hint": "그보다 더 작은 제목이에요."
+      },
+      "h6": {
+        "title": "제목 6",
+        "subtitle": "가장 작은 제목",
+        "keywords": "제목 헤딩 heading title h6",
+        "hint": "가장 작은 제목이에요."
+      },
+      "ul": {
+        "title": "목록",
+        "subtitle": "글머리 기호 목록",
+        "keywords": "목록 리스트 글머리 기호 list bullet bulleted ul",
+        "hint": "항목마다 글머리 기호가 붙는 목록이에요."
+      },
+      "ol": {
+        "title": "번호 목록",
+        "subtitle": "1, 2, 3…",
+        "keywords": "목록 리스트 번호 list numbered ordered ol",
+        "hint": "순서대로 번호가 붙는 단계 목록이에요."
+      },
+      "todo": {
+        "title": "할 일 목록",
+        "subtitle": "완료하면 체크하는 체크박스",
+        "keywords": "할일 할 일 체크리스트 체크박스 todo task checklist check",
+        "hint": "작업마다 완료하면 체크하는 상자가 있는 목록이에요."
+      },
+      "quote": {
+        "title": "인용",
+        "subtitle": "구절 강조하기",
+        "keywords": "인용 인용문 quote blockquote",
+        "hint": "구절을 인용문으로 따로 보여 줘요."
+      },
+      "callout": {
+        "title": "콜아웃",
+        "subtitle": "강조 상자: 메모, 팁, 경고…",
+        "keywords": "콜아웃 알림 메모 팁 중요 경고 주의 callout alert admonition note tip important warning caution",
+        "hint": "색 상자로 메모, 팁, 경고를 눈에 띄게 해요."
+      },
+      "toggle": {
+        "title": "토글",
+        "subtitle": "아래 내용을 접거나 펼치는 제목",
+        "keywords": "토글 접기 펼치기 숨기기 아코디언 toggle details collapse expand fold hide show accordion",
+        "hint": "펼치기 전까지 아래 내용을 숨기는 제목이에요."
+      },
+      "toggleH1": {
+        "title": "토글 제목 1",
+        "subtitle": "아래 내용을 접는 큰 제목",
+        "keywords": "토글 제목 접기 펼치기 toggle heading h1 details collapse expand fold",
+        "hint": "아래 내용을 접거나 펼치는 주요 섹션 제목이에요."
+      },
+      "toggleH2": {
+        "title": "토글 제목 2",
+        "subtitle": "아래 내용을 접는 중간 제목",
+        "keywords": "토글 제목 접기 펼치기 toggle heading h2 details collapse expand fold",
+        "hint": "아래 내용을 접거나 펼치는 섹션 제목이에요."
+      },
+      "toggleH3": {
+        "title": "토글 제목 3",
+        "subtitle": "아래 내용을 접는 작은 제목",
+        "keywords": "토글 제목 접기 펼치기 toggle heading h3 details collapse expand fold",
+        "hint": "아래 내용을 접거나 펼치는 작은 제목이에요."
+      },
+      "code": {
+        "title": "코드",
+        "subtitle": "코드 블록",
+        "keywords": "코드 조각 code snippet",
+        "hint": "고정폭 글꼴로 표시하고 언어에 맞게 색을 입힌 코드예요."
+      },
+      "mermaid": {
+        "title": "Mermaid 다이어그램",
+        "subtitle": "코드로 그리는 다이어그램",
+        "keywords": "다이어그램 순서도 시퀀스 간트 그래프 차트 diagram mermaid flowchart chart sequence gantt graph",
+        "hint": "Mermaid로 작성하고 GitHub처럼 그려지는 다이어그램이에요. 코드는 저장되고 그림이 표시돼요."
+      },
+      "math": {
+        "title": "수식",
+        "subtitle": "별도의 줄에 넣는 LaTeX 수식",
+        "keywords": "수식 공식 수학 equation formula math maths latex katex tex block",
+        "hint": "한 줄을 차지해 가운데에 표시되는 수식이에요. LaTeX로 작성하세요."
+      },
+      "inlineMath": {
+        "title": "인라인 수식",
+        "subtitle": "글 안에 넣는 LaTeX 수식",
+        "keywords": "수식 공식 수학 인라인 equation formula math maths latex katex tex inline text",
+        "hint": "글줄 안에 LaTeX로 작성하는 수식이에요."
+      },
+      "table": {
+        "title": "표",
+        "subtitle": "머리글 행이 있는 3 × 3",
+        "keywords": "표 테이블 그리드 table grid",
+        "hint": "머리글 행이 있는 행과 열이에요."
+      },
+      "hr": {
+        "title": "구분선",
+        "subtitle": "가로선",
+        "keywords": "구분선 가로선 divider separator hr line rule",
+        "hint": "페이지의 두 부분을 나누는 선이에요."
+      },
+      "mention": {
+        "title": "작업 또는 페이지 링크",
+        "subtitle": "@를 입력해 검색",
+        "keywords": "멘션 언급 링크 작업 페이지 mention link task page",
+        "hint": "작업이나 페이지로 연결되는 링크예요. @ 뒤에 이름을 입력하세요."
+      },
+      "emoji": {
+        "title": "이모지",
+        "subtitle": "‘:’ 뒤에 이름 입력",
+        "keywords": "이모지 이모티콘 얼굴 아이콘 emoji emoticon smiley icon face",
+        "hint": "글에 넣는 이모지예요. ‘:’ 뒤에 이름을 입력하거나 :rocket:처럼 전체 코드를 입력할 수도 있어요."
+      },
+      "date": {
+        "title": "날짜",
+        "subtitle": "오늘이나 다른 날짜를 텍스트로",
+        "keywords": "날짜 오늘 내일 어제 달력 date today tomorrow yesterday day calendar",
+        "hint": "앱 언어로 적는 날짜 텍스트예요. 오늘, 내일, 어제 또는 원하는 날짜를 고를 수 있어요."
+      },
+      "page": {
+        "title": "페이지",
+        "subtitle": "이 페이지 안의 페이지",
+        "keywords": "페이지 하위 페이지 문서 새로 만들기 page subpage document child new",
+        "hint": "이 페이지 안에 페이지를 만들고 여기에 링크를 넣어요."
+      },
+      "image": {
+        "title": "이미지",
+        "subtitle": "PNG, JPG, GIF, WebP, AVIF 업로드",
+        "keywords": "이미지 사진 그림 image photo picture",
+        "hint": "기기에서 업로드한 사진을 페이지에 표시해요."
+      },
+      "video": {
+        "title": "동영상",
+        "subtitle": "MP4, WebM, MOV 업로드",
+        "keywords": "동영상 비디오 영상 녹화 video movie recording clip mp4 webm mov",
+        "hint": "기기에서 업로드한 동영상을 페이지에서 재생해요. Markdown에는 링크가 남아요."
+      },
+      "audio": {
+        "title": "오디오",
+        "subtitle": "MP3, M4A, WAV, Ogg, FLAC 업로드",
+        "keywords": "오디오 소리 음악 녹음 음성 팟캐스트 audio sound music recording voice podcast mp3",
+        "hint": "기기에서 업로드한 소리를 페이지에서 재생해요. Markdown에는 링크가 남아요."
+      },
+      "file": {
+        "title": "파일",
+        "subtitle": "모든 파일 첨부",
+        "keywords": "파일 첨부 업로드 file attachment upload",
+        "hint": "어떤 파일이든 첨부하고 페이지에 링크해요."
+      }
+    },
+    "mention": {
+      "card": "작업 · {{board}} · {{column}}",
+      "page": "페이지 · {{project}}"
+    },
+    "menu": {
+      "slash": "블록 삽입",
+      "mention": "작업 또는 페이지 링크",
+      "emoji": "이모지 삽입",
+      "searching": "검색 중…",
+      "noMatches": "일치하는 항목 없음",
+      "shortcut": "Markdown 단축 입력: {{keys}}",
+      "close": "메뉴 닫기"
+    },
+    "format": {
+      "linkPlaceholder": "https://… 또는 /doc/…",
+      "linkLabel": "링크 주소",
+      "openLink": "링크 열기",
+      "editLink": "링크 수정",
+      "removeLink": "링크 제거",
+      "bold": "굵게",
+      "italic": "기울임꼴",
+      "strike": "취소선",
+      "code": "코드",
+      "link": "링크",
+      "math": "수식"
+    },
+    "table": {
+      "toolbar": "표",
+      "hint": "표. Alt+F10을 눌러 행과 열을 편집하세요.",
+      "rowAbove": "위에 행 삽입",
+      "rowBelow": "아래에 행 삽입",
+      "columnLeft": "왼쪽에 열 삽입",
+      "columnRight": "오른쪽에 열 삽입",
+      "alignLeft": "열 왼쪽 맞춤",
+      "alignCenter": "열 가운데 맞춤",
+      "alignRight": "열 오른쪽 맞춤",
+      "more": "표 옵션 더보기",
+      "moveRowUp": "행 위로 이동",
+      "moveRowDown": "행 아래로 이동",
+      "moveColumnLeft": "열 왼쪽으로 이동",
+      "moveColumnRight": "열 오른쪽으로 이동",
+      "deleteRows_other": "행 {{count}}개 삭제",
+      "deleteColumns_other": "열 {{count}}개 삭제",
+      "deleteTable": "표 삭제",
+      "rowMenu": "행 옵션",
+      "columnMenu": "열 옵션",
+      "addRow": "행 추가",
+      "addColumn": "열 추가",
+      "totals": {
+        "sum": "합계",
+        "average": "평균",
+        "count": "개수",
+        "none": "없음",
+        "calculate": "계산",
+        "label": "‘{{column}}’ 계산: {{shown}}",
+        "menu": "‘{{column}}’ 계산",
+        "column": "{{n}}번째 열"
+      },
+      "view": {
+        "open": "보기, 정렬, 필터",
+        "title": "표 보기 설정",
+        "description": "보이는 방식만 바뀌고 페이지는 그대로예요.",
+        "as": "보기 방식",
+        "rows": "행",
+        "months": "월별",
+        "calendar": "달력",
+        "search": "행 필터…",
+        "dateColumn": "날짜 열",
+        "month": "월",
+        "allMonths": "모든 달",
+        "noDate": "날짜 없음",
+        "sortBy": "‘{{column}}’ 기준 정렬",
+        "empty": "일치하는 행이 없어요.",
+        "previousMonth": "이전 달",
+        "nextMonth": "다음 달",
+        "shown_other": "행 {{count}}개 중 {{shown}}개",
+        "day_other": "{{day}}: 행 {{count}}개"
+      }
+    },
+    "block": {
+      "handle": "블록 옵션",
+      "handleHint": "끌어서 옮길 수 있어요. 클릭하거나 {{key}} 키를 누르면 옵션이 열려요.",
+      "insertBelow": "아래에 삽입",
+      "insertHint": "클릭하면 아래에 블록을 삽입해요.",
+      "turnInto": "전환",
+      "duplicate": "복제",
+      "moveUp": "위로 이동",
+      "moveDown": "아래로 이동",
+      "language": "언어…",
+      "delete": "삭제"
+    },
+    "callout": {
+      "note": "메모",
+      "tip": "팁",
+      "important": "중요",
+      "warning": "경고",
+      "caution": "주의",
+      "typeOf": "콜아웃 유형: {{type}}",
+      "menu": "콜아웃 유형",
+      "remove": "콜아웃 제거"
+    },
+    "toggle": {
+      "expand": "내용 펼치기",
+      "collapse": "내용 접기",
+      "title": "토글 제목"
+    },
+    "image": {
+      "toolbar": "이미지",
+      "hint": "이미지. Alt+F10을 눌러 너비나 캡션을 바꾸세요.",
+      "width": "너비: {{size}}",
+      "original": "원본 크기",
+      "caption": "캡션",
+      "captionPlaceholder": "캡션 입력",
+      "resize": "끌어서 너비 조절"
+    },
+    "math": {
+      "field": "LaTeX 수식",
+      "placeholder": "예: E = mc^2",
+      "done": "완료",
+      "keysInline": "Enter 저장 · Esc 취소",
+      "keysBlock": "Enter 저장 · Shift+Enter 줄 바꿈 · Esc 취소",
+      "empty": "빈 수식",
+      "error": "수식에 오류가 있어요",
+      "hint": "수식. 편집하려면 Enter 키를 누르세요.",
+      "dialog": "수식 편집",
+      "preview": "미리보기"
+    },
+    "code": {
+      "plain": "일반 텍스트",
+      "language": "언어: {{name}}",
+      "copy": "코드 복사",
+      "copied": "코드를 복사했어요",
+      "search": "언어 검색…",
+      "picker": "코드 블록 언어",
+      "noResults": "일치하는 언어가 없어요",
+      "use": "‘{{name}}’ 사용"
+    },
+    "diagram": {
+      "views": "다이어그램 표시 방식",
+      "diagram": "다이어그램",
+      "code": "코드",
+      "both": "둘 다",
+      "empty": "Mermaid로 다이어그램을 작성하세요.",
+      "error": "다이어그램을 그릴 수 없어요:",
+      "slow": "다이어그램을 그리는 데 시간이 너무 오래 걸렸어요."
+    },
+    "media": {
+      "video": "동영상: {{name}}",
+      "audio": "오디오: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "날짜 삽입"
+    },
+    "taskCheckbox": "할 일: {{text}}",
+    "taskCheckboxEmpty": "빈 할 일"
+  },
+  "icon": {
+    "change": "아이콘 변경",
+    "add": "아이콘 추가",
+    "use": "{{icon}} 사용",
+    "remove": "아이콘 제거"
+  },
+  "move": {
+    "title": "페이지 이동",
+    "description": "이 프로젝트나 다른 프로젝트에서 옮길 위치를 선택하세요. 하위 페이지도 함께 이동해요.",
+    "root": "프로젝트 최상위",
+    "moved": "페이지를 옮겼어요",
+    "movedToProject": "페이지를 ‘{{project}}’ 프로젝트로 옮겼어요"
+  }
+}

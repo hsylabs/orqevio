@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Ruang kerja Anda, di instans Anda sendiri</span>
+        <h1>Atur.<br />Dokumentasikan.<br /><em>Lindungi.</em></h1>
+        <p class="lead">Tugas, dokumentasi, dan brankas terenkripsi ujung ke ujung, di instans yang berada di akun Cloudflare atau server Anda. Agen AI Anda bekerja di dalamnya lewat MCP, dengan izin yang Anda pilih.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">Instal instans Anda</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">Lihat kodenya</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">Satu perintah dan beberapa menit: Anda masuk ke Cloudflare, memilih nama, dan mendapatkan alamat instans Anda. Paket gratis Cloudflare sudah cukup untuk pemakaian pribadi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Empat bagian yang saling bekerja sama</h2>
+      <p class="lead">Yang Anda butuhkan untuk menjalankan proyek, di satu tempat, dengan perubahan yang langsung terlihat.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · Tugas</span>
+          <h3>Papan yang terus bergerak</h3>
+          <p>Proyek dengan papan Kanban, label, tenggat, daftar periksa, lampiran, dan komentar, dari Anda maupun agen Anda. Seret dengan mouse atau keyboard, pindahkan kartu antarpapan dan papan antarproyek, serta arsipkan yang sudah tidak Anda perlukan.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · Dokumentasi</span>
+          <h3>Pengetahuan yang saling tertaut</h3>
+          <p>Halaman Markdown bertingkat dengan editor blok: tabel, kode, sorotan, bagian lipat, persamaan, diagram, emoji, gambar, video, dan audio, dengan pegangan dan tombol “+” di setiap blok. Tautkan tugas dari dokumen Anda dan cari apa saja tanpa perlu memikirkan aksen atau huruf besar. Unduh halaman sebagai Markdown, cetak, atau simpan sebagai PDF.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · Brankas</span>
+          <h3>Kata sandi yang hanya bisa Anda baca</h3>
+          <p>Login dan catatan dienkripsi di browser Anda sebelum sempat keluar dari sana, dengan pembuat kata sandi, kode verifikasi dua langkah, dan kunci otomatis. Impor dari browser Anda atau Bitwarden.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · Agen</span>
+          <h3>Agen Anda, dengan izin yang jelas</h3>
+          <p>Server MCP agar Claude dan asisten lain bisa membaca dokumentasi, membuat tugas, dan menata ulang papan. Anda melihat apa yang mereka lakukan secara langsung, dan brankas selalu berada di luar jangkauan mereka.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">Satu instans per orang. Data Anda, di rumah sendiri.</h2>
+      <p class="lead">Orqevio bukan layanan cloud milik orang lain: setiap orang menginstal instansnya sendiri, dan orqevio.com tidak menyimpan data siapa pun.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>Tempat instans Anda berada</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>Di akun Cloudflare Anda</strong><span>Sebuah Worker, basis data SQLite, dan bucket untuk lampiran serta cadangan.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>Atau di server Anda, dengan Docker</strong><span>Satu container dan satu file SQLite.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>Agen Anda terhubung ke sana</strong><span>Lewat MCP, dengan OAuth atau token per ruang kerja.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tanpa akun, tanpa kata sandi</h3>
+          <p>Tanpa pendaftaran, tanpa email. Anda mengklaim instans Anda satu kali dengan kode penyiapan, lalu masuk dengan kunci acak 160-bit yang hanya Anda miliki. Jika kunci itu hilang, Anda membuat yang baru dari akun Cloudflare atau server Anda.</p>
+          <ul>
+            <li>Memperbarui cukup dengan satu perintah, atau dengan menggabungkan pull request.</li>
+            <li>Instans Anda memberi tahu saat ada versi baru.</li>
+            <li>Data, kunci, dan brankas Anda selalu tetap ada.</li>
+            <li>Instans mencadangkan dirinya setiap hari, dan mengekspor semuanya sebagai ZIP yang bisa Anda baca di mana saja.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">Keamanan tanpa syarat tersembunyi</h2>
+      <ul class="checks">
+        <li><strong>Brankas zero-knowledge.</strong> Argon2id dan AES-256-GCM di browser Anda: server hanya menyimpan data terenkripsi, termasuk judulnya.</li>
+        <li><strong>Agen dengan batasan.</strong> Setiap koneksi milik satu ruang kerja dan memiliki izin per area. Yang mereka hapus masuk ke Sampah, dan hanya Anda yang bisa mengosongkannya.</li>
+        <li><strong>Semuanya dicatat.</strong> Setiap perubahan menunjukkan siapa yang membuatnya, orang atau agen, dan Anda bisa mencabut akses seketika. Perubahan apa pun bisa diurungkan selama 30 hari, satu per satu atau semua yang dilakukan agen sejak titik tertentu, dan yang dihapus kembali ke tempatnya.</li>
+        <li><strong>Aman secara bawaan.</strong> Cookie aman, perlindungan CSRF, kebijakan keamanan konten yang ketat, dan pembatasan laju permintaan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">Kode sumber tersedia, gratis dipakai</h2>
+      <p class="lead">Orqevio dirilis dengan lisensi <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. Anda boleh memakainya, mengubahnya, dan meng-host instans Anda, termasuk di tempat kerja. Satu-satunya yang tidak diizinkan adalah menawarkannya sebagai produk atau layanan komersial yang bersaing dengan Orqevio. Setiap versi menjadi Apache 2.0 dua tahun setelah dirilis.</p>
+      <p>Orqevio disediakan apa adanya, tanpa jaminan apa pun. Instans dan datanya adalah tanggung jawab Anda: simpan juga cadangannya di tempat lain, dan ekspor brankas Anda sesekali.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">Instal instans Anda</a>
+      </div>
+    </div>
+  </section>

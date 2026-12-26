@@ -1,0 +1,182 @@
+{
+  "notifications": "Aviseringar",
+  "nav": {
+    "label": "Huvudnavigering",
+    "search": "Sök eller gå till…",
+    "home": "Hem",
+    "vault": "Valv",
+    "agents": "Agenter",
+    "agentLive": "Agent aktiv",
+    "projects": "Projekt",
+    "newProject": "Nytt projekt",
+    "documentation": "Dokumentation",
+    "newDocumentation": "Ny dokumentation",
+    "firstProject": {
+      "title": "Skapa ditt första projekt",
+      "body": "Samla tavlor och dokument på ett ställe."
+    },
+    "vaultLocked": "Låst",
+    "vaultUnlocked": "Upplåst",
+    "trash": "Papperskorg",
+    "resize": "Ändra sidofältets bredd",
+    "resizeHint": "Dra för att ändra bredden. Dubbelklicka: normal bredd."
+  },
+  "workspace": {
+    "fallback": "Arbetsyta",
+    "heading": "Arbetsytor",
+    "new": "Ny arbetsyta",
+    "newDescription": "Arbetsytor håller olika sammanhang åtskilda, till exempel privat och jobb. Varje agenttoken hör till en enda arbetsyta.",
+    "name": "Namn",
+    "create": "Skapa arbetsyta",
+    "settings": "Inställningar"
+  },
+  "project": {
+    "collapse": "Fäll ihop {{name}}",
+    "expand": "Fäll ut {{name}}",
+    "actions": "Åtgärder för {{name}}",
+    "newBoard": "Ny tavla",
+    "newPage": "Ny sida",
+    "newPageIn": "Ny sida i {{name}}",
+    "rename": "Namn och färg",
+    "toDocumentation": "Flytta till Dokumentation",
+    "toProjects": "Flytta till Projekt",
+    "delete": "Radera projekt",
+    "empty": "Tomt"
+  },
+  "tree": {
+    "collapse": "Fäll ihop",
+    "expand": "Fäll ut",
+    "newSubpage": "Ny undersida"
+  },
+  "user": {
+    "updateAvailable": "Det finns en ny version av Orqevio",
+    "settings": "Inställningar",
+    "newVersion": "Ny version",
+    "appearance": "Utseende",
+    "theme": {
+      "system": "System",
+      "light": "Ljust",
+      "dark": "Mörkt"
+    },
+    "signOut": "Logga ut"
+  },
+  "header": {
+    "hideSidebar": "Dölj sidofältet",
+    "showSidebar": "Visa sidofältet",
+    "toggleSidebar": "Visa eller dölj sidofältet",
+    "breadcrumb": "Sökväg",
+    "moreCrumbs": "Visa nivåerna däremellan"
+  },
+  "newProject": {
+    "title": "Nytt projekt",
+    "description": "Ett projekt samlar tavlor och dokument som hör ihop.",
+    "name": "Namn",
+    "namePlaceholder": "t.ex. Lansering av webbplatsen",
+    "color": "Färg",
+    "withBoard": "Skapa en tavla",
+    "startWithBoard": "Börja med en tavla",
+    "boardHint": "Kolumnerna {{columns}}. Du kan ändra dem när som helst.",
+    "boardName": "Uppgifter",
+    "create": "Skapa projekt",
+    "documentationTitle": "Ny allmän dokumentation",
+    "documentation": "Allmän dokumentation",
+    "documentationHint": "Visas under ”Dokumentation”, ovanför projekten.",
+    "documentationPlaceholder": "t.ex. Teamets handbok"
+  },
+  "projectSettings": {
+    "title": "Projekt",
+    "name": "Namn",
+    "description": "Beskrivning",
+    "optional": "Valfritt",
+    "color": "Färg",
+    "documentation": "Allmän dokumentation",
+    "documentationHint": "Visas under ”Dokumentation”, ovanför projekten."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "Ny tavla",
+      "label": "Tavlans namn",
+      "placeholder": "t.ex. Lanseringssprint",
+      "confirm": "Skapa tavla"
+    },
+    "deleteBoard": {
+      "title": "Radera ”{{name}}”?",
+      "body": "Kolumnerna och korten hamnar i papperskorgen tillsammans med tavlan.",
+      "confirm": "Radera tavla",
+      "done": "Tavlan har flyttats till papperskorgen"
+    },
+    "deletePage": {
+      "title": "Radera ”{{name}}”?",
+      "body": "Undersidorna och bilagorna hamnar i papperskorgen tillsammans med sidan.",
+      "confirm": "Radera sida",
+      "done": "Sidan har flyttats till papperskorgen"
+    },
+    "deleteProject": {
+      "title": "Radera projektet ”{{name}}”?",
+      "body": "Alla tavlor, kort, sidor och bilagor hamnar i papperskorgen tillsammans med projektet.",
+      "confirm": "Radera projekt",
+      "done": "Projektet har flyttats till papperskorgen"
+    },
+    "renamePage": {
+      "title": "Byt namn på sida",
+      "label": "Sidans titel"
+    },
+    "renameBoard": {
+      "title": "Byt namn på tavla",
+      "label": "Namn"
+    }
+  },
+  "palette": {
+    "label": "Kommandopalett",
+    "title": "Sök",
+    "description": "Sök bland projekt, tavlor, sidor och kort, eller kör en åtgärd.",
+    "placeholder": "Sök uppgifter, dokument eller åtgärder…",
+    "searching": "Söker…",
+    "noResults": "Inga resultat. Prova andra ord.",
+    "inContent": "I innehållet",
+    "navigate": "Gå till",
+    "structure": "Projekt, tavlor och sidor",
+    "project": "Projekt",
+    "actions": "Åtgärder",
+    "newProject": "Nytt projekt",
+    "lightTheme": "Byt till ljust tema",
+    "darkTheme": "Byt till mörkt tema",
+    "lockVault": "Lås valvet",
+    "hintNavigate": "navigera",
+    "hintOpen": "öppna",
+    "keywords": {
+      "home": "Hem start",
+      "vault": "Valv lösenord",
+      "agents": "Agenter MCP tokens",
+      "settings": "Inställningar konto",
+      "project": "projekt",
+      "board": "tavla",
+      "page": "sida",
+      "newProject": "Nytt projekt skapa",
+      "theme": "Byt tema ljust mörkt utseende",
+      "lockVault": "Lås valvet",
+      "trash": "papperskorg raderat återställa"
+    },
+    "includeArchived": "Ta med arkiverade",
+    "archived": "Arkiverat"
+  },
+  "row": {
+    "actions": "Åtgärder för {{name}}",
+    "rename": "Byt namn",
+    "icon": "Byt ikon",
+    "newSubpage": "Ny undersida",
+    "move": "Flytta till…",
+    "deletePage": "Radera sida",
+    "deleteBoard": "Radera tavla"
+  },
+  "order": {
+    "at": "”{{name}}”: plats {{position}} av {{total}}.",
+    "atIn": "”{{name}}”: inuti ”{{parent}}”, plats {{position}} av {{total}}.",
+    "atTop": "”{{name}}”: på översta nivån, plats {{position}} av {{total}}.",
+    "dropped": "Du släppte ”{{name}}”.",
+    "cancelled": "Flytten av ”{{name}}” avbröts.",
+    "moved": "Flyttade ”{{name}}”",
+    "undo": "Ångra",
+    "instructions": "Tryck på blanksteg för att ändra ordningen. Flytta med uppåt- och nedåtpilen; med vänster- och högerpilen flyttas en sida in i eller ut ur en annan. Tryck på blanksteg igen för att släppa. Escape avbryter. Enter öppnar."
+  }
+}

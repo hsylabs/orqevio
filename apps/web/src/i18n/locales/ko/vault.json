@@ -1,0 +1,305 @@
+{
+  "title": "보관함",
+  "back": "← 뒤로",
+  "reveal": {
+    "show": "표시",
+    "hide": "숨기기"
+  },
+  "types": {
+    "login": "로그인",
+    "note": "보안 메모"
+  },
+  "untitled": {
+    "login": "제목 없음",
+    "note": "제목 없는 메모"
+  },
+  "master": {
+    "label": "마스터 비밀번호",
+    "new": "새 마스터 비밀번호",
+    "repeatNew": "새 비밀번호 다시 입력",
+    "newTooShort": "새 비밀번호는 12자 이상이어야 해요.",
+    "mismatch": "비밀번호가 일치하지 않아요.",
+    "wrong": "마스터 비밀번호가 틀렸어요."
+  },
+  "unsupported": {
+    "insecureTitle": "보관함을 사용하려면 보안 연결이 필요해요",
+    "browserTitle": "이 브라우저에서는 보관함을 사용할 수 없어요",
+    "blockers": {
+      "secure_context": "암호화되지 않은 연결(http://)로 Orqevio를 열었어요. 브라우저는 보안 연결에서만 보관함의 암호화를 허용해요. https://로 인스턴스를 열거나(예: Caddy, Nginx, Traefik 뒤에 두기), 같은 컴퓨터라면 http://localhost에서 여세요.",
+      "webcrypto": "이 브라우저는 보관함이 데이터를 암호화할 때 쓰는 WebCrypto를 제공하지 않아요.",
+      "workers": "이 브라우저는 보관함이 페이지를 멈추지 않고 키를 파생할 때 쓰는 Web Workers를 지원하지 않아요.",
+      "webassembly": "이 브라우저는 보관함이 Argon2id로 키를 파생할 때 쓰는 WebAssembly를 지원하지 않아요."
+    },
+    "updateBrowser": "Chrome, Edge, Firefox, Safari의 최신 버전을 사용하세요.",
+    "restWorks": "작업과 문서는 평소처럼 쓸 수 있어요."
+  },
+  "toolbar": {
+    "autoLockTimer": "사용하지 않으면 자동으로 잠겨요",
+    "generator": "생성기",
+    "options": "보관함 옵션",
+    "changeMaster": "마스터 비밀번호 변경",
+    "import": "가져오기…",
+    "export": "내보내기…",
+    "autoLock": "자동 잠금",
+    "autoLockMinutes_other": "{{count}}분 동안 사용하지 않으면",
+    "autoLockHours_other": "{{count}}시간 동안 사용하지 않으면",
+    "lock": "잠그기",
+    "generatorTitle": "비밀번호 생성기",
+    "generatorDescription": "브라우저의 편향 없는 암호학적 난수를 사용해요."
+  },
+  "list": {
+    "search": "보관함 검색",
+    "new": "새로 만들기",
+    "filter": "필터",
+    "filters": {
+      "all": "전체",
+      "logins": "로그인",
+      "notes": "메모",
+      "favorites": "즐겨찾기"
+    },
+    "label": "보관함 항목",
+    "noMatches": "일치하는 항목이 없어요.",
+    "empty": "보관함이 비어 있어요.",
+    "footer_other": "항목 {{count}}개 · 이 브라우저에서만 복호화돼요"
+  },
+  "empty": {
+    "select": "항목을 선택하세요",
+    "first": "첫 로그인 저장하기",
+    "newLogin": "새 로그인",
+    "body": "모든 내용은 서버로 보내기 전에 브라우저에서 암호화돼요. 서버도 에이전트도 읽을 수 없어요."
+  },
+  "delete": {
+    "title": "‘{{title}}’ 항목을 삭제할까요?",
+    "description": "보관함에서 영구 삭제돼요.",
+    "confirm": "삭제"
+  },
+  "detail": {
+    "updatedLogin": "로그인 · {{time}} 업데이트",
+    "updatedNote": "보안 메모 · {{time}} 업데이트",
+    "favorite": "즐겨찾기에 추가",
+    "unfavorite": "즐겨찾기에서 제거",
+    "edit": "수정",
+    "delete": "삭제",
+    "username": "사용자 이름",
+    "copyUsername": "사용자 이름 복사",
+    "usernameCopied": "사용자 이름을 복사했어요",
+    "password": "비밀번호",
+    "showPassword": "비밀번호 표시",
+    "hidePassword": "비밀번호 숨기기",
+    "copyPassword": "비밀번호 복사",
+    "passwordCopied": "비밀번호 복사됨 · 30초 후 클립보드에서 지우거나 알려 드려요",
+    "website": "웹사이트",
+    "openWebsite": "웹사이트 열기",
+    "copyUrl": "URL 복사",
+    "urlCopied": "URL을 복사했어요",
+    "content": "내용",
+    "notes": "메모",
+    "copyNotes": "메모 복사",
+    "notesCopied": "복사됨",
+    "clipboardClears": "비밀번호, 메모, 코드를 복사하면 30초 후 클립보드를 지워요. 다른 탭에 있었던 경우처럼 브라우저가 허용하지 않으면, 돌아왔을 때 클릭 한 번으로 지울 수 있어요."
+  },
+  "totp": {
+    "label": "인증 코드",
+    "copy": "코드 복사",
+    "copied": "코드 복사됨 · 30초 후 클립보드에서 지우거나 알려 드려요",
+    "current": "현재 인증 코드",
+    "changesIn_other": "{{count}}초 후 바뀜",
+    "problems": {
+      "empty": "비밀 키 또는 otpauth:// 링크를 입력하세요.",
+      "not_totp": "시간 기반 코드(TOTP)만 지원해요.",
+      "bad_secret": "비밀 키에는 A부터 Z까지의 문자와 2부터 7까지의 숫자만 쓸 수 있어요.",
+      "too_short": "비밀 키가 너무 짧아요.",
+      "bad_parameters": "otpauth:// 링크의 매개변수가 올바르지 않아요."
+    },
+    "seconds": "{{count}}초"
+  },
+  "editor": {
+    "editTitle": "항목 수정",
+    "changedElsewhere": "다른 탭이나 기기에서 이 항목이 바뀌었어요. 내 변경 내용은 그대로 있어요. 다시 저장하면 다른 변경 내용을 덮어써요.",
+    "newLogin": "새 로그인",
+    "newNote": "새 보안 메모",
+    "name": "이름",
+    "namePlaceholderLogin": "예: 은행, GitHub, 사무실 Wi-Fi",
+    "namePlaceholderNote": "예: 백업 코드",
+    "username": "사용자 이름 또는 이메일",
+    "password": "비밀번호",
+    "generate": "비밀번호 생성",
+    "website": "웹사이트",
+    "websitePlaceholder": "example.com",
+    "totp": "2단계 인증(TOTP)",
+    "totpPlaceholder": "비밀 키 또는 otpauth:// 링크",
+    "totpHint": "2단계 인증을 켤 때 서비스가 QR 코드 옆에 보여 주는 키예요.",
+    "content": "내용",
+    "notes": "메모",
+    "save": "암호화해서 저장"
+  },
+  "changeMaster": {
+    "title": "마스터 비밀번호 변경",
+    "description": "항목을 다시 암호화하지 않고, 보관함 키만 새 비밀번호로 보호해요. 복구 키는 계속 유효해요.",
+    "current": "현재 마스터 비밀번호",
+    "submit": "변경",
+    "wrongCurrent": "현재 마스터 비밀번호가 올바르지 않아요.",
+    "done": "마스터 비밀번호를 변경했어요"
+  },
+  "strength": {
+    "emptyHint": "12자 이상 사용하세요. 여러 단어로 된 문구는 기억하기 쉽고 추측하기 어려워요.",
+    "tooShort": "너무 짧음",
+    "tooShortHint": "12자 이상이어야 해요.",
+    "fair": "더 강하게 만들 수 있어요",
+    "fairHint": "단어를 더 넣거나 다양한 문자를 섞어 보세요.",
+    "good": "좋음",
+    "veryGood": "매우 좋음",
+    "rememberHint": "기억하세요. 잊어버리면 복구 키로만 보관함을 열 수 있어요.",
+    "labelled": "{{label}}. "
+  },
+  "generator": {
+    "regenerate": "다시 생성",
+    "copied": "복사됨 · 30초 후 클립보드에서 지우거나 알려 드려요",
+    "entropy": "≈ 엔트로피 {{bits}}비트",
+    "length": "길이",
+    "sets": {
+      "upper": "대문자",
+      "lower": "소문자",
+      "digits": "숫자",
+      "symbols": "기호"
+    },
+    "avoidAmbiguous": "헷갈리는 문자 제외(I, l, 1, O, 0)",
+    "use": "이 비밀번호 사용",
+    "rating": {
+      "weak": "약함",
+      "fair": "보통",
+      "strong": "강함",
+      "excellent": "매우 강함"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "브라우저에서 AES-256-GCM 암호화",
+      "kdf": "Argon2id로 키 파생",
+      "agents": "에이전트와 MCP는 액세스 불가"
+    },
+    "decryptFailed_other": "항목 {{count}}개를 복호화하지 못해 건너뛰었어요.",
+    "setup": {
+      "title": "보관함 설정",
+      "subtitle": "마스터 비밀번호를 정하세요. 브라우저에서 비밀 정보를 암호화하는 데 쓰며 서버로는 절대 전송하지 않아요.",
+      "tooShort": "12자 이상 사용하세요.",
+      "failed": "이 브라우저에서 보관함을 만들지 못했어요.",
+      "repeat": "마스터 비밀번호 다시 입력",
+      "busy": "키 생성 중…",
+      "submit": "보관함 만들기",
+      "ready": "보관함이 준비됐어요. 나만 열 수 있어요.",
+      "elsewhere": "다른 탭이나 기기에서 보관함을 먼저 설정해서, 여기에 표시된 복구 키로는 아무것도 열 수 없어요. 그쪽에 표시된 복구 키와 그때의 마스터 비밀번호를 사용하세요."
+    },
+    "recoveryKey": {
+      "title": "복구 키를 저장하세요",
+      "subtitle": "마스터 비밀번호를 잊었을 때 보관함을 복구할 유일한 방법이에요. 한 번만 표시돼요.",
+      "copied": "복구 키를 복사했어요",
+      "download": ".txt 다운로드",
+      "fileName": "orqevio-recovery-key.txt",
+      "fileText": "Orqevio — 보관함 복구 키\n\n{{recoveryKey}}\n\nOrqevio 밖에 보관하세요(예: 인쇄하거나 다른 비밀번호 관리자에 저장).\n이 키로 마스터 비밀번호를 재설정할 수 있어요. 다른 누구도 대신 복구해 줄 수 없어요.\n",
+      "saved": "Orqevio 밖의 안전한 곳에 저장했어요.",
+      "open": "내 보관함 열기"
+    },
+    "unlock": {
+      "title": "보관함이 잠겨 있어요",
+      "subtitle": "이 브라우저에서 로그인 정보를 복호화하려면 마스터 비밀번호를 입력하세요.",
+      "busy": "복호화 중…",
+      "submit": "잠금 해제",
+      "forgot": "마스터 비밀번호를 잊었나요?"
+    },
+    "recover": {
+      "title": "보관함 복구",
+      "subtitle": "보관함을 만들 때 저장한 복구 키로 새 마스터 비밀번호를 정하세요.",
+      "recoveryKey": "복구 키",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "재설정하고 열기",
+      "noKey": "키가 없어요",
+      "invalidKey": "복구 키가 올바르지 않아요.",
+      "done": "마스터 비밀번호를 재설정했어요"
+    },
+    "reset": {
+      "title": "보관함 초기화",
+      "description": "마스터 비밀번호나 복구 키가 없으면 저희를 포함해 누구도 데이터를 복호화할 수 없어요. 초기화하면 모든 항목이 영구 삭제돼요.",
+      "accessKey": "액세스 키",
+      "accessKeyHint": "이 인스턴스의 액세스 키로 본인임을 확인하세요(마스터 비밀번호가 아니에요).",
+      "submit": "삭제하고 초기화",
+      "done": "보관함을 초기화했어요. 다시 설정할 수 있어요."
+    }
+  },
+  "import": {
+    "title": "보관함으로 가져오기",
+    "description": "파일은 이 브라우저에서 읽고 암호화해요. 서버는 이미 암호화된 항목만 받아요.",
+    "formats": "Chrome, Edge, Firefox, Safari에서 내보낸 CSV, Bitwarden의 CSV와 암호화되지 않은 JSON, 암호화된 Orqevio 내보내기를 지원해요.",
+    "choose": "파일 선택",
+    "fileLabel": "가져올 파일",
+    "tooLarge": "파일이 너무 커요({{size}}MB 초과).",
+    "problems": {
+      "empty": "파일이 비어 있어요.",
+      "unknown_format": "Orqevio가 인식하지 못하는 파일이에요. Chrome, Edge, Firefox, Safari에서 내보낸 CSV, Bitwarden의 CSV 또는 JSON, 아니면 Orqevio 내보내기를 사용하세요.",
+      "bitwarden_encrypted": "암호화된 Bitwarden 내보내기 파일이에요. 암호화되지 않은 ‘.json’ 또는 ‘.csv’로 다시 내보낸 뒤 여기에서 가져오세요.",
+      "no_items": "파일에 로그인이나 메모가 없어요.",
+      "unclosed_quote": "{{line}}번째 줄에서 연 따옴표가 닫히지 않았어요. 파일이 잘렸거나 손상된 거예요. 스프레드시트에서 열어 확인한 뒤 CSV로 다시 저장하세요."
+    },
+    "encrypted_other": "암호화된 Orqevio 내보내기 파일이며 항목 {{count}}개가 들어 있어요. 내보낼 때 사용한 마스터 비밀번호를 입력하세요.",
+    "exportPassword": "내보내기 비밀번호",
+    "decrypt": "복호화",
+    "wrongPassword": "이 내보내기를 만들 때 사용한 비밀번호가 아니에요.",
+    "sources": {
+      "chromeOrEdge": "Chrome 또는 Edge에서:",
+      "firefox": "Firefox에서:",
+      "safari": "Safari에서:",
+      "bitwardenCsv": "Bitwarden(CSV)에서:",
+      "bitwardenJson": "Bitwarden(JSON)에서:",
+      "csv": "CSV 파일에서:",
+      "orqevio": "Orqevio(암호화)에서:"
+    },
+    "newLogins_other": "새 로그인 {{count}}개",
+    "newNotes_other": "새 메모 {{count}}개",
+    "nothingNew": "새로 가져올 항목이 없어요",
+    "duplicates_other": "항목 {{count}}개는 이미 보관함에 있어 건너뛰어요",
+    "room_other": "{{total}}개 중 {{count}}개만 들어갈 수 있어요. 보관함에는 항목을 {{max}}개까지 저장할 수 있어요. 처음 {{count}}개를 가져와요.",
+    "full_other": "보관함이 가득 차서(최대 {{max}}개) 항목 {{count}}개를 가져오지 못했어요. 일부를 삭제해 공간을 만들고 파일을 다시 가져오세요. 이미 가져온 항목은 건너뛰어요.",
+    "folders_other": "항목 {{count}}개는 폴더에 있었어요. 각 폴더 이름은 해당 항목의 메모에 들어가요",
+    "reprompt_other": "항목 {{count}}개는 Bitwarden에서 보기 전에 마스터 비밀번호를 다시 물었지만, 여기에서는 잠금 해제된 보관함에서 바로 보여요",
+    "noRoom": "보관함이 가득 찼어요. 항목은 최대 {{max}}개까지 저장할 수 있어요. 일부를 삭제해 공간을 만드세요.",
+    "extras_other": "항목 {{count}}개에 사용자 지정 필드, 추가 주소 또는 이전 비밀번호가 있어요. 각 항목의 메모에 들어가요",
+    "passkeys_other": "로그인 {{count}}개에 패스키가 있어요. 패스키는 가져올 수 없지만 나머지 정보는 가져올 수 있어요",
+    "unsupported_other": "항목 {{count}}개는 지원하지 않는 유형(결제 카드, 신원 정보, SSH 키)이라 가져오지 않아요",
+    "tooLong_other": "항목 {{count}}개는 보관함에 담기에 너무 커서 가져오지 않아요: {{titles}}",
+    "latin1": "파일이 UTF-8이 아니어서 예전 스프레드시트의 인코딩인 Windows-1252(Latin-1)로 읽었어요. 가져오기 전에 악센트 문자와 특수 문자가 제대로 보이는지 확인하세요.",
+    "unencryptedWarning": "선택한 파일은 암호화되어 있지 않아요. 작업이 끝나면 컴퓨터에서 삭제하세요.",
+    "chooseAnother": "다른 파일 선택",
+    "progress": "{{total}}개 중 {{done}}개 암호화 중…",
+    "submit_other": "항목 {{count}}개 가져오기",
+    "failed_other": "항목 {{count}}개를 가져오지 못했어요. 파일을 다시 가져오세요. 이미 가져온 항목은 건너뛰어요.",
+    "done_other": "항목 {{count}}개를 가져왔어요",
+    "locked": "가져오기가 끝나기 전에 보관함이 잠겼어요. 잠금을 해제하고 파일을 다시 가져오세요. 이미 가져온 항목은 건너뛰어요.",
+    "untitledNote": "메모",
+    "untitledLogin": "제목 없음",
+    "damaged": "손상된 내보내기 파일이라 읽을 수 없어요.",
+    "extra": {
+      "fields": "사용자 지정 필드:",
+      "uris": "다른 주소:",
+      "history": "이전 비밀번호:",
+      "folder": "폴더:"
+    }
+  },
+  "export": {
+    "title": "보관함 내보내기",
+    "description": "이 브라우저에서 만든 파일로 모든 항목을 다운로드해요.",
+    "kind": "내보내기 유형",
+    "kinds": {
+      "encrypted": "암호화",
+      "plain": "암호화 안 함"
+    },
+    "encryptedInfo": "현재 마스터 비밀번호로만 열 수 있어요. 백업용으로 쓰거나 항목을 다른 Orqevio 인스턴스로 옮길 때 사용하세요.",
+    "plainInfo": "대부분의 비밀번호 관리자가 가져올 수 있는 Bitwarden JSON 형식이에요. 파일을 가진 사람은 누구나 읽을 수 있어요.",
+    "understood": "파일이 암호화되지 않아서, 이 파일을 가진 사람은 누구나 내 비밀번호를 모두 읽을 수 있다는 점을 이해했어요.",
+    "submitPlain": "암호화하지 않고 내보내기",
+    "submitEncrypted": "암호화해서 내보내기",
+    "fileNameEncrypted": "orqevio-vault-encrypted-{{date}}.json",
+    "fileNamePlain": "orqevio-vault-unencrypted-{{date}}.json",
+    "done_other": "항목 {{count}}개를 내보냈어요",
+    "tooLarge": "내보낸 파일이 {{size}}MB보다 커서 Orqevio로 다시 가져올 수 없어요."
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "title": "Brankas",
+  "back": "← Kembali",
+  "reveal": {
+    "show": "Tampilkan",
+    "hide": "Sembunyikan"
+  },
+  "types": {
+    "login": "Login",
+    "note": "Catatan aman"
+  },
+  "untitled": {
+    "login": "Tanpa judul",
+    "note": "Catatan tanpa judul"
+  },
+  "master": {
+    "label": "Kata sandi utama",
+    "new": "Kata sandi utama baru",
+    "repeatNew": "Ulangi kata sandi baru",
+    "newTooShort": "Kata sandi baru minimal 12 karakter.",
+    "mismatch": "Kata sandi tidak cocok.",
+    "wrong": "Kata sandi utama salah."
+  },
+  "unsupported": {
+    "insecureTitle": "Brankas memerlukan koneksi yang aman",
+    "browserTitle": "Brankas tidak berfungsi di browser ini",
+    "blockers": {
+      "secure_context": "Anda membuka Orqevio lewat koneksi tanpa enkripsi (http://). Browser hanya mengizinkan enkripsi brankas pada koneksi aman: buka instans Anda lewat https:// (misalnya, di belakang Caddy, Nginx, atau Traefik) atau, di komputer yang sama, di http://localhost.",
+      "webcrypto": "Browser ini tidak menyediakan WebCrypto, yang dipakai brankas untuk mengenkripsi data Anda.",
+      "workers": "Browser ini tidak mendukung Web Workers, yang dipakai brankas untuk menurunkan kunci Anda tanpa membuat halaman macet.",
+      "webassembly": "Browser ini tidak mendukung WebAssembly, yang dipakai brankas untuk menurunkan kunci Anda dengan Argon2id."
+    },
+    "updateBrowser": "Gunakan versi terbaru Chrome, Edge, Firefox, atau Safari.",
+    "restWorks": "Tugas dan dokumen Anda tetap berfungsi seperti biasa."
+  },
+  "toolbar": {
+    "autoLockTimer": "Terkunci otomatis setelah tidak ada aktivitas",
+    "generator": "Generator",
+    "options": "Opsi brankas",
+    "changeMaster": "Ubah kata sandi utama",
+    "import": "Impor…",
+    "export": "Ekspor…",
+    "autoLock": "Kunci otomatis",
+    "autoLockMinutes_other": "Setelah {{count}} menit tanpa aktivitas",
+    "autoLockHours_other": "Setelah {{count}} jam tanpa aktivitas",
+    "lock": "Kunci",
+    "generatorTitle": "Pembuat kata sandi",
+    "generatorDescription": "Keacakan kriptografis tanpa bias dari browser Anda."
+  },
+  "list": {
+    "search": "Cari di brankas",
+    "new": "Baru",
+    "filter": "Filter",
+    "filters": {
+      "all": "Semua",
+      "logins": "Login",
+      "notes": "Catatan",
+      "favorites": "Favorit"
+    },
+    "label": "Item brankas",
+    "noMatches": "Tidak ada yang cocok.",
+    "empty": "Brankas Anda kosong.",
+    "footer_other": "{{count}} item · didekripsi hanya di browser ini"
+  },
+  "empty": {
+    "select": "Pilih item",
+    "first": "Simpan login pertama Anda",
+    "newLogin": "Login baru",
+    "body": "Semuanya dienkripsi di browser Anda sebelum dikirim ke server. Server maupun agen Anda tidak bisa membacanya."
+  },
+  "delete": {
+    "title": "Hapus “{{title}}”?",
+    "description": "Akan dihapus permanen dari brankas Anda.",
+    "confirm": "Hapus"
+  },
+  "detail": {
+    "updatedLogin": "Login · diperbarui {{time}}",
+    "updatedNote": "Catatan aman · diperbarui {{time}}",
+    "favorite": "Tandai sebagai favorit",
+    "unfavorite": "Hapus dari favorit",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "username": "Nama pengguna",
+    "copyUsername": "Salin nama pengguna",
+    "usernameCopied": "Nama pengguna disalin",
+    "password": "Kata sandi",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
+    "copyPassword": "Salin kata sandi",
+    "passwordCopied": "Kata sandi disalin · dihapus dari papan klip setelah 30 dtk, atau Anda akan diingatkan",
+    "website": "Situs web",
+    "openWebsite": "Buka situs web",
+    "copyUrl": "Salin URL",
+    "urlCopied": "URL disalin",
+    "content": "Isi",
+    "notes": "Catatan",
+    "copyNotes": "Salin catatan",
+    "notesCopied": "Disalin",
+    "clipboardClears": "Saat Anda menyalin kata sandi, catatan, atau kode, papan klip dikosongkan setelah 30 detik. Jika browser tidak mengizinkannya, misalnya karena Anda sedang di tab lain, Anda bisa mengosongkannya dengan satu klik saat kembali."
+  },
+  "totp": {
+    "label": "Kode verifikasi",
+    "copy": "Salin kode",
+    "copied": "Kode disalin · dihapus dari papan klip setelah 30 dtk, atau Anda akan diingatkan",
+    "current": "Kode verifikasi saat ini",
+    "changesIn_other": "Berganti dalam {{count}} detik",
+    "problems": {
+      "empty": "Masukkan kunci rahasia atau tautan otpauth://.",
+      "not_totp": "Hanya kode berbasis waktu (TOTP) yang didukung.",
+      "bad_secret": "Kunci rahasia hanya boleh berisi huruf A sampai Z dan angka 2 sampai 7.",
+      "too_short": "Kunci rahasia terlalu pendek.",
+      "bad_parameters": "Tautan otpauth:// berisi parameter yang tidak valid."
+    },
+    "seconds": "{{count}} dtk"
+  },
+  "editor": {
+    "editTitle": "Edit item",
+    "changedElsewhere": "Item ini berubah di tab atau perangkat lain. Perubahan Anda masih ada di sini: simpan lagi untuk menggantikan perubahan yang lain.",
+    "newLogin": "Login baru",
+    "newNote": "Catatan aman baru",
+    "name": "Nama",
+    "namePlaceholderLogin": "mis. Bank, GitHub, Wi-Fi kantor",
+    "namePlaceholderNote": "mis. Kode cadangan",
+    "username": "Nama pengguna atau email",
+    "password": "Kata sandi",
+    "generate": "Buat kata sandi",
+    "website": "Situs web",
+    "websitePlaceholder": "example.com",
+    "totp": "Verifikasi dua langkah (TOTP)",
+    "totpPlaceholder": "Kunci rahasia atau tautan otpauth://",
+    "totpHint": "Kunci yang ditampilkan layanan di samping kode QR saat Anda mengaktifkan verifikasi dua langkah.",
+    "content": "Isi",
+    "notes": "Catatan",
+    "save": "Enkripsi dan simpan"
+  },
+  "changeMaster": {
+    "title": "Ubah kata sandi utama",
+    "description": "Item Anda tidak dienkripsi ulang: hanya kunci brankas yang dilindungi dengan kata sandi baru. Kunci pemulihan Anda tetap berlaku.",
+    "current": "Kata sandi utama saat ini",
+    "submit": "Ubah",
+    "wrongCurrent": "Kata sandi utama saat ini salah.",
+    "done": "Kata sandi utama diperbarui"
+  },
+  "strength": {
+    "emptyHint": "Gunakan minimal 12 karakter. Frasa berisi beberapa kata mudah diingat dan sulit ditebak.",
+    "tooShort": "Terlalu pendek",
+    "tooShortHint": "Anda perlu minimal 12 karakter.",
+    "fair": "Bisa lebih kuat",
+    "fairHint": "Tambahkan lebih banyak kata atau jenis karakter yang lebih beragam.",
+    "good": "Bagus",
+    "veryGood": "Sangat bagus",
+    "rememberHint": "Ingat: jika Anda lupa, hanya kunci pemulihan yang bisa membuka brankas.",
+    "labelled": "{{label}}. "
+  },
+  "generator": {
+    "regenerate": "Buat yang lain",
+    "copied": "Disalin · dihapus dari papan klip setelah 30 dtk, atau Anda akan diingatkan",
+    "entropy": "≈ {{bits}} bit entropi",
+    "length": "Panjang",
+    "sets": {
+      "upper": "Huruf besar",
+      "lower": "Huruf kecil",
+      "digits": "Angka",
+      "symbols": "Simbol"
+    },
+    "avoidAmbiguous": "Hindari karakter yang mirip (I, l, 1, O, 0)",
+    "use": "Gunakan kata sandi ini",
+    "rating": {
+      "weak": "Lemah",
+      "fair": "Cukup",
+      "strong": "Kuat",
+      "excellent": "Sangat kuat"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "Enkripsi AES-256-GCM di browser Anda",
+      "kdf": "Kunci diturunkan dengan Argon2id",
+      "agents": "Agen dan MCP tidak punya akses"
+    },
+    "decryptFailed_other": "{{count}} item tidak dapat didekripsi dan dilewati.",
+    "setup": {
+      "title": "Siapkan brankas Anda",
+      "subtitle": "Pilih kata sandi utama. Kata sandi ini dipakai di browser Anda untuk mengenkripsi rahasia Anda dan tidak pernah dikirim ke server.",
+      "tooShort": "Gunakan minimal 12 karakter.",
+      "failed": "Tidak dapat membuat brankas di browser ini.",
+      "repeat": "Ulangi kata sandi utama",
+      "busy": "Membuat kunci…",
+      "submit": "Buat brankas",
+      "ready": "Brankas Anda siap. Hanya Anda yang bisa membukanya.",
+      "elsewhere": "Brankas sudah lebih dulu disiapkan di tab atau perangkat lain, jadi kunci pemulihan yang ditampilkan di sini tidak membuka apa pun. Gunakan yang ditampilkan di sana, beserta kata sandi utamanya."
+    },
+    "recoveryKey": {
+      "title": "Simpan kunci pemulihan Anda",
+      "subtitle": "Ini satu-satunya cara memulihkan brankas jika Anda lupa kata sandi utama. Kunci ini hanya ditampilkan sekali.",
+      "copied": "Kunci pemulihan disalin",
+      "download": "Unduh .txt",
+      "fileName": "orqevio-kunci-pemulihan.txt",
+      "fileText": "Orqevio — Kunci pemulihan brankas\n\n{{recoveryKey}}\n\nSimpan di luar Orqevio (misalnya, dicetak atau di pengelola kata sandi lain).\nDengan kunci ini Anda bisa mengatur ulang kata sandi utama. Tidak ada orang lain yang bisa memulihkannya untuk Anda.\n",
+      "saved": "Saya sudah menyimpannya di tempat aman, di luar Orqevio.",
+      "open": "Buka brankas saya"
+    },
+    "unlock": {
+      "title": "Brankas terkunci",
+      "subtitle": "Masukkan kata sandi utama untuk mendekripsi login Anda di browser ini.",
+      "busy": "Mendekripsi…",
+      "submit": "Buka kunci",
+      "forgot": "Lupa kata sandi utama?"
+    },
+    "recover": {
+      "title": "Pulihkan brankas",
+      "subtitle": "Gunakan kunci pemulihan yang Anda simpan saat membuat brankas untuk memilih kata sandi utama baru.",
+      "recoveryKey": "Kunci pemulihan",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "Atur ulang dan buka",
+      "noKey": "Saya tidak punya kuncinya",
+      "invalidKey": "Kunci pemulihan tidak valid.",
+      "done": "Kata sandi utama diatur ulang"
+    },
+    "reset": {
+      "title": "Atur ulang brankas",
+      "description": "Tanpa kata sandi utama atau kunci pemulihan, tidak ada yang bisa mendekripsi data Anda, termasuk kami. Mengatur ulang akan menghapus permanen semua item.",
+      "accessKey": "Kunci akses",
+      "accessKeyHint": "Pastikan ini memang Anda dengan kunci akses instans ini (bukan kata sandi utama).",
+      "submit": "Hapus dan atur ulang",
+      "done": "Brankas diatur ulang. Anda bisa menyiapkannya lagi."
+    }
+  },
+  "import": {
+    "title": "Impor ke brankas",
+    "description": "File dibaca dan dienkripsi di browser ini: server hanya menerima item yang sudah terenkripsi.",
+    "formats": "Mendukung CSV yang diekspor Chrome, Edge, Firefox, dan Safari, CSV serta JSON tanpa enkripsi dari Bitwarden, dan ekspor Orqevio yang terenkripsi.",
+    "choose": "Pilih file",
+    "fileLabel": "File yang akan diimpor",
+    "tooLarge": "File terlalu besar (lebih dari {{size}} MB).",
+    "problems": {
+      "empty": "File kosong.",
+      "unknown_format": "Orqevio tidak mengenali file ini. Gunakan CSV yang diekspor Chrome, Edge, Firefox, atau Safari, CSV atau JSON dari Bitwarden, atau ekspor Orqevio.",
+      "bitwarden_encrypted": "Ini ekspor Bitwarden yang terenkripsi. Ekspor lagi sebagai “.json” atau “.csv” tanpa enkripsi, lalu impor di sini.",
+      "no_items": "File tidak berisi login atau catatan.",
+      "unclosed_quote": "Tanda kutip yang dibuka di baris {{line}} tidak pernah ditutup, jadi file ini terpotong atau rusak. Buka di aplikasi spreadsheet, periksa, lalu simpan lagi sebagai CSV."
+    },
+    "encrypted_other": "Ini ekspor Orqevio terenkripsi berisi {{count}} item. Masukkan kata sandi utama yang Anda pakai saat mengekspornya.",
+    "exportPassword": "Kata sandi ekspor",
+    "decrypt": "Dekripsi",
+    "wrongPassword": "Ekspor ini tidak dibuat dengan kata sandi tersebut.",
+    "sources": {
+      "chromeOrEdge": "Dari Chrome atau Edge:",
+      "firefox": "Dari Firefox:",
+      "safari": "Dari Safari:",
+      "bitwardenCsv": "Dari Bitwarden (CSV):",
+      "bitwardenJson": "Dari Bitwarden (JSON):",
+      "csv": "Dari file CSV:",
+      "orqevio": "Dari Orqevio (terenkripsi):"
+    },
+    "newLogins_other": "{{count}} login baru",
+    "newNotes_other": "{{count}} catatan baru",
+    "nothingNew": "Tidak ada yang baru untuk diimpor",
+    "duplicates_other": "{{count}} item sudah ada di brankas Anda dan akan dilewati",
+    "room_other": "Hanya {{count}} dari {{total}} yang muat: brankas menampung hingga {{max}} item. {{count}} item pertama diimpor.",
+    "full_other": "Brankas sudah penuh (menampung hingga {{max}} item): {{count}} item tidak diimpor. Hapus beberapa item untuk memberi ruang, lalu impor file itu lagi: item yang sudah diimpor akan dilewati.",
+    "folders_other": "{{count}} item berada di dalam folder: nama folder masing-masing masuk ke catatannya",
+    "reprompt_other": "{{count}} item meminta kata sandi utama lagi sebelum Bitwarden menampilkannya; di sini brankas yang terbuka langsung menampilkannya",
+    "noRoom": "Brankas penuh: menampung hingga {{max}} item. Hapus beberapa item untuk memberi ruang.",
+    "extras_other": "{{count}} item memiliki bidang khusus, alamat tambahan, atau kata sandi lama: semuanya masuk ke catatannya",
+    "passkeys_other": "{{count}} login memiliki passkey, yang tidak bisa diimpor; bagian lainnya bisa",
+    "unsupported_other": "{{count}} item tidak didukung (kartu, identitas, atau kunci SSH) dan tidak akan diimpor",
+    "tooLong_other": "{{count}} item lebih besar daripada yang bisa ditampung brankas dan tidak akan diimpor: {{titles}}",
+    "latin1": "File ini tidak dalam UTF-8, jadi dibaca sebagai Windows-1252 (Latin-1), pengodean spreadsheet lama. Pastikan huruf beraksen dan karakter khusus tampil benar sebelum mengimpor.",
+    "unencryptedWarning": "File yang Anda pilih tidak terenkripsi: hapus dari komputer Anda setelah selesai.",
+    "chooseAnother": "Pilih file lain",
+    "progress": "Mengenkripsi {{done}} dari {{total}}…",
+    "submit_other": "Impor {{count}} item",
+    "failed_other": "{{count}} item tidak dapat diimpor. Impor file itu lagi: item yang sudah diimpor akan dilewati.",
+    "done_other": "{{count}} item diimpor",
+    "locked": "Brankas terkunci sebelum impor selesai. Buka kuncinya dan impor file itu lagi: yang sudah diimpor akan dilewati.",
+    "untitledNote": "Catatan",
+    "untitledLogin": "Tanpa judul",
+    "damaged": "Ekspor ini rusak dan tidak dapat dibaca.",
+    "extra": {
+      "fields": "Bidang khusus:",
+      "uris": "Alamat lain:",
+      "history": "Kata sandi lama:",
+      "folder": "Folder:"
+    }
+  },
+  "export": {
+    "title": "Ekspor brankas",
+    "description": "Unduh semua item Anda sebagai file, yang disiapkan di browser ini.",
+    "kind": "Jenis ekspor",
+    "kinds": {
+      "encrypted": "Terenkripsi",
+      "plain": "Tanpa enkripsi"
+    },
+    "encryptedInfo": "Hanya kata sandi utama Anda saat ini yang bisa membukanya. Gunakan sebagai cadangan atau untuk memindahkan item ke instans Orqevio lain.",
+    "plainInfo": "Dalam format JSON Bitwarden, yang bisa diimpor sebagian besar pengelola kata sandi. Siapa pun yang memiliki file ini bisa membacanya.",
+    "understood": "Saya mengerti bahwa file ini tidak terenkripsi dan siapa pun yang memilikinya bisa membaca semua kata sandi saya.",
+    "submitPlain": "Ekspor tanpa enkripsi",
+    "submitEncrypted": "Ekspor terenkripsi",
+    "fileNameEncrypted": "orqevio-brankas-terenkripsi-{{date}}.json",
+    "fileNamePlain": "orqevio-brankas-tanpa-enkripsi-{{date}}.json",
+    "done_other": "{{count}} item diekspor",
+    "tooLarge": "Ekspor ini lebih besar dari {{size}} MB: Orqevio tidak akan bisa mengimpornya."
+  }
+}

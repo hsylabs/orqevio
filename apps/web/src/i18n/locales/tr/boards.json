@@ -1,0 +1,286 @@
+{
+  "actions": {
+    "delete": "Sil",
+    "restore": "Geri yükle",
+    "archive": "Arşivle",
+    "rename": "Yeniden adlandır",
+    "back": "Geri",
+    "undo": "Geri al"
+  },
+  "board": {
+    "region": "{{name}} panosu",
+    "archived": "Arşivlenenler",
+    "actions": "Pano işlemleri",
+    "rename": "Panoyu yeniden adlandır",
+    "delete": "Panoyu sil",
+    "empty": {
+      "title": "Bu panoda sütun yok",
+      "body": "Çalışmanızın aşamaları için sütunlar oluşturun."
+    },
+    "filterActive": "Filtre açık · sürükleme kapalı",
+    "removeFilter": "Filtreyi kaldır"
+  },
+  "drag": {
+    "instructions": "Bir öğeyi almak için boşluk tuşuna basın. Taşımak için ok tuşlarını kullanın, bırakmak için boşluk tuşuna yeniden basın. İptal etmek için Escape tuşuna basın.",
+    "card": {
+      "picked": "“{{title}}” kartını aldınız. “{{column}}” sütunu, {{position}}. sıra (toplam {{total}}).",
+      "over": "“{{title}}” kartı “{{column}}” sütununda, {{position}}. sırada (toplam {{total}}).",
+      "outside": "“{{title}}” kartı geçerli bir bırakma alanının üzerinde değil.",
+      "dropped": "“{{title}}” kartını bıraktınız. “{{column}}” sütunu, {{position}}. sıra (toplam {{total}}).",
+      "droppedOutside": "“{{title}}” kartını bıraktınız.",
+      "cancelled": "“{{title}}” kartını taşıma işlemi iptal edildi."
+    },
+    "column": {
+      "picked": "“{{title}}” sütununu aldınız. {{position}}. sıra (toplam {{total}}).",
+      "over": "“{{title}}” sütunu {{position}}. sırada (toplam {{total}}).",
+      "outside": "“{{title}}” sütunu geçerli bir bırakma alanının üzerinde değil.",
+      "dropped": "“{{title}}” sütununu bıraktınız. {{position}}. sıra (toplam {{total}}).",
+      "droppedOutside": "“{{title}}” sütununu bıraktınız.",
+      "cancelled": "“{{title}}” sütununu taşıma işlemi iptal edildi."
+    },
+    "item": {
+      "picked": "“{{title}}” öğesini aldınız. {{position}}. sıra (toplam {{total}}).",
+      "over": "“{{title}}” öğesi {{position}}. sırada (toplam {{total}}).",
+      "dropped": "“{{title}}” öğesini bıraktınız. {{position}}. sıra (toplam {{total}}).",
+      "cancelled": "“{{title}}” öğesini taşıma işlemi iptal edildi."
+    },
+    "checklist": {
+      "picked": "“{{title}}” kontrol listesini aldınız. {{position}}. sıra (toplam {{total}}).",
+      "over": "“{{title}}” kontrol listesi {{position}}. sırada (toplam {{total}}).",
+      "dropped": "“{{title}}” kontrol listesini bıraktınız. {{position}}. sıra (toplam {{total}}).",
+      "cancelled": "“{{title}}” kontrol listesini taşıma işlemi iptal edildi."
+    }
+  },
+  "filter": {
+    "button": "Filtrele",
+    "search": "Başlığa göre ara…",
+    "searchLabel": "Başlığa göre ara",
+    "hideCompleted": "Tamamlanan kartları gizle",
+    "due": "Son tarih",
+    "dues": {
+      "all": "Tümü",
+      "overdue": "Gecikmiş",
+      "week": "Bu hafta",
+      "none": "Tarihsiz"
+    },
+    "labels": "Etiketler",
+    "clear": "Filtreyi temizle"
+  },
+  "column": {
+    "region": "{{name}} sütunu",
+    "roleDescription": "sütun",
+    "handle": "{{name}}. Yeniden adlandırmak için çift tıklayın, taşımak için boşluk tuşuna basın",
+    "name": "Sütun adı",
+    "add": "Sütun ekle",
+    "addCardTo": "{{name}} sütununa kart ekle",
+    "actions": "{{name}} için işlemler",
+    "addCard": "Kart ekle",
+    "delete": "Sütunu sil",
+    "cards": "{{name}} sütunundaki kartlar",
+    "noMatches": "Filtreyle eşleşen yok",
+    "dropHere": "Kartları buraya bırakın",
+    "deleteConfirm": {
+      "title": "“{{name}}” sütunu silinsin mi?",
+      "empty": "Sütun boş.",
+      "withCards_one": "İçindeki kart da çöp kutusuna gider.",
+      "withCards_other": "İçindeki {{count}} kart da çöp kutusuna gider.",
+      "withArchived_one": "Arşivlenmiş kartı da çöp kutusuna gider.",
+      "withArchived_other": "Arşivlenmiş {{count}} kartı da çöp kutusuna gider."
+    },
+    "deleted": "“{{name}}” sütunu çöp kutusuna taşındı"
+  },
+  "composer": {
+    "placeholder": "Ne yapılması gerekiyor?",
+    "hint": "<kbd>↵</kbd> ekle · <kbd>esc</kbd> kapat",
+    "submit": "Ekle"
+  },
+  "card": {
+    "title": "Kart başlığı",
+    "roleDescription": "kart",
+    "checklist": "Kontrol listesi",
+    "hasDescription": "Açıklaması var",
+    "linkedDocs": "Bağlı belgeler",
+    "attachments": "Ekler",
+    "comments": "Yorumlar",
+    "createdByName": "Oluşturan: {{name}}",
+    "completedFor": "Tamamlandı: {{title}}",
+    "a11y": {
+      "labels": "Etiketler: {{list}}",
+      "due": "Son tarih: {{date}}",
+      "checklist": "Kontrol listesi: {{total}} öğeden {{done}} tanesi tamamlandı",
+      "completed": "Tamamlandı"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "Kart",
+    "label": "Kart ayrıntıları",
+    "gone": "Bu kart artık yok",
+    "archived": "Arşivlendi",
+    "completed": "Tamamlandı",
+    "agentEditing": "{{name}} düzenliyor",
+    "agentUpdated": "{{name}} açıklamayı güncelledi",
+    "conflict": {
+      "byName": "Siz düzenlerken <strong>{{name}}</strong> açıklamayı değiştirdi. Son değişiklikleriniz kaydedilmedi.",
+      "byOtherSession": "Siz düzenlerken <strong>başka bir oturum</strong> açıklamayı değiştirdi. Son değişiklikleriniz kaydedilmedi.",
+      "loadTheirs": "Diğer sürümü yükle",
+      "keepMine": "Benimkini koru",
+      "notSaved": "Açıklamadaki değişiklikleriniz kaydedilmedi: aynı anda başka biri değiştirdi."
+    },
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi",
+    "actions": "Kart işlemleri",
+    "archivedToast": "Kart arşivlendi",
+    "deleteConfirm": {
+      "title": "Bu kart silinsin mi?",
+      "description": "Kontrol listeleri, yorumları ve ekleriyle birlikte çöp kutusuna gider. Yalnızca gizlemek istiyorsanız arşivleyin."
+    },
+    "labels": "Etiketler",
+    "addLabels": "Etiket ekle",
+    "due": "Son tarih",
+    "noDate": "Tarih yok",
+    "createdBy": "Oluşturan",
+    "unknownCreator": "Bilinmiyor",
+    "description": "Açıklama",
+    "descriptionPlaceholder": "Bağlam, kabul ölçütleri veya notlar ekleyin. Blok eklemek için “/” tuşuna basın.",
+    "descriptionLabel": "Kart açıklaması",
+    "checklists": "Kontrol listeleri",
+    "addChecklist": "+ Ekle",
+    "newChecklistTitle": "Kontrol listesi",
+    "checklistsEmpty": "Görevi işaretleyebileceğiniz adımlara bölün.",
+    "linkedDocs": "Bağlı belgeler",
+    "attachments": "Ekler",
+    "comments": {
+      "title": "Yorumlar",
+      "titleCount_one": "Yorumlar · {{count}}",
+      "titleCount_other": "Yorumlar · {{count}}",
+      "list": "Yorumlar",
+      "empty": "Henüz yorum yok. Buraya bir ilerleme, soru veya karar yazın; ajanlar da buraya yazabilir.",
+      "placeholder": "Yorum yazın veya blok eklemek için “/” tuşuna basın… Markdown desteklenir.",
+      "label": "Yeni yorum",
+      "hint": "Göndermek için <kbd>{{mod}}</kbd>+<kbd>Enter</kbd>",
+      "submit": "Yorum yap",
+      "edit": "Düzenle",
+      "editLabel": "Yorumu düzenle",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "delete": "Sil",
+      "deleted": "Yorum çöp kutusuna taşındı",
+      "edited": "(düzenlendi)",
+      "actions": "{{name}} tarafından yazılan yorum için işlemler",
+      "older": "Daha eski yorumları göster",
+      "tooLong_one": "{{max}} karakterlik sınır {{count}} karakter aşıldı.",
+      "tooLong_other": "{{max}} karakterlik sınır {{count}} karakter aşıldı."
+    },
+    "activity": "Etkinlik",
+    "deleted": "Kart çöp kutusuna taşındı",
+    "history": "Geçmiş",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "moveBoard": "Başka bir panoya taşı…"
+  },
+  "checklist": {
+    "titleLabel": "Kontrol listesi başlığı",
+    "actions": "Kontrol listesi işlemleri",
+    "delete": "Kontrol listesini sil",
+    "progress": "İlerleme",
+    "item": "Öğe",
+    "deleteItem": "“{{text}}” öğesini sil",
+    "addItem": "Öğe ekle",
+    "newItemPlaceholder": "Yeni öğe, ardından Enter",
+    "newItem": "Yeni öğe",
+    "deleted": "“{{name}}” kontrol listesi çöp kutusuna taşındı",
+    "itemDeleted": "“{{text}}” çöp kutusuna taşındı",
+    "move": "“{{title}}” kontrol listesini taşı",
+    "moveItem": "“{{text}}” öğesini taşı"
+  },
+  "due": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "monday": "Pazartesi",
+    "inAWeek": "Bir hafta sonra",
+    "remove": "Tarihi kaldır"
+  },
+  "labels": {
+    "title": "Etiketler",
+    "newTitle": "Yeni etiket",
+    "editTitle": "Etiketi düzenle",
+    "namePlaceholder": "Ad (isteğe bağlı)",
+    "nameLabel": "Etiket adı",
+    "empty": "Bu panoda henüz etiket yok.",
+    "unnamed": "Adsız",
+    "editNamed": "{{name}} etiketini düzenle",
+    "editUnnamed": "Etiketi düzenle",
+    "create": "Etiket oluştur",
+    "deleted": "“{{name}}” etiketi çöp kutusuna taşındı",
+    "deletedUnnamed": "Adsız etiket çöp kutusuna taşındı",
+    "manage": "Etiketler…",
+    "manageTitle": "Pano etiketleri",
+    "manageDescription": "Bu panodaki tüm kartlar bu etiketleri ortak kullanır.",
+    "cards_one": "{{count}} kart",
+    "cards_other": "{{count}} kart",
+    "deleteNamed": "{{name}} etiketini sil",
+    "deleteUnnamed": "Etiketi sil",
+    "deleteConfirm": "“{{name}}” etiketi silinsin mi?",
+    "deleteConfirmUnnamed": "Adsız etiket silinsin mi?",
+    "deleteUsed_one": "Bu etiketi taşıyan karttan kaldırılacak.",
+    "deleteUsed_other": "Bu etiketi taşıyan {{count}} karttan kaldırılacak.",
+    "changed": "“{{name}}” etiketi değiştirildi",
+    "changedUnnamed": "Adsız etiket değiştirildi"
+  },
+  "linked": {
+    "mentioned": "bahsedildi",
+    "unlinkNamed": "{{title}} bağlantısını kaldır",
+    "unlinkUntitled": "Sayfa bağlantısını kaldır",
+    "link": "Belge bağla",
+    "search": "Sayfa ara…",
+    "searchLabel": "Sayfa ara",
+    "noResults": "Sonuç yok.",
+    "hint": "Tüm çalışma alanında aramak için yazın.",
+    "unlinked": "Bağlantı çöp kutusuna taşındı"
+  },
+  "archived": {
+    "sheetTitle": "Arşivlenmiş kartlar",
+    "heading": "Arşivlenenler",
+    "emptyTitle": "Arşivde bir şey yok",
+    "emptyBody": "Sizin veya ajanlarınızın arşivlediği kartlar burada görünür; onları geri yükleyebilirsiniz.",
+    "deleteConfirm": "“{{title}}” çöp kutusuna taşınsın mı?",
+    "loadMore": "Daha fazla yükle",
+    "showing": "{{shown}} / {{total}}"
+  },
+  "attachments": {
+    "deleteConfirm": "“{{name}}” silinsin mi?",
+    "download": "{{name}} dosyasını indir",
+    "actions": "{{name}} için işlemler",
+    "move": "Taşı…",
+    "renameTitle": "Dosyayı yeniden adlandır",
+    "renameLabel": "Dosya adı",
+    "moveTitle": "Dosyayı taşı",
+    "moveDescription": "“{{name}}” dosyasının taşınacağı kartı veya sayfayı seçin. Mevcut bağlantıları çalışmaya devam eder.",
+    "moveSearch": "Kart veya sayfa arayın",
+    "moveHint": "Kartlarda ve sayfalarda aramak için yazın.",
+    "moveNone": "Bu metni içeren kart veya sayfa yok.",
+    "moveCards": "Kartlar",
+    "movePages": "Sayfalar",
+    "moved": "“{{name}}” şuraya taşındı: “{{to}}”",
+    "uploading": "Yükleniyor…",
+    "attach": "Dosya ekle",
+    "deleted": "“{{name}}” çöp kutusuna taşındı"
+  },
+  "moveBoard": {
+    "title": "Başka bir panoya taşı",
+    "pickBoard": "Panoyu seçin. Kart, seçtiğiniz sütunun sonuna gider.",
+    "pickColumn": "Sütunu seçin. Kart sütunun sonuna gider.",
+    "back": "Başka pano",
+    "labels": "Kartın etiketleri bu panoya ait: diğer panoda eklenmezler. Taşımayı geri almak onları geri getirir.",
+    "none": "Bu çalışma alanında başka pano yok.",
+    "moved": "Kart “{{board}}” panosuna taşındı",
+    "noColumns": "Bu panoda sütun yok."
+  },
+  "toProject": {
+    "menu": "Başka bir projeye taşı…",
+    "title": "Başka bir projeye taşı",
+    "description": "“{{name}}” sütunları, kartları ve etiketleriyle birlikte taşınır.",
+    "empty": "Başka proje yok.",
+    "moved": "Pano “{{project}}” projesine taşındı"
+  }
+}

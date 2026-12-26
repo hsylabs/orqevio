@@ -1,0 +1,280 @@
+{
+  "actions": {
+    "delete": "삭제",
+    "restore": "복원",
+    "archive": "아카이브",
+    "rename": "이름 바꾸기",
+    "back": "뒤로",
+    "undo": "실행 취소"
+  },
+  "board": {
+    "region": "{{name}} 보드",
+    "archived": "아카이브",
+    "actions": "보드 메뉴",
+    "rename": "보드 이름 바꾸기",
+    "delete": "보드 삭제",
+    "empty": {
+      "title": "이 보드에는 열이 없어요",
+      "body": "작업 단계에 맞는 열을 만드세요."
+    },
+    "filterActive": "필터 적용 중 · 끌어 옮기기가 꺼졌어요",
+    "removeFilter": "필터 해제"
+  },
+  "drag": {
+    "instructions": "항목을 집으려면 스페이스바를 누르세요. 화살표 키로 옮긴 다음 스페이스바를 다시 눌러 놓으세요. 취소하려면 Esc 키를 누르세요.",
+    "card": {
+      "picked": "‘{{title}}’ 카드를 집었어요. ‘{{column}}’ 열, {{total}}개 중 {{position}}번째.",
+      "over": "‘{{title}}’ 카드가 ‘{{column}}’ 열의 {{total}}개 중 {{position}}번째에 있어요.",
+      "outside": "‘{{title}}’ 카드가 놓을 수 있는 영역 위에 있지 않아요.",
+      "dropped": "‘{{title}}’ 카드를 놓았어요. ‘{{column}}’ 열, {{total}}개 중 {{position}}번째.",
+      "droppedOutside": "‘{{title}}’ 카드를 놓았어요.",
+      "cancelled": "‘{{title}}’ 카드 이동을 취소했어요."
+    },
+    "column": {
+      "picked": "‘{{title}}’ 열을 집었어요. {{total}}개 중 {{position}}번째.",
+      "over": "‘{{title}}’ 열이 {{total}}개 중 {{position}}번째에 있어요.",
+      "outside": "‘{{title}}’ 열이 놓을 수 있는 영역 위에 있지 않아요.",
+      "dropped": "‘{{title}}’ 열을 놓았어요. {{total}}개 중 {{position}}번째.",
+      "droppedOutside": "‘{{title}}’ 열을 놓았어요.",
+      "cancelled": "‘{{title}}’ 열 이동을 취소했어요."
+    },
+    "item": {
+      "picked": "‘{{title}}’ 항목을 집었어요. {{total}}개 중 {{position}}번째.",
+      "over": "‘{{title}}’ 항목이 {{total}}개 중 {{position}}번째에 있어요.",
+      "dropped": "‘{{title}}’ 항목을 놓았어요. {{total}}개 중 {{position}}번째.",
+      "cancelled": "‘{{title}}’ 항목 이동을 취소했어요."
+    },
+    "checklist": {
+      "picked": "‘{{title}}’ 체크리스트를 집었어요. {{total}}개 중 {{position}}번째.",
+      "over": "‘{{title}}’ 체크리스트가 {{total}}개 중 {{position}}번째에 있어요.",
+      "dropped": "‘{{title}}’ 체크리스트를 놓았어요. {{total}}개 중 {{position}}번째.",
+      "cancelled": "‘{{title}}’ 체크리스트 이동을 취소했어요."
+    }
+  },
+  "filter": {
+    "button": "필터",
+    "search": "제목으로 검색…",
+    "searchLabel": "제목으로 검색",
+    "hideCompleted": "완료한 카드 숨기기",
+    "due": "마감일",
+    "dues": {
+      "all": "전체",
+      "overdue": "기한 지남",
+      "week": "이번 주",
+      "none": "날짜 없음"
+    },
+    "labels": "라벨",
+    "clear": "필터 지우기"
+  },
+  "column": {
+    "region": "{{name}} 열",
+    "roleDescription": "열",
+    "handle": "{{name}}. 두 번 클릭하면 이름을 바꾸고, 스페이스바를 누르면 이동해요",
+    "name": "열 이름",
+    "add": "열 추가",
+    "addCardTo": "{{name}}에 카드 추가",
+    "actions": "{{name}} 메뉴",
+    "addCard": "카드 추가",
+    "delete": "열 삭제",
+    "cards": "{{name}}의 카드",
+    "noMatches": "필터에 맞는 항목이 없어요",
+    "dropHere": "여기에 카드를 놓으세요",
+    "deleteConfirm": {
+      "title": "‘{{name}}’ 열을 삭제할까요?",
+      "empty": "비어 있는 열이에요.",
+      "withCards_other": "카드 {{count}}개도 함께 휴지통으로 이동해요.",
+      "withArchived_other": "아카이브한 카드 {{count}}개도 함께 휴지통으로 이동해요."
+    },
+    "deleted": "‘{{name}}’ 열을 휴지통으로 옮겼어요"
+  },
+  "composer": {
+    "placeholder": "어떤 일을 해야 하나요?",
+    "hint": "<kbd>↵</kbd> 추가 · <kbd>esc</kbd> 닫기",
+    "submit": "추가"
+  },
+  "card": {
+    "title": "카드 제목",
+    "roleDescription": "카드",
+    "checklist": "체크리스트",
+    "hasDescription": "설명 있음",
+    "linkedDocs": "연결된 문서",
+    "attachments": "첨부 파일",
+    "comments": "댓글",
+    "createdByName": "{{name}}님이 만듦",
+    "completedFor": "완료: {{title}}",
+    "a11y": {
+      "labels": "라벨: {{list}}",
+      "due": "마감일: {{date}}",
+      "checklist": "체크리스트: {{total}}개 중 {{done}}개 완료",
+      "completed": "완료됨"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "카드",
+    "label": "카드 세부 정보",
+    "gone": "더 이상 없는 카드예요",
+    "archived": "아카이브됨",
+    "completed": "완료됨",
+    "agentEditing": "{{name}} 편집 중",
+    "agentUpdated": "{{name}}님이 설명을 업데이트했어요",
+    "conflict": {
+      "byName": "편집하는 동안 <strong>{{name}}</strong>님이 설명을 바꿨어요. 최근 변경 내용은 저장되지 않았어요.",
+      "byOtherSession": "편집하는 동안 <strong>다른 세션</strong>에서 설명이 바뀌었어요. 최근 변경 내용은 저장되지 않았어요.",
+      "loadTheirs": "상대방 버전 불러오기",
+      "keepMine": "내 버전 유지",
+      "notSaved": "다른 사람이 동시에 설명을 바꿔서 내 변경 내용이 저장되지 않았어요."
+    },
+    "saving": "저장 중…",
+    "saved": "저장됨",
+    "actions": "카드 메뉴",
+    "archivedToast": "카드를 아카이브했어요",
+    "deleteConfirm": {
+      "title": "이 카드를 삭제할까요?",
+      "description": "체크리스트, 댓글, 첨부 파일과 함께 휴지통으로 이동해요. 숨기기만 하려면 아카이브하세요."
+    },
+    "labels": "라벨",
+    "addLabels": "라벨 추가",
+    "due": "마감일",
+    "noDate": "날짜 없음",
+    "createdBy": "만든 사람",
+    "unknownCreator": "알 수 없음",
+    "description": "설명",
+    "descriptionPlaceholder": "배경, 완료 조건, 메모를 적어 보세요. ‘/’ 키로 삽입할 수 있어요.",
+    "descriptionLabel": "카드 설명",
+    "checklists": "체크리스트",
+    "addChecklist": "+ 추가",
+    "newChecklistTitle": "체크리스트",
+    "checklistsEmpty": "작업을 하나씩 체크할 수 있는 단계로 나눠 보세요.",
+    "linkedDocs": "연결된 문서",
+    "attachments": "첨부 파일",
+    "comments": {
+      "title": "댓글",
+      "titleCount_other": "댓글 · {{count}}",
+      "list": "댓글",
+      "empty": "아직 댓글이 없어요. 진행 상황, 질문, 결정 사항을 남겨 보세요. 에이전트도 여기에 댓글을 쓸 수 있어요.",
+      "placeholder": "댓글을 쓰거나 ‘/’ 키로 삽입… Markdown을 지원해요.",
+      "label": "새 댓글",
+      "hint": "<kbd>{{mod}}</kbd>+<kbd>Enter</kbd>로 보내기",
+      "submit": "댓글 달기",
+      "edit": "수정",
+      "editLabel": "댓글 수정",
+      "save": "저장",
+      "cancel": "취소",
+      "delete": "삭제",
+      "deleted": "댓글을 휴지통으로 옮겼어요",
+      "edited": "(수정됨)",
+      "actions": "{{name}}님의 댓글 메뉴",
+      "older": "이전 댓글 보기",
+      "tooLong_other": "최대 {{max}}자를 {{count}}자 초과했어요."
+    },
+    "activity": "활동",
+    "deleted": "카드를 휴지통으로 옮겼어요",
+    "history": "기록",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "moveBoard": "다른 보드로 이동…"
+  },
+  "checklist": {
+    "titleLabel": "체크리스트 제목",
+    "actions": "체크리스트 메뉴",
+    "delete": "체크리스트 삭제",
+    "progress": "진행률",
+    "item": "항목",
+    "deleteItem": "‘{{text}}’ 항목 삭제",
+    "addItem": "항목 추가",
+    "newItemPlaceholder": "새 항목을 입력하고 Enter",
+    "newItem": "새 항목",
+    "deleted": "‘{{name}}’ 체크리스트를 휴지통으로 옮겼어요",
+    "itemDeleted": "‘{{text}}’ 항목을 휴지통으로 옮겼어요",
+    "move": "‘{{title}}’ 체크리스트 이동",
+    "moveItem": "‘{{text}}’ 항목 이동"
+  },
+  "due": {
+    "today": "오늘",
+    "tomorrow": "내일",
+    "monday": "월요일",
+    "inAWeek": "일주일 뒤",
+    "remove": "날짜 삭제"
+  },
+  "labels": {
+    "title": "라벨",
+    "newTitle": "새 라벨",
+    "editTitle": "라벨 수정",
+    "namePlaceholder": "이름(선택 사항)",
+    "nameLabel": "라벨 이름",
+    "empty": "이 보드에는 아직 라벨이 없어요.",
+    "unnamed": "이름 없음",
+    "editNamed": "{{name}} 수정",
+    "editUnnamed": "라벨 수정",
+    "create": "라벨 만들기",
+    "deleted": "‘{{name}}’ 라벨을 휴지통으로 옮겼어요",
+    "deletedUnnamed": "이름 없는 라벨을 휴지통으로 옮겼어요",
+    "manage": "라벨…",
+    "manageTitle": "보드 라벨",
+    "manageDescription": "이 보드의 모든 카드가 함께 써요.",
+    "cards_other": "카드 {{count}}개",
+    "deleteNamed": "{{name}} 삭제",
+    "deleteUnnamed": "라벨 삭제",
+    "deleteConfirm": "‘{{name}}’ 라벨을 삭제할까요?",
+    "deleteConfirmUnnamed": "이름 없는 라벨을 삭제할까요?",
+    "deleteUsed_other": "라벨이 붙은 카드 {{count}}개에서 제거돼요.",
+    "changed": "‘{{name}}’ 라벨을 변경했어요",
+    "changedUnnamed": "이름 없는 라벨을 변경했어요"
+  },
+  "linked": {
+    "mentioned": "언급됨",
+    "unlinkNamed": "{{title}} 연결 해제",
+    "unlinkUntitled": "페이지 연결 해제",
+    "link": "문서 연결",
+    "search": "페이지 검색…",
+    "searchLabel": "페이지 검색",
+    "noResults": "결과가 없어요.",
+    "hint": "입력하면 워크스페이스 전체에서 검색해요.",
+    "unlinked": "링크를 휴지통으로 옮겼어요"
+  },
+  "archived": {
+    "sheetTitle": "아카이브한 카드",
+    "heading": "아카이브",
+    "emptyTitle": "아카이브한 카드가 없어요",
+    "emptyBody": "나 또는 에이전트가 아카이브한 카드가 여기에 표시되며, 복원할 수 있어요.",
+    "deleteConfirm": "‘{{title}}’ 카드를 휴지통으로 옮길까요?",
+    "loadMore": "더 보기",
+    "showing": "{{total}}개 중 {{shown}}개"
+  },
+  "attachments": {
+    "deleteConfirm": "‘{{name}}’ 파일을 삭제할까요?",
+    "download": "{{name}} 다운로드",
+    "actions": "{{name}} 메뉴",
+    "move": "이동…",
+    "renameTitle": "파일 이름 바꾸기",
+    "renameLabel": "파일 이름",
+    "moveTitle": "파일 이동",
+    "moveDescription": "‘{{name}}’ 파일을 옮길 카드나 페이지를 선택하세요. 기존 링크는 계속 작동해요.",
+    "moveSearch": "카드 또는 페이지 검색",
+    "moveHint": "입력하면 카드와 페이지를 검색해요.",
+    "moveNone": "검색어에 맞는 카드나 페이지가 없어요.",
+    "moveCards": "카드",
+    "movePages": "페이지",
+    "moved": "‘{{name}}’ 파일을 ‘{{to}}’에 옮겼어요",
+    "uploading": "업로드 중…",
+    "attach": "파일 첨부",
+    "deleted": "‘{{name}}’ 파일을 휴지통으로 옮겼어요"
+  },
+  "moveBoard": {
+    "title": "다른 보드로 이동",
+    "pickBoard": "보드를 선택하세요. 카드는 선택한 열의 맨 끝으로 이동해요.",
+    "pickColumn": "열을 선택하세요. 카드는 그 열의 맨 끝으로 이동해요.",
+    "back": "다른 보드 선택",
+    "labels": "라벨은 이 보드에 속해 있어서 다른 보드에는 추가되지 않아요. 이동을 실행 취소하면 다시 돌아와요.",
+    "none": "이 워크스페이스에 다른 보드가 없어요.",
+    "moved": "카드를 ‘{{board}}’ 보드로 옮겼어요",
+    "noColumns": "이 보드에는 열이 없어요."
+  },
+  "toProject": {
+    "menu": "다른 프로젝트로 이동…",
+    "title": "다른 프로젝트로 이동",
+    "description": "‘{{name}}’ 보드가 열, 카드, 라벨과 함께 이동해요.",
+    "empty": "다른 프로젝트가 없어요.",
+    "moved": "보드를 ‘{{project}}’ 프로젝트로 옮겼어요"
+  }
+}

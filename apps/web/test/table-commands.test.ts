@@ -158,6 +158,22 @@ describe('table controls', () => {
     expect(expectStable(editor)).toMatch(/\| -+ \| -+ \|\n/)
   })
 
+  it('aligns to the left a table that reads from right to left', () => {
+    document.documentElement.dir = 'rtl'
+    try {
+      const editor = open()
+      const pos = cursorAt(editor, 1, 0)
+      // There the start is the right: «left» has to be said.
+      alignColumns(editor, pos, 0, 1, 'left')
+      expect(spotOf(editor.state)?.align).toBe('left')
+      expect(expectStable(editor)).toMatch(/\| :-+ \|/)
+      alignColumns(editor, pos, 0, 1, 'right')
+      expect(spotOf(editor.state)?.align).toBe(null)
+    } finally {
+      document.documentElement.dir = ''
+    }
+  })
+
   it('tells where the cursor or the selected cells are', () => {
     const editor = open()
     const pos = cursorAt(editor, 2, 1)

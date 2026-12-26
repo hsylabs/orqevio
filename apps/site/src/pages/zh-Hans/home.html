@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">你的工作区，在你自己的实例里</span>
+        <h1>整理。<br />记录。<br /><em>守护。</em></h1>
+        <p class="lead">任务、文档和端到端加密的保险库，集于一个实例，运行在你的 Cloudflare 账户或服务器上。你的 AI 智能体按你设定的权限，通过 MCP 在其中工作。</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">安装你的实例</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">查看代码</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">一条命令，几分钟：登录 Cloudflare，选个名称，就能拿到实例的地址。个人使用，Cloudflare 免费套餐足够。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">四个模块，协同工作</h2>
+      <p class="lead">管理项目所需的一切，集中在一处，改动实时呈现。</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · 任务</span>
+          <h3>让工作持续推进的看板</h3>
+          <p>项目配有 Kanban 看板、标签、截止日期、清单、附件和评论，既有你写的，也有智能体写的。用鼠标或键盘拖动，在看板之间移动卡片、在项目之间移动看板，把不再需要的内容归档。</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · 文档</span>
+          <h3>相互链接的知识</h3>
+          <p>可嵌套的 Markdown 页面，配有块编辑器：表格、代码、标注、折叠块、公式、图表、表情符号、图片、视频和音频，每个内容块都带有拖动手柄和“+”。在文档中链接任务，搜索全部内容时无需在意重音符号和大小写。页面可下载为 Markdown、打印或存为 PDF。</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · 保险库</span>
+          <h3>只有你能读的密码</h3>
+          <p>登录信息和笔记在离开浏览器之前就已加密，配有密码生成器、两步验证码和自动锁定。支持从浏览器或 Bitwarden 导入。</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · 智能体</span>
+          <h3>你的智能体，权限清晰可控</h3>
+          <p>一个 MCP 服务器，让 Claude 等助手可以阅读文档、创建任务、调整看板。它们的操作你实时可见，而保险库始终在它们够不到的地方。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">一人一个实例。你的数据，留在自己家里。</h2>
+      <p class="lead">Orqevio 不是别人的云服务：每个人安装自己的实例，orqevio.com 不保存任何人的数据。</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>你的实例运行在哪里</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>在你的 Cloudflare 账户中</strong><span>一个 Worker、一个 SQLite 数据库，以及存放附件和备份的存储桶。</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>或用 Docker 运行在你的服务器上</strong><span>一个容器和一个 SQLite 文件。</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>你的智能体连接到它</strong><span>通过 MCP，使用 OAuth 或按工作区签发的令牌。</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>没有账户，没有密码</h3>
+          <p>不用注册，不用邮箱。你用设置码认领一次实例，之后用只有你持有的 160 位随机密钥登录。如果丢了，可以从 Cloudflare 账户或服务器生成新的密钥。</p>
+          <ul>
+            <li>更新只需一条命令，或合并一个拉取请求。</li>
+            <li>有新版本时，你的实例会告诉你。</li>
+            <li>你的数据、密钥和保险库始终保留。</li>
+            <li>它每天自动备份，还能把全部内容导出为在哪里都能读取的 ZIP。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">安全保障，没有暗藏的细则</h2>
+      <ul class="checks">
+        <li><strong>零知识保险库。</strong>在浏览器中使用 Argon2id 和 AES-256-GCM：服务器只存储加密数据，标题也不例外。</li>
+        <li><strong>受限的智能体。</strong>每个连接只属于一个工作区，并按领域授予权限。它们删除的内容进入回收站，只有你能清空回收站。</li>
+        <li><strong>一切有据可查。</strong>每次更改都显示是谁做的（人或智能体），你可以随时立即吊销访问权限。30 天内的任何更改都可以撤销，可以逐条撤销，也可以撤销某个智能体从某一时刻起的全部操作，删除的内容会回到原处。</li>
+        <li><strong>默认安全。</strong>安全 Cookie、CSRF 防护、严格的内容安全策略和速率限制。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">源码可见，免费使用</h2>
+      <p class="lead">Orqevio 以 <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a> 许可证发布。你可以使用它、修改它、托管自己的实例，工作中使用也可以。唯一不允许的，是把它作为与 Orqevio 竞争的商业产品或服务提供给他人。每个版本在发布两年后转为 Apache 2.0 许可证。</p>
+      <p>Orqevio 按“现状”提供，不附带任何形式的担保。你的实例及其数据需要你自己照看：请在别处也保存一份备份，并不时导出保险库。</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">安装你的实例</a>
+      </div>
+    </div>
+  </section>

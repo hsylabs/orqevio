@@ -9,7 +9,7 @@ Orqevio brings together four pieces, and only those four:
 | Module | What's included |
 | --- | --- |
 | **Tasks** | Workspaces, projects, Kanban boards, columns, cards, labels, due dates, checklists, cards ticked off as completed, archive and attachments, in the order you choose. Cards move between boards, and boards between projects. |
-| **Docs** | Nested pages in a block editor that saves Markdown: tables, code, callouts, toggles, equations, Mermaid diagrams, emoji, images, video, audio, PDFs and files, and direct links to tasks. |
+| **Docs** | Nested pages in a block editor that saves Markdown: tables, code, callouts, toggles, equations, Mermaid diagrams, emoji, images, video, audio, PDFs and files, and direct links to tasks. A project can be marked as general documentation, listed in its own section of the sidebar. |
 | **Vault** | End-to-end-encrypted credentials and private notes, two-step verification codes (TOTP), import and export, a password generator, a recovery key and auto-lock. |
 | **Agents (MCP)** | An MCP server with per-workspace permissions, so agents can do nearly everything you do with tasks and docs: look things up, write, rearrange, attach files and tidy up. It connects with OAuth (for example, as a Claude connector) or with a token. |
 
@@ -24,7 +24,7 @@ And **nothing an agent does is final.** Every change can be undone for 30 days, 
 ## Highlights
 
 - **Tasks and documents, linked both ways.** Type `@` in a document to link a task, and the link shows up on both sides. You can also link documents from the card.
-- **An editor like Notion, in the Markdown GitHub reads.** Each block has a handle to move it or turn it into another, and a "+" to insert one below; `/` and the Markdown shortcuts work as you type. Tables you edit from a bar, with totals under their columns of numbers, code with its language and colors, GitHub's alerts, toggles, images with their width and caption, LaTeX equations and Mermaid diagrams; emoji by their name (`:rocket`), and video, audio and PDFs that play or show where they are linked. What is saved is still the Markdown your agents and GitHub read.
+- **An editor like Notion, in the Markdown GitHub reads.** Each block has a handle to move it or turn it into another, and a "+" to insert one below; `/` and the Markdown shortcuts work as you type. Tables you edit from a bar, with totals under their columns of numbers and a view to sort, filter, add up by month or lay on a calendar, code with its language and colors, GitHub's alerts, toggles, images with their width and caption, LaTeX equations and Mermaid diagrams; emoji by their name (`:rocket`), and video, audio and PDFs that play or show where they are linked. What is saved is still the Markdown your agents and GitHub read.
 - **Comments on cards.** You and your agents talk on a card in Markdown. Each edits only their own comments; you can delete any, an agent only its own. The board shows how many each card has.
 - **Pages you can take with you.** Download a page as Markdown, with its files and, if you want, its subpages, or print it or save it as PDF, dark on white.
 - **Watch your agents work.** When an agent creates or moves a card, you see it appear with a blue halo and the agent's name, and you get a notification. The dot in the logo turns blue while they work.
@@ -34,7 +34,7 @@ And **nothing an agent does is final.** Every change can be undone for 30 days, 
 - **Your data, safe and yours.** Your copy backs itself up every day, apart from its data, and you restore any of the last 7 daily ones, of the last 7 you made, or the one made before your last restore, from **Settings**. **Export your data** gives you everything as a ZIP you can read without Orqevio: tasks in JSON, documents in Markdown and the attachments.
 - **Keyboard first.** `⌘K`/`Ctrl K` opens the command palette to search and jump anywhere; `⌘\` hides the sidebar; and you can rearrange the whole Kanban board from the keyboard (space to pick up, arrow keys to move, space to drop), with screen reader announcements.
 - **A look of its own.** Warm paper, ink and two signal colors: khaki for you, ultramarine for your agents. Editorial type (Fraunces) over a restrained interface (Instrument Sans). Light and dark themes, with text colors tuned to WCAG AA contrast.
-- **In your language.** The app and the installer speak English, Spanish, French, Portuguese, Italian, German, Dutch and Japanese. Your copy takes your browser's language when you claim it, and you can change it anytime in **Settings**.
+- **In your language.** The app and the installer speak English, Spanish, French, Portuguese, Italian, German, Dutch, Polish, Swedish, Russian, Turkish, Indonesian, Vietnamese, Arabic, Hindi, Thai, Japanese, Korean and Chinese (Simplified and Traditional). Your copy takes your browser's language when you claim it, and you can change it anytime in **Settings**.
 
 ## Undo and recover
 
@@ -113,7 +113,7 @@ vault key ── AES-256-GCM, associated data = user + item id ──► encrypt
 - The `/api/vault/*` routes reject any request that carries an agent or OAuth token (`Authorization: Bearer …`) before reading any data, and the MCP server has no vault tools. Other credentials, such as those of a reverse proxy that asks for a password, leave the request to your session.
 
 **Agents**
-- Each token belongs to a single workspace and has permissions per area, for tasks and for docs: no access, read, or read and write. It's shown only once, and only its hash is stored.
+- Each token belongs to a single workspace and has permissions per area, for tasks and for docs: no access, read, or read and write. It reaches all of the workspace's projects, or only those you choose. It's shown only once, and only its hash is stored.
 - Each agent sees only the tools its token allows. With **Can delete and move**, which you can turn on or off for each token and connection, an agent deletes what it can write and moves cards to another board and files to another card or page. What it deletes goes to the **trash**, which only people see, restore or empty, and you can undo any of its changes from the history.
 - No agent can empty the trash, delete anything for good, delete a workspace or the account, or touch the tokens, the settings or the vault.
 - Every action is logged with its author (a person or an agent) and shows up in the app. You can revoke a token instantly, and make tokens expire after 30, 90 or 365 days.
@@ -214,7 +214,7 @@ Deletes your copy and everything in it, in one step, after you type its name: se
 
 - **Several copies:** add `--name <name>` to any of these commands.
 - **Several Cloudflare accounts:** the installer asks which one to use; you can also pass it with `--account <id>` or `CLOUDFLARE_ACCOUNT_ID`.
-- **Language:** the installer speaks your terminal's language; pick another with `--lang <code>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl` or `ja`).
+- **Language:** the installer speaks your terminal's language; pick another with `--lang <code>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl`, `pl`, `sv`, `ru`, `tr`, `id`, `vi`, `ar`, `hi`, `th`, `ja`, `ko`, `zh-Hans` or `zh-Hant`).
 - **Backups:** your copy backs itself up every day to its backups bucket, and keeps the 7 newest daily backups, the 7 newest made by hand and the one made before the last restore. **Settings → Backups** lists them, makes one on the spot and restores any of them; **Settings → Export your data** downloads everything as a readable ZIP. Copies installed before 1.2.0 get the bucket with their next update, and make their first backup within the hour. A copy installed again with the same name finds the backups of the one before, if you kept them when uninstalling, and can restore them from **Settings → Backups**.
 - **Your settings are kept:** the variables you set in the Cloudflare dashboard (`APP_URL`, `MAX_UPLOAD_MB`) survive updates.
 - **Privacy:** the installer turns off Wrangler's anonymous telemetry, unless you turned it on yourself.
@@ -319,6 +319,16 @@ You can also set a new `SETUP_CODE`, restart the copy and use **Lost your key?**
 
 `status` (`docker compose exec app node dist/cli.js status`, or `pnpm cli status` without Docker) shows whether the copy has been claimed, and by whom. None of this affects the vault: the server never knows its master password.
 
+### As an app
+
+Your copy can be installed as an app on a phone, a tablet or a computer, with its own icon and window. It still needs to reach your copy, and it is updated with it. Your copy must be served over HTTPS.
+
+- **iPhone and iPad:** open your copy in Safari, tap **Share** and choose **Add to Home Screen**.
+- **Android:** open your copy in Chrome, open the ⋮ menu and choose **Install and create shortcut** → **Install** (or **Add to Home screen**).
+- **Computer:** in Chrome or Edge, use the install icon in the address bar; in Safari on a Mac, **File → Add to Dock**.
+
+The first time, it may ask for your access key again.
+
 ## Updates
 
 Every release has a version number and release notes (`CHANGELOG.md` and the GitHub releases), and it's published to npm and as a Docker image at the same time. On startup, each copy applies its migrations. Migrations are always backward compatible and are never changed once published; a test makes sure of it.
@@ -337,16 +347,29 @@ Every release has a version number and release notes (`CHANGELOG.md` and the Git
 
 ## Uninstalling
 
+First, take what you want to keep: **Settings → Export your data** downloads a ZIP, and the vault has its own encrypted export.
+
 **Settings → Uninstall Orqevio** deletes everything for good: workspaces, documents, attachments, the vault, agents and sessions. You confirm with your access key and by typing the copy's name. From then on, the copy only shows how to remove what's left, which depends on how you installed it:
 
 | Installation | What's left, and how to remove it |
 | --- | --- |
-| Command (Cloudflare) | The Worker and its R2 bucket: `npx create-orqevio@latest uninstall` (with `--name <name>` if it isn't `orqevio`) |
-| Button (Cloudflare) | The Worker and its R2 bucket, which you delete in the dashboard; then the repository the button created and, if nothing else uses it, its build token |
-| Docker | The containers and the `orqevio-data` volume: `docker compose down -v`; then the folder where you installed it |
+| Command (Cloudflare) | The Worker and its R2 buckets: `npx create-orqevio@latest uninstall` (with `--name <name>` if it isn't `orqevio`) |
+| Button (Cloudflare) | The Worker, its R2 buckets, the repository and the build token: [in this order](#copies-installed-with-the-button) |
+| Docker | The containers and the `orqevio-data` volume: `docker compose down -v`; then the folder where you installed it. By default that volume holds the backups too: to keep them, first run `docker compose cp app:/data/backups ../orqevio-backups`, which puts them outside that folder. If you changed `BACKUP_DIR`, copy that folder instead, unless it is a folder of your server that you mounted into the container |
 | From source | The `DATA_DIR` folder, once the server is stopped |
 
-**In one step, for copies installed with the command.** `npx create-orqevio@latest uninstall` does both steps from your computer, without going through the app:
+### Copies installed with the button
+
+1. In your copy, **Settings → Uninstall Orqevio**: it deletes your data and attachments, and lets you keep or delete the backups. It then shows what is left, with the names of its Worker and buckets.
+2. In Cloudflare, delete the Worker: **Workers & Pages → your Worker → Settings → Delete**.
+3. Delete the two R2 buckets that screen names, for attachments and for backups: **R2 → bucket → Settings → Delete Bucket**. A bucket has to be empty first (**Empty Bucket**, in the same place). Keep the backups one if you may install a copy again and restore them.
+4. In GitHub or GitLab, delete the repository the button created.
+5. In Cloudflare, **My Profile → API Tokens**: delete its build token, if nothing else uses it.
+
+### Copies installed with the command
+
+**In one step.** `npx create-orqevio@latest uninstall` does both steps from your computer, without going through the app:
+- It asks whether to delete the backups too: unless you answer yes, their bucket is kept.
 - It asks you to type the copy's name.
 - It deletes the bucket and, after it, the Worker with all its data.
 - Cloudflare only deletes empty buckets. If yours still holds attachments, the installer asks for your copy's address and has the copy delete its data first, as the button does. It authorizes the copy from your Cloudflare account with a one-time token (a Worker secret that expires in 15 minutes), so your access key isn't needed, and a copy in another account, even one with the same name, can't be erased by mistake.
@@ -358,7 +381,7 @@ There are two ways to connect a client: with OAuth, with nothing to copy, or wit
 
 ### With OAuth (Claude on the web, desktop and mobile)
 
-Clients that support MCP's OAuth authorization only need the address `https://your-domain/mcp`. In Claude, add a **custom connector** with that address. When you connect, your copy shows a consent screen where you choose the workspace and the permissions, just like when you create a token. The connection shows up in **Agents**, and you can revoke it whenever you like.
+Clients that support MCP's OAuth authorization only need the address `https://your-domain/mcp`. In Claude, add a **custom connector** with that address. When you connect, your copy shows a consent screen where you choose the workspace, the permissions and the projects, just like when you create a token. The connection shows up in **Agents**, and you can revoke it whenever you like.
 
 - **Authorization.** It follows the MCP authorization specification (revision 2026-07-28): OAuth 2.1 with `S256` PKCE, protected resource metadata (RFC 9728), authorization server metadata (RFC 8414), resource indicators (RFC 8707) and the `iss` response parameter (RFC 9207).
 - **Client registration.** Clients identify themselves with a Client ID Metadata Document, an `https` URL that your copy fetches without following redirects. They can also use Dynamic Client Registration (RFC 7591), which stores nothing: the `client_id` carries the client's redirect URIs, signed.
@@ -367,7 +390,7 @@ Clients that support MCP's OAuth authorization only need the address `https://yo
 
 ### With a token
 
-1. In Orqevio, go to **Agents → Connect an agent**, choose the permissions and when the token expires, and copy it.
+1. In Orqevio, go to **Agents → Connect an agent**, choose the permissions, the projects and when the token expires, and copy it.
 2. Paste the configuration the app gives you. Examples:
 
 **Claude Code**
@@ -396,6 +419,8 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 }
 ```
 
+**Which projects.** An access reaches **all** the workspace's projects, those created later included, or **only some** that you choose, like a fine-grained token on GitHub. A limited access finds, reads and changes nothing outside them, over MCP or the REST API, and can't move anything out of them. Whether it **can create projects** is a separate choice; one it creates joins its list. Change either at any time in **Agents**.
+
 **Available tools** (each token sees only the ones it allows):
 
 | Permission | Tools |
@@ -406,7 +431,7 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | Docs · read | `list_pages`, `read_page` |
 | Docs · write | `create_page`, `update_page` (title, icon and content: replace with the required `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
 | Read and write on both areas | `link_card_to_page` |
-| Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
+| Write on either area | `create_project` if it can create projects (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
 | **Can delete and move**, with write on tasks | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (only the comments written with its own access), `move_card` to another board (the card loses the old board's labels), and `move_board` to another project |
 | **Can delete and move**, with write on docs | `delete_page` |
 | **Can delete and move**, with write on either area | `delete_attachment`, `move_attachment`; `unlink_card_from_page` with read on both areas; `delete_project` with write on both |

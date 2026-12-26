@@ -1,0 +1,71 @@
+{
+  "language": "語言",
+  "skipToContent": "跳到主要內容",
+  "loading": "載入中",
+  "actions": {
+    "cancel": "取消",
+    "confirm": "確認",
+    "save": "儲存",
+    "close": "關閉",
+    "copy": "複製",
+    "view": "檢視",
+    "backHome": "回首頁"
+  },
+  "dialog": {
+    "fallbackTitle": "對話方塊",
+    "details": "詳細資料"
+  },
+  "copyFailed": "無法複製到剪貼簿",
+  "clipboard": {
+    "stillThere": "你從保險庫複製的內容可能還在剪貼簿裡。",
+    "clear": "清除",
+    "cleared": "已清除剪貼簿",
+    "clearFailed": "無法清除剪貼簿"
+  },
+  "crash": {
+    "title": "發生錯誤",
+    "body": "無法顯示這個畫面。重新載入頁面即可繼續：先前已儲存的內容都還在。",
+    "reload": "重新載入",
+    "details": "錯誤詳細資料"
+  },
+  "notFound": {
+    "title": "這裡什麼都沒有",
+    "body": "這個頁面不存在，或你沒有存取權。"
+  },
+  "gone": {
+    "card": "這張卡片已不存在",
+    "page": "這個頁面已不存在",
+    "cardBody": "它已被永久刪除，或位於你無權存取的工作區。",
+    "pageBody": "它已被永久刪除，或位於你無權存取的工作區。"
+  },
+  "time": {
+    "justNow": "剛剛"
+  },
+  "due": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天"
+  },
+  "greeting": {
+    "night": "晚安",
+    "morning": "早安",
+    "afternoon": "午安",
+    "evening": "晚安"
+  },
+  "color": "顏色",
+  "colors": {
+    "tomato": "柿紅",
+    "amber": "琥珀",
+    "lime": "萊姆綠",
+    "jade": "翡翠綠",
+    "teal": "土耳其藍",
+    "cobalt": "鈷藍",
+    "iris": "鳶尾紫",
+    "rose": "粉紅",
+    "slate": "石板灰",
+    "custom": "自訂顏色",
+    "customValue": "自訂顏色（{{value}}）"
+  },
+  "untitled": "未命名",
+  "quoted": "「{{text}}」"
+}

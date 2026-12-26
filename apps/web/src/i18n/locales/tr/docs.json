@@ -1,0 +1,441 @@
+{
+  "page": {
+    "status": {
+      "saving": "Kaydediliyor…",
+      "pending": "Kaydedilmemiş değişiklikler",
+      "saved": "Kaydedildi",
+      "error": "Kaydedilmedi"
+    },
+    "actions": "Sayfa işlemleri",
+    "newSubpage": "Yeni alt sayfa",
+    "move": "Taşı…",
+    "delete": "Sayfayı sil",
+    "titleLabel": "Sayfa başlığı",
+    "editedBy": "<name>{{name}}</name> düzenledi · {{time}}",
+    "agentWorking": "{{name}} burada çalışıyor",
+    "agentUpdated": "{{name}} bu sayfayı güncelledi",
+    "linkedTasks": "Bağlı görevler",
+    "conflict": {
+      "byName": "Siz düzenlerken <strong>{{name}}</strong> bu sayfayı değiştirdi. Son değişiklikleriniz kaydedilmedi.",
+      "byOtherSession": "Siz düzenlerken <strong>başka bir oturum</strong> bu sayfayı değiştirdi. Son değişiklikleriniz kaydedilmedi.",
+      "loadTheirs": "Diğer sürümü yükle",
+      "keepMine": "Benimkini koru"
+    },
+    "content": "Sayfa içeriği",
+    "subpages": "Alt sayfalar",
+    "attachments": "Ekler",
+    "history": "Geçmiş",
+    "download": "Markdown olarak indir",
+    "print": "Yazdır veya PDF olarak kaydet",
+    "downloadUnsaved": "Son değişiklikleriniz kaydedilene kadar indirilemez.",
+    "downloadAsk": {
+      "title": "“{{title}}” sayfasını indir",
+      "description": "Bu sayfanın alt sayfaları var. Onlar da indirilsin mi?",
+      "only": "Yalnızca bu sayfa",
+      "withSubpages": "Alt sayfalarıyla birlikte"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> bu sayfayı sildi.",
+      "byYou": "Bu sayfayı başka bir sekmede veya oturumda sildiniz.",
+      "withByName": "<strong>{{name}}</strong> “{{title}}” sayfasını ve onunla birlikte bu sayfayı sildi.",
+      "withByYou": "“{{title}}” sayfasını ve onunla birlikte bu sayfayı başka bir sekmede veya oturumda sildiniz.",
+      "unknown": "Bu sayfa silindi.",
+      "inTrash": "Çöp kutusunda.",
+      "unsaved": "Son değişiklikleriniz kaydedilmedi: sayfayı geri yüklediğinizde kaydedilecek.",
+      "unsavedLost": "Son değişiklikleriniz kaydedilmedi ve artık kaydedilemez: ayrılmadan önce kopyalayın.",
+      "restore": "Geri yükle"
+    },
+    "problem": {
+      "tooLong": "Bu belgede {{length}} karakter var, sınır ise {{max}}. Kaydedilebilmesi için kısaltın: o zamana kadar değişiklikleriniz kaydedilmez.",
+      "retrying": "Son değişiklikleriniz kaydedilemedi. {{reason}} Kendiliğinden yeniden denenecek.",
+      "refused": "Son değişiklikleriniz kaydedilemedi. {{reason}}",
+      "retry": "Yeniden dene"
+    },
+    "leave": {
+      "title": "Kaydetmeden çıkılsın mı?",
+      "body": "Bu sayfadaki son değişiklikleriniz kaydedilmedi ve kaybolacak.",
+      "confirm": "Kaydetmeden çık"
+    },
+    "subpage": {
+      "title": "Yeni sayfa",
+      "label": "Sayfa adı",
+      "placeholder": "örn. Notlar",
+      "confirm": "Sayfa oluştur"
+    }
+  },
+  "editor": {
+    "placeholder": "Yazın veya blok eklemek için “/” tuşuna basın…",
+    "lineHint": "Blok eklemek için “/” tuşuna basın…",
+    "headingPlaceholder": "Başlık",
+    "label": "İçerik",
+    "uploading": "{{name}} yükleniyor…",
+    "uploaded": "Dosya eklendi",
+    "noBlocks": "Eşleşen blok yok",
+    "mentionHint": "Görev ve sayfa aramak için yazın",
+    "groups": {
+      "blocks": "Bloklar",
+      "lists": "Listeler",
+      "insert": "Ekle",
+      "tasks": "Görevler",
+      "pages": "Sayfalar",
+      "suggested": "Öneriler",
+      "recent": "Son kullanılanlar",
+      "emoji": "Emoji"
+    },
+    "slash": {
+      "p": {
+        "title": "Metin",
+        "subtitle": "Düz paragraf",
+        "keywords": "metin paragraf gövde text paragraph body",
+        "hint": "Düz metin. Yazmaya başlamanız yeterli."
+      },
+      "h1": {
+        "title": "Başlık 1",
+        "subtitle": "Büyük başlık",
+        "keywords": "başlık baslik heading title h1",
+        "hint": "Sayfanın ana bölümleri için en büyük başlık."
+      },
+      "h2": {
+        "title": "Başlık 2",
+        "subtitle": "Bölüm başlığı",
+        "keywords": "başlık baslik heading title h2",
+        "hint": "Bir bölüm için başlık."
+      },
+      "h3": {
+        "title": "Başlık 3",
+        "subtitle": "Alt bölüm",
+        "keywords": "başlık baslik heading title h3",
+        "hint": "Bir alt bölüm için başlık."
+      },
+      "h4": {
+        "title": "Başlık 4",
+        "subtitle": "Küçük başlık",
+        "keywords": "başlık baslik heading title h4",
+        "hint": "Alt bölüm içinde küçük bir başlık."
+      },
+      "h5": {
+        "title": "Başlık 5",
+        "subtitle": "Daha küçük başlık",
+        "keywords": "başlık baslik heading title h5",
+        "hint": "Daha da küçük bir başlık."
+      },
+      "h6": {
+        "title": "Başlık 6",
+        "subtitle": "En küçük başlık",
+        "keywords": "başlık baslik heading title h6",
+        "hint": "En küçük başlık."
+      },
+      "ul": {
+        "title": "Liste",
+        "subtitle": "Madde işaretli liste",
+        "keywords": "liste madde işaretli list bullet bulleted ul",
+        "hint": "Her biri madde işaretli maddelerden oluşan bir liste."
+      },
+      "ol": {
+        "title": "Numaralı liste",
+        "subtitle": "1, 2, 3…",
+        "keywords": "liste numaralı numarali sıralı sirali list numbered ordered ol",
+        "hint": "Sırayla numaralandırılmış adımlardan oluşan bir liste."
+      },
+      "todo": {
+        "title": "Yapılacaklar listesi",
+        "subtitle": "İşaretlenecek onay kutuları",
+        "keywords": "yapılacaklar yapilacaklar görev kontrol listesi onay kutusu todo task checklist check",
+        "hint": "Her birinde, bitince işaretlenecek bir kutu olan görev listesi."
+      },
+      "quote": {
+        "title": "Alıntı",
+        "subtitle": "Bir pasajı öne çıkarın",
+        "keywords": "alıntı alinti quote blockquote",
+        "hint": "Bir pasajı alıntı olarak ayırır."
+      },
+      "callout": {
+        "title": "Vurgu kutusu",
+        "subtitle": "Vurgulu bir kutu: not, ipucu, uyarı…",
+        "keywords": "vurgu kutusu uyarı uyari not ipucu önemli dikkat callout alert admonition note tip important warning caution",
+        "hint": "Bir nota, ipucuna veya uyarıya renkli bir kutuyla dikkat çeker."
+      },
+      "toggle": {
+        "title": "Açılır bölüm",
+        "subtitle": "Altındakini gösteren veya gizleyen bir başlık",
+        "keywords": "açılır acilir daralt genişlet gizle göster akordiyon toggle details collapse expand fold hide show accordion",
+        "hint": "Açılana kadar altındakini gizleyen bir başlık."
+      },
+      "toggleH1": {
+        "title": "Açılır başlık 1",
+        "subtitle": "Altındakini katlayan büyük başlık",
+        "keywords": "açılır acilir başlık baslik daralt genişlet toggle heading h1 details collapse expand fold",
+        "hint": "Sayfanın ana bölümü için, altındakini gösteren veya gizleyen bir başlık."
+      },
+      "toggleH2": {
+        "title": "Açılır başlık 2",
+        "subtitle": "Altındakini katlayan orta boy başlık",
+        "keywords": "açılır acilir başlık baslik daralt genişlet toggle heading h2 details collapse expand fold",
+        "hint": "Bir bölüm için, altındakini gösteren veya gizleyen bir başlık."
+      },
+      "toggleH3": {
+        "title": "Açılır başlık 3",
+        "subtitle": "Altındakini katlayan küçük başlık",
+        "keywords": "açılır acilir başlık baslik daralt genişlet toggle heading h3 details collapse expand fold",
+        "hint": "Altındakini gösteren veya gizleyen küçük bir başlık."
+      },
+      "code": {
+        "title": "Kod",
+        "subtitle": "Kod bloğu",
+        "keywords": "kod code snippet",
+        "hint": "Eşit genişlikli yazı tipiyle, diline göre renklendirilmiş kod."
+      },
+      "mermaid": {
+        "title": "Mermaid diyagramı",
+        "subtitle": "Kodundan çizilen bir diyagram",
+        "keywords": "diyagram akış şeması akis semasi grafik sıralama gantt mermaid diagram flowchart chart sequence graph",
+        "hint": "GitHub’ın çizdiği gibi Mermaid ile yazılmış bir diyagram: kodu kaydedilir, çizimi gösterilir."
+      },
+      "math": {
+        "title": "Denklem",
+        "subtitle": "LaTeX ile kendi satırında bir denklem",
+        "keywords": "denklem formül matematik blok equation formula math maths latex katex tex block",
+        "hint": "Denklemi kendi satırında, ortalanmış olarak gösterir. LaTeX ile yazın."
+      },
+      "inlineMath": {
+        "title": "Satır içi denklem",
+        "subtitle": "LaTeX ile metnin içinde bir denklem",
+        "keywords": "denklem formül matematik satır satir içi metin equation formula math maths latex katex tex inline text",
+        "hint": "Bir metin satırının içinde, LaTeX ile yazılmış bir denklem."
+      },
+      "table": {
+        "title": "Tablo",
+        "subtitle": "Başlık satırlı 3 × 3",
+        "keywords": "tablo ızgara izgara table grid",
+        "hint": "Başlık satırı olan satırlar ve sütunlar."
+      },
+      "hr": {
+        "title": "Ayırıcı",
+        "subtitle": "Yatay çizgi",
+        "keywords": "ayırıcı ayirici çizgi divider separator hr line rule",
+        "hint": "Sayfanın iki bölümü arasında bir çizgi."
+      },
+      "mention": {
+        "title": "Görev veya sayfa bağla",
+        "subtitle": "@ yazıp arayın",
+        "keywords": "bahset bağlantı baglanti görev sayfa mention link task page",
+        "hint": "Bir göreve veya sayfaya bağlantı: @ ve adını yazın."
+      },
+      "emoji": {
+        "title": "Emoji",
+        "subtitle": ": ve adını yazın",
+        "keywords": "emoji ifade simge yüz emoticon smiley icon face",
+        "hint": "Metnin içine bir emoji. : ve adını ya da :rocket: gibi tam kodunu da yazabilirsiniz."
+      },
+      "date": {
+        "title": "Tarih",
+        "subtitle": "Metin olarak bugün veya başka bir gün",
+        "keywords": "tarih bugün yarın yarin dün gün takvim date today tomorrow yesterday day calendar",
+        "hint": "Uygulamanın dilinde metin olarak yazılan bir tarih: bugün, yarın, dün veya seçtiğiniz gün."
+      },
+      "page": {
+        "title": "Sayfa",
+        "subtitle": "Bu sayfanın içinde bir sayfa",
+        "keywords": "sayfa alt belge yeni page subpage document child new",
+        "hint": "Bu sayfanın içinde bir sayfa oluşturur ve buradan ona bağlantı verir."
+      },
+      "image": {
+        "title": "Görsel",
+        "subtitle": "PNG, JPG, GIF, WebP veya AVIF yükleyin",
+        "keywords": "görsel resim fotoğraf image photo picture",
+        "hint": "Cihazınızdan yüklenip sayfada gösterilen bir görsel."
+      },
+      "video": {
+        "title": "Video",
+        "subtitle": "MP4, WebM veya MOV yükleyin",
+        "keywords": "video film kayıt kayit klip movie recording clip mp4 webm mov",
+        "hint": "Cihazınızdan yüklenip sayfada oynatılan bir video. Markdown bağlantısını korur."
+      },
+      "audio": {
+        "title": "Ses",
+        "subtitle": "MP3, M4A, WAV, Ogg veya FLAC yükleyin",
+        "keywords": "ses müzik kayıt kayit audio sound music recording voice podcast mp3",
+        "hint": "Cihazınızdan yüklenip sayfada çalınan bir ses. Markdown bağlantısını korur."
+      },
+      "file": {
+        "title": "Dosya",
+        "subtitle": "Herhangi bir dosya ekleyin",
+        "keywords": "dosya ek yükle file attachment upload",
+        "hint": "Sayfaya eklenen ve sayfadan bağlantı verilen herhangi bir dosya."
+      }
+    },
+    "mention": {
+      "card": "Görev · {{board}} · {{column}}",
+      "page": "Sayfa · {{project}}"
+    },
+    "menu": {
+      "slash": "Blok ekle",
+      "mention": "Görev veya sayfa bağla",
+      "emoji": "Emoji ekle",
+      "searching": "Aranıyor…",
+      "noMatches": "Eşleşme yok",
+      "shortcut": "Markdown kısayolu: {{keys}}",
+      "close": "Menüyü kapat"
+    },
+    "format": {
+      "linkPlaceholder": "https://… veya /doc/…",
+      "linkLabel": "Bağlantı adresi",
+      "openLink": "Bağlantıyı aç",
+      "editLink": "Bağlantıyı düzenle",
+      "removeLink": "Bağlantıyı kaldır",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "strike": "Üstü çizili",
+      "code": "Kod",
+      "link": "Bağlantı",
+      "math": "Denklem"
+    },
+    "table": {
+      "toolbar": "Tablo",
+      "hint": "Tablo. Satır ve sütunlarını düzenlemek için Alt+F10 tuşlarına basın.",
+      "rowAbove": "Üste satır ekle",
+      "rowBelow": "Alta satır ekle",
+      "columnLeft": "Sola sütun ekle",
+      "columnRight": "Sağa sütun ekle",
+      "alignLeft": "Sütunu sola hizala",
+      "alignCenter": "Sütunu ortala",
+      "alignRight": "Sütunu sağa hizala",
+      "more": "Diğer tablo seçenekleri",
+      "moveRowUp": "Satırı yukarı taşı",
+      "moveRowDown": "Satırı aşağı taşı",
+      "moveColumnLeft": "Sütunu sola taşı",
+      "moveColumnRight": "Sütunu sağa taşı",
+      "deleteRows_one": "Satırı sil",
+      "deleteRows_other": "{{count}} satırı sil",
+      "deleteColumns_one": "Sütunu sil",
+      "deleteColumns_other": "{{count}} sütunu sil",
+      "deleteTable": "Tabloyu sil",
+      "rowMenu": "Satır seçenekleri",
+      "columnMenu": "Sütun seçenekleri",
+      "addRow": "Satır ekle",
+      "addColumn": "Sütun ekle",
+      "totals": {
+        "sum": "Toplam",
+        "average": "Ortalama",
+        "count": "Sayım",
+        "none": "Yok",
+        "calculate": "Hesapla",
+        "label": "“{{column}}” için hesaplama: {{shown}}",
+        "menu": "“{{column}}” için hesaplama",
+        "column": "{{n}}. sütun"
+      },
+      "view": {
+        "open": "Görünüm, sıralama ve filtre",
+        "title": "Tabloyu görüntüle",
+        "description": "Yalnızca görünüm değişir: sayfa olduğu gibi kalır.",
+        "as": "Görünüm",
+        "rows": "Satırlar",
+        "months": "Aylara göre",
+        "calendar": "Takvim",
+        "search": "Satırları filtrele…",
+        "dateColumn": "Tarih sütunu",
+        "month": "Ay",
+        "allMonths": "Tüm aylar",
+        "noDate": "Tarih yok",
+        "sortBy": "“{{column}}” sütununa göre sırala",
+        "empty": "Eşleşen satır yok.",
+        "previousMonth": "Önceki ay",
+        "nextMonth": "Sonraki ay",
+        "shown_one": "{{count}} satırdan {{shown}} tanesi",
+        "shown_other": "{{count}} satırdan {{shown}} tanesi",
+        "day_one": "{{day}}: {{count}} satır",
+        "day_other": "{{day}}: {{count}} satır"
+      }
+    },
+    "block": {
+      "handle": "Blok seçenekleri",
+      "handleHint": "Taşımak için sürükleyin. Seçenekler için tıklayın veya {{key}} tuşuna basın.",
+      "insertBelow": "Altına ekle",
+      "insertHint": "Altına blok eklemek için tıklayın.",
+      "turnInto": "Şuna dönüştür",
+      "duplicate": "Çoğalt",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "language": "Dil…",
+      "delete": "Sil"
+    },
+    "callout": {
+      "note": "Not",
+      "tip": "İpucu",
+      "important": "Önemli",
+      "warning": "Uyarı",
+      "caution": "Dikkat",
+      "typeOf": "Vurgu kutusu türü: {{type}}",
+      "menu": "Vurgu kutusu türü",
+      "remove": "Vurgu kutusunu kaldır"
+    },
+    "toggle": {
+      "expand": "İçeriği göster",
+      "collapse": "İçeriği gizle",
+      "title": "Açılır bölüm başlığı"
+    },
+    "image": {
+      "toolbar": "Görsel",
+      "hint": "Görsel. Genişliğini veya altyazısını değiştirmek için Alt+F10 tuşlarına basın.",
+      "width": "Genişlik: {{size}}",
+      "original": "Özgün boyut",
+      "caption": "Altyazı",
+      "captionPlaceholder": "Altyazı yazın",
+      "resize": "Genişliği değiştirmek için sürükleyin"
+    },
+    "math": {
+      "field": "LaTeX ile denklem",
+      "placeholder": "Örneğin: E = mc^2",
+      "done": "Tamam",
+      "keysInline": "Kaydetmek için Enter · İptal için Esc",
+      "keysBlock": "Kaydetmek için Enter · Yeni satır için Shift+Enter · İptal için Esc",
+      "empty": "Boş denklem",
+      "error": "Denklemde hata",
+      "hint": "Denklem. Düzenlemek için Enter tuşuna basın.",
+      "dialog": "Denklemi düzenle",
+      "preview": "Önizleme"
+    },
+    "code": {
+      "plain": "Düz metin",
+      "language": "Dil: {{name}}",
+      "copy": "Kodu kopyala",
+      "copied": "Kod kopyalandı",
+      "search": "Dil arayın…",
+      "picker": "Kod bloğunun dili",
+      "noResults": "Eşleşen dil yok",
+      "use": "“{{name}}” kullan"
+    },
+    "diagram": {
+      "views": "Diyagramı şu şekilde göster",
+      "diagram": "Diyagram",
+      "code": "Kod",
+      "both": "İkisi",
+      "empty": "Diyagramı Mermaid ile yazın.",
+      "error": "Diyagram çizilemiyor:",
+      "slow": "Diyagramın çizilmesi çok uzun sürdü."
+    },
+    "media": {
+      "video": "Video: {{name}}",
+      "audio": "Ses: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "Tarih ekle"
+    },
+    "taskCheckbox": "Yapılacak: {{text}}",
+    "taskCheckboxEmpty": "Boş yapılacak öğesi"
+  },
+  "icon": {
+    "change": "Simgeyi değiştir",
+    "add": "Simge ekle",
+    "use": "{{icon}} kullan",
+    "remove": "Simgeyi kaldır"
+  },
+  "move": {
+    "title": "Sayfayı taşı",
+    "description": "Bu projede veya başka bir projede nereye konacağını seçin. Alt sayfaları da onunla gider.",
+    "root": "proje kökü",
+    "moved": "Sayfa taşındı",
+    "movedToProject": "Sayfa “{{project}}” projesine taşındı"
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "title": "Valv",
+  "back": "← Tillbaka",
+  "reveal": {
+    "show": "Visa",
+    "hide": "Dölj"
+  },
+  "types": {
+    "login": "Inloggning",
+    "note": "Säker anteckning"
+  },
+  "untitled": {
+    "login": "Utan titel",
+    "note": "Anteckning utan titel"
+  },
+  "master": {
+    "label": "Huvudlösenord",
+    "new": "Nytt huvudlösenord",
+    "repeatNew": "Upprepa det nya lösenordet",
+    "newTooShort": "Det nya lösenordet måste ha minst 12 tecken.",
+    "mismatch": "Lösenorden stämmer inte överens.",
+    "wrong": "Fel huvudlösenord."
+  },
+  "unsupported": {
+    "insecureTitle": "Valvet kräver en säker anslutning",
+    "browserTitle": "Valvet fungerar inte i den här webbläsaren",
+    "blockers": {
+      "secure_context": "Du har öppnat Orqevio över en okrypterad anslutning (http://). Webbläsare tillåter bara valvets kryptering över säkra anslutningar: öppna din instans via https:// (till exempel bakom Caddy, Nginx eller Traefik) eller, på samma dator, på http://localhost.",
+      "webcrypto": "Den här webbläsaren saknar WebCrypto, som valvet använder för att kryptera dina data.",
+      "workers": "Den här webbläsaren stöder inte Web Workers, som valvet använder för att härleda din nyckel utan att sidan fryser.",
+      "webassembly": "Den här webbläsaren stöder inte WebAssembly, som valvet använder för att härleda din nyckel med Argon2id."
+    },
+    "updateBrowser": "Använd en aktuell version av Chrome, Edge, Firefox eller Safari.",
+    "restWorks": "Dina uppgifter och dokument fungerar som vanligt."
+  },
+  "toolbar": {
+    "autoLockTimer": "Låses automatiskt vid inaktivitet",
+    "generator": "Generator",
+    "options": "Valvalternativ",
+    "changeMaster": "Byt huvudlösenord",
+    "import": "Importera…",
+    "export": "Exportera…",
+    "autoLock": "Automatisk låsning",
+    "autoLockMinutes_one": "Efter {{count}} minuts inaktivitet",
+    "autoLockMinutes_other": "Efter {{count}} minuters inaktivitet",
+    "autoLockHours_one": "Efter {{count}} timmes inaktivitet",
+    "autoLockHours_other": "Efter {{count}} timmars inaktivitet",
+    "lock": "Lås",
+    "generatorTitle": "Lösenordsgenerator",
+    "generatorDescription": "Jämnt fördelad kryptografisk slump från din webbläsare."
+  },
+  "list": {
+    "search": "Sök i valvet",
+    "new": "Nytt",
+    "filter": "Filtrera",
+    "filters": {
+      "all": "Alla",
+      "logins": "Inloggningar",
+      "notes": "Anteckningar",
+      "favorites": "Favoriter"
+    },
+    "label": "Objekt i valvet",
+    "noMatches": "Inga träffar.",
+    "empty": "Ditt valv är tomt.",
+    "footer_one": "{{count}} objekt · dekrypteras bara i den här webbläsaren",
+    "footer_other": "{{count}} objekt · dekrypteras bara i den här webbläsaren"
+  },
+  "empty": {
+    "select": "Välj ett objekt",
+    "first": "Spara din första inloggning",
+    "newLogin": "Ny inloggning",
+    "body": "Allt krypteras i din webbläsare innan det skickas till servern. Varken servern eller dina agenter kan läsa det."
+  },
+  "delete": {
+    "title": "Radera ”{{title}}”?",
+    "description": "Det raderas permanent från ditt valv.",
+    "confirm": "Radera"
+  },
+  "detail": {
+    "updatedLogin": "Inloggning · uppdaterad {{time}}",
+    "updatedNote": "Säker anteckning · uppdaterad {{time}}",
+    "favorite": "Markera som favorit",
+    "unfavorite": "Ta bort från favoriter",
+    "edit": "Redigera",
+    "delete": "Radera",
+    "username": "Användarnamn",
+    "copyUsername": "Kopiera användarnamnet",
+    "usernameCopied": "Användarnamnet har kopierats",
+    "password": "Lösenord",
+    "showPassword": "Visa lösenordet",
+    "hidePassword": "Dölj lösenordet",
+    "copyPassword": "Kopiera lösenordet",
+    "passwordCopied": "Lösenordet har kopierats · urklipp rensas efter 30 s, annars får du en påminnelse",
+    "website": "Webbplats",
+    "openWebsite": "Öppna webbplatsen",
+    "copyUrl": "Kopiera URL",
+    "urlCopied": "URL:en har kopierats",
+    "content": "Innehåll",
+    "notes": "Anteckningar",
+    "copyNotes": "Kopiera anteckningarna",
+    "notesCopied": "Kopierat",
+    "clipboardClears": "När du kopierar ett lösenord, en anteckning eller en kod rensas urklipp efter 30 sekunder. Om webbläsaren inte tillåter det, till exempel för att du var i en annan flik, kan du rensa det med ett klick när du kommer tillbaka."
+  },
+  "totp": {
+    "label": "Verifieringskod",
+    "copy": "Kopiera koden",
+    "copied": "Koden har kopierats · urklipp rensas efter 30 s, annars får du en påminnelse",
+    "current": "Aktuell verifieringskod",
+    "changesIn_one": "Byts om {{count}} sekund",
+    "changesIn_other": "Byts om {{count}} sekunder",
+    "problems": {
+      "empty": "Ange den hemliga nyckeln eller otpauth://-länken.",
+      "not_totp": "Endast tidsbaserade koder (TOTP) stöds.",
+      "bad_secret": "Den hemliga nyckeln får bara innehålla bokstäverna A till Z och siffrorna 2 till 7.",
+      "too_short": "Den hemliga nyckeln är för kort.",
+      "bad_parameters": "otpauth://-länken har ogiltiga parametrar."
+    },
+    "seconds": "{{count}} s"
+  },
+  "editor": {
+    "editTitle": "Redigera objekt",
+    "changedElsewhere": "Det här objektet har ändrats i en annan flik eller på en annan enhet. Dina ändringar finns kvar här: spara igen för att ersätta de andra.",
+    "newLogin": "Ny inloggning",
+    "newNote": "Ny säker anteckning",
+    "name": "Namn",
+    "namePlaceholderLogin": "t.ex. Banken, GitHub, kontorets wifi",
+    "namePlaceholderNote": "t.ex. Reservkoder",
+    "username": "Användarnamn eller e-post",
+    "password": "Lösenord",
+    "generate": "Generera lösenord",
+    "website": "Webbplats",
+    "websitePlaceholder": "example.com",
+    "totp": "Tvåstegsverifiering (TOTP)",
+    "totpPlaceholder": "Hemlig nyckel eller otpauth://-länk",
+    "totpHint": "Nyckeln som tjänsten visar bredvid QR-koden när du slår på tvåstegsverifiering.",
+    "content": "Innehåll",
+    "notes": "Anteckningar",
+    "save": "Kryptera och spara"
+  },
+  "changeMaster": {
+    "title": "Byt huvudlösenord",
+    "description": "Dina objekt krypteras inte om: bara valvnyckeln skyddas med det nya lösenordet. Din återställningsnyckel fortsätter att gälla.",
+    "current": "Nuvarande huvudlösenord",
+    "submit": "Byt",
+    "wrongCurrent": "Det nuvarande huvudlösenordet stämmer inte.",
+    "done": "Huvudlösenordet har uppdaterats"
+  },
+  "strength": {
+    "emptyHint": "Använd minst 12 tecken. En fras med flera ord är lätt att komma ihåg och svår att gissa.",
+    "tooShort": "För kort",
+    "tooShortHint": "Du behöver minst 12 tecken.",
+    "fair": "Kan bli starkare",
+    "fairHint": "Lägg till fler ord eller en större blandning av tecken.",
+    "good": "Bra",
+    "veryGood": "Mycket bra",
+    "rememberHint": "Kom ihåg: om du glömmer det kan bara återställningsnyckeln öppna valvet.",
+    "labelled": "{{label}}. "
+  },
+  "generator": {
+    "regenerate": "Generera ett nytt",
+    "copied": "Kopierat · urklipp rensas efter 30 s, annars får du en påminnelse",
+    "entropy": "≈ {{bits}} bitars entropi",
+    "length": "Längd",
+    "sets": {
+      "upper": "Versaler",
+      "lower": "Gemener",
+      "digits": "Siffror",
+      "symbols": "Symboler"
+    },
+    "avoidAmbiguous": "Undvik tecken som lätt förväxlas (I, l, 1, O, 0)",
+    "use": "Använd det här lösenordet",
+    "rating": {
+      "weak": "Svagt",
+      "fair": "Godtagbart",
+      "strong": "Starkt",
+      "excellent": "Utmärkt"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "AES-256-GCM-kryptering i din webbläsare",
+      "kdf": "Nyckeln härleds med Argon2id",
+      "agents": "Agenter och MCP har ingen åtkomst"
+    },
+    "decryptFailed_one": "{{count}} objekt kunde inte dekrypteras och hoppades över.",
+    "decryptFailed_other": "{{count}} objekt kunde inte dekrypteras och hoppades över.",
+    "setup": {
+      "title": "Konfigurera ditt valv",
+      "subtitle": "Välj ett huvudlösenord. Det används i din webbläsare för att kryptera dina hemligheter och skickas aldrig till servern.",
+      "tooShort": "Använd minst 12 tecken.",
+      "failed": "Det gick inte att skapa valvet i den här webbläsaren.",
+      "repeat": "Upprepa huvudlösenordet",
+      "busy": "Genererar nycklar…",
+      "submit": "Skapa valv",
+      "ready": "Ditt valv är klart. Bara du kan öppna det.",
+      "elsewhere": "Valvet hann konfigureras i en annan flik eller på en annan enhet, så återställningsnyckeln som visas här öppnar ingenting. Använd den som visas där, med dess huvudlösenord."
+    },
+    "recoveryKey": {
+      "title": "Spara din återställningsnyckel",
+      "subtitle": "Det är enda sättet att återfå åtkomsten till valvet om du glömmer ditt huvudlösenord. Den visas bara en gång.",
+      "copied": "Återställningsnyckeln har kopierats",
+      "download": "Ladda ner .txt",
+      "fileName": "orqevio-aterstallningsnyckel.txt",
+      "fileText": "Orqevio — Återställningsnyckel för valvet\n\n{{recoveryKey}}\n\nFörvara den utanför Orqevio (till exempel utskriven eller i en annan lösenordshanterare).\nMed den kan du återställa huvudlösenordet. Ingen annan kan ta fram den åt dig.\n",
+      "saved": "Jag har sparat den på ett säkert ställe, utanför Orqevio.",
+      "open": "Öppna mitt valv"
+    },
+    "unlock": {
+      "title": "Valvet är låst",
+      "subtitle": "Ange ditt huvudlösenord för att dekryptera dina inloggningar i den här webbläsaren.",
+      "busy": "Dekrypterar…",
+      "submit": "Lås upp",
+      "forgot": "Har du glömt huvudlösenordet?"
+    },
+    "recover": {
+      "title": "Återfå åtkomsten till valvet",
+      "subtitle": "Använd återställningsnyckeln som du sparade när du skapade valvet för att välja ett nytt huvudlösenord.",
+      "recoveryKey": "Återställningsnyckel",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "Återställ och öppna",
+      "noKey": "Jag har inte nyckeln",
+      "invalidKey": "Återställningsnyckeln är ogiltig.",
+      "done": "Huvudlösenordet har återställts"
+    },
+    "reset": {
+      "title": "Nollställ valvet",
+      "description": "Utan huvudlösenordet eller återställningsnyckeln kan ingen dekryptera dina data, inte ens vi. Om du nollställer valvet raderas alla objekt permanent.",
+      "accessKey": "Åtkomstnyckel",
+      "accessKeyHint": "Bekräfta att det är du med den här instansens åtkomstnyckel (inte huvudlösenordet).",
+      "submit": "Radera och nollställ",
+      "done": "Valvet har nollställts. Du kan konfigurera det igen."
+    }
+  },
+  "import": {
+    "title": "Importera till valvet",
+    "description": "Filen läses och krypteras i den här webbläsaren: servern får bara objekt som redan är krypterade.",
+    "formats": "Stöder CSV-filen som Chrome, Edge, Firefox och Safari exporterar, Bitwardens CSV och okrypterade JSON samt krypterade Orqevio-exporter.",
+    "choose": "Välj fil",
+    "fileLabel": "Fil att importera",
+    "tooLarge": "Filen är för stor (över {{size}} MB).",
+    "problems": {
+      "empty": "Filen är tom.",
+      "unknown_format": "Orqevio känner inte igen den här filen. Använd CSV-filen som Chrome, Edge, Firefox eller Safari exporterar, Bitwardens CSV eller JSON, eller en export från Orqevio.",
+      "bitwarden_encrypted": "Det här är en krypterad Bitwarden-export. Exportera den igen som okrypterad ”.json” eller ”.csv” och importera den här.",
+      "no_items": "Filen innehåller inga inloggningar eller anteckningar.",
+      "unclosed_quote": "Ett citattecken som öppnas på rad {{line}} stängs aldrig, så filen är avkortad eller skadad. Öppna den i ett kalkylprogram, kontrollera den och spara den som CSV igen."
+    },
+    "encrypted_one": "Det här är en krypterad Orqevio-export med {{count}} objekt. Ange huvudlösenordet du hade när du exporterade den.",
+    "encrypted_other": "Det här är en krypterad Orqevio-export med {{count}} objekt. Ange huvudlösenordet du hade när du exporterade den.",
+    "exportPassword": "Exportens lösenord",
+    "decrypt": "Dekryptera",
+    "wrongPassword": "Det är inte lösenordet som exporten gjordes med.",
+    "sources": {
+      "chromeOrEdge": "Från Chrome eller Edge:",
+      "firefox": "Från Firefox:",
+      "safari": "Från Safari:",
+      "bitwardenCsv": "Från Bitwarden (CSV):",
+      "bitwardenJson": "Från Bitwarden (JSON):",
+      "csv": "Från en CSV-fil:",
+      "orqevio": "Från Orqevio (krypterad):"
+    },
+    "newLogins_one": "{{count}} ny inloggning",
+    "newLogins_other": "{{count}} nya inloggningar",
+    "newNotes_one": "{{count}} ny anteckning",
+    "newNotes_other": "{{count}} nya anteckningar",
+    "nothingNew": "Inget nytt att importera",
+    "duplicates_one": "{{count}} objekt finns redan i ditt valv och hoppas över",
+    "duplicates_other": "{{count}} objekt finns redan i ditt valv och hoppas över",
+    "room_one": "Bara {{count}} av {{total}} får plats: valvet rymmer högst {{max}} objekt. Det första importeras.",
+    "room_other": "Bara {{count}} av {{total}} får plats: valvet rymmer högst {{max}} objekt. De första {{count}} importeras.",
+    "full_one": "Valvet blev fullt (det rymmer högst {{max}} objekt): {{count}} objekt importerades inte. Radera några för att göra plats och importera filen igen: redan importerade objekt hoppas över.",
+    "full_other": "Valvet blev fullt (det rymmer högst {{max}} objekt): {{count}} objekt importerades inte. Radera några för att göra plats och importera filen igen: redan importerade objekt hoppas över.",
+    "folders_one": "{{count}} objekt låg i en mapp: mappens namn läggs i objektets anteckningar",
+    "folders_other": "{{count}} objekt låg i mappar: namnet på varje objekts mapp läggs i dess anteckningar",
+    "reprompt_one": "{{count}} objekt krävde huvudlösenordet en gång till innan Bitwarden visade det; här visas det när valvet är upplåst",
+    "reprompt_other": "{{count}} objekt krävde huvudlösenordet en gång till innan Bitwarden visade dem; här visas de när valvet är upplåst",
+    "noRoom": "Valvet är fullt: det rymmer högst {{max}} objekt. Radera några för att göra plats.",
+    "extras_one": "{{count}} objekt har anpassade fält, flera adresser eller äldre lösenord: de läggs i objektets anteckningar",
+    "extras_other": "{{count}} objekt har anpassade fält, flera adresser eller äldre lösenord: de läggs i objektens anteckningar",
+    "passkeys_one": "{{count}} inloggning har en lösennyckel, som inte kan importeras; resten av den kan importeras",
+    "passkeys_other": "{{count}} inloggningar har en lösennyckel, som inte kan importeras; resten av varje inloggning kan importeras",
+    "unsupported_one": "{{count}} objekt stöds inte (kort, identiteter eller SSH-nycklar) och importeras inte",
+    "unsupported_other": "{{count}} objekt stöds inte (kort, identiteter eller SSH-nycklar) och importeras inte",
+    "tooLong_one": "{{count}} objekt är större än vad valvet rymmer och importeras inte: {{titles}}",
+    "tooLong_other": "{{count}} objekt är större än vad valvet rymmer och importeras inte: {{titles}}",
+    "latin1": "Filen var inte i UTF-8, så den lästes som Windows-1252 (Latin-1), teckenkodningen i äldre kalkylprogram. Kontrollera att å, ä, ö, accenter och specialtecken ser rätt ut innan du importerar.",
+    "unencryptedWarning": "Filen du valde är inte krypterad: radera den från din dator när du är klar.",
+    "chooseAnother": "Välj en annan",
+    "progress": "Krypterar {{done}} av {{total}}…",
+    "submit_one": "Importera {{count}} objekt",
+    "submit_other": "Importera {{count}} objekt",
+    "failed_one": "{{count}} objekt kunde inte importeras. Importera filen igen: redan importerade objekt hoppas över.",
+    "failed_other": "{{count}} objekt kunde inte importeras. Importera filen igen: redan importerade objekt hoppas över.",
+    "done_one": "{{count}} objekt importerat",
+    "done_other": "{{count}} objekt importerade",
+    "locked": "Valvet låstes innan importen var klar. Lås upp det och importera filen igen: allt som redan har importerats hoppas över.",
+    "untitledNote": "Anteckning",
+    "untitledLogin": "Utan titel",
+    "damaged": "Den här exporten är skadad och kan inte läsas.",
+    "extra": {
+      "fields": "Anpassade fält:",
+      "uris": "Andra adresser:",
+      "history": "Äldre lösenord:",
+      "folder": "Mapp:"
+    }
+  },
+  "export": {
+    "title": "Exportera valvet",
+    "description": "Ladda ner alla dina objekt som en fil, förberedd i den här webbläsaren.",
+    "kind": "Typ av export",
+    "kinds": {
+      "encrypted": "Krypterad",
+      "plain": "Okrypterad"
+    },
+    "encryptedInfo": "Bara ditt nuvarande huvudlösenord kan öppna den. Använd den som säkerhetskopia eller för att flytta dina objekt till en annan instans av Orqevio.",
+    "plainInfo": "I Bitwardens JSON-format, som de flesta lösenordshanterare kan importera. Alla som har filen kan läsa den.",
+    "understood": "Jag förstår att filen inte är krypterad och att alla som har den kan läsa alla mina lösenord.",
+    "submitPlain": "Exportera okrypterat",
+    "submitEncrypted": "Exportera krypterat",
+    "fileNameEncrypted": "orqevio-valv-krypterat-{{date}}.json",
+    "fileNamePlain": "orqevio-valv-okrypterat-{{date}}.json",
+    "done_one": "{{count}} objekt exporterat",
+    "done_other": "{{count}} objekt exporterade",
+    "tooLarge": "Exporten är större än {{size}} MB: Orqevio kommer inte att kunna importera den."
+  }
+}

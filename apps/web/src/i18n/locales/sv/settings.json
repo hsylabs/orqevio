@@ -1,0 +1,154 @@
+{
+  "title": "Inställningar",
+  "profile": {
+    "title": "Profil",
+    "description": "Ditt namn visas i arbetsytans aktivitet.",
+    "name": "Namn",
+    "saved": "Profilen har uppdaterats"
+  },
+  "appearance": {
+    "title": "Utseende",
+    "description": "Sparas i din instans och används på alla dina enheter.",
+    "theme": "Tema",
+    "themes": {
+      "system": "System",
+      "light": "Ljust",
+      "dark": "Mörkt"
+    }
+  },
+  "language": {
+    "title": "Språk",
+    "description": "Appen använder det på alla dina enheter, och nya tavlor får sina standardkolumner på det språket."
+  },
+  "accessKey": {
+    "title": "Åtkomstnyckel",
+    "description": "Det är den du loggar in med på den här instansen. Om du skapar en ny loggas dina andra sessioner ut. Det påverkar inte valvets huvudlösenord.",
+    "current": "Nuvarande nyckel",
+    "generate": "Skapa en ny nyckel",
+    "newTitle": "Din nya åtkomstnyckel",
+    "newDescription": "Den gamla nyckeln fungerar inte längre, och dina andra sessioner har loggats ut. Den visas bara en gång.",
+    "done": "Klar",
+    "updated": "Åtkomstnyckeln har uppdaterats"
+  },
+  "workspace": {
+    "title": "Arbetsyta",
+    "description": "Agenttokens och projekt hör till en viss arbetsyta.",
+    "name": "Arbetsytans namn",
+    "saved": "Arbetsytan har uppdaterats",
+    "delete": "Radera arbetsyta",
+    "deleteTitle": "Radera arbetsytan ”{{name}}”?",
+    "deleteDescription": "Alla projekt, tavlor, dokument, bilagor, tokens och papperskorgen i den raderas. Det går inte att ångra.",
+    "deleted": "Arbetsytan har raderats"
+  },
+  "copy": {
+    "title": "Den här instansen",
+    "description": "Versionen av Orqevio som du kör. Din instans söker efter nya versioner högst var 12:e timme."
+  },
+  "version": {
+    "upToDate": "Du har den senaste versionen.",
+    "available": "En ny version finns: {{version}}",
+    "how": {
+      "cli": "Kör det här på din dator:",
+      "button": "Slå ihop Dependabots pull request i repositoryt för din instans, så driftsätts den av sig själv. Om du inte ser någon, höj versionen av create-orqevio i dess package.json.",
+      "docker": "I mappen för din instans:",
+      "source": "I repositoryt, och starta sedan om servern:"
+    },
+    "copy": "Kopiera kommandot",
+    "copied": "Kommandot har kopierats",
+    "kept": "Dina data, din åtkomstnyckel och ditt valv bevaras.",
+    "releaseNotes": "Se vad som är nytt"
+  },
+  "backups": {
+    "title": "Säkerhetskopior",
+    "description": "Varje dag säkerhetskopierar den här instansen sig själv: allt precis som det är, inklusive det krypterade valvet, papperskorgen, historiken och bilagorna. Säkerhetskopiorna förvaras åtskilt från instansens data.",
+    "whereFolder": "De ligger i serverns mapp <code>{{name}}</code>. Ställ in BACKUP_DIR om du vill ha dem på en annan disk eller volym.",
+    "whereBucket": "De ligger i R2-bucketen <code>{{name}}</code> i ditt Cloudflare-konto, åtskilt från bilagorna.",
+    "off": "Den här instansen gör inga säkerhetskopior (BACKUPS=off).",
+    "now": "Säkerhetskopiera nu",
+    "made": "Säkerhetskopian har skapats",
+    "none": "Inga säkerhetskopior än: den första görs inom en timme.",
+    "list": "Sparade säkerhetskopior",
+    "kind": {
+      "daily": "Automatisk",
+      "manual": "Skapad av dig",
+      "before-restore": "Skapad före en återställning"
+    },
+    "contents": "Kort: {{cards}} · Dokument: {{pages}} · Bilagor: {{files}}",
+    "missingFiles_one": "{{count}} bilaga kunde inte kopieras med.",
+    "missingFiles_other": "{{count}} bilagor kunde inte kopieras med.",
+    "newer": "Skapad med Orqevio {{version}}: uppdatera den här instansen för att kunna återställa den.",
+    "restore": "Återställ…",
+    "keep_one": "Den senaste dagliga säkerhetskopian sparas, den senaste du själv har skapat och den som gjordes före den senaste återställningen.",
+    "keep_other": "De senaste {{count}} dagliga säkerhetskopiorna sparas, de senaste {{count}} du själv har skapat och den som gjordes före den senaste återställningen.",
+    "restoreTitle": "Återställa den här säkerhetskopian?",
+    "restoreDescription": "Den här instansen går tillbaka till hur den var {{date}}.",
+    "restoreLoses": "Allt går tillbaka: arbetsytor, dokument, kort, valv, agenter, papperskorg och historik. Det som har ändrats sedan dess går förlorat.",
+    "restoreSafety": "Först görs en säkerhetskopia av instansen som den är nu och sparas separat, så att du kan gå tillbaka till den.",
+    "restoreSessions": "Alla sessioner avslutas. Du förblir inloggad här, och din åtkomstnyckel är den du använder nu.",
+    "restoreAgents": "Agenter vars åtkomst du har tagit bort sedan dess får inte tillbaka den.",
+    "accessKey": "Åtkomstnyckel",
+    "typeName": "Skriv ”{{name}}” för att bekräfta",
+    "restoreConfirm": "Återställ",
+    "problem": {
+      "title": "Det går inte att säkerhetskopiera dit",
+      "access": "Orqevio (serverns användare <code>{{user}}</code>) kan inte läsa eller skriva till <code>{{path}}</code>. Ge tillbaka mappen för säkerhetskopior till den användaren: om den är monterad från servern, med <code>sudo chown -R {{user}}</code> på den; om den ligger i volymen (det som <code>docker compose cp</code> kopierar in ägs av root), med <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code>.",
+      "readonly": "<code>{{path}}</code> är skrivskyddad.",
+      "full": "Disken där <code>{{path}}</code> finns är full.",
+      "other": "<code>{{path}}</code> kan inte användas: {{detail}}"
+    },
+    "damaged": {
+      "title_one": "{{count}} bilaga i säkerhetskopian är skadad eller borta:",
+      "title_other": "{{count}} bilagor i säkerhetskopian är skadade eller borta:",
+      "list": "Skadade bilagor",
+      "reason": {
+        "missing": "borta",
+        "size": "avkortad",
+        "changed": "ändrad"
+      },
+      "body": "Instansen förblir som den är. Om du återställer utan dem kommer deras kort och dokument tillbaka, men inte de här filerna.",
+      "confirm": "Återställ utan de här filerna"
+    }
+  },
+  "export": {
+    "title": "Exportera dina data",
+    "description": "En ZIP-fil så att du kan läsa dina data eller ta med dem någon annanstans: uppgifterna i varje arbetsyta i JSON, dokumenten i Markdown och bilagorna. Utan valvet, som har en egen krypterad export, och utan historiken och papperskorgen.",
+    "action": "Ladda ner en ZIP-fil"
+  },
+  "erase": {
+    "title": "Rensa den här instansen",
+    "description": "Raderar dina arbetsytor, ditt valv och dina tokens permanent. Instansen kommer att be om installationskoden igen.",
+    "action": "Radera alla mina data",
+    "confirmDescription": "Det går inte att ångra. Ange din åtkomstnyckel för att bekräfta.",
+    "accessKey": "Åtkomstnyckel",
+    "confirm": "Radera permanent",
+    "done": "Alla data har raderats"
+  },
+  "uninstall": {
+    "title": "Avinstallera Orqevio",
+    "description": "Raderar allt permanent, även bilagorna, och gör instansen oanvändbar. Sedan visas hur du tar bort själva instansen från ditt Cloudflare-konto eller din server.",
+    "action": "Avinstallera Orqevio…",
+    "confirmDescription": "Det går inte att ångra. Du förlorar:",
+    "loses": {
+      "data": "Dina arbetsytor, projekt, tavlor och dokument.",
+      "files": "Alla bilagor.",
+      "vault": "Ditt valv. Om du vill behålla det, exportera det först krypterat från valvet.",
+      "agents": "Dina agenters åtkomst och alla sessioner."
+    },
+    "afterwards": "Det här är steg 1 av 2. I steg 2 får du se hur du tar bort själva instansen från ditt Cloudflare-konto eller din server.",
+    "oneCommand": "Installerade du den med kommandot? Då gör <code>{{command}}</code> båda stegen på en gång från din dator.",
+    "accessKey": "Åtkomstnyckel",
+    "typeName": "Skriv ”{{name}}” för att bekräfta",
+    "confirm": "Avinstallera permanent",
+    "backups": {
+      "legend": "Säkerhetskopiorna",
+      "keep": {
+        "label": "Behåll dem",
+        "hint": "En instans som installeras igen med samma namn, eller med samma mapp för säkerhetskopior, kan återställa dem. Radera dem för hand när du inte längre behöver dem."
+      },
+      "delete": {
+        "label": "Radera dem också",
+        "hint": "Ingenting från den här instansen kan hämtas tillbaka efteråt."
+      }
+    }
+  }
+}

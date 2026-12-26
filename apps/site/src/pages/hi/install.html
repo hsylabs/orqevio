@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">इंस्टॉल गाइड</span>
+      <h1>अपना इंस्टेंस इंस्टॉल करें</h1>
+      <p class="lead">चुनें कि यह कहाँ रहे: आपके Cloudflare खाते में, किसी कमांड या बटन से, या आपके सर्वर पर Docker के साथ। तीनों ही तरीकों में इंस्टेंस आपका होता है और एक जैसा काम करता है।</p>
+      <nav class="toc" aria-label="इस पेज पर">
+        <a href="#command">कमांड से</a>
+        <a href="#button">बटन से</a>
+        <a href="#docker">Docker से</a>
+        <a href="#access">पहला साइन-इन</a>
+        <a href="#app">ऐप के रूप में</a>
+        <a href="#backups">बैकअप और एक्सपोर्ट</a>
+        <a href="#agents">एजेंट कनेक्ट करें</a>
+        <a href="#update">अपडेट</a>
+        <a href="#uninstall">अनइंस्टॉल</a>
+        <a href="#costs">खर्च</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">कमांड से <span class="badge">सुझाया गया</span></h2>
+    <p>आपका इंस्टेंस आपके अपने Cloudflare खाते में इंस्टॉल होता है: वेब ऐप, API और MCP वाला एक Worker, एक SQLite डेटाबेस, और अटैचमेंट व बैकअप के लिए R2 बकेट।</p>
+    <p><strong>आपको चाहिए</strong> एक Cloudflare खाता (मुफ़्त प्लान काफ़ी है) और Node.js 22.12 या उससे नया वर्शन।</p>
+    <p class="note"><strong>शुरू करने से पहले R2 चालू करें</strong>, Cloudflare डैशबोर्ड में <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a> पर। प्लान में शामिल इस्तेमाल मुफ़्त है (हर महीने 10 GB स्टोरेज), हालाँकि Cloudflare भुगतान का कोई तरीका माँग सकता है। Cloudflare पर इंस्टॉल करने के दोनों तरीकों को इसकी ज़रूरत होती है: कमांड को भी और बटन को भी।</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>आपका ब्राउज़र खुलता है, ताकि आप Cloudflare में साइन इन कर सकें।</li>
+      <li>आप इंस्टेंस का एक नाम चुनते हैं (डिफ़ॉल्ट रूप से <code>orqevio</code>), जो उसके पते का हिस्सा बनता है।</li>
+      <li>इंस्टॉलर इंस्टेंस को डिप्लॉय करता है और अटैचमेंट और बैकअप के लिए उसके बकेट बनाता है।</li>
+      <li>यह आपको पता (<code>https://orqevio.&lt;your-subdomain&gt;.workers.dev</code>) और एक बार इस्तेमाल होने वाला <strong>सेटअप कोड</strong> दिखाता है।</li>
+    </ol>
+    <p>पता खोलें और <a href="#access">पहले साइन-इन</a> के चरण पूरे करें।</p>
+    <ul>
+      <li><strong>कई इंस्टेंस:</strong> किसी भी कमांड में <code>--name &lt;name&gt;</code> जोड़ें।</li>
+      <li><strong>कई Cloudflare खाते:</strong> इंस्टॉलर पूछता है कि कौन-सा इस्तेमाल करना है, या आप <code>--account &lt;id&gt;</code> से बता सकते हैं।</li>
+      <li><strong>अगर साइन इन के लिए ब्राउज़र न खुले,</strong> तो इंस्टॉलर में दिखने वाला लिंक खोलें। अगर वह भी काम न करे, तो <code>npx wrangler login --browser=false</code> से अलग से साइन इन करें और इंस्टॉलर दोबारा चलाएँ।</li>
+      <li><strong>भाषा:</strong> इंस्टॉलर आपके टर्मिनल की भाषा में बात करता है; <code>--lang &lt;code&gt;</code> से कोई दूसरी भाषा चुनें।</li>
+      <li><strong>प्राइवेसी:</strong> इंस्टॉलर Wrangler की टेलीमेट्री बंद कर देता है, जब तक कि आपने उसे खुद चालू न किया हो, और एक अस्थायी फ़ोल्डर में काम करता है, जिसे काम पूरा होने पर डिलीट कर देता है।</li>
+    </ul>
+
+    <h2 id="button">बटन से</h2>
+    <p>अगर आप अपना इंस्टेंस GitHub या GitLab पर अपनी किसी रिपॉज़िटरी में रखना चाहें:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare आपके GitHub या GitLab खाते में एक छोटी रिपॉज़िटरी बनाता है, आपसे सेटअप कोड (<code>SETUP_CODE</code>) माँगता है, जिसे आप खुद चुनते हैं, और इंस्टेंस को डिप्लॉय कर देता है। इसके बाद:</p>
+    <ul>
+      <li>उस रिपॉज़िटरी का हर बदलाव अपने-आप डिप्लॉय होता है।</li>
+      <li>Dependabot एक pull request में Orqevio के नए वर्शन सुझाता है; उसे मर्ज करते ही आपका इंस्टेंस अपडेट हो जाता है।</li>
+      <li>अगर आपकी कुंजी खो जाए, तो Cloudflare डैशबोर्ड में <code>SETUP_CODE</code> सीक्रेट बदलें और साइन-इन स्क्रीन पर “कुंजी खो गई?” का इस्तेमाल करें।</li>
+    </ul>
+
+    <h2 id="docker">आपके सर्वर पर Docker से</h2>
+    <p>एक अकेला कंटेनर (amd64 और arm64 के लिए), जिसका SQLite डेटाबेस और अटैचमेंट एक वॉल्यूम में रहते हैं। कॉन्फ़िगरेशन डाउनलोड करें:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p><code>.env</code> एडिट करें: <code>APP_URL</code> में अपने इंस्टेंस का सार्वजनिक पता डालें (जैसे, <code>https://orqevio.your-domain.com</code>) और चाहें तो कम से कम 12 अक्षरों या अंकों का अपना <code>SETUP_CODE</code> भी डालें। फिर:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>इंस्टेंस पोर्ट 3000 पर सुनता है। इसे HTTPS वाले किसी रिवर्स प्रॉक्सी (Caddy, Nginx या Traefik) के पीछे रखें और <code>.env</code> में <code>TRUST_PROXY=true</code> जोड़ें।</p>
+    <p><strong>बैकअप:</strong> आपका इंस्टेंस हर दिन अपने वॉल्यूम के <code>backups</code> फ़ोल्डर में अपना बैकअप लेता है और सबसे नए 7 रोज़ाना बैकअप, हाथ से बनाए सबसे नए 7 बैकअप और पिछले रिस्टोर से पहले बना बैकअप रखता है (<a href="#backups">बैकअप और एक्सपोर्ट</a> देखें)। उन्हें सर्वर के बाहर भी रखने के लिए, समय-समय पर बाहर कॉपी करें:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>हाथ से बैकअप लेने के लिए, इंस्टेंस के चलते रहते ही डेटाबेस का लाइव बैकअप बनाएँ और उसे <code>uploads</code> फ़ोल्डर के अटैचमेंट के साथ कंटेनर से बाहर कॉपी करें:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>इसे रिस्टोर करने के लिए इंस्टेंस रोकें और <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (नए टैब में खुलता है)</span></a> (अंग्रेज़ी में) के चरण अपनाएँ। इंस्टेंस रुका हुआ हो, तब आप पूरा <code>orqevio-data</code> वॉल्यूम भी कॉपी कर सकते हैं।</p>
+
+    <h2 id="access">पहला साइन-इन</h2>
+    <ol>
+      <li><strong>अपना इंस्टेंस क्लेम करें।</strong> उसका पता खोलें और सेटअप कोड व अपना नाम डालें। Cloudflare पर कोड आपको इंस्टॉलर देता है; Docker में यह <code>.env</code> का <code>SETUP_CODE</code> है या, अगर आपने कोई सेट नहीं किया, तो वह जो कंटेनर लॉग में दिखता है (<code>docker compose logs app</code>)।</li>
+      <li><strong>अपनी एक्सेस कुंजी सेव करें।</strong> Orqevio 160-बिट की एक रैंडम कुंजी बनाता है और उसे सिर्फ़ एक बार दिखाता है। उसे अपने पासवर्ड मैनेजर में सेव करें: किसी भी डिवाइस से साइन इन करने के लिए बस वही चाहिए।</li>
+      <li><strong>अगर वह खो जाए,</strong> तो <code>npx create-orqevio@latest recover</code> (Cloudflare) या <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) से नया कोड बनाएँ और उसे “कुंजी खो गई?” में इस्तेमाल करें। आपके वॉल्ट पर कोई असर नहीं पड़ता: सर्वर को उसका मास्टर पासवर्ड कभी पता नहीं होता।</li>
+    </ol>
+    <p>जब आप इंस्टेंस क्लेम करते हैं, तो वह आपके ब्राउज़र की भाषा अपना लेता है: अंग्रेज़ी, स्पेनिश, फ़्रेंच, पुर्तगाली, इतालवी, जर्मन, डच, पोलिश, स्वीडिश, रूसी, तुर्की, इंडोनेशियाई, वियतनामी, अरबी, हिन्दी, थाई, जापानी, कोरियाई या चीनी (सरलीकृत या पारंपरिक)। आप इसे कभी भी <strong>सेटिंग</strong> में बदल सकते हैं।</p>
+    <p class="note"><strong>आपका डेटा, आपकी ज़िम्मेदारी।</strong> Orqevio “जैसा है” के आधार पर दिया जाता है, बिना वारंटी के। अपनी एक्सेस कुंजी और अपने वॉल्ट की रिकवरी कुंजी सुरक्षित रखें, अपने बैकअप कहीं और भी रखें, और समय-समय पर अपना वॉल्ट एक्सपोर्ट करें।</p>
+
+    <h2 id="app">फ़ोन और कंप्यूटर पर ऐप के रूप में</h2>
+    <p>आपका इंस्टेंस ऐप के रूप में इंस्टॉल किया जा सकता है, अपने आइकन और अपनी विंडो के साथ। उसे तब भी आपके इंस्टेंस से कनेक्शन चाहिए होता है, और वह इंस्टेंस के साथ ही अपडेट होता है। आपका इंस्टेंस HTTPS पर उपलब्ध होना चाहिए।</p>
+    <ul>
+      <li><strong>iPhone और iPad:</strong> Safari में अपना इंस्टेंस खोलें, <strong>शेयर करें</strong> पर टैप करें और <strong>होम स्क्रीन पर जोड़ें</strong> चुनें।</li>
+      <li><strong>Android:</strong> Chrome में अपना इंस्टेंस खोलें, ⋮ मेन्यू खोलें और <strong>इंस्टॉल करें और शॉर्टकट बनाएं</strong> → <strong>इंस्टॉल करें</strong> (या होम स्क्रीन पर जोड़ने वाला विकल्प) चुनें।</li>
+      <li><strong>कंप्यूटर:</strong> Chrome या Edge में एड्रेस बार के इंस्टॉल आइकन का इस्तेमाल करें; Mac पर Safari में <strong>File → Add to Dock</strong> चुनें।</li>
+    </ul>
+    <p>पहली बार यह आपसे दोबारा एक्सेस कुंजी माँग सकता है।</p>
+
+    <h2 id="backups">बैकअप और एक्सपोर्ट</h2>
+    <p>आपका इंस्टेंस हर दिन अपना बैकअप लेता है, जिसमें वॉल्ट, ट्रैश, इतिहास और अटैचमेंट शामिल होते हैं, और सबसे नए 7 रोज़ाना बैकअप, हाथ से बनाए सबसे नए 7 बैकअप और पिछले रिस्टोर से पहले बना बैकअप रखता है: Docker में अपने वॉल्यूम के <code>backups</code> फ़ोल्डर में; Cloudflare पर आपके खाते के R2 बकेट <code>&lt;name&gt;-backups</code> में। <strong>सेटिंग → बैकअप</strong> में आप उन्हें देख सकते हैं, <strong>अभी बैकअप लें</strong> से नया बैकअप बना सकते हैं और अपनी एक्सेस कुंजी टाइप करके किसी भी बैकअप को रिस्टोर कर सकते हैं। रिस्टोर करने से पहले आपका इंस्टेंस अपनी मौजूदा हालत का बैकअप लेता है, ताकि आप वापस लौट सकें।</p>
+    <p><strong>सेटिंग → अपना डेटा एक्सपोर्ट करें</strong> से एक ZIP डाउनलोड होता है, जिसे आप Orqevio के बिना भी पढ़ सकते हैं: हर वर्कस्पेस के टास्क JSON में, उसके दस्तावेज़ Markdown में और अटैचमेंट। वॉल्ट का अपना एन्क्रिप्टेड एक्सपोर्ट है।</p>
+    <p>वर्शन 1.2.0 से पहले Cloudflare पर इंस्टॉल किए गए इंस्टेंस को उनका बैकअप बकेट अगले अपडेट के साथ मिलता है।</p>
+
+    <h2 id="agents">एजेंट कनेक्ट करें</h2>
+    <p>आपके इंस्टेंस का MCP पता <code>https://&lt;your-copy&gt;/mcp</code> है।</p>
+    <ul>
+      <li><strong>वेब, डेस्कटॉप और मोबाइल पर Claude:</strong> उस पते से एक कस्टम कनेक्टर जोड़ें। आपका इंस्टेंस एक स्क्रीन पर आपकी अनुमति माँगता है, जहाँ आप वर्कस्पेस चुनते हैं और यह तय करते हैं कि वह क्या कर सकता है। आपका इंस्टेंस इंटरनेट से HTTPS पर पहुँच योग्य होना चाहिए; Cloudflare पर यह पहले से होता है।</li>
+      <li><strong>Claude Code, Cursor, VS Code और दूसरे:</strong> <strong>एजेंट → एजेंट कनेक्ट करें</strong> में आप एक टोकन बनाते हैं और ऐप आपको पेस्ट करने के लिए कॉन्फ़िगरेशन देता है।</li>
+    </ul>
+    <p class="note agent">कोई भी एजेंट वॉल्ट नहीं पढ़ सकता, एन्क्रिप्टेड रूप में भी नहीं। एजेंट जो डिलीट करता है, वह ट्रैश में जाता है, और सिर्फ़ आप ही ट्रैश खाली कर सकते हैं या उसे वापस ला सकते हैं।</p>
+
+    <h2 id="update">अपडेट</h2>
+    <p>नया वर्शन आने पर आपका इंस्टेंस <strong>सेटिंग → यह इंस्टेंस</strong> में आपको बताता है, और साथ में आपकी इंस्टॉलेशन के लिए सही तरीका भी। आपका डेटा, आपकी कुंजी और आपका वॉल्ट हमेशा बने रहते हैं।</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">इंस्टॉलेशन</th><th scope="col">अपडेट कैसे करें</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>कमांड से</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>बटन से</td><td>अपनी रिपॉज़िटरी में Dependabot का pull request मर्ज करें</td></tr>
+          <tr><td>Docker से</td><td><code>docker compose pull</code> और <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">अनइंस्टॉल</h2>
+    <p><strong>सेटिंग → Orqevio अनइंस्टॉल करें</strong> सब कुछ हमेशा के लिए डिलीट कर देता है: वर्कस्पेस, दस्तावेज़, अटैचमेंट, वॉल्ट और आपके एजेंट का एक्सेस। आप अपनी एक्सेस कुंजी से और इंस्टेंस का नाम टाइप करके पुष्टि करते हैं। फिर इंस्टेंस बताता है कि बची हुई चीज़ें कैसे हटाएँ।</p>
+    <p class="note"><strong>पहले वह ले लें जो आप रखना चाहते हैं।</strong> <strong>सेटिंग → अपना डेटा एक्सपोर्ट करें</strong> से एक ZIP डाउनलोड होता है; वॉल्ट का अपना एन्क्रिप्टेड एक्सपोर्ट है।</p>
+    <h3>कमांड से इंस्टॉल किया हो</h3>
+    <p>अपने कंप्यूटर से <code>npx create-orqevio@latest uninstall</code> चलाएँ, यह सेटिंग में जाए बिना सब कुछ कर देता है: यह पूछता है कि क्या बैकअप भी डिलीट करने हैं, आपसे इंस्टेंस का नाम टाइप करवाता है और, अगर उसके बकेट में अब भी फ़ाइलें हों, तो पहले उन्हें खाली करने के लिए आपके इंस्टेंस का पता माँगता है। अगर आपके इंस्टेंस का नाम <code>orqevio</code> नहीं है, तो <code>--name &lt;name&gt;</code> जोड़ें।</p>
+    <h3>बटन से इंस्टॉल किया हो</h3>
+    <p>इस क्रम में:</p>
+    <ol>
+      <li>अपने इंस्टेंस में <strong>सेटिंग → Orqevio अनइंस्टॉल करें</strong>: यह आपका डेटा और अटैचमेंट डिलीट करता है, और आपको बैकअप रखने या डिलीट करने का विकल्प देता है। फिर यह बची हुई चीज़ें दिखाता है, उसके Worker और बकेट के नामों के साथ।</li>
+      <li>Cloudflare में Worker डिलीट करें: <strong>Workers &amp; Pages → आपका Worker → Settings → Delete</strong>।</li>
+      <li>उस स्क्रीन पर बताए गए दोनों R2 बकेट डिलीट करें, अटैचमेंट वाला और बैकअप वाला: <strong>R2 → बकेट → Settings → Delete Bucket</strong>। बकेट को पहले खाली करना ज़रूरी है (उसी जगह <strong>Empty Bucket</strong>)। अगर आप आगे कभी दोबारा इंस्टेंस इंस्टॉल करके बैकअप रिस्टोर करना चाहें, तो बैकअप वाला बकेट रहने दें।</li>
+      <li>GitHub या GitLab में वह रिपॉज़िटरी डिलीट करें जो बटन ने बनाई थी।</li>
+      <li>Cloudflare में <strong>My Profile → API Tokens</strong>: अगर किसी और चीज़ में इस्तेमाल नहीं होता, तो उसका बिल्ड टोकन डिलीट करें।</li>
+    </ol>
+    <h3>Docker से</h3>
+    <ol>
+      <li>बैकअप रखने के लिए, पहले उन्हें उस फ़ोल्डर के बाहर कॉपी करें जहाँ आपने इंस्टॉल किया था: <code>docker compose cp app:/data/backups ../orqevio-backups</code>। अगर आपने <code>BACKUP_DIR</code> बदला था, तो उसकी जगह वह फ़ोल्डर कॉपी करें। अगर वह आपके सर्वर का कोई फ़ोल्डर है, जिसे आपने कंटेनर में माउंट किया था, तो कुछ कॉपी करने की ज़रूरत नहीं: बैकअप वहीं रहते हैं।</li>
+      <li><code>docker compose down -v</code> कंटेनर और वॉल्यूम को, उनमें मौजूद हर चीज़ के साथ, डिलीट कर देता है।</li>
+      <li>डाउनलोड की हुई फ़ाइलें, <code>docker-compose.yml</code> और <code>.env</code>, डिलीट करें।</li>
+    </ol>
+
+    <h2 id="costs">खर्च</h2>
+    <p>Orqevio मुफ़्त है। Docker में आप अपने सर्वर का खर्च देते हैं। Cloudflare पर निजी इस्तेमाल के लिए मुफ़्त प्लान काफ़ी है:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">संसाधन</th><th scope="col">मुफ़्त प्लान</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>रिक्वेस्ट</td><td>रोज़ 1,00,000</td></tr>
+          <tr><td>CPU</td><td>हर रिक्वेस्ट पर 10 ms; आम इस्तेमाल 1–5 ms के बीच रहता है</td></tr>
+          <tr><td>डेटाबेस</td><td>हर इंस्टेंस के लिए 1 GB</td></tr>
+          <tr><td>अटैचमेंट (R2)</td><td>10 GB और महीने में 10 लाख राइट</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ये सीमाएँ नवंबर 2026 तक की हैं। मौजूदा सीमाएँ Cloudflare के डॉक्यूमेंटेशन में देखें।</p>
+  </div>

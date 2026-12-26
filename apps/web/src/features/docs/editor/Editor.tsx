@@ -14,6 +14,7 @@ import { cn } from '../../../lib/cn'
 import { keys, queryClient } from '../../../lib/queries'
 import { localPref, setLocalPref } from '../../../lib/theme'
 import { currentLocale } from '../../../i18n'
+import { AutoDirection } from './auto-direction'
 import { BlockControls } from './BlockControls'
 import { CalloutControls } from './CalloutControls'
 import { markerFor } from './callout'
@@ -34,6 +35,8 @@ import { SuggestionMenu } from './SuggestionMenu'
 import { TableControls } from './TableControls'
 import { TableTotals } from './table-totals'
 import { TableTotalsMenu } from './TableTotalsMenu'
+import { TableViewDialog } from './TableViewDialog'
+import { type TableData, tableData } from './table-view'
 import { type MenuItem, createSuggestionStore } from './suggestion-store'
 import '../../../styles/editor.css'
 
@@ -197,6 +200,8 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
   const fileInput = useRef<HTMLInputElement>(null)
   /** The «/» menu's «Date» is asking which day. */
   const [pickingDate, setPickingDate] = useState(false)
+  /** The table being looked at sorted, filtered or by month: as it was when asked for. */
+  const [viewed, setViewed] = useState<TableData | null>(null)
   const pendingUploadKind = useRef<keyof typeof PICKED>('image')
   /** The video and audio uploaded here, played before the list of attachments has them. */
   const uploaded = useRef(new Map<string, Shown>())
@@ -410,6 +415,7 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
     autofocus: false,
     extensions: [
       ...documentExtensions(),
+      AutoDirection,
       // On the empty line with the cursor: a heading's name; the page's or field's own hint when it
       // is all empty; elsewhere how to insert a block, shown only while the editor has the focus
       // (editor.css). It follows the cursor, not the focus: a decoration that changed with the focus
@@ -493,6 +499,9 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
       if (autofocus) {
         editor.view.dispatch(editor.state.tr.setSelection(textEnd(editor.state.doc)).setMeta('addToHistory', false))
         editor.commands.focus()
+        // The command places the caret with the next frame, and in Safari it focuses before that,
+        // with the caret at the start: what is typed meanwhile went there. Both are done now.
+        editor.view.focus()
       }
     },
     // Content set from outside (another tab, an agent) is the new starting point.
@@ -521,11 +530,17 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
     if (editor && !editor.isDestroyed) setPlayable(editor.view, new Map([...playable(attachments ?? []), ...uploaded.current]))
   }, [editor, attachments])
 
+  function viewTable(pos: number) {
+    const table = editor?.state.doc.nodeAt(pos)
+    if (table?.type.spec.tableRole === 'table') setViewed(tableData(table))
+  }
+
   return (
     <div className={cn('relative', className)}>
       <EditorContent editor={editor} />
       {editor && <FormatMenu editor={editor} />}
-      {editor && <TableControls editor={editor} />}
+      {editor && <TableControls editor={editor} onView={viewTable} />}
+      {viewed && <TableViewDialog data={viewed} scope={upload?.type === 'page' ? upload.id : ''} onClose={() => setViewed(null)} fallbackFocus={() => editor?.commands.focus()} />}
       {editor && upload?.type === 'page' && <TableTotalsMenu editor={editor} />}
       {editor && <CodeControls editor={editor} />}
       {editor && <CalloutControls editor={editor} />}

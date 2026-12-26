@@ -1,0 +1,186 @@
+{
+  "title": "“{{name}}” için geçmiş",
+  "intro_one": "Son {{count}} gündeki her değişiklik, kimin yaptığıyla birlikte.",
+  "intro_other": "Son {{count}} gündeki her değişiklik, kimin yaptığıyla birlikte.",
+  "empty_one": "Son {{count}} günde değişiklik yok.",
+  "empty_other": "Son {{count}} günde değişiklik yok.",
+  "list": "Değişiklikler",
+  "entry": "{{name}}, {{when}}",
+  "older": "Daha eski değişiklikleri göster",
+  "showChanges": "Nelerin değiştiğini gör",
+  "hideChanges": "Değişiklikleri gizle",
+  "lines": "Eklenen satır: {{added}}. Silinen satır: {{removed}}.",
+  "loadFailed": "Değişiklikler yüklenemedi. Yeniden deneyin.",
+  "diff": "Satır satır değişiklikler",
+  "added": "Eklendi: ",
+  "removed": "Silindi: ",
+  "unchanged_one": "{{count}} değişmemiş satır",
+  "unchanged_other": "{{count}} değişmemiş satır",
+  "noLineChanges": "Hiçbir satır değişmedi.",
+  "movedTo": "Eski yeri artık olmadığı için şuraya taşındı: {{place}}",
+  "quoted": "“{{name}}”",
+  "unnamedLabel": "(adsız)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> bu sayfayı oluşturdu",
+      "title": "<actor>{{actor}}</actor> “{{before}}” olan adını “{{after}}” olarak değiştirdi",
+      "iconSet": "<actor>{{actor}}</actor> simgeyi {{icon}} olarak değiştirdi",
+      "iconRemoved": "<actor>{{actor}}</actor> simgeyi kaldırdı",
+      "content": "<actor>{{actor}}</actor> içeriği düzenledi",
+      "movedInto": "<actor>{{actor}}</actor> bunu “{{to}}” içine taşıdı",
+      "movedTop": "<actor>{{actor}}</actor> bunu projenin en üstüne taşıdı",
+      "movedToProject": "<actor>{{actor}}</actor> bunu “{{project}}” projesine taşıdı",
+      "movedIntoProject": "<actor>{{actor}}</actor> bunu “{{project}}” projesinde “{{to}}” içine taşıdı",
+      "deleted": "<actor>{{actor}}</actor> bunu çöp kutusuna taşıdı",
+      "restored": "<actor>{{actor}}</actor> bunu çöp kutusundan geri getirdi"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> bu kartı “{{column}}” sütununda oluşturdu",
+      "title": "<actor>{{actor}}</actor> “{{before}}” olan adını “{{after}}” olarak değiştirdi",
+      "description": "<actor>{{actor}}</actor> açıklamayı düzenledi",
+      "dueSet": "<actor>{{actor}}</actor> son tarihi {{date}} olarak belirledi",
+      "dueRemoved": "<actor>{{actor}}</actor> son tarihi kaldırdı",
+      "labelsAdded_one": "<actor>{{actor}}</actor> {{added}} etiketini ekledi",
+      "labelsAdded_other": "<actor>{{actor}}</actor> {{added}} etiketlerini ekledi",
+      "labelsRemoved_one": "<actor>{{actor}}</actor> {{removed}} etiketini kaldırdı",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> {{removed}} etiketlerini kaldırdı",
+      "labelsChanged": "<actor>{{actor}}</actor> {{added}} ekledi ve {{removed}} kaldırdı",
+      "moved": "<actor>{{actor}}</actor> bunu “{{from}}” konumundan “{{to}}” konumuna taşıdı",
+      "archived": "<actor>{{actor}}</actor> bunu arşivledi",
+      "unarchived": "<actor>{{actor}}</actor> bunu arşivden çıkardı",
+      "completed": "<actor>{{actor}}</actor> bunu tamamlandı olarak işaretledi",
+      "uncompleted": "<actor>{{actor}}</actor> bunu tamamlanmadı olarak işaretledi",
+      "deleted": "<actor>{{actor}}</actor> bunu çöp kutusuna taşıdı",
+      "restored": "<actor>{{actor}}</actor> bunu çöp kutusundan geri getirdi",
+      "linked": "<actor>{{actor}}</actor> bunu “{{page}}” sayfasına bağladı",
+      "unlinked": "<actor>{{actor}}</actor> bunun “{{page}}” sayfasıyla bağlantısını kaldırdı",
+      "movedWithoutLabels_one": "<actor>{{actor}}</actor> bunu “{{from}}” konumundan “{{to}}” konumuna taşıdı ve diğer panoya ait olan {{removed}} etiketini çıkardı",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> bunu “{{from}}” konumundan “{{to}}” konumuna taşıdı ve diğer panoya ait olan {{removed}} etiketlerini çıkardı"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> “{{title}}” kontrol listesini ekledi",
+      "title": "<actor>{{actor}}</actor> “{{before}}” kontrol listesinin adını “{{after}}” olarak değiştirdi",
+      "moved": "<actor>{{actor}}</actor> “{{title}}” kontrol listesini {{from}}. sıradan {{to}}. sıraya taşıdı",
+      "deleted": "<actor>{{actor}}</actor> “{{title}}” kontrol listesini çöp kutusuna taşıdı",
+      "restored": "<actor>{{actor}}</actor> “{{title}}” kontrol listesini geri getirdi"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> “{{checklist}}” listesine “{{text}}” ekledi",
+      "text": "<actor>{{actor}}</actor> “{{before}}” öğesini “{{after}}” olarak değiştirdi",
+      "done": "<actor>{{actor}}</actor> “{{text}}” öğesini işaretledi",
+      "undone": "<actor>{{actor}}</actor> “{{text}}” öğesinin işaretini kaldırdı",
+      "moved": "<actor>{{actor}}</actor> “{{text}}” öğesini {{from}}. sıradan {{to}}. sıraya taşıdı",
+      "deleted": "<actor>{{actor}}</actor> “{{text}}” öğesini çöp kutusuna taşıdı",
+      "restored": "<actor>{{actor}}</actor> “{{text}}” öğesini geri getirdi"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> yorum yazdı: “{{text}}”",
+      "body": "<actor>{{actor}}</actor> yorumu düzenledi, yeni hâli: “{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> “{{text}}” yorumunu çöp kutusuna taşıdı",
+      "restored": "<actor>{{actor}}</actor> “{{text}}” yorumunu geri getirdi"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> “{{name}}” dosyasını ekledi",
+      "deleted": "<actor>{{actor}}</actor> “{{name}}” dosyasını çöp kutusuna taşıdı",
+      "restored": "<actor>{{actor}}</actor> “{{name}}” dosyasını geri getirdi",
+      "moved": "<actor>{{actor}}</actor> “{{name}}” dosyasını “{{from}}” konumundan “{{to}}” konumuna taşıdı",
+      "name": "<actor>{{actor}}</actor> “{{before}}” dosyasının adını “{{after}}” olarak değiştirdi"
+    }
+  },
+  "actions": {
+    "undo": "Geri al",
+    "undoSince": "Buradan itibaren {{name}} tarafından yapılan her şeyi geri al",
+    "restore": "Bu sürümü geri yükle"
+  },
+  "note": {
+    "undoOf": "daha önceki bir değişikliği geri alma",
+    "restoredFrom": "daha eski bir sürümü geri yükleme"
+  },
+  "undo": {
+    "done_one": "Değişiklik geri alındı",
+    "done_other": "{{count}} değişiklik geri alındı",
+    "nothing": "Zaten önceki hâlindeydi.",
+    "skipped_one": "Sonradan dokunulan {{count}} değişiklik atlandı.",
+    "skipped_other": "Sonradan dokunulan {{count}} değişiklik atlandı.",
+    "failed_one": "{{count}} değişiklik geri alınamadı.",
+    "failed_other": "{{count}} değişiklik geri alınamadı.",
+    "versionRestored": "Sürüm geri yüklendi",
+    "impossible": {
+      "gone": "“{{title}}” artık yok.",
+      "place_gone": "“{{title}}” öğesinin bulunduğu yer artık yok.",
+      "place_in_trash": "“{{title}}” öğesinin bulunduğu yer çöp kutusunda.",
+      "trash_gone": "“{{title}}” çöp kutusundan kalıcı olarak silindi.",
+      "refused": "“{{title}}” geri alınamadı."
+    },
+    "one": {
+      "title": "Sonradan biri bunu değiştirdi",
+      "body": "{{name}} bu değişiklikten sonra onu değiştirdi. Şimdi geri alırsanız yaptıkları silinir.",
+      "bodyUnknown": "Bu değişiklikten sonra değiştirilmiş. Şimdi geri alırsanız sonradan yapılan değişiklikler silinir.",
+      "current": "Şu an: “{{value}}”",
+      "confirm": "Yine de geri al"
+    },
+    "bulk": {
+      "title_one": "{{name}} tarafından yapılan {{count}} değişiklik geri alınsın mı?",
+      "title_other": "{{name}} tarafından yapılan {{count}} değişiklik geri alınsın mı?",
+      "body": "En yeniden başlayarak her şey, değişiklikten önceki hâline döner. Geri alma işlemi de geçmişe kaydedilir.",
+      "nothing": "Geri alınacak bir şey kalmadı",
+      "conflicts_one": "{{count}} tanesi sonradan başka biri tarafından değiştirildi:",
+      "conflicts_other": "{{count}} tanesi sonradan başka biri tarafından değiştirildi:",
+      "conflictsList": "Sonradan değişenler",
+      "conflict": "“{{title}}”: sonradan {{name}} tarafından değiştirildi",
+      "conflictUnknown": "“{{title}}”: sonradan değiştirildi",
+      "impossible_one": "{{count}} tanesi geri alınamıyor:",
+      "impossible_other": "{{count}} tanesi geri alınamıyor:",
+      "skip_one": "{{count}} tanesini geri al, gerisini atla",
+      "skip_other": "{{count}} tanesini geri al, gerisini atla",
+      "force": "Yine de tümünü geri al",
+      "confirm_one": "{{count}} değişikliği geri al",
+      "confirm_other": "{{count}} değişikliği geri al",
+      "nothingInBatch": "Bu grupta geri alınacak bir şey kalmadı",
+      "next_one": "Daha eski olanı göster",
+      "next_other": "Daha eski {{count}} tanesini göster",
+      "undoneBefore_one": "{{count}} değişiklik zaten geri alındı; bu sıradaki grup.",
+      "undoneBefore_other": "{{count}} değişiklik zaten geri alındı; bu sıradaki grup.",
+      "remaining_one": "Tek seferde en fazla 500 değişiklik geri alınır. Daha eski {{count}} değişiklik kaldı, o da seçtiğiniz: bu grup bitince gösterilecek.",
+      "remaining_other": "Tek seferde en fazla 500 değişiklik geri alınır. Seçtiğiniz dahil daha eski {{count}} değişiklik kaldı: bu grup bitince gösterilecekler."
+    },
+    "left": {
+      "title": "Burada geri alınmayanlar",
+      "body": "Projelerin, panoların, sütunların ve etiketlerin geçmişi yoktur: {{name}} tarafından bunlarda yapılan değişiklikler olduğu gibi kalır.",
+      "item": {
+        "project": "“{{title}}” projesi: {{actions}}",
+        "board": "“{{title}}” panosu: {{actions}}",
+        "column": "“{{title}}” sütunu: {{actions}}",
+        "label": "“{{title}}” etiketi: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "oluşturuldu",
+          "updated": "değiştirildi",
+          "moved": "taşındı",
+          "deleted": "silindi"
+        },
+        "board": {
+          "created": "oluşturuldu",
+          "updated": "değiştirildi",
+          "moved": "taşındı",
+          "deleted": "silindi"
+        },
+        "column": {
+          "created": "oluşturuldu",
+          "updated": "değiştirildi",
+          "moved": "taşındı",
+          "deleted": "silindi"
+        },
+        "label": {
+          "created": "oluşturuldu",
+          "updated": "değiştirildi",
+          "moved": "taşındı",
+          "deleted": "silindi"
+        }
+      },
+      "more_one": "Ve {{count}} tane daha.",
+      "more_other": "Ve {{count}} tane daha."
+    }
+  }
+}

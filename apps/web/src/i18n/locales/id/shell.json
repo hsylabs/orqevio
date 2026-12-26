@@ -1,0 +1,182 @@
+{
+  "notifications": "Notifikasi",
+  "nav": {
+    "label": "Navigasi utama",
+    "search": "Cari atau lompat ke…",
+    "home": "Beranda",
+    "vault": "Brankas",
+    "agents": "Agen",
+    "agentLive": "Agen aktif",
+    "projects": "Proyek",
+    "newProject": "Proyek baru",
+    "documentation": "Dokumentasi",
+    "newDocumentation": "Dokumentasi baru",
+    "firstProject": {
+      "title": "Buat proyek pertama Anda",
+      "body": "Kumpulkan papan dan dokumen di satu tempat."
+    },
+    "vaultLocked": "Terkunci",
+    "vaultUnlocked": "Terbuka",
+    "trash": "Sampah",
+    "resize": "Ubah lebar bilah samping",
+    "resizeHint": "Seret untuk mengubah ukuran. Klik dua kali: lebar normal."
+  },
+  "workspace": {
+    "fallback": "Ruang kerja",
+    "heading": "Ruang kerja",
+    "new": "Ruang kerja baru",
+    "newDescription": "Ruang kerja memisahkan konteks, misalnya pribadi dan pekerjaan. Setiap token agen milik satu ruang kerja saja.",
+    "name": "Nama",
+    "create": "Buat ruang kerja",
+    "settings": "Pengaturan"
+  },
+  "project": {
+    "collapse": "Ciutkan {{name}}",
+    "expand": "Perluas {{name}}",
+    "actions": "Tindakan untuk {{name}}",
+    "newBoard": "Papan baru",
+    "newPage": "Halaman baru",
+    "newPageIn": "Halaman baru di {{name}}",
+    "rename": "Nama dan warna",
+    "toDocumentation": "Pindahkan ke Dokumentasi",
+    "toProjects": "Pindahkan ke Proyek",
+    "delete": "Hapus proyek",
+    "empty": "Kosong"
+  },
+  "tree": {
+    "collapse": "Ciutkan",
+    "expand": "Perluas",
+    "newSubpage": "Subhalaman baru"
+  },
+  "user": {
+    "updateAvailable": "Versi baru Orqevio tersedia",
+    "settings": "Pengaturan",
+    "newVersion": "Versi baru",
+    "appearance": "Tampilan",
+    "theme": {
+      "system": "Sistem",
+      "light": "Terang",
+      "dark": "Gelap"
+    },
+    "signOut": "Keluar"
+  },
+  "header": {
+    "hideSidebar": "Sembunyikan bilah samping",
+    "showSidebar": "Tampilkan bilah samping",
+    "toggleSidebar": "Tampilkan atau sembunyikan bilah samping",
+    "breadcrumb": "Jejak navigasi",
+    "moreCrumbs": "Tampilkan tingkat di antaranya"
+  },
+  "newProject": {
+    "title": "Proyek baru",
+    "description": "Proyek mengelompokkan papan dan dokumen yang saling terkait.",
+    "name": "Nama",
+    "namePlaceholder": "mis. Peluncuran situs web",
+    "color": "Warna",
+    "withBoard": "Buat papan",
+    "startWithBoard": "Mulai dengan papan",
+    "boardHint": "Kolom {{columns}}. Anda bisa mengubahnya kapan saja.",
+    "boardName": "Tugas",
+    "create": "Buat proyek",
+    "documentationTitle": "Dokumentasi umum baru",
+    "documentation": "Dokumentasi umum",
+    "documentationHint": "Ditampilkan di bawah “Dokumentasi”, di atas proyek.",
+    "documentationPlaceholder": "mis. Buku panduan tim"
+  },
+  "projectSettings": {
+    "title": "Proyek",
+    "name": "Nama",
+    "description": "Deskripsi",
+    "optional": "Opsional",
+    "color": "Warna",
+    "documentation": "Dokumentasi umum",
+    "documentationHint": "Ditampilkan di bawah “Dokumentasi”, di atas proyek."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "Papan baru",
+      "label": "Nama papan",
+      "placeholder": "mis. Sprint peluncuran",
+      "confirm": "Buat papan"
+    },
+    "deleteBoard": {
+      "title": "Hapus “{{name}}”?",
+      "body": "Kolom dan kartunya ikut masuk ke Sampah.",
+      "confirm": "Hapus papan",
+      "done": "Papan dipindahkan ke Sampah"
+    },
+    "deletePage": {
+      "title": "Hapus “{{name}}”?",
+      "body": "Subhalaman dan lampirannya ikut masuk ke Sampah.",
+      "confirm": "Hapus halaman",
+      "done": "Halaman dipindahkan ke Sampah"
+    },
+    "deleteProject": {
+      "title": "Hapus proyek “{{name}}”?",
+      "body": "Semua papan, kartu, halaman, dan lampirannya ikut masuk ke Sampah.",
+      "confirm": "Hapus proyek",
+      "done": "Proyek dipindahkan ke Sampah"
+    },
+    "renamePage": {
+      "title": "Ganti nama halaman",
+      "label": "Judul halaman"
+    },
+    "renameBoard": {
+      "title": "Ganti nama papan",
+      "label": "Nama"
+    }
+  },
+  "palette": {
+    "label": "Palet perintah",
+    "title": "Cari",
+    "description": "Cari proyek, papan, halaman, dan kartu, atau jalankan tindakan.",
+    "placeholder": "Cari tugas, dokumen, atau tindakan…",
+    "searching": "Mencari…",
+    "noResults": "Tidak ada hasil. Coba kata lain.",
+    "inContent": "Di dalam konten",
+    "navigate": "Buka",
+    "structure": "Proyek, papan, dan halaman",
+    "project": "Proyek",
+    "actions": "Tindakan",
+    "newProject": "Proyek baru",
+    "lightTheme": "Ganti ke tema terang",
+    "darkTheme": "Ganti ke tema gelap",
+    "lockVault": "Kunci brankas",
+    "hintNavigate": "navigasi",
+    "hintOpen": "buka",
+    "keywords": {
+      "home": "Beranda",
+      "vault": "Brankas kata sandi",
+      "agents": "Agen MCP token",
+      "settings": "Pengaturan akun",
+      "project": "proyek",
+      "board": "papan",
+      "page": "halaman",
+      "newProject": "Proyek baru buat",
+      "theme": "Ganti tema terang gelap tampilan",
+      "lockVault": "Kunci brankas",
+      "trash": "sampah tempat sampah dihapus pulihkan"
+    },
+    "includeArchived": "Sertakan yang diarsipkan",
+    "archived": "Diarsipkan"
+  },
+  "row": {
+    "actions": "Tindakan untuk {{name}}",
+    "rename": "Ganti nama",
+    "icon": "Ubah ikon",
+    "newSubpage": "Subhalaman baru",
+    "move": "Pindahkan ke…",
+    "deletePage": "Hapus halaman",
+    "deleteBoard": "Hapus papan"
+  },
+  "order": {
+    "at": "“{{name}}”: posisi {{position}} dari {{total}}.",
+    "atIn": "“{{name}}”: di dalam “{{parent}}”, posisi {{position}} dari {{total}}.",
+    "atTop": "“{{name}}”: di tingkat teratas, posisi {{position}} dari {{total}}.",
+    "dropped": "Anda melepaskan “{{name}}”.",
+    "cancelled": "Pemindahan “{{name}}” dibatalkan.",
+    "moved": "“{{name}}” dipindahkan",
+    "undo": "Urungkan",
+    "instructions": "Untuk mengubah urutan, tekan spasi. Gunakan panah atas dan bawah untuk memindahkan; dengan panah kiri dan kanan, halaman masuk ke atau keluar dari halaman lain. Tekan spasi lagi untuk melepaskan. Escape membatalkan. Enter membuka."
+  }
+}

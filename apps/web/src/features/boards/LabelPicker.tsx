@@ -121,7 +121,7 @@ export function LabelChip({ label }: { label: LabelDTO }) {
   const { t } = useTranslation('boards')
   return (
     <span className={cn('label-chip', `c-${label.color}`)}>
-      <span className="truncate">{label.name || t('labels.unnamed')}</span>
+      <span dir="auto" className="truncate">{label.name || t('labels.unnamed')}</span>
     </span>
   )
 }
@@ -190,7 +190,7 @@ export function LabelPicker({ board, selected, onChange, trigger }: { board: Boa
                   </span>
                   <LabelChip label={l} />
                 </button>
-                <button type="button" onClick={() => setEditing(l)} aria-label={l.name ? t('labels.editNamed', { name: l.name }) : t('labels.editUnnamed')} className="mr-1 grid size-6 place-items-center rounded-[6px] text-ink-3 opacity-0 group-hover:opacity-100 hover:bg-press hover:text-ink focus-visible:opacity-100">
+                <button type="button" onClick={() => setEditing(l)} aria-label={l.name ? t('labels.editNamed', { name: l.name }) : t('labels.editUnnamed')} className="me-1 grid size-6 place-items-center rounded-[6px] text-ink-3 opacity-0 group-hover:opacity-100 hover:bg-press hover:text-ink focus-visible:opacity-100">
                   <Pencil className="size-3.5" />
                 </button>
               </div>

@@ -115,7 +115,16 @@
       "on": "{{name}} ora può eliminare e spostare",
       "off": "{{name}} non può più eliminare né spostare"
     },
-    "expired": "Scaduto"
+    "expired": "Scaduto",
+    "projects": {
+      "all": "Tutti i progetti",
+      "noneLeft": "I suoi progetti non ci sono più: non vede nulla.",
+      "change": "Modifica",
+      "changeOf": "Modifica i progetti di «{{name}}»",
+      "title": "Progetti di «{{name}}»",
+      "saved": "Progetti aggiornati",
+      "noCreate": "Non crea progetti"
+    }
   },
   "access": {
     "levels": {
@@ -143,6 +152,21 @@
       "label": "Può eliminare e spostare",
       "hint": "Ciò che elimina va nel cestino, da dove puoi recuperarlo. Spostare include portare bacheche e pagine in un altro progetto, schede in un’altra bacheca e allegati in un’altra scheda o pagina.",
       "needsWrite": "Richiede lettura e scrittura in almeno un’area."
+    },
+    "projects": {
+      "label": "Progetti",
+      "group": "Progetti a cui accede",
+      "all": "Tutti",
+      "some": "Solo alcuni",
+      "hintAll": "Tutti, anche quelli che creerai in seguito.",
+      "hintSome": "Solo quelli selezionati. Quelli creati in seguito restano fuori.",
+      "list": "Progetti da scegliere",
+      "empty": "Questo spazio non ha ancora progetti.",
+      "pickOne": "Seleziona almeno un progetto.",
+      "documentation": "Documentazione",
+      "create": "Può creare progetti",
+      "createHintAll": "Anche nuova documentazione.",
+      "createHintSome": "Quelli che crea entrano nel suo elenco."
     }
   },
   "kit": {

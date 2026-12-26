@@ -1,0 +1,186 @@
+{
+  "title": "Historik för ”{{name}}”",
+  "intro_one": "Alla ändringar från den senaste {{count}} dagen, med vem som gjorde dem.",
+  "intro_other": "Alla ändringar från de senaste {{count}} dagarna, med vem som gjorde dem.",
+  "empty_one": "Inga ändringar den senaste {{count}} dagen.",
+  "empty_other": "Inga ändringar de senaste {{count}} dagarna.",
+  "list": "Ändringar",
+  "entry": "{{name}}, {{when}}",
+  "older": "Visa äldre ändringar",
+  "showChanges": "Se vad som ändrades",
+  "hideChanges": "Dölj vad som ändrades",
+  "lines": "Tillagda rader: {{added}}. Borttagna rader: {{removed}}.",
+  "loadFailed": "Det gick inte att läsa in vad som ändrades. Försök igen.",
+  "diff": "Vad som ändrades, rad för rad",
+  "added": "Tillagt: ",
+  "removed": "Borttaget: ",
+  "unchanged_one": "{{count}} rad utan ändringar",
+  "unchanged_other": "{{count}} rader utan ändringar",
+  "noLineChanges": "Ingen rad ändrades.",
+  "movedTo": "Den ursprungliga platsen fanns inte kvar, så det hamnade i {{place}}",
+  "quoted": "”{{name}}”",
+  "unnamedLabel": "(utan namn)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> skapade sidan",
+      "title": "<actor>{{actor}}</actor> bytte namn på sidan från ”{{before}}” till ”{{after}}”",
+      "iconSet": "<actor>{{actor}}</actor> bytte ikon till {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor> tog bort ikonen",
+      "content": "<actor>{{actor}}</actor> redigerade innehållet",
+      "movedInto": "<actor>{{actor}}</actor> flyttade in den i ”{{to}}”",
+      "movedTop": "<actor>{{actor}}</actor> flyttade den längst upp i projektet",
+      "movedToProject": "<actor>{{actor}}</actor> flyttade den till projektet ”{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor> flyttade in den i ”{{to}}”, i projektet ”{{project}}”",
+      "deleted": "<actor>{{actor}}</actor> flyttade den till papperskorgen",
+      "restored": "<actor>{{actor}}</actor> hämtade tillbaka den från papperskorgen"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> skapade kortet i ”{{column}}”",
+      "title": "<actor>{{actor}}</actor> bytte namn på kortet från ”{{before}}” till ”{{after}}”",
+      "description": "<actor>{{actor}}</actor> redigerade beskrivningen",
+      "dueSet": "<actor>{{actor}}</actor> satte förfallodatumet till {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor> tog bort förfallodatumet",
+      "labelsAdded_one": "<actor>{{actor}}</actor> lade till etiketten {{added}}",
+      "labelsAdded_other": "<actor>{{actor}}</actor> lade till etiketterna {{added}}",
+      "labelsRemoved_one": "<actor>{{actor}}</actor> tog bort etiketten {{removed}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> tog bort etiketterna {{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor> lade till {{added}} och tog bort {{removed}}",
+      "moved": "<actor>{{actor}}</actor> flyttade det från ”{{from}}” till ”{{to}}”",
+      "archived": "<actor>{{actor}}</actor> arkiverade det",
+      "unarchived": "<actor>{{actor}}</actor> tog fram det ur arkivet",
+      "completed": "<actor>{{actor}}</actor> markerade det som slutfört",
+      "uncompleted": "<actor>{{actor}}</actor> markerade det som inte slutfört",
+      "deleted": "<actor>{{actor}}</actor> flyttade det till papperskorgen",
+      "restored": "<actor>{{actor}}</actor> hämtade tillbaka det från papperskorgen",
+      "linked": "<actor>{{actor}}</actor> länkade det till sidan ”{{page}}”",
+      "unlinked": "<actor>{{actor}}</actor> tog bort länken till sidan ”{{page}}”",
+      "movedWithoutLabels_one": "<actor>{{actor}}</actor> flyttade det från ”{{from}}” till ”{{to}}” och tog bort etiketten {{removed}}, som hörde till den andra tavlan",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> flyttade det från ”{{from}}” till ”{{to}}” och tog bort etiketterna {{removed}}, som hörde till den andra tavlan"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> lade till checklistan ”{{title}}”",
+      "title": "<actor>{{actor}}</actor> bytte namn på checklistan ”{{before}}” till ”{{after}}”",
+      "moved": "<actor>{{actor}}</actor> flyttade checklistan ”{{title}}” från plats {{from}} till {{to}}",
+      "deleted": "<actor>{{actor}}</actor> flyttade checklistan ”{{title}}” till papperskorgen",
+      "restored": "<actor>{{actor}}</actor> hämtade tillbaka checklistan ”{{title}}”"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> lade till ”{{text}}” i ”{{checklist}}”",
+      "text": "<actor>{{actor}}</actor> ändrade punkten ”{{before}}” till ”{{after}}”",
+      "done": "<actor>{{actor}}</actor> bockade av ”{{text}}”",
+      "undone": "<actor>{{actor}}</actor> avmarkerade ”{{text}}”",
+      "moved": "<actor>{{actor}}</actor> flyttade punkten ”{{text}}” från plats {{from}} till {{to}}",
+      "deleted": "<actor>{{actor}}</actor> flyttade punkten ”{{text}}” till papperskorgen",
+      "restored": "<actor>{{actor}}</actor> hämtade tillbaka punkten ”{{text}}”"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> kommenterade ”{{text}}”",
+      "body": "<actor>{{actor}}</actor> redigerade kommentaren, som nu lyder ”{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> flyttade kommentaren ”{{text}}” till papperskorgen",
+      "restored": "<actor>{{actor}}</actor> hämtade tillbaka kommentaren ”{{text}}”"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> bifogade ”{{name}}”",
+      "deleted": "<actor>{{actor}}</actor> flyttade filen ”{{name}}” till papperskorgen",
+      "restored": "<actor>{{actor}}</actor> hämtade tillbaka filen ”{{name}}”",
+      "moved": "<actor>{{actor}}</actor> flyttade filen ”{{name}}” från ”{{from}}” till ”{{to}}”",
+      "name": "<actor>{{actor}}</actor> bytte namn på filen ”{{before}}” till ”{{after}}”"
+    }
+  },
+  "actions": {
+    "undo": "Ångra",
+    "undoSince": "Ångra allt som {{name}} har gjort från och med här",
+    "restore": "Återställ den här versionen"
+  },
+  "note": {
+    "undoOf": "ångrar en tidigare ändring",
+    "restoredFrom": "återställer en tidigare version"
+  },
+  "undo": {
+    "done_one": "Ändringen har ångrats",
+    "done_other": "{{count}} ändringar har ångrats",
+    "nothing": "Det var redan som tidigare.",
+    "skipped_one": "{{count}} ändring som har rörts sedan dess hoppades över.",
+    "skipped_other": "{{count}} ändringar som har rörts sedan dess hoppades över.",
+    "failed_one": "{{count}} ändring kunde inte ångras.",
+    "failed_other": "{{count}} ändringar kunde inte ångras.",
+    "versionRestored": "Versionen har återställts",
+    "impossible": {
+      "gone": "”{{title}}” finns inte längre.",
+      "place_gone": "Platsen där ”{{title}}” låg finns inte längre.",
+      "place_in_trash": "Platsen där ”{{title}}” låg ligger i papperskorgen.",
+      "trash_gone": "”{{title}}” har raderats permanent från papperskorgen.",
+      "refused": "”{{title}}” kunde inte ångras."
+    },
+    "one": {
+      "title": "Någon har ändrat det här sedan dess",
+      "body": "{{name}} ändrade det efter den här ändringen. Ångrar du nu går de senare ändringarna förlorade.",
+      "bodyUnknown": "Det har ändrats efter den här ändringen. Ångrar du nu går det som har ändrats sedan dess förlorat.",
+      "current": "Nu: ”{{value}}”",
+      "confirm": "Ångra ändå"
+    },
+    "bulk": {
+      "title_one": "Ångra {{count}} ändring av {{name}}?",
+      "title_other": "Ångra {{count}} ändringar av {{name}}?",
+      "body": "Allt går tillbaka till hur det var före ändringen, med de nyaste först. Även det du ångrar sparas i historiken.",
+      "nothing": "Det finns inget kvar att ångra",
+      "conflicts_one": "{{count}} har ändrats sedan dess av någon annan:",
+      "conflicts_other": "{{count}} har ändrats sedan dess av någon annan:",
+      "conflictsList": "Ändrat sedan dess",
+      "conflict": "”{{title}}”: ändrat sedan dess av {{name}}",
+      "conflictUnknown": "”{{title}}”: ändrat sedan dess",
+      "impossible_one": "{{count}} kan inte ångras:",
+      "impossible_other": "{{count}} kan inte ångras:",
+      "skip_one": "Ångra {{count}}, hoppa över resten",
+      "skip_other": "Ångra {{count}}, hoppa över resten",
+      "force": "Ångra alla ändå",
+      "confirm_one": "Ångra {{count}} ändring",
+      "confirm_other": "Ångra {{count}} ändringar",
+      "nothingInBatch": "Inget kvar att ångra i den här omgången",
+      "next_one": "Visa den tidigare",
+      "next_other": "Visa de {{count}} tidigare",
+      "undoneBefore_one": "{{count}} ändring har redan ångrats; det här är nästa omgång.",
+      "undoneBefore_other": "{{count}} ändringar har redan ångrats; det här är nästa omgång.",
+      "remaining_one": "Högst 500 ändringar ångras åt gången. {{count}} äldre återstår, den du valde: den visas när den här omgången är klar.",
+      "remaining_other": "Högst 500 ändringar ångras åt gången. {{count}} äldre återstår, däribland den du valde: de visas när den här omgången är klar."
+    },
+    "left": {
+      "title": "Ångras inte här",
+      "body": "Projekt, tavlor, kolumner och etiketter har ingen historik: det som {{name}} har ändrat i dem förblir som det är.",
+      "item": {
+        "project": "Projektet ”{{title}}”: {{actions}}",
+        "board": "Tavlan ”{{title}}”: {{actions}}",
+        "column": "Kolumnen ”{{title}}”: {{actions}}",
+        "label": "Etiketten ”{{title}}”: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "skapat",
+          "updated": "ändrat",
+          "moved": "flyttat",
+          "deleted": "raderat"
+        },
+        "board": {
+          "created": "skapad",
+          "updated": "ändrad",
+          "moved": "flyttad",
+          "deleted": "raderad"
+        },
+        "column": {
+          "created": "skapad",
+          "updated": "ändrad",
+          "moved": "flyttad",
+          "deleted": "raderad"
+        },
+        "label": {
+          "created": "skapad",
+          "updated": "ändrad",
+          "moved": "flyttad",
+          "deleted": "raderad"
+        }
+      },
+      "more_one": "Och {{count}} till.",
+      "more_other": "Och {{count}} till."
+    }
+  }
+}

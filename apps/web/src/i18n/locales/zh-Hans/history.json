@@ -1,0 +1,168 @@
+{
+  "title": "“{{name}}”的历史记录",
+  "intro_other": "最近 {{count}} 天内的所有更改及操作者。",
+  "empty_other": "最近 {{count}} 天内没有更改。",
+  "list": "更改记录",
+  "entry": "{{name}}，{{when}}",
+  "older": "显示更早的更改",
+  "showChanges": "查看改动内容",
+  "hideChanges": "隐藏改动内容",
+  "lines": "新增行数：{{added}}。删除行数：{{removed}}。",
+  "loadFailed": "无法加载改动内容。请重试。",
+  "diff": "逐行改动",
+  "added": "新增：",
+  "removed": "删除：",
+  "unchanged_other": "{{count}} 行未改动",
+  "noLineChanges": "没有行发生变化。",
+  "movedTo": "原位置已不存在，因此放到了：{{place}}",
+  "quoted": "“{{name}}”",
+  "unnamedLabel": "（无名称）",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> 创建了此页面",
+      "title": "<actor>{{actor}}</actor> 将名称从“{{before}}”改为“{{after}}”",
+      "iconSet": "<actor>{{actor}}</actor> 将图标改为 {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor> 移除了图标",
+      "content": "<actor>{{actor}}</actor> 编辑了内容",
+      "movedInto": "<actor>{{actor}}</actor> 将它移入了“{{to}}”",
+      "movedTop": "<actor>{{actor}}</actor> 将它移到了项目顶层",
+      "movedToProject": "<actor>{{actor}}</actor> 将它移到了项目“{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor> 将它移入了项目“{{project}}”中的“{{to}}”",
+      "deleted": "<actor>{{actor}}</actor> 将它移入了回收站",
+      "restored": "<actor>{{actor}}</actor> 将它从回收站恢复"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> 在“{{column}}”中创建了此卡片",
+      "title": "<actor>{{actor}}</actor> 将名称从“{{before}}”改为“{{after}}”",
+      "description": "<actor>{{actor}}</actor> 编辑了描述",
+      "dueSet": "<actor>{{actor}}</actor> 将截止日期设为 {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor> 移除了截止日期",
+      "labelsAdded_other": "<actor>{{actor}}</actor> 添加了标签{{added}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> 移除了标签{{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor> 添加了{{added}}，移除了{{removed}}",
+      "moved": "<actor>{{actor}}</actor> 将它从“{{from}}”移到“{{to}}”",
+      "archived": "<actor>{{actor}}</actor> 归档了它",
+      "unarchived": "<actor>{{actor}}</actor> 取消了它的归档",
+      "completed": "<actor>{{actor}}</actor> 将它标记为已完成",
+      "uncompleted": "<actor>{{actor}}</actor> 将它标记为未完成",
+      "deleted": "<actor>{{actor}}</actor> 将它移入了回收站",
+      "restored": "<actor>{{actor}}</actor> 将它从回收站恢复",
+      "linked": "<actor>{{actor}}</actor> 将它关联到页面“{{page}}”",
+      "unlinked": "<actor>{{actor}}</actor> 取消了它与页面“{{page}}”的关联",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> 将它从“{{from}}”移到“{{to}}”，并去掉了属于原看板的标签{{removed}}"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> 添加了清单“{{title}}”",
+      "title": "<actor>{{actor}}</actor> 将清单“{{before}}”重命名为“{{after}}”",
+      "moved": "<actor>{{actor}}</actor> 将清单“{{title}}”从第 {{from}} 位移到第 {{to}} 位",
+      "deleted": "<actor>{{actor}}</actor> 将清单“{{title}}”移入了回收站",
+      "restored": "<actor>{{actor}}</actor> 恢复了清单“{{title}}”"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> 向“{{checklist}}”添加了“{{text}}”",
+      "text": "<actor>{{actor}}</actor> 将清单项“{{before}}”改为“{{after}}”",
+      "done": "<actor>{{actor}}</actor> 勾选了“{{text}}”",
+      "undone": "<actor>{{actor}}</actor> 取消勾选了“{{text}}”",
+      "moved": "<actor>{{actor}}</actor> 将清单项“{{text}}”从第 {{from}} 位移到第 {{to}} 位",
+      "deleted": "<actor>{{actor}}</actor> 将清单项“{{text}}”移入了回收站",
+      "restored": "<actor>{{actor}}</actor> 恢复了清单项“{{text}}”"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> 发表评论“{{text}}”",
+      "body": "<actor>{{actor}}</actor> 编辑了评论，现在内容为“{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> 将评论“{{text}}”移入了回收站",
+      "restored": "<actor>{{actor}}</actor> 恢复了评论“{{text}}”"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> 添加了附件“{{name}}”",
+      "deleted": "<actor>{{actor}}</actor> 将文件“{{name}}”移入了回收站",
+      "restored": "<actor>{{actor}}</actor> 恢复了文件“{{name}}”",
+      "moved": "<actor>{{actor}}</actor> 将文件“{{name}}”从“{{from}}”移到“{{to}}”",
+      "name": "<actor>{{actor}}</actor> 将文件“{{before}}”重命名为“{{after}}”"
+    }
+  },
+  "actions": {
+    "undo": "撤销",
+    "undoSince": "撤销 {{name}} 从此处起的所有操作",
+    "restore": "恢复此版本"
+  },
+  "note": {
+    "undoOf": "撤销了之前的一次更改",
+    "restoredFrom": "恢复了之前的版本"
+  },
+  "undo": {
+    "done_other": "已撤销 {{count}} 处更改",
+    "nothing": "本来就和之前一样。",
+    "skipped_other": "跳过了 {{count}} 处此后又被改动过的更改。",
+    "failed_other": "{{count}} 处更改无法撤销。",
+    "versionRestored": "版本已恢复",
+    "impossible": {
+      "gone": "“{{title}}”已不存在。",
+      "place_gone": "“{{title}}”原来所在的位置已不存在。",
+      "place_in_trash": "“{{title}}”原来所在的位置在回收站中。",
+      "trash_gone": "“{{title}}”已从回收站中永久删除。",
+      "refused": "无法撤销“{{title}}”。"
+    },
+    "one": {
+      "title": "此后有人改动过",
+      "body": "{{name}} 在这次更改之后又改动过它。现在撤销会丢弃对方的改动。",
+      "bodyUnknown": "这次更改之后它又变过。现在撤销会丢弃此后的改动。",
+      "current": "现在：“{{value}}”",
+      "confirm": "仍然撤销"
+    },
+    "bulk": {
+      "title_other": "撤销 {{name}} 的 {{count}} 处更改？",
+      "body": "每项内容都会回到更改之前的状态，从最新的更改开始。撤销操作也会记入历史记录。",
+      "nothing": "没有可撤销的内容了",
+      "conflicts_other": "有 {{count}} 处此后被别人改动过：",
+      "conflictsList": "此后有改动",
+      "conflict": "“{{title}}”：此后被 {{name}} 改动过",
+      "conflictUnknown": "“{{title}}”：此后有改动",
+      "impossible_other": "{{count}} 处无法撤销：",
+      "skip_other": "撤销 {{count}} 处，跳过其余",
+      "force": "仍然全部撤销",
+      "confirm_other": "撤销 {{count}} 处更改",
+      "nothingInBatch": "这一批中没有可撤销的内容了",
+      "next_other": "显示更早的 {{count}} 处",
+      "undoneBefore_other": "已撤销 {{count}} 处更改；这是下一批。",
+      "remaining_other": "一次最多撤销 500 处更改。还剩 {{count}} 处更早的更改（包括你选中的那处）：这一批完成后会显示。"
+    },
+    "left": {
+      "title": "此处不会撤销",
+      "body": "项目、看板、列和标签没有历史记录：{{name}} 对它们所做的更改保持原样。",
+      "item": {
+        "project": "项目“{{title}}”：{{actions}}",
+        "board": "看板“{{title}}”：{{actions}}",
+        "column": "列“{{title}}”：{{actions}}",
+        "label": "标签“{{title}}”：{{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "创建",
+          "updated": "修改",
+          "moved": "移动",
+          "deleted": "删除"
+        },
+        "board": {
+          "created": "创建",
+          "updated": "修改",
+          "moved": "移动",
+          "deleted": "删除"
+        },
+        "column": {
+          "created": "创建",
+          "updated": "修改",
+          "moved": "移动",
+          "deleted": "删除"
+        },
+        "label": {
+          "created": "创建",
+          "updated": "修改",
+          "moved": "移动",
+          "deleted": "删除"
+        }
+      },
+      "more_other": "另有 {{count}} 项。"
+    }
+  }
+}

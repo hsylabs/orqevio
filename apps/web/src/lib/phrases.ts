@@ -2,21 +2,29 @@ import i18n from 'i18next'
 import { onSessionEnded } from './api'
 
 /**
- * Japanese has no spaces: a title breaks between phrases, never inside a word ("ござい|ます").
- * Chromium tells phrases apart itself (`word-break: auto-phrase`); elsewhere BudouX does, the same
- * model Chromium's is based on. This is the part of it the app starts with: it loads BudouX as soon
- * as the app is in Japanese in a browser that can't tell phrases apart, so the first page doesn't
- * wait for it. The titles themselves are split in components/Phrases.tsx.
+ * Japanese and Chinese have no spaces: a title breaks between phrases, never inside a word
+ * ("ござい|ます"). Chromium tells Japanese phrases apart itself (`word-break: auto-phrase`); elsewhere,
+ * and for Chinese everywhere, BudouX does, with the models Chromium's is based on. This is the part
+ * of it the app starts with: it loads BudouX as soon as the app is in one of these languages and the
+ * browser can't tell its phrases apart, so the first page doesn't wait for it. The titles themselves
+ * are split in components/Phrases.tsx.
  */
 export const nativePhrases = typeof CSS !== 'undefined' && CSS.supports('word-break', 'auto-phrase')
 
+/** The languages of the app whose titles break between phrases. */
+export type PhrasedLanguage = 'ja' | 'zh-Hans' | 'zh-Hant'
+export const phrasedLanguage = (language: string | undefined): PhrasedLanguage | null => (language === 'ja' || language === 'zh-Hans' || language === 'zh-Hant' ? language : null)
+
+/** Whether the browser tells the phrases of a language apart itself: Chromium, only Japanese ones. */
+export const toldByBrowser = (language: PhrasedLanguage) => language === 'ja' && nativePhrases
+
 export type Parse = (text: string) => string[]
-let parse: Parse | null = null
+let parsers: Record<PhrasedLanguage, Parse> | null = null
 let loading: Promise<void> | null = null
 const waiting = new Set<() => void>()
 
-/** BudouX's Japanese parser, once it is there. */
-export const phraseParser = () => parse
+/** BudouX's parser for a language, once it is there. */
+export const phraseParser = (language: PhrasedLanguage = 'ja') => parsers?.[language] ?? null
 
 /** Runs `done` when BudouX is there. */
 export function onPhraseParser(done: () => void) {
@@ -26,12 +34,15 @@ export function onPhraseParser(done: () => void) {
   }
 }
 
-export function loadPhrases() {
-  if (nativePhrases || parse) return
+export function loadPhrases(language: PhrasedLanguage = 'ja') {
+  if (toldByBrowser(language) || parsers) return
   loading ??= import('budoux')
-    .then(({ Parser, jaModel }) => {
-      const parser = new Parser(jaModel)
-      parse = (text) => parser.parse(text)
+    .then(({ Parser, jaModel, zhHansModel, zhHantModel }) => {
+      const parser = (model: typeof jaModel): Parse => {
+        const loaded = new Parser(model)
+        return (text) => loaded.parse(text)
+      }
+      parsers = { ja: parser(jaModel), 'zh-Hans': parser(zhHansModel), 'zh-Hant': parser(zhHantModel) }
       for (const done of waiting) done()
     })
     // Without it, titles break as the browser breaks them; a later title tries again.
@@ -40,10 +51,14 @@ export function loadPhrases() {
     })
 }
 
-/** From the start, and whenever the app turns to Japanese. */
+/** From the start, and whenever the app turns to one of these languages. */
 export function followLanguageForPhrases() {
-  if (i18n.resolvedLanguage === 'ja') loadPhrases()
-  i18n.on('languageChanged', (language) => language === 'ja' && loadPhrases())
+  const load = (language: string | undefined) => {
+    const phrased = phrasedLanguage(language)
+    if (phrased) loadPhrases(phrased)
+  }
+  load(i18n.resolvedLanguage)
+  i18n.on('languageChanged', load)
 }
 
 /** The phrases of the titles shown lately, so each is split once: the last 2000. */

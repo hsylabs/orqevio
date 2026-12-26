@@ -37,7 +37,7 @@ export class CommentService {
     this.access.requireScope(actor, scope)
     const [card] = await this.deps.db.select().from(cards).where(eq(cards.id, cardId))
     if (!card) throw notFound('Card')
-    const role = await this.access.workspace(actor, card.workspaceId)
+    const role = await this.access.board(actor, card.workspaceId, card.boardId, 'Card')
     return { card, owner: actor.kind === 'user' && role === 'owner' }
   }
 
@@ -45,6 +45,7 @@ export class CommentService {
     const [row] = await this.deps.db.select().from(cardComments).where(eq(cardComments.id, commentId))
     if (!row) throw notFound('Comment')
     // Not even that it exists, to whoever can't reach its card.
+    this.access.requireReach(actor, this.deps.db, { cardId: row.cardId }, 'Comment')
     const { card, owner } = await this.card(actor, row.cardId, scope).catch((error: unknown) => {
       throw error instanceof AppError && error.status === 404 ? notFound('Comment') : error
     })

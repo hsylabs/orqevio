@@ -1,0 +1,168 @@
+{
+  "title": "Lịch sử của “{{name}}”",
+  "intro_other": "Mọi thay đổi trong {{count}} ngày qua, kèm người thực hiện.",
+  "empty_other": "Không có thay đổi nào trong {{count}} ngày qua.",
+  "list": "Các thay đổi",
+  "entry": "{{name}}, {{when}}",
+  "older": "Hiện thay đổi cũ hơn",
+  "showChanges": "Xem nội dung thay đổi",
+  "hideChanges": "Ẩn nội dung thay đổi",
+  "lines": "Số dòng thêm: {{added}}. Số dòng xóa: {{removed}}.",
+  "loadFailed": "Không tải được nội dung thay đổi. Hãy thử lại.",
+  "diff": "Nội dung thay đổi, theo từng dòng",
+  "added": "Đã thêm: ",
+  "removed": "Đã xóa: ",
+  "unchanged_other": "{{count}} dòng không đổi",
+  "noLineChanges": "Không có dòng nào thay đổi.",
+  "movedTo": "Vị trí cũ không còn nên đã chuyển đến {{place}}",
+  "quoted": "“{{name}}”",
+  "unnamedLabel": "(không tên)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> đã tạo trang này",
+      "title": "<actor>{{actor}}</actor> đã đổi tên từ “{{before}}” thành “{{after}}”",
+      "iconSet": "<actor>{{actor}}</actor> đã đổi biểu tượng thành {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor> đã gỡ biểu tượng",
+      "content": "<actor>{{actor}}</actor> đã sửa nội dung",
+      "movedInto": "<actor>{{actor}}</actor> đã chuyển trang vào “{{to}}”",
+      "movedTop": "<actor>{{actor}}</actor> đã chuyển trang lên cấp cao nhất của dự án",
+      "movedToProject": "<actor>{{actor}}</actor> đã chuyển trang sang dự án “{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor> đã chuyển trang vào “{{to}}”, trong dự án “{{project}}”",
+      "deleted": "<actor>{{actor}}</actor> đã chuyển trang vào thùng rác",
+      "restored": "<actor>{{actor}}</actor> đã lấy trang lại từ thùng rác"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> đã tạo thẻ này trong “{{column}}”",
+      "title": "<actor>{{actor}}</actor> đã đổi tên từ “{{before}}” thành “{{after}}”",
+      "description": "<actor>{{actor}}</actor> đã sửa mô tả",
+      "dueSet": "<actor>{{actor}}</actor> đã đặt ngày đến hạn là {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor> đã bỏ ngày đến hạn",
+      "labelsAdded_other": "<actor>{{actor}}</actor> đã thêm nhãn {{added}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> đã gỡ nhãn {{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor> đã thêm {{added}} và gỡ {{removed}}",
+      "moved": "<actor>{{actor}}</actor> đã chuyển thẻ từ “{{from}}” sang “{{to}}”",
+      "archived": "<actor>{{actor}}</actor> đã lưu trữ thẻ",
+      "unarchived": "<actor>{{actor}}</actor> đã đưa thẻ ra khỏi kho lưu trữ",
+      "completed": "<actor>{{actor}}</actor> đã đánh dấu thẻ là hoàn thành",
+      "uncompleted": "<actor>{{actor}}</actor> đã đánh dấu thẻ là chưa hoàn thành",
+      "deleted": "<actor>{{actor}}</actor> đã chuyển thẻ vào thùng rác",
+      "restored": "<actor>{{actor}}</actor> đã lấy thẻ lại từ thùng rác",
+      "linked": "<actor>{{actor}}</actor> đã liên kết thẻ với trang “{{page}}”",
+      "unlinked": "<actor>{{actor}}</actor> đã bỏ liên kết của thẻ với trang “{{page}}”",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> đã chuyển thẻ từ “{{from}}” sang “{{to}}” và gỡ nhãn {{removed}} thuộc về bảng kia"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> đã thêm danh sách kiểm tra “{{title}}”",
+      "title": "<actor>{{actor}}</actor> đã đổi tên danh sách kiểm tra “{{before}}” thành “{{after}}”",
+      "moved": "<actor>{{actor}}</actor> đã chuyển danh sách kiểm tra “{{title}}” từ vị trí {{from}} đến {{to}}",
+      "deleted": "<actor>{{actor}}</actor> đã chuyển danh sách kiểm tra “{{title}}” vào thùng rác",
+      "restored": "<actor>{{actor}}</actor> đã lấy lại danh sách kiểm tra “{{title}}”"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> đã thêm “{{text}}” vào “{{checklist}}”",
+      "text": "<actor>{{actor}}</actor> đã đổi mục “{{before}}” thành “{{after}}”",
+      "done": "<actor>{{actor}}</actor> đã đánh dấu “{{text}}”",
+      "undone": "<actor>{{actor}}</actor> đã bỏ đánh dấu “{{text}}”",
+      "moved": "<actor>{{actor}}</actor> đã chuyển mục “{{text}}” từ vị trí {{from}} đến {{to}}",
+      "deleted": "<actor>{{actor}}</actor> đã chuyển mục “{{text}}” vào thùng rác",
+      "restored": "<actor>{{actor}}</actor> đã lấy lại mục “{{text}}”"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> đã bình luận “{{text}}”",
+      "body": "<actor>{{actor}}</actor> đã sửa bình luận, giờ là “{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> đã chuyển bình luận “{{text}}” vào thùng rác",
+      "restored": "<actor>{{actor}}</actor> đã lấy lại bình luận “{{text}}”"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> đã đính kèm “{{name}}”",
+      "deleted": "<actor>{{actor}}</actor> đã chuyển tệp “{{name}}” vào thùng rác",
+      "restored": "<actor>{{actor}}</actor> đã lấy lại tệp “{{name}}”",
+      "moved": "<actor>{{actor}}</actor> đã chuyển tệp “{{name}}” từ “{{from}}” sang “{{to}}”",
+      "name": "<actor>{{actor}}</actor> đã đổi tên tệp “{{before}}” thành “{{after}}”"
+    }
+  },
+  "actions": {
+    "undo": "Hoàn tác",
+    "undoSince": "Hoàn tác mọi việc {{name}} đã làm từ đây",
+    "restore": "Khôi phục phiên bản này"
+  },
+  "note": {
+    "undoOf": "hoàn tác một thay đổi trước đó",
+    "restoredFrom": "khôi phục một phiên bản trước đó"
+  },
+  "undo": {
+    "done_other": "Đã hoàn tác {{count}} thay đổi",
+    "nothing": "Đã giống như trước rồi.",
+    "skipped_other": "Đã bỏ qua {{count}} thay đổi vì đã bị chỉnh sau đó.",
+    "failed_other": "Không hoàn tác được {{count}} thay đổi.",
+    "versionRestored": "Đã khôi phục phiên bản",
+    "impossible": {
+      "gone": "“{{title}}” không còn tồn tại.",
+      "place_gone": "Nơi từng chứa “{{title}}” không còn tồn tại.",
+      "place_in_trash": "Nơi từng chứa “{{title}}” đang ở trong thùng rác.",
+      "trash_gone": "“{{title}}” đã bị xóa vĩnh viễn khỏi thùng rác.",
+      "refused": "Không hoàn tác được “{{title}}”."
+    },
+    "one": {
+      "title": "Đã có người thay đổi sau đó",
+      "body": "{{name}} đã sửa sau thay đổi này. Hoàn tác bây giờ sẽ bỏ đi những gì họ đã làm.",
+      "bodyUnknown": "Nội dung đã đổi sau thay đổi này. Hoàn tác bây giờ sẽ bỏ đi những gì thay đổi sau đó.",
+      "current": "Hiện tại: “{{value}}”",
+      "confirm": "Vẫn hoàn tác"
+    },
+    "bulk": {
+      "title_other": "Hoàn tác {{count}} thay đổi của {{name}}?",
+      "body": "Từng thứ trở về như trước khi bị thay đổi, từ mới nhất trở đi. Việc hoàn tác cũng được ghi vào lịch sử.",
+      "nothing": "Không còn gì để hoàn tác",
+      "conflicts_other": "{{count}} thay đổi đã bị người khác chỉnh sau đó:",
+      "conflictsList": "Đã bị chỉnh sau đó",
+      "conflict": "“{{title}}”: {{name}} đã chỉnh sau đó",
+      "conflictUnknown": "“{{title}}”: đã bị chỉnh sau đó",
+      "impossible_other": "{{count}} thay đổi không thể hoàn tác:",
+      "skip_other": "Hoàn tác {{count}}, bỏ qua phần còn lại",
+      "force": "Vẫn hoàn tác tất cả",
+      "confirm_other": "Hoàn tác {{count}} thay đổi",
+      "nothingInBatch": "Không còn gì để hoàn tác trong đợt này",
+      "next_other": "Hiện {{count}} thay đổi trước đó",
+      "undoneBefore_other": "Đã hoàn tác {{count}} thay đổi; đây là đợt tiếp theo.",
+      "remaining_other": "Mỗi lần hoàn tác tối đa 500 thay đổi. Còn {{count}} thay đổi cũ hơn, gồm cả thay đổi bạn đã chọn: chúng sẽ hiện khi đợt này hoàn tất."
+    },
+    "left": {
+      "title": "Không hoàn tác được ở đây",
+      "body": "Dự án, bảng, cột và nhãn không có lịch sử: những gì {{name}} đã thay đổi ở chúng được giữ nguyên.",
+      "item": {
+        "project": "Dự án “{{title}}”: {{actions}}",
+        "board": "Bảng “{{title}}”: {{actions}}",
+        "column": "Cột “{{title}}”: {{actions}}",
+        "label": "Nhãn “{{title}}”: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "đã tạo",
+          "updated": "đã thay đổi",
+          "moved": "đã di chuyển",
+          "deleted": "đã xóa"
+        },
+        "board": {
+          "created": "đã tạo",
+          "updated": "đã thay đổi",
+          "moved": "đã di chuyển",
+          "deleted": "đã xóa"
+        },
+        "column": {
+          "created": "đã tạo",
+          "updated": "đã thay đổi",
+          "moved": "đã di chuyển",
+          "deleted": "đã xóa"
+        },
+        "label": {
+          "created": "đã tạo",
+          "updated": "đã thay đổi",
+          "moved": "đã di chuyển",
+          "deleted": "đã xóa"
+        }
+      },
+      "more_other": "Và {{count}} mục nữa."
+    }
+  }
+}

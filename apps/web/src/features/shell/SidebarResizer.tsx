@@ -1,5 +1,6 @@
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { readingSign } from '../../lib/direction'
 import { localPref, setLocalPref } from '../../lib/theme'
 
 /** How wide the side panel can be on a wide window, in px; a phone's drawer keeps its own width. */
@@ -50,7 +51,7 @@ export function SidebarResizer({ width, onWidth, onResizing }: { width: number; 
     const move = (ev: globalThis.PointerEvent) => {
       // The button was let go where the page didn't hear it, outside the window for instance.
       if (ev.buttons === 0) return end()
-      latest = clampWidth(start + ev.clientX - startX)
+      latest = clampWidth(start + (ev.clientX - startX) * readingSign())
       onWidth(latest)
     }
     const end = () => {
@@ -72,7 +73,7 @@ export function SidebarResizer({ width, onWidth, onResizing }: { width: number; 
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    const step = e.shiftKey ? BIG_STEP : STEP
+    const step = (e.shiftKey ? BIG_STEP : STEP) * readingSign()
     const next =
       e.key === 'ArrowRight' ? width + step : e.key === 'ArrowLeft' ? width - step : e.key === 'Home' ? SIDEBAR_WIDTH.min : e.key === 'End' ? SIDEBAR_WIDTH.max : null
     if (next === null) return
@@ -93,7 +94,7 @@ export function SidebarResizer({ width, onWidth, onResizing }: { width: number; 
       onPointerDown={onPointerDown}
       onKeyDown={onKeyDown}
       onDoubleClick={() => set(SIDEBAR_WIDTH.normal)}
-      className="group/resize absolute inset-y-0 -right-1.5 z-10 flex w-3 cursor-col-resize touch-none justify-center outline-none max-[900px]:hidden"
+      className="group/resize absolute inset-y-0 -end-1.5 z-10 flex w-3 cursor-col-resize touch-none justify-center outline-none max-[900px]:hidden"
     >
       <span className="h-full w-0.5 rounded-full bg-transparent transition-colors group-hover/resize:bg-line-strong group-focus-visible/resize:bg-accent group-active/resize:bg-accent" />
     </div>

@@ -8,6 +8,7 @@
         <a href="#button">Per Button</a>
         <a href="#docker">Mit Docker</a>
         <a href="#access">Erste Anmeldung</a>
+        <a href="#app">Als App</a>
         <a href="#backups">Sicherungen und Export</a>
         <a href="#agents">Agenten verbinden</a>
         <a href="#update">Aktualisieren</a>
@@ -69,8 +70,17 @@
       <li><strong>Speichere deinen Zugangsschlüssel.</strong> Orqevio erzeugt einen zufälligen 160-Bit-Schlüssel und zeigt ihn nur einmal an. Speichere ihn in deinem Passwort-Manager: Mehr brauchst du nicht, um dich auf jedem Gerät anzumelden.</li>
       <li><strong>Wenn du ihn verlierst,</strong> erzeuge einen neuen Code mit <code>npx create-orqevio@latest recover</code> (Cloudflare) oder <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) und gib ihn unter „Schlüssel verloren?“ ein. Dein Tresor ist davon nicht betroffen: Der Server kennt sein Master-Passwort nie.</li>
     </ol>
-    <p>Deine Instanz übernimmt beim Einrichten die Sprache deines Browsers: Englisch, Spanisch, Französisch, Portugiesisch, Italienisch, Deutsch, Niederländisch oder Japanisch. Du kannst sie jederzeit unter <strong>Einstellungen</strong> ändern.</p>
+    <p>Deine Instanz übernimmt beim Einrichten die Sprache deines Browsers: Englisch, Spanisch, Französisch, Portugiesisch, Italienisch, Deutsch, Niederländisch, Polnisch, Schwedisch, Russisch, Türkisch, Indonesisch, Vietnamesisch, Arabisch, Hindi, Thai, Japanisch, Koreanisch oder Chinesisch (vereinfacht oder traditionell). Du kannst sie jederzeit unter <strong>Einstellungen</strong> ändern.</p>
     <p class="note"><strong>Deine Daten, deine Verantwortung.</strong> Orqevio wird ohne Gewähr bereitgestellt, so wie es ist. Bewahre deinen Zugangsschlüssel und den Wiederherstellungsschlüssel deines Tresors sicher auf, bewahre deine Sicherungen auch an einem anderen Ort auf und exportiere deinen Tresor von Zeit zu Zeit.</p>
+
+    <h2 id="app">Als App auf Handy und Computer</h2>
+    <p>Deine Kopie lässt sich als App installieren, mit eigenem Symbol und Fenster. Sie braucht weiterhin die Verbindung zu deiner Kopie und wird mit ihr aktualisiert. Deine Kopie muss über HTTPS erreichbar sein.</p>
+    <ul>
+      <li><strong>iPhone und iPad:</strong> öffne deine Kopie in Safari, tippe auf <strong>Teilen</strong> und wähle <strong>Zu Home-Bildschirm hinzufügen</strong>.</li>
+      <li><strong>Android:</strong> öffne deine Kopie in Chrome, öffne das Menü ⋮ und wähle <strong>Installieren und Verknüpfung erstellen</strong> → <strong>Installieren</strong> (oder <strong>Zum Startbildschirm hinzufügen</strong>).</li>
+      <li><strong>Computer:</strong> in Chrome oder Edge über das Installationssymbol in der Adressleiste; in Safari auf dem Mac über <strong>Ablage → Zum Dock hinzufügen</strong>.</li>
+    </ul>
+    <p>Beim ersten Mal fragt sie eventuell noch einmal nach deinem Zugangsschlüssel.</p>
 
     <h2 id="backups">Sicherungen und Export</h2>
     <p>Deine Instanz sichert sich jeden Tag selbst, mit dem Tresor, dem Papierkorb, dem Verlauf und den Anhängen, und behält die 7 neuesten täglichen Sicherungen, die 7 neuesten von Hand erstellten und die vor der letzten Wiederherstellung erstellte: mit Docker im Ordner <code>backups</code> ihres Volumes, auf Cloudflare im R2-Bucket <code>&lt;Name&gt;-backups</code> deines Kontos. Unter <strong>Einstellungen → Sicherungen</strong> siehst du sie, erstellst mit <strong>Jetzt sichern</strong> eine neue und stellst nach Eingabe deines Zugangsschlüssels jede davon wieder her. Vor dem Wiederherstellen sichert sich deine Instanz so, wie sie gerade ist, damit du zurückkehren kannst.</p>
@@ -101,19 +111,25 @@
     </div>
 
     <h2 id="uninstall">Deinstallieren</h2>
-    <p><strong>Einstellungen → Orqevio deinstallieren</strong> löscht alles endgültig: Arbeitsbereiche, Dokumente, Anhänge, den Tresor und den Zugang deiner Agenten. Du bestätigst mit deinem Zugangsschlüssel und indem du den Namen der Instanz eingibst. Danach zeigt dir die Instanz, wie du den Rest entfernst:</p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Installation</th><th scope="col">So entfernst du den Rest</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Per Befehl</td><td><code>npx create-orqevio@latest uninstall</code> löscht den Worker und seinen Bucket. Er kann auch alles in einem Schritt erledigen, ohne die Einstellungen: Er fragt nach der Adresse deiner Instanz, um sie vorher zu leeren</td></tr>
-          <tr><td>Per Button</td><td>Den Worker und seinen R2-Bucket im Cloudflare-Dashboard, danach das Repository, das der Button angelegt hat</td></tr>
-          <tr><td>Mit Docker</td><td><code>docker compose down -v</code>, danach den Ordner, in dem du sie installiert hast</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p><strong>Einstellungen → Orqevio deinstallieren</strong> löscht alles endgültig: Arbeitsbereiche, Dokumente, Anhänge, den Tresor und den Zugang deiner Agenten. Du bestätigst mit deinem Zugangsschlüssel und indem du den Namen der Instanz eingibst. Danach zeigt dir die Instanz, wie du den Rest entfernst.</p>
+    <p class="note"><strong>Nimm vorher mit, was du behalten willst.</strong> <strong>Einstellungen → Deine Daten exportieren</strong> lädt ein ZIP herunter; der Tresor hat seinen eigenen verschlüsselten Export.</p>
+    <h3>Per Befehl installiert</h3>
+    <p><code>npx create-orqevio@latest uninstall</code> erledigt auf deinem Computer alles, ohne die Einstellungen: Der Befehl fragt, ob auch die Sicherungen gelöscht werden sollen, lässt dich den Namen der Instanz eingeben und fragt, falls ihre Buckets noch Dateien enthalten, nach der Adresse deiner Instanz, um sie vorher zu leeren. Ergänze <code>--name &lt;Name&gt;</code>, wenn deine Instanz nicht <code>orqevio</code> heißt.</p>
+    <h3>Per Button installiert</h3>
+    <p>In dieser Reihenfolge:</p>
+    <ol>
+      <li>In deiner Instanz, <strong>Einstellungen → Orqevio deinstallieren</strong>: löscht deine Daten und Anhänge und lässt dich die Sicherungen behalten oder löschen. Danach zeigt sie, was übrig ist, mit den Namen ihres Workers und ihrer Buckets.</li>
+      <li>Lösche in Cloudflare den Worker: <strong>Workers &amp; Pages → dein Worker → Settings → Delete</strong>.</li>
+      <li>Lösche die zwei R2-Buckets, die dieser Bildschirm nennt, für Anhänge und für Sicherungen: <strong>R2 → Bucket → Settings → Delete Bucket</strong>. Ein Bucket muss vorher leer sein (<strong>Empty Bucket</strong>, an derselben Stelle). Behalte den für Sicherungen, wenn du vielleicht wieder eine Instanz installierst und sie wiederherstellen willst.</li>
+      <li>Lösche in GitHub oder GitLab das Repository, das der Button angelegt hat.</li>
+      <li>Lösche in Cloudflare unter <strong>My Profile → API Tokens</strong> ihr Build-Token, falls nichts anderes es nutzt.</li>
+    </ol>
+    <h3>Mit Docker</h3>
+    <ol>
+      <li>Um die Sicherungen zu behalten, kopiere sie zuerst aus dem Installationsordner heraus: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Hast du <code>BACKUP_DIR</code> geändert, kopiere stattdessen diesen Ordner. Nichts zu kopieren brauchst du, wenn es ein Ordner deines Servers ist, den du in den Container eingebunden hast: Dort bleiben die Sicherungen.</li>
+      <li><code>docker compose down -v</code> löscht die Container und das Volume mit allem darin.</li>
+      <li>Lösche die heruntergeladenen Dateien <code>docker-compose.yml</code> und <code>.env</code>.</li>
+    </ol>
 
     <h2 id="costs">Kosten</h2>
     <p>Orqevio selbst kostet nichts. Mit Docker zahlst du für deinen Server. Bei Cloudflare reicht der kostenlose Plan für die private Nutzung:</p>

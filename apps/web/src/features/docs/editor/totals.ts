@@ -1,3 +1,4 @@
+import { intlLocale } from '../../../lib/intl-locale'
 import type { Node as PMNode } from '@tiptap/pm/model'
 import { TableMap } from '@tiptap/pm/tables'
 
@@ -33,7 +34,7 @@ export function decimalSignOf(locale: string): DecimalSign {
  * The units a number can carry after it, as written in any of the app's languages. Only these: a
  * word after a number is more often a month («3 dic») or the time of day («9 am»), which don't add up.
  */
-const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB'
+const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB|zł|원|円|元|kr|TL|руб\\.?|đ|บาท|ر\\.س|د\\.إ|ج\\.م'
 
 /**
  * A number as written in a cell: a sign, a currency before it or after it («$5», «12 €») or a unit
@@ -41,7 +42,7 @@ const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB'
  * the digits with their separators, still to be read.
  */
 const CELL = new RegExp(
-  String.raw`^([-+\u2212])?\s*(\p{Sc})?(\s*)([-+\u2212])?(\d(?:[\d.,'’\u00A0\u202F\u2009 ]*\d)?|[.,]\d+)(\s*)(\p{Sc}|${UNITS})?$`,
+  String.raw`^([-+\u2212])?\s*(\p{Sc}|Rp\.?)?(\s*)([-+\u2212])?(\d(?:[\d.,'’\u00A0\u202F\u2009 ]*\d)?|[.,]\d+)(\s*)(\p{Sc}|${UNITS})?$`,
   'u',
 )
 /** What groups digits by thousands besides a dot or a comma: spaces of any width and apostrophes. */
@@ -128,10 +129,28 @@ function read(body: string, decimal: DecimalSign): { value: number; decimals: nu
   const [whole = '', fraction = ''] = parts
   if (parts.length === 2 && !/^\d+$/.test(fraction)) return null
   const groups = whole.split(new RegExp(`[${other === '.' ? '\\.' : ','}'’\\u00A0\\u202F\\u2009 ]`))
-  if (groups.length > 1 && (!/^\d{1,3}$/.test(groups[0]!) || groups.slice(1).some((group) => !/^\d{3}$/.test(group)))) return null
+  // Indian numbers group by twos before the last three: «1,25,000».
+  const lakhs = other === ',' && /^\d{1,2}(?:,\d{2})+,\d{3}$/.test(whole)
+  if (!lakhs && groups.length > 1 && (!/^\d{1,3}$/.test(groups[0]!) || groups.slice(1).some((group) => !/^\d{3}$/.test(group)))) return null
   const digits = groups.join('') || '0'
   if (!/^\d+$/.test(digits)) return null
   return { value: Number(`${digits}.${fraction || '0'}`), decimals: fraction.length }
+}
+
+/** What a cell holds that is something: a lone dash says there is nothing. */
+export const isFilled = (text: string) => text.trim() !== '' && !NOTHING.test(text.trim())
+
+/** The number each cell of a column holds, or null where it holds none; read as figuresOf reads them. */
+export function valuesOf(texts: readonly string[], language: DecimalSign): Array<number | null> {
+  const cells = texts.map((text) => (isFilled(text) ? written(text) : null))
+  const decimal = decimalSignOfBodies(
+    cells.flatMap((one) => one?.body ?? []),
+    language,
+  )
+  return cells.map((one) => {
+    const number = one && read(one.body, decimal)
+    return number ? one.sign * number.value : null
+  })
 }
 
 /** What a column's cells add up to, read as numbers. */
@@ -149,15 +168,18 @@ export interface ColumnFigures {
 }
 
 /** The figures of a column, from what its cells say; empty ones, or ones with only a dash, left out. */
-export function figuresOf(texts: readonly string[], language: DecimalSign): ColumnFigures {
-  const filled = texts.map((text) => text.trim()).filter((text) => text !== '' && !NOTHING.test(text))
+export function figuresOf(texts: readonly string[], language: DecimalSign, sign?: DecimalSign): ColumnFigures {
+  const filled = texts.map((text) => text.trim()).filter(isFilled)
   const figures: ColumnFigures = { numeric: filled.length > 0, filled: filled.length, sum: 0, decimals: 0, before: '', after: '' }
   const found = filled.map(written)
   if (found.some((one) => !one)) return { ...figures, numeric: false }
-  const decimal = decimalSignOfBodies(
-    found.map((one) => one!.body),
-    language,
-  )
+  // For some rows of a column, `sign` is the one the whole column is read with.
+  const decimal =
+    sign ??
+    decimalSignOfBodies(
+      found.map((one) => one!.body),
+      language,
+    )
   /** The one currency or unit of the column, wherever its cells write it. */
   let symbol = ''
   for (const one of found as Written[]) {
@@ -187,7 +209,7 @@ function format(locale: string, value: number, decimals: number) {
   const digits = Math.min(decimals, 6)
   const key = `${locale}:${digits}`
   let formatter = formats.get(key)
-  if (!formatter) formats.set(key, (formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: digits })))
+  if (!formatter) formats.set(key, (formatter = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: digits })))
   return formatter.format(Object.is(value, -0) ? 0 : value)
 }
 
@@ -211,7 +233,7 @@ export interface ColumnTotal {
 }
 
 /** The text of a cell, its lines and blocks apart, so no two numbers ever run together. */
-const textOf = (cell: PMNode) => cell.textBetween(0, cell.content.size, '\n', '\n')
+export const textOf = (cell: PMNode) => cell.textBetween(0, cell.content.size, '\n', '\n')
 
 /** The columns of a table, with what their cells add up to; the header row, if any, left out. */
 export function columnsOf(table: PMNode, language: DecimalSign): ColumnTotal[] {

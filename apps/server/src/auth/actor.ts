@@ -17,6 +17,9 @@ export interface AgentActor {
   /** Agent tokens are bound to exactly one workspace. */
   workspaceId: string
   scopes: ReadonlySet<Scope>
+  /** The only projects it reaches; null is all of them. */
+  projects: Set<string> | null
+  createProjects: boolean
 }
 
 export type Actor = UserActor | AgentActor

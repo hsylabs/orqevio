@@ -1,0 +1,168 @@
+{
+  "title": "「{{name}}」的歷史紀錄",
+  "intro_other": "過去 {{count}} 天內的每一項變更，以及是誰做的。",
+  "empty_other": "過去 {{count}} 天內沒有任何變更。",
+  "list": "變更",
+  "entry": "{{name}}，{{when}}",
+  "older": "顯示更早的變更",
+  "showChanges": "查看變更內容",
+  "hideChanges": "隱藏變更內容",
+  "lines": "新增行數：{{added}}。移除行數：{{removed}}。",
+  "loadFailed": "無法載入變更內容。請再試一次。",
+  "diff": "逐行比對變更內容",
+  "added": "新增：",
+  "removed": "移除：",
+  "unchanged_other": "{{count}} 行未變更",
+  "noLineChanges": "沒有任何一行變更。",
+  "movedTo": "原本的位置已不存在，因此移到了「{{place}}」",
+  "quoted": "「{{name}}」",
+  "unnamedLabel": "（無名稱）",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> 建立了這個頁面",
+      "title": "<actor>{{actor}}</actor> 將名稱從「{{before}}」改為「{{after}}」",
+      "iconSet": "<actor>{{actor}}</actor> 將圖示改為 {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor> 移除了圖示",
+      "content": "<actor>{{actor}}</actor> 編輯了內容",
+      "movedInto": "<actor>{{actor}}</actor> 將它移到「{{to}}」裡",
+      "movedTop": "<actor>{{actor}}</actor> 將它移到專案最上層",
+      "movedToProject": "<actor>{{actor}}</actor> 將它移到專案「{{project}}」",
+      "movedIntoProject": "<actor>{{actor}}</actor> 將它移到專案「{{project}}」的「{{to}}」裡",
+      "deleted": "<actor>{{actor}}</actor> 將它移到垃圾桶",
+      "restored": "<actor>{{actor}}</actor> 將它從垃圾桶救回"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> 在「{{column}}」建立了這張卡片",
+      "title": "<actor>{{actor}}</actor> 將名稱從「{{before}}」改為「{{after}}」",
+      "description": "<actor>{{actor}}</actor> 編輯了說明",
+      "dueSet": "<actor>{{actor}}</actor> 將到期日設為 {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor> 移除了到期日",
+      "labelsAdded_other": "<actor>{{actor}}</actor> 加上了標籤{{added}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> 移除了標籤{{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor> 加上了{{added}}，並移除了{{removed}}",
+      "moved": "<actor>{{actor}}</actor> 將它從「{{from}}」移到「{{to}}」",
+      "archived": "<actor>{{actor}}</actor> 封存了它",
+      "unarchived": "<actor>{{actor}}</actor> 將它取消封存",
+      "completed": "<actor>{{actor}}</actor> 將它標示為已完成",
+      "uncompleted": "<actor>{{actor}}</actor> 將它標示為未完成",
+      "deleted": "<actor>{{actor}}</actor> 將它移到垃圾桶",
+      "restored": "<actor>{{actor}}</actor> 將它從垃圾桶救回",
+      "linked": "<actor>{{actor}}</actor> 將它連結到頁面「{{page}}」",
+      "unlinked": "<actor>{{actor}}</actor> 移除了它與頁面「{{page}}」的連結",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> 將它從「{{from}}」移到「{{to}}」，並拿掉屬於原看板的標籤{{removed}}"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> 新增了檢查清單「{{title}}」",
+      "title": "<actor>{{actor}}</actor> 將檢查清單「{{before}}」重新命名為「{{after}}」",
+      "moved": "<actor>{{actor}}</actor> 將檢查清單「{{title}}」從第 {{from}} 位移到第 {{to}} 位",
+      "deleted": "<actor>{{actor}}</actor> 將檢查清單「{{title}}」移到垃圾桶",
+      "restored": "<actor>{{actor}}</actor> 救回了檢查清單「{{title}}」"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> 將「{{text}}」新增到「{{checklist}}」",
+      "text": "<actor>{{actor}}</actor> 將項目「{{before}}」改為「{{after}}」",
+      "done": "<actor>{{actor}}</actor> 勾選了「{{text}}」",
+      "undone": "<actor>{{actor}}</actor> 取消勾選「{{text}}」",
+      "moved": "<actor>{{actor}}</actor> 將項目「{{text}}」從第 {{from}} 位移到第 {{to}} 位",
+      "deleted": "<actor>{{actor}}</actor> 將項目「{{text}}」移到垃圾桶",
+      "restored": "<actor>{{actor}}</actor> 救回了項目「{{text}}」"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> 留言「{{text}}」",
+      "body": "<actor>{{actor}}</actor> 編輯了留言，現在是「{{text}}」",
+      "deleted": "<actor>{{actor}}</actor> 將留言「{{text}}」移到垃圾桶",
+      "restored": "<actor>{{actor}}</actor> 救回了留言「{{text}}」"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> 附加了「{{name}}」",
+      "deleted": "<actor>{{actor}}</actor> 將檔案「{{name}}」移到垃圾桶",
+      "restored": "<actor>{{actor}}</actor> 救回了檔案「{{name}}」",
+      "moved": "<actor>{{actor}}</actor> 將檔案「{{name}}」從「{{from}}」移到「{{to}}」",
+      "name": "<actor>{{actor}}</actor> 將檔案「{{before}}」重新命名為「{{after}}」"
+    }
+  },
+  "actions": {
+    "undo": "復原",
+    "undoSince": "復原 {{name}} 從這裡開始做的所有事",
+    "restore": "還原這個版本"
+  },
+  "note": {
+    "undoOf": "復原先前的變更",
+    "restoredFrom": "還原先前的版本"
+  },
+  "undo": {
+    "done_other": "已復原 {{count}} 項變更",
+    "nothing": "原本就已經和之前一樣。",
+    "skipped_other": "略過了 {{count}} 項之後又被更動過的變更。",
+    "failed_other": "有 {{count}} 項變更無法復原。",
+    "versionRestored": "已還原版本",
+    "impossible": {
+      "gone": "「{{title}}」已不存在。",
+      "place_gone": "「{{title}}」原本所在的位置已不存在。",
+      "place_in_trash": "「{{title}}」原本所在的位置在垃圾桶裡。",
+      "trash_gone": "「{{title}}」已從垃圾桶永久刪除。",
+      "refused": "無法復原「{{title}}」。"
+    },
+    "one": {
+      "title": "之後有人改過這裡",
+      "body": "{{name}} 在這項變更之後又做了修改。現在復原會捨棄對方所做的修改。",
+      "bodyUnknown": "在這項變更之後內容又有變動。現在復原會捨棄之後的修改。",
+      "current": "目前：「{{value}}」",
+      "confirm": "仍要復原"
+    },
+    "bulk": {
+      "title_other": "要復原 {{name}} 的 {{count}} 項變更嗎？",
+      "body": "每個項目都會回到變更前的狀態，從最新的開始。復原動作同樣會記錄在歷史紀錄中。",
+      "nothing": "沒有可以復原的內容了",
+      "conflicts_other": "有 {{count}} 項之後被其他人改過：",
+      "conflictsList": "之後又有變更",
+      "conflict": "「{{title}}」：之後由 {{name}} 改過",
+      "conflictUnknown": "「{{title}}」：之後又有變更",
+      "impossible_other": "有 {{count}} 項無法復原：",
+      "skip_other": "復原 {{count}} 項，略過其餘",
+      "force": "仍要全部復原",
+      "confirm_other": "復原 {{count}} 項變更",
+      "nothingInBatch": "這一批沒有可以復原的內容了",
+      "next_other": "顯示更早的 {{count}} 項",
+      "undoneBefore_other": "已復原 {{count}} 項變更；這是下一批。",
+      "remaining_other": "一次最多復原 500 項變更。還剩 {{count}} 項較舊的變更（包括你選的那一項）：這一批完成後就會顯示。"
+    },
+    "left": {
+      "title": "這裡未復原的部分",
+      "body": "專案、看板、欄位和標籤沒有歷史紀錄：{{name}} 對它們做的變更會維持原狀。",
+      "item": {
+        "project": "專案「{{title}}」：{{actions}}",
+        "board": "看板「{{title}}」：{{actions}}",
+        "column": "欄位「{{title}}」：{{actions}}",
+        "label": "標籤「{{title}}」：{{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "已建立",
+          "updated": "已變更",
+          "moved": "已移動",
+          "deleted": "已刪除"
+        },
+        "board": {
+          "created": "已建立",
+          "updated": "已變更",
+          "moved": "已移動",
+          "deleted": "已刪除"
+        },
+        "column": {
+          "created": "已建立",
+          "updated": "已變更",
+          "moved": "已移動",
+          "deleted": "已刪除"
+        },
+        "label": {
+          "created": "已建立",
+          "updated": "已變更",
+          "moved": "已移動",
+          "deleted": "已刪除"
+        }
+      },
+      "more_other": "另有 {{count}} 項。"
+    }
+  }
+}

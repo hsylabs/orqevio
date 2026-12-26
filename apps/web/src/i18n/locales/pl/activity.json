@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor>: utworzono kartę <target>„{{target}}”</target>",
+      "created_self": "<actor>{{actor}}</actor>: utworzono tę kartę",
+      "updated": "<actor>{{actor}}</actor>: edytowano kartę <target>„{{target}}”</target>",
+      "updated_self": "<actor>{{actor}}</actor>: edytowano tę kartę",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono kartę <target>„{{target}}”</target>",
+      "moved_self": "<actor>{{actor}}</actor>: przeniesiono tę kartę",
+      "reordered": "<actor>{{actor}}</actor>: zmieniono kolejność karty <target>„{{target}}”</target>",
+      "reordered_self": "<actor>{{actor}}</actor>: zmieniono kolejność tej karty",
+      "archived": "<actor>{{actor}}</actor>: zarchiwizowano kartę <target>„{{target}}”</target>",
+      "archived_self": "<actor>{{actor}}</actor>: zarchiwizowano tę kartę",
+      "restored": "<actor>{{actor}}</actor>: przywrócono kartę <target>„{{target}}”</target>",
+      "restored_self": "<actor>{{actor}}</actor>: przywrócono tę kartę",
+      "completed": "<actor>{{actor}}</actor>: oznaczono kartę <target>„{{target}}”</target> jako ukończoną",
+      "completed_self": "<actor>{{actor}}</actor>: oznaczono tę kartę jako ukończoną",
+      "uncompleted": "<actor>{{actor}}</actor>: oznaczono kartę <target>„{{target}}”</target> jako nieukończoną",
+      "uncompleted_self": "<actor>{{actor}}</actor>: oznaczono tę kartę jako nieukończoną",
+      "deleted": "<actor>{{actor}}</actor>: usunięto kartę <target>„{{target}}”</target>",
+      "deleted_self": "<actor>{{actor}}</actor>: usunięto tę kartę",
+      "checklist": "<actor>{{actor}}</actor>: zaktualizowano listę kontrolną karty <target>„{{target}}”</target>",
+      "checklist_self": "<actor>{{actor}}</actor>: zaktualizowano listę kontrolną",
+      "linked": "<actor>{{actor}}</actor>: powiązano dokument z kartą <target>„{{target}}”</target>",
+      "linked_self": "<actor>{{actor}}</actor>: powiązano dokument",
+      "unlinked": "<actor>{{actor}}</actor>: odłączono dokument od karty <target>„{{target}}”</target>",
+      "unlinked_self": "<actor>{{actor}}</actor>: odłączono dokument",
+      "commented": "<actor>{{actor}}</actor>: skomentowano kartę <target>„{{target}}”</target>",
+      "commented_self": "<actor>{{actor}}</actor>: dodano komentarz",
+      "comment_edited": "<actor>{{actor}}</actor>: edytowano komentarz na karcie <target>„{{target}}”</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor>: edytowano komentarz",
+      "comment_deleted": "<actor>{{actor}}</actor>: usunięto komentarz na karcie <target>„{{target}}”</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor>: usunięto komentarz"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor>: utworzono kolumnę <target>„{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor>: zmieniono nazwę kolumny <target>„{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor>: zmieniono kolejność kolumny <target>„{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor>: usunięto kolumnę <target>„{{target}}”</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor>: utworzono tablicę <target>„{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor>: zmieniono nazwę tablicy <target>„{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono tablicę <target>„{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor>: zmieniono kolejność tablicy <target>„{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor>: usunięto tablicę <target>„{{target}}”</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor>: utworzono stronę <target>„{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor>: edytowano stronę <target>„{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono stronę <target>„{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor>: usunięto stronę <target>„{{target}}”</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor>: utworzono projekt <target>„{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor>: zaktualizowano projekt <target>„{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor>: zmieniono kolejność projektu <target>„{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor>: usunięto projekt <target>„{{target}}”</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor>: utworzono etykietę",
+      "updated": "<actor>{{actor}}</actor>: edytowano etykietę",
+      "deleted": "<actor>{{actor}}</actor>: usunięto etykietę"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor>: przywrócono z kosza <target>„{{target}}”</target>",
+      "purged": "<actor>{{actor}}</actor>: usunięto na zawsze <target>„{{target}}”</target>",
+      "restoredComment": "<actor>{{actor}}</actor>: przywrócono z kosza komentarz na karcie <target>„{{target}}”</target>",
+      "purgedComment": "<actor>{{actor}}</actor>: usunięto na zawsze komentarz na karcie <target>„{{target}}”</target>"
+    },
+    "other": "<actor>{{actor}}</actor>: wprowadzono zmianę"
+  },
+  "detail": {
+    "movedTo": "do: {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "w kolumnie {{column}}",
+    "linkedPage": "„{{page}}”"
+  },
+  "viaMcp": "przez MCP",
+  "inTrash": "w koszu"
+}

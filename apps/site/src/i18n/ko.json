@@ -1,0 +1,39 @@
+{
+  "name": "한국어",
+  "skip": "본문으로 건너뛰기",
+  "newTab": "(새 탭에서 열림)",
+  "home": "Orqevio 홈",
+  "nav": {
+    "main": "주 메뉴",
+    "footer": "하단 메뉴",
+    "languages": "언어",
+    "install": "설치",
+    "privacy": "개인정보 보호",
+    "license": "라이선스"
+  },
+  "copy": {
+    "button": "복사",
+    "label": "명령 복사",
+    "done": "복사됨",
+    "failed": "복사하지 못했어요"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · 작업, 문서, 보관함을 나만의 인스턴스에",
+      "description": "Orqevio는 작업, 문서, 종단 간 암호화 보관함을 Cloudflare 계정이나 내 서버에 있는 하나의 인스턴스에 담아요. AI 에이전트는 내가 정한 권한으로 MCP를 통해 그 안에서 일해요.",
+      "share": "작업, 문서, 암호화 보관함을 나만의 인스턴스에 담고, MCP를 통해 AI 에이전트에게도 열어 두세요."
+    },
+    "install": {
+      "title": "Orqevio 설치 · Cloudflare 또는 Docker에 나만의 인스턴스",
+      "description": "Cloudflare 계정에서 명령 하나로, ‘Deploy to Cloudflare’ 버튼으로, 또는 내 서버의 Docker로 Orqevio 인스턴스를 설치하세요. 단계별 안내, 첫 로그인, 업데이트 방법."
+    },
+    "privacy": {
+      "title": "개인정보 보호 · Orqevio",
+      "description": "orqevio.com은 누구의 데이터도 보관하지 않아요. 쿠키도, 분석 도구도, 입력 양식도 없어요. 각 Orqevio 인스턴스는 주인의 것이며 주인의 Cloudflare 계정이나 서버에 있어요."
+    },
+    "404": {
+      "title": "페이지를 찾을 수 없음 · Orqevio",
+      "description": "찾으시는 페이지는 orqevio.com에 없어요. 홈으로 돌아가거나 Orqevio 설치 안내를 확인하세요."
+    }
+  }
+}

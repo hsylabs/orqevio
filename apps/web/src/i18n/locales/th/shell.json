@@ -1,0 +1,182 @@
+{
+  "notifications": "การแจ้งเตือน",
+  "nav": {
+    "label": "การนำทางหลัก",
+    "search": "ค้นหาหรือข้ามไปที่…",
+    "home": "หน้าแรก",
+    "vault": "ตู้นิรภัย",
+    "agents": "เอเจนต์",
+    "agentLive": "เอเจนต์กำลังทำงาน",
+    "projects": "โปรเจกต์",
+    "newProject": "โปรเจกต์ใหม่",
+    "documentation": "เอกสารประกอบ",
+    "newDocumentation": "เอกสารประกอบใหม่",
+    "firstProject": {
+      "title": "สร้างโปรเจกต์แรกของคุณ",
+      "body": "รวมบอร์ดและเอกสารไว้ในที่เดียว"
+    },
+    "vaultLocked": "ล็อกอยู่",
+    "vaultUnlocked": "ปลดล็อกแล้ว",
+    "trash": "ถังขยะ",
+    "resize": "ปรับขนาดแถบด้านข้าง",
+    "resizeHint": "ลากเพื่อปรับขนาด ดับเบิลคลิก: ความกว้างปกติ"
+  },
+  "workspace": {
+    "fallback": "พื้นที่ทำงาน",
+    "heading": "พื้นที่ทำงาน",
+    "new": "พื้นที่ทำงานใหม่",
+    "newDescription": "พื้นที่ทำงานช่วยแยกบริบทออกจากกัน เช่น เรื่องส่วนตัวกับเรื่องงาน โทเค็นของเอเจนต์แต่ละรายการอยู่ในพื้นที่ทำงานเดียวเท่านั้น",
+    "name": "ชื่อ",
+    "create": "สร้างพื้นที่ทำงาน",
+    "settings": "การตั้งค่า"
+  },
+  "project": {
+    "collapse": "ยุบ {{name}}",
+    "expand": "ขยาย {{name}}",
+    "actions": "การดำเนินการของ {{name}}",
+    "newBoard": "บอร์ดใหม่",
+    "newPage": "หน้าใหม่",
+    "newPageIn": "หน้าใหม่ใน {{name}}",
+    "rename": "ชื่อและสี",
+    "toDocumentation": "ย้ายไปที่เอกสารประกอบ",
+    "toProjects": "ย้ายไปที่โปรเจกต์",
+    "delete": "ลบโปรเจกต์",
+    "empty": "ว่างเปล่า"
+  },
+  "tree": {
+    "collapse": "ยุบ",
+    "expand": "ขยาย",
+    "newSubpage": "หน้าย่อยใหม่"
+  },
+  "user": {
+    "updateAvailable": "มี Orqevio เวอร์ชันใหม่ให้ใช้งาน",
+    "settings": "การตั้งค่า",
+    "newVersion": "เวอร์ชันใหม่",
+    "appearance": "รูปลักษณ์",
+    "theme": {
+      "system": "ตามระบบ",
+      "light": "สว่าง",
+      "dark": "มืด"
+    },
+    "signOut": "ออกจากระบบ"
+  },
+  "header": {
+    "hideSidebar": "ซ่อนแถบด้านข้าง",
+    "showSidebar": "แสดงแถบด้านข้าง",
+    "toggleSidebar": "เปิด/ปิดแถบด้านข้าง",
+    "breadcrumb": "เส้นทางนำทาง",
+    "moreCrumbs": "แสดงระดับที่อยู่ระหว่างกลาง"
+  },
+  "newProject": {
+    "title": "โปรเจกต์ใหม่",
+    "description": "โปรเจกต์ใช้รวมบอร์ดและเอกสารที่เกี่ยวข้องกันไว้ด้วยกัน",
+    "name": "ชื่อ",
+    "namePlaceholder": "เช่น เปิดตัวเว็บไซต์",
+    "color": "สี",
+    "withBoard": "สร้างบอร์ด",
+    "startWithBoard": "เริ่มต้นพร้อมบอร์ด",
+    "boardHint": "คอลัมน์ {{columns}} คุณเปลี่ยนได้ทุกเมื่อ",
+    "boardName": "งาน",
+    "create": "สร้างโปรเจกต์",
+    "documentationTitle": "เอกสารประกอบทั่วไปใหม่",
+    "documentation": "เอกสารประกอบทั่วไป",
+    "documentationHint": "แสดงใต้ “เอกสารประกอบ” เหนือโปรเจกต์",
+    "documentationPlaceholder": "เช่น คู่มือของทีม"
+  },
+  "projectSettings": {
+    "title": "โปรเจกต์",
+    "name": "ชื่อ",
+    "description": "คำอธิบาย",
+    "optional": "ไม่บังคับ",
+    "color": "สี",
+    "documentation": "เอกสารประกอบทั่วไป",
+    "documentationHint": "แสดงใต้ “เอกสารประกอบ” เหนือโปรเจกต์"
+  },
+  "actions": {
+    "newBoard": {
+      "title": "บอร์ดใหม่",
+      "label": "ชื่อบอร์ด",
+      "placeholder": "เช่น สปรินต์เปิดตัว",
+      "confirm": "สร้างบอร์ด"
+    },
+    "deleteBoard": {
+      "title": "ลบ “{{name}}” ใช่ไหม",
+      "body": "คอลัมน์และการ์ดในบอร์ดจะย้ายไปถังขยะด้วย",
+      "confirm": "ลบบอร์ด",
+      "done": "ย้ายบอร์ดไปถังขยะแล้ว"
+    },
+    "deletePage": {
+      "title": "ลบ “{{name}}” ใช่ไหม",
+      "body": "หน้าย่อยและไฟล์แนบจะย้ายไปถังขยะด้วย",
+      "confirm": "ลบหน้า",
+      "done": "ย้ายหน้าไปถังขยะแล้ว"
+    },
+    "deleteProject": {
+      "title": "ลบโปรเจกต์ “{{name}}” ใช่ไหม",
+      "body": "บอร์ด การ์ด หน้า และไฟล์แนบทั้งหมดของโปรเจกต์จะย้ายไปถังขยะด้วย",
+      "confirm": "ลบโปรเจกต์",
+      "done": "ย้ายโปรเจกต์ไปถังขยะแล้ว"
+    },
+    "renamePage": {
+      "title": "เปลี่ยนชื่อหน้า",
+      "label": "ชื่อหน้า"
+    },
+    "renameBoard": {
+      "title": "เปลี่ยนชื่อบอร์ด",
+      "label": "ชื่อ"
+    }
+  },
+  "palette": {
+    "label": "ชุดคำสั่ง",
+    "title": "ค้นหา",
+    "description": "ค้นหาโปรเจกต์ บอร์ด หน้า และการ์ด หรือเรียกใช้การดำเนินการ",
+    "placeholder": "ค้นหางาน เอกสาร หรือการดำเนินการ…",
+    "searching": "กำลังค้นหา…",
+    "noResults": "ไม่พบผลลัพธ์ ลองใช้คำอื่น",
+    "inContent": "ในเนื้อหา",
+    "navigate": "ไปที่",
+    "structure": "โปรเจกต์ บอร์ด และหน้า",
+    "project": "โปรเจกต์",
+    "actions": "การดำเนินการ",
+    "newProject": "โปรเจกต์ใหม่",
+    "lightTheme": "เปลี่ยนเป็นธีมสว่าง",
+    "darkTheme": "เปลี่ยนเป็นธีมมืด",
+    "lockVault": "ล็อกตู้นิรภัย",
+    "hintNavigate": "เลื่อน",
+    "hintOpen": "เปิด",
+    "keywords": {
+      "home": "หน้าแรก home",
+      "vault": "ตู้นิรภัย รหัสผ่าน vault passwords",
+      "agents": "เอเจนต์ MCP โทเค็น agents tokens",
+      "settings": "การตั้งค่า บัญชี settings account",
+      "project": "โปรเจกต์ project",
+      "board": "บอร์ด board",
+      "page": "หน้า page",
+      "newProject": "โปรเจกต์ใหม่ สร้าง new project create",
+      "theme": "เปลี่ยนธีม สว่าง มืด รูปลักษณ์ theme light dark",
+      "lockVault": "ล็อกตู้นิรภัย lock vault",
+      "trash": "ถังขยะ ลบแล้ว กู้คืน trash restore"
+    },
+    "includeArchived": "รวมรายการที่เก็บถาวร",
+    "archived": "เก็บถาวรแล้ว"
+  },
+  "row": {
+    "actions": "การดำเนินการของ {{name}}",
+    "rename": "เปลี่ยนชื่อ",
+    "icon": "เปลี่ยนไอคอน",
+    "newSubpage": "หน้าย่อยใหม่",
+    "move": "ย้ายไปที่…",
+    "deletePage": "ลบหน้า",
+    "deleteBoard": "ลบบอร์ด"
+  },
+  "order": {
+    "at": "“{{name}}”: ตำแหน่งที่ {{position}} จาก {{total}}",
+    "atIn": "“{{name}}”: อยู่ใน “{{parent}}” ตำแหน่งที่ {{position}} จาก {{total}}",
+    "atTop": "“{{name}}”: อยู่ระดับบนสุด ตำแหน่งที่ {{position}} จาก {{total}}",
+    "dropped": "คุณวาง “{{name}}” แล้ว",
+    "cancelled": "ยกเลิกการย้าย “{{name}}” แล้ว",
+    "moved": "ย้าย “{{name}}” แล้ว",
+    "undo": "เลิกทำ",
+    "instructions": "หากต้องการเปลี่ยนลำดับ ให้กดแป้นเว้นวรรค ใช้ลูกศรขึ้นและลงเพื่อย้าย ส่วนลูกศรซ้ายและขวาใช้ย้ายหน้าเข้าหรือออกจากหน้าอื่น กดแป้นเว้นวรรคอีกครั้งเพื่อวาง กด Escape เพื่อยกเลิก กด Enter เพื่อเปิด"
+  }
+}

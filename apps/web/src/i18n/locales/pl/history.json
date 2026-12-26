@@ -1,0 +1,222 @@
+{
+  "title": "Historia: „{{name}}”",
+  "intro_one": "Wszystkie zmiany z ostatniego {{count}} dnia wraz z autorami.",
+  "intro_few": "Wszystkie zmiany z ostatnich {{count}} dni wraz z autorami.",
+  "intro_many": "Wszystkie zmiany z ostatnich {{count}} dni wraz z autorami.",
+  "intro_other": "Wszystkie zmiany z ostatnich {{count}} dnia wraz z autorami.",
+  "empty_one": "Brak zmian z ostatniego {{count}} dnia.",
+  "empty_few": "Brak zmian z ostatnich {{count}} dni.",
+  "empty_many": "Brak zmian z ostatnich {{count}} dni.",
+  "empty_other": "Brak zmian z ostatnich {{count}} dnia.",
+  "list": "Zmiany",
+  "entry": "{{name}}, {{when}}",
+  "older": "Pokaż starsze zmiany",
+  "showChanges": "Zobacz, co się zmieniło",
+  "hideChanges": "Ukryj zmiany",
+  "lines": "Dodane wiersze: {{added}}. Usunięte wiersze: {{removed}}.",
+  "loadFailed": "Nie udało się wczytać zmian. Spróbuj ponownie.",
+  "diff": "Co się zmieniło, wiersz po wierszu",
+  "added": "Dodano: ",
+  "removed": "Usunięto: ",
+  "unchanged_one": "{{count}} wiersz bez zmian",
+  "unchanged_few": "{{count}} wiersze bez zmian",
+  "unchanged_many": "{{count}} wierszy bez zmian",
+  "unchanged_other": "{{count}} wiersza bez zmian",
+  "noLineChanges": "Żaden wiersz się nie zmienił.",
+  "movedTo": "Dawnego miejsca już nie ma, więc trafiło tutaj: {{place}}",
+  "quoted": "„{{name}}”",
+  "unnamedLabel": "(bez nazwy)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor>: utworzono tę stronę",
+      "title": "<actor>{{actor}}</actor>: zmieniono nazwę z „{{before}}” na „{{after}}”",
+      "iconSet": "<actor>{{actor}}</actor>: zmieniono ikonę na {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor>: usunięto ikonę",
+      "content": "<actor>{{actor}}</actor>: edytowano treść",
+      "movedInto": "<actor>{{actor}}</actor>: przeniesiono do „{{to}}”",
+      "movedTop": "<actor>{{actor}}</actor>: przeniesiono na najwyższy poziom projektu",
+      "movedToProject": "<actor>{{actor}}</actor>: przeniesiono do projektu „{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor>: przeniesiono do „{{to}}” w projekcie „{{project}}”",
+      "deleted": "<actor>{{actor}}</actor>: przeniesiono do kosza",
+      "restored": "<actor>{{actor}}</actor>: przywrócono z kosza"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor>: utworzono tę kartę w kolumnie „{{column}}”",
+      "title": "<actor>{{actor}}</actor>: zmieniono nazwę z „{{before}}” na „{{after}}”",
+      "description": "<actor>{{actor}}</actor>: edytowano opis",
+      "dueSet": "<actor>{{actor}}</actor>: ustawiono termin na {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor>: usunięto termin",
+      "labelsAdded_one": "<actor>{{actor}}</actor>: dodano etykietę {{added}}",
+      "labelsAdded_few": "<actor>{{actor}}</actor>: dodano etykiety {{added}}",
+      "labelsAdded_many": "<actor>{{actor}}</actor>: dodano etykiety {{added}}",
+      "labelsAdded_other": "<actor>{{actor}}</actor>: dodano etykiety {{added}}",
+      "labelsRemoved_one": "<actor>{{actor}}</actor>: usunięto etykietę {{removed}}",
+      "labelsRemoved_few": "<actor>{{actor}}</actor>: usunięto etykiety {{removed}}",
+      "labelsRemoved_many": "<actor>{{actor}}</actor>: usunięto etykiety {{removed}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor>: usunięto etykiety {{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor>: dodano {{added}} i usunięto {{removed}}",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono z „{{from}}” do „{{to}}”",
+      "archived": "<actor>{{actor}}</actor>: zarchiwizowano",
+      "unarchived": "<actor>{{actor}}</actor>: wyjęto z archiwum",
+      "completed": "<actor>{{actor}}</actor>: oznaczono jako ukończoną",
+      "uncompleted": "<actor>{{actor}}</actor>: oznaczono jako nieukończoną",
+      "deleted": "<actor>{{actor}}</actor>: przeniesiono do kosza",
+      "restored": "<actor>{{actor}}</actor>: przywrócono z kosza",
+      "linked": "<actor>{{actor}}</actor>: powiązano ze stroną „{{page}}”",
+      "unlinked": "<actor>{{actor}}</actor>: usunięto powiązanie ze stroną „{{page}}”",
+      "movedWithoutLabels_one": "<actor>{{actor}}</actor>: przeniesiono z „{{from}}” do „{{to}}” i zdjęto etykietę {{removed}}, która należała do tamtej tablicy",
+      "movedWithoutLabels_few": "<actor>{{actor}}</actor>: przeniesiono z „{{from}}” do „{{to}}” i zdjęto etykiety {{removed}}, które należały do tamtej tablicy",
+      "movedWithoutLabels_many": "<actor>{{actor}}</actor>: przeniesiono z „{{from}}” do „{{to}}” i zdjęto etykiety {{removed}}, które należały do tamtej tablicy",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor>: przeniesiono z „{{from}}” do „{{to}}” i zdjęto etykiety {{removed}}, które należały do tamtej tablicy"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor>: dodano listę kontrolną „{{title}}”",
+      "title": "<actor>{{actor}}</actor>: zmieniono nazwę listy kontrolnej „{{before}}” na „{{after}}”",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono listę kontrolną „{{title}}” z pozycji {{from}} na {{to}}",
+      "deleted": "<actor>{{actor}}</actor>: przeniesiono listę kontrolną „{{title}}” do kosza",
+      "restored": "<actor>{{actor}}</actor>: przywrócono listę kontrolną „{{title}}”"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor>: dodano „{{text}}” do „{{checklist}}”",
+      "text": "<actor>{{actor}}</actor>: zmieniono punkt „{{before}}” na „{{after}}”",
+      "done": "<actor>{{actor}}</actor>: odhaczono „{{text}}”",
+      "undone": "<actor>{{actor}}</actor>: cofnięto odhaczenie „{{text}}”",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono punkt „{{text}}” z pozycji {{from}} na {{to}}",
+      "deleted": "<actor>{{actor}}</actor>: przeniesiono punkt „{{text}}” do kosza",
+      "restored": "<actor>{{actor}}</actor>: przywrócono punkt „{{text}}”"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor>: komentarz „{{text}}”",
+      "body": "<actor>{{actor}}</actor>: edytowano komentarz, teraz: „{{text}}”",
+      "deleted": "<actor>{{actor}}</actor>: przeniesiono komentarz „{{text}}” do kosza",
+      "restored": "<actor>{{actor}}</actor>: przywrócono komentarz „{{text}}”"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor>: dołączono „{{name}}”",
+      "deleted": "<actor>{{actor}}</actor>: przeniesiono plik „{{name}}” do kosza",
+      "restored": "<actor>{{actor}}</actor>: przywrócono plik „{{name}}”",
+      "moved": "<actor>{{actor}}</actor>: przeniesiono plik „{{name}}” z „{{from}}” do „{{to}}”",
+      "name": "<actor>{{actor}}</actor>: zmieniono nazwę pliku „{{before}}” na „{{after}}”"
+    }
+  },
+  "actions": {
+    "undo": "Cofnij",
+    "undoSince": "Cofnij wszystkie zmiany od tego momentu: {{name}}",
+    "restore": "Przywróć tę wersję"
+  },
+  "note": {
+    "undoOf": "cofnięcie wcześniejszej zmiany",
+    "restoredFrom": "przywrócenie wcześniejszej wersji"
+  },
+  "undo": {
+    "done_one": "Cofnięto zmianę",
+    "done_few": "Cofnięto {{count}} zmiany",
+    "done_many": "Cofnięto {{count}} zmian",
+    "done_other": "Cofnięto {{count}} zmiany",
+    "nothing": "Już było tak jak wcześniej.",
+    "skipped_one": "Pominięto {{count}} zmianę, której dotyczą późniejsze modyfikacje.",
+    "skipped_few": "Pominięto {{count}} zmiany, których dotyczą późniejsze modyfikacje.",
+    "skipped_many": "Pominięto {{count}} zmian, których dotyczą późniejsze modyfikacje.",
+    "skipped_other": "Pominięto {{count}} zmiany, których dotyczą późniejsze modyfikacje.",
+    "failed_one": "Nie udało się cofnąć {{count}} zmiany.",
+    "failed_few": "Nie udało się cofnąć {{count}} zmian.",
+    "failed_many": "Nie udało się cofnąć {{count}} zmian.",
+    "failed_other": "Nie udało się cofnąć {{count}} zmiany.",
+    "versionRestored": "Przywrócono wersję",
+    "impossible": {
+      "gone": "„{{title}}” już nie istnieje.",
+      "place_gone": "Dawne miejsce „{{title}}” już nie istnieje.",
+      "place_in_trash": "Dawne miejsce „{{title}}” jest w koszu.",
+      "trash_gone": "„{{title}}” usunięto z kosza na zawsze.",
+      "refused": "Nie udało się cofnąć zmiany: „{{title}}”."
+    },
+    "one": {
+      "title": "Później ktoś to zmienił",
+      "body": "Po tej zmianie wprowadzono kolejną ({{name}}). Cofnięcie teraz ją odrzuci.",
+      "bodyUnknown": "Po tej zmianie wprowadzono kolejne. Cofnięcie teraz je odrzuci.",
+      "current": "Teraz: „{{value}}”",
+      "confirm": "Cofnij mimo to"
+    },
+    "bulk": {
+      "title_one": "Cofnąć {{count}} zmianę ({{name}})?",
+      "title_few": "Cofnąć {{count}} zmiany ({{name}})?",
+      "title_many": "Cofnąć {{count}} zmian ({{name}})?",
+      "title_other": "Cofnąć {{count}} zmiany ({{name}})?",
+      "body": "Każda rzecz wraca do stanu sprzed swojej zmiany, od najnowszej. Cofnięcia także trafiają do historii.",
+      "nothing": "Nie ma już czego cofać",
+      "conflicts_one": "{{count}} element zmienił później ktoś inny:",
+      "conflicts_few": "{{count}} elementy zmienił później ktoś inny:",
+      "conflicts_many": "{{count}} elementów zmienił później ktoś inny:",
+      "conflicts_other": "{{count}} elementu zmienił później ktoś inny:",
+      "conflictsList": "Zmienione później",
+      "conflict": "„{{title}}”: późniejsza zmiana ({{name}})",
+      "conflictUnknown": "„{{title}}”: zmienione później",
+      "impossible_one": "Nie da się cofnąć ({{count}}):",
+      "impossible_few": "Nie da się cofnąć ({{count}}):",
+      "impossible_many": "Nie da się cofnąć ({{count}}):",
+      "impossible_other": "Nie da się cofnąć ({{count}}):",
+      "skip_one": "Cofnij {{count}}, resztę pomiń",
+      "skip_few": "Cofnij {{count}}, resztę pomiń",
+      "skip_many": "Cofnij {{count}}, resztę pomiń",
+      "skip_other": "Cofnij {{count}}, resztę pomiń",
+      "force": "Cofnij wszystkie mimo to",
+      "confirm_one": "Cofnij {{count}} zmianę",
+      "confirm_few": "Cofnij {{count}} zmiany",
+      "confirm_many": "Cofnij {{count}} zmian",
+      "confirm_other": "Cofnij {{count}} zmiany",
+      "nothingInBatch": "W tej partii nie ma już czego cofać",
+      "next_one": "Pokaż wcześniejszą",
+      "next_few": "Pokaż {{count}} wcześniejsze",
+      "next_many": "Pokaż {{count}} wcześniejszych",
+      "next_other": "Pokaż {{count}} wcześniejszej",
+      "undoneBefore_one": "{{count}} zmiana już cofnięta; to następna partia.",
+      "undoneBefore_few": "{{count}} zmiany już cofnięte; to następna partia.",
+      "undoneBefore_many": "{{count}} zmian już cofniętych; to następna partia.",
+      "undoneBefore_other": "{{count}} zmiany już cofniętej; to następna partia.",
+      "remaining_one": "Naraz cofa się maksymalnie 500 zmian. Została {{count}} starsza, ta wybrana przez Ciebie: pojawi się po zakończeniu tej partii.",
+      "remaining_few": "Naraz cofa się maksymalnie 500 zmian. Zostały {{count}} starsze, w tym ta wybrana przez Ciebie: pojawią się po zakończeniu tej partii.",
+      "remaining_many": "Naraz cofa się maksymalnie 500 zmian. Zostało {{count}} starszych, w tym ta wybrana przez Ciebie: pojawią się po zakończeniu tej partii.",
+      "remaining_other": "Naraz cofa się maksymalnie 500 zmian. Zostało {{count}} starszej, w tym ta wybrana przez Ciebie: pojawią się po zakończeniu tej partii."
+    },
+    "left": {
+      "title": "Tego tu nie cofnięto",
+      "body": "Projekty, tablice, kolumny i etykiety nie mają historii, więc to, co w nich zmieniono ({{name}}), zostaje bez zmian.",
+      "item": {
+        "project": "Projekt „{{title}}”: {{actions}}",
+        "board": "Tablica „{{title}}”: {{actions}}",
+        "column": "Kolumna „{{title}}”: {{actions}}",
+        "label": "Etykieta „{{title}}”: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "utworzono",
+          "updated": "zmieniono",
+          "moved": "przeniesiono",
+          "deleted": "usunięto"
+        },
+        "board": {
+          "created": "utworzono",
+          "updated": "zmieniono",
+          "moved": "przeniesiono",
+          "deleted": "usunięto"
+        },
+        "column": {
+          "created": "utworzono",
+          "updated": "zmieniono",
+          "moved": "przeniesiono",
+          "deleted": "usunięto"
+        },
+        "label": {
+          "created": "utworzono",
+          "updated": "zmieniono",
+          "moved": "przeniesiono",
+          "deleted": "usunięto"
+        }
+      },
+      "more_one": "I jeszcze {{count}}.",
+      "more_few": "I jeszcze {{count}}.",
+      "more_many": "I jeszcze {{count}}.",
+      "more_other": "I jeszcze {{count}}."
+    }
+  }
+}

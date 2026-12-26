@@ -22,6 +22,12 @@
     "cleared": "Zwischenablage geleert",
     "clearFailed": "Zwischenablage konnte nicht geleert werden"
   },
+  "crash": {
+    "title": "Etwas ist schiefgelaufen",
+    "body": "Diese Ansicht konnte nicht angezeigt werden. Lade die Seite neu, um weiterzumachen: Was schon gespeichert war, bleibt erhalten.",
+    "reload": "Neu laden",
+    "details": "Fehlerdetails"
+  },
   "notFound": {
     "title": "Hier ist nichts",
     "body": "Die Seite existiert nicht oder du hast keinen Zugriff darauf."

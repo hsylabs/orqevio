@@ -1,0 +1,182 @@
+{
+  "notifications": "सूचनाएँ",
+  "nav": {
+    "label": "मुख्य नेविगेशन",
+    "search": "खोजें या सीधे जाएँ…",
+    "home": "होम",
+    "vault": "वॉल्ट",
+    "agents": "एजेंट",
+    "agentLive": "एजेंट सक्रिय है",
+    "projects": "प्रोजेक्ट",
+    "newProject": "नया प्रोजेक्ट",
+    "documentation": "डॉक्यूमेंटेशन",
+    "newDocumentation": "नया डॉक्यूमेंटेशन",
+    "firstProject": {
+      "title": "अपना पहला प्रोजेक्ट बनाएँ",
+      "body": "बोर्ड और दस्तावेज़ एक ही जगह रखें।"
+    },
+    "vaultLocked": "लॉक है",
+    "vaultUnlocked": "अनलॉक है",
+    "trash": "ट्रैश",
+    "resize": "साइडबार की चौड़ाई बदलें",
+    "resizeHint": "चौड़ाई बदलने के लिए खींचें। डबल-क्लिक: सामान्य चौड़ाई।"
+  },
+  "workspace": {
+    "fallback": "वर्कस्पेस",
+    "heading": "वर्कस्पेस",
+    "new": "नया वर्कस्पेस",
+    "newDescription": "वर्कस्पेस अलग-अलग संदर्भों को अलग रखते हैं, जैसे निजी और दफ़्तर का काम। हर एजेंट टोकन सिर्फ़ एक वर्कस्पेस का होता है।",
+    "name": "नाम",
+    "create": "वर्कस्पेस बनाएँ",
+    "settings": "सेटिंग"
+  },
+  "project": {
+    "collapse": "{{name}} को समेटें",
+    "expand": "{{name}} को फैलाएँ",
+    "actions": "{{name}} के विकल्प",
+    "newBoard": "नया बोर्ड",
+    "newPage": "नया पेज",
+    "newPageIn": "{{name}} में नया पेज",
+    "rename": "नाम और रंग",
+    "toDocumentation": "डॉक्यूमेंटेशन में मूव करें",
+    "toProjects": "प्रोजेक्ट में मूव करें",
+    "delete": "प्रोजेक्ट डिलीट करें",
+    "empty": "खाली"
+  },
+  "tree": {
+    "collapse": "समेटें",
+    "expand": "फैलाएँ",
+    "newSubpage": "नया सब-पेज"
+  },
+  "user": {
+    "updateAvailable": "Orqevio का नया वर्शन उपलब्ध है",
+    "settings": "सेटिंग",
+    "newVersion": "नया वर्शन",
+    "appearance": "दिखावट",
+    "theme": {
+      "system": "सिस्टम",
+      "light": "लाइट",
+      "dark": "डार्क"
+    },
+    "signOut": "साइन आउट करें"
+  },
+  "header": {
+    "hideSidebar": "साइडबार छिपाएँ",
+    "showSidebar": "साइडबार दिखाएँ",
+    "toggleSidebar": "साइडबार दिखाएँ या छिपाएँ",
+    "breadcrumb": "ब्रेडक्रंब",
+    "moreCrumbs": "बीच के स्तर दिखाएँ"
+  },
+  "newProject": {
+    "title": "नया प्रोजेक्ट",
+    "description": "प्रोजेक्ट में आपस में जुड़े बोर्ड और दस्तावेज़ एक साथ रहते हैं।",
+    "name": "नाम",
+    "namePlaceholder": "जैसे, वेबसाइट लॉन्च",
+    "color": "रंग",
+    "withBoard": "बोर्ड बनाएँ",
+    "startWithBoard": "बोर्ड से शुरुआत करें",
+    "boardHint": "कॉलम: {{columns}}। इन्हें आप कभी भी बदल सकते हैं।",
+    "boardName": "टास्क",
+    "create": "प्रोजेक्ट बनाएँ",
+    "documentationTitle": "नया सामान्य डॉक्यूमेंटेशन",
+    "documentation": "सामान्य डॉक्यूमेंटेशन",
+    "documentationHint": "“डॉक्यूमेंटेशन” के नीचे, प्रोजेक्ट से ऊपर दिखता है।",
+    "documentationPlaceholder": "जैसे, टीम हैंडबुक"
+  },
+  "projectSettings": {
+    "title": "प्रोजेक्ट",
+    "name": "नाम",
+    "description": "विवरण",
+    "optional": "वैकल्पिक",
+    "color": "रंग",
+    "documentation": "सामान्य डॉक्यूमेंटेशन",
+    "documentationHint": "“डॉक्यूमेंटेशन” के नीचे, प्रोजेक्ट से ऊपर दिखता है।"
+  },
+  "actions": {
+    "newBoard": {
+      "title": "नया बोर्ड",
+      "label": "बोर्ड का नाम",
+      "placeholder": "जैसे, लॉन्च स्प्रिंट",
+      "confirm": "बोर्ड बनाएँ"
+    },
+    "deleteBoard": {
+      "title": "“{{name}}” को डिलीट करें?",
+      "body": "इसके कॉलम और कार्ड भी इसके साथ ट्रैश में चले जाएँगे।",
+      "confirm": "बोर्ड डिलीट करें",
+      "done": "बोर्ड ट्रैश में भेज दिया गया"
+    },
+    "deletePage": {
+      "title": "“{{name}}” को डिलीट करें?",
+      "body": "इसके सब-पेज और अटैचमेंट भी इसके साथ ट्रैश में चले जाएँगे।",
+      "confirm": "पेज डिलीट करें",
+      "done": "पेज ट्रैश में भेज दिया गया"
+    },
+    "deleteProject": {
+      "title": "प्रोजेक्ट “{{name}}” डिलीट करें?",
+      "body": "इसके सभी बोर्ड, कार्ड, पेज और अटैचमेंट भी इसके साथ ट्रैश में चले जाएँगे।",
+      "confirm": "प्रोजेक्ट डिलीट करें",
+      "done": "प्रोजेक्ट ट्रैश में भेज दिया गया"
+    },
+    "renamePage": {
+      "title": "पेज का नाम बदलें",
+      "label": "पेज का शीर्षक"
+    },
+    "renameBoard": {
+      "title": "बोर्ड का नाम बदलें",
+      "label": "नाम"
+    }
+  },
+  "palette": {
+    "label": "कमांड पैलेट",
+    "title": "खोज",
+    "description": "प्रोजेक्ट, बोर्ड, पेज और कार्ड खोजें, या कोई कार्रवाई चलाएँ।",
+    "placeholder": "टास्क, दस्तावेज़ या कार्रवाइयाँ खोजें…",
+    "searching": "खोजा जा रहा है…",
+    "noResults": "कोई नतीजा नहीं। दूसरे शब्द आज़माएँ।",
+    "inContent": "कॉन्टेंट में",
+    "navigate": "यहाँ जाएँ",
+    "structure": "प्रोजेक्ट, बोर्ड और पेज",
+    "project": "प्रोजेक्ट",
+    "actions": "कार्रवाइयाँ",
+    "newProject": "नया प्रोजेक्ट",
+    "lightTheme": "लाइट थीम पर जाएँ",
+    "darkTheme": "डार्क थीम पर जाएँ",
+    "lockVault": "वॉल्ट लॉक करें",
+    "hintNavigate": "ऊपर-नीचे जाएँ",
+    "hintOpen": "खोलें",
+    "keywords": {
+      "home": "होम home",
+      "vault": "वॉल्ट पासवर्ड vault password",
+      "agents": "एजेंट MCP टोकन agents tokens",
+      "settings": "सेटिंग खाता settings account",
+      "project": "प्रोजेक्ट project",
+      "board": "बोर्ड board",
+      "page": "पेज page",
+      "newProject": "नया प्रोजेक्ट बनाएँ new project create",
+      "theme": "थीम बदलें लाइट डार्क दिखावट theme light dark",
+      "lockVault": "वॉल्ट लॉक करें lock vault",
+      "trash": "ट्रैश कूड़ेदान डिलीट रिस्टोर trash bin restore"
+    },
+    "includeArchived": "आर्काइव किए गए भी शामिल करें",
+    "archived": "आर्काइव किया गया"
+  },
+  "row": {
+    "actions": "{{name}} के विकल्प",
+    "rename": "नाम बदलें",
+    "icon": "आइकन बदलें",
+    "newSubpage": "नया सब-पेज",
+    "move": "कहीं और मूव करें…",
+    "deletePage": "पेज डिलीट करें",
+    "deleteBoard": "बोर्ड डिलीट करें"
+  },
+  "order": {
+    "at": "“{{name}}”: कुल {{total}} में से स्थान {{position}}।",
+    "atIn": "“{{name}}”: “{{parent}}” के अंदर, कुल {{total}} में से स्थान {{position}}।",
+    "atTop": "“{{name}}”: सबसे ऊपरी स्तर पर, कुल {{total}} में से स्थान {{position}}।",
+    "dropped": "आपने “{{name}}” को रख दिया।",
+    "cancelled": "“{{name}}” को मूव करना रद्द किया गया।",
+    "moved": "“{{name}}” को मूव किया गया",
+    "undo": "अनडू करें",
+    "instructions": "क्रम बदलने के लिए स्पेस दबाएँ। ले जाने के लिए ऊपर और नीचे वाले ऐरो इस्तेमाल करें; बाएँ और दाएँ वाले ऐरो से कोई पेज दूसरे पेज के अंदर या बाहर जाता है। रखने के लिए फिर से स्पेस दबाएँ। Escape से रद्द होता है। Enter से खुलता है।"
+  }
+}

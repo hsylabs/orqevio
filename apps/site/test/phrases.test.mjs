@@ -91,4 +91,16 @@ describe('Japanese split into phrases at build time', () => {
   it('breaks no paragraph at a line break or a block, so each is read on its own', () => {
     expect(marked('<h1>整理する。<br />記録する。<br /><em>守る。</em></h1>')).toBe('<h1>整理する。<br />記録する。<br /><em>守る。</em></h1>')
   })
+
+  it('splits Chinese too, simplified and traditional, keeping punctuation with its word', () => {
+    for (const [lang, text] of [
+      ['zh-Hans', '<p>任务、文档和保险库集于一个实例，运行在你的账户上。</p>'],
+      ['zh-Hant', '<p>任務、文件與保險庫集中在一個站台，部署在你的帳號上。</p>'],
+    ]) {
+      const out = withPhrases(text, lang)
+      expect(out.match(/<wbr>/g)?.length ?? 0, lang).toBeGreaterThan(3)
+      expect(out.replaceAll('<wbr>', ''), lang).toBe(text)
+      expect(out, lang).not.toMatch(/<wbr>[、。，]/)
+    }
+  })
 })

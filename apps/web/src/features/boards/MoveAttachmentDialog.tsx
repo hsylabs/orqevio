@@ -3,16 +3,17 @@ import { FileText, Search, SquareKanban } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { Joined } from '../../components/Joined'
 import { Dialog } from '../../components/ui/Dialog'
 import { errorMessage, post } from '../../lib/api'
 import { keys, queryClient, useSearch } from '../../lib/queries'
 import type { UploadTarget } from '../docs/editor/Editor'
 import { useWorkspace } from '../shell/workspace'
 
-const ROW = 'flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover focus-visible:bg-hover disabled:opacity-40'
+const ROW = 'flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13.5px] hover:bg-hover focus-visible:bg-hover disabled:opacity-40'
 
 /** Where a search result is: a card's project, board and column; a page's project. */
-const whereIs = (r: SearchResultDTO) => (r.type === 'card' ? [r.projectName, r.boardName, r.columnName] : [r.projectName]).filter(Boolean).join(' › ')
+const whereIs = (r: SearchResultDTO) => (r.type === 'card' ? [r.projectName, r.boardName, r.columnName] : [r.projectName])
 
 /**
  * A file to another card or page of the workspace, found by searching. Its link stays the same,
@@ -78,8 +79,8 @@ export function MoveAttachmentDialog({ file, from, onClose, onMoved }: { file: A
                     {r.type === 'card' ? <SquareKanban className="size-4" /> : (r.icon ?? <FileText className="size-4" />)}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-medium">{r.title || t('common:untitled')}</span>
-                    <span className="truncate text-[12px] text-ink-3">{whereIs(r)}</span>
+                    <span dir="auto" className="truncate font-medium">{r.title || t('common:untitled')}</span>
+                    <span dir={whereIs(r).length > 1 ? undefined : 'auto'} className="truncate text-[12px] text-ink-3"><Joined parts={whereIs(r)} separator=" › " /></span>
                   </span>
                 </button>
               ))}

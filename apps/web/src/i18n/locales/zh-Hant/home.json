@@ -1,0 +1,38 @@
+{
+  "title": "首頁",
+  "greeting": "{{greeting}}，<name>{{name}}</name>。",
+  "onboarding": {
+    "title": "開始使用",
+    "dismiss": "隱藏入門指南",
+    "progress": "{{total}} 項中已完成 {{done}} 項",
+    "project": {
+      "title": "建立專案",
+      "body": "把看板和文件歸在一起。"
+    },
+    "page": {
+      "title": "撰寫頁面",
+      "body": "用 Markdown 記錄，支援「/」和「@」。"
+    },
+    "vault": {
+      "title": "設定保險庫",
+      "body": "端對端加密。"
+    },
+    "agent": {
+      "title": "連接代理程式",
+      "body": "透過 MCP 連接 Claude、Cursor 或 VS Code。"
+    }
+  },
+  "due": {
+    "title": "即將到期",
+    "empty": "未來 7 天內沒有到期的項目。"
+  },
+  "recent": {
+    "title": "最近的文件",
+    "empty": "還沒有文件。"
+  },
+  "activity": {
+    "title": "動態",
+    "agents": "代理程式動態",
+    "empty": "你和代理程式做的事會顯示在這裡。"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "problems": {
+    "unknown_client": "Orqevio nie rozpoznaje tej aplikacji albo publikowany przez nią opis jest nieprawidłowy.",
+    "bad_redirect": "Adres, pod który chce wrócić, nie należy do tej aplikacji. Dla Twojego bezpieczeństwa nic tam nie jest wysyłane."
+  },
+  "problem": {
+    "title": "Nie można podłączyć tej aplikacji",
+    "home": "Przejdź do Orqevio"
+  },
+  "leaving": {
+    "title": "Powrót do aplikacji…",
+    "subtitle": {
+      "plain": "Przenosimy Cię z powrotem do: {{name}}.",
+      "computer": "Przenosimy Cię z powrotem do: {{name}} na tym komputerze.",
+      "app": "Przenosimy Cię z powrotem do aplikacji „{{name}}” na tym komputerze."
+    }
+  },
+  "consent": {
+    "title": "Podłącz: {{name}}",
+    "subtitle": "Aplikacja chce pracować w Twojej instancji Orqevio przez MCP. Wybierz, do czego ma mieć dostęp.",
+    "app": "Aplikacja",
+    "returnsTo": {
+      "plain": "Po zakończeniu wrócisz do: {{name}}",
+      "computer": "Po zakończeniu wrócisz do: {{name}} na tym komputerze",
+      "app": "Po zakończeniu wrócisz do aplikacji „{{name}}” na tym komputerze"
+    },
+    "publishedBy": "Jej opis publikuje: {{publisher}}.",
+    "unverified": "Zarejestrowała się sama, więc jej nazwa nie jest zweryfikowana. Kontynuuj tylko, jeśli to Ty właśnie ją podłączasz.",
+    "local": "Dostęp otrzyma program na tym komputerze.",
+    "workspace": "Przestrzeń robocza",
+    "existing": "{{name}} ma już dostęp do tej przestrzeni roboczej (ostatnie użycie: {{when}}).",
+    "existingUnused": "{{name}} ma już dostęp do tej przestrzeni roboczej, choć nie był on jeszcze używany.",
+    "replace": "Zastąp wcześniejszy dostęp",
+    "replaceHint": "Przestanie działać, gdy tylko ten zostanie podłączony. Odznacz, jeśli podłączasz inne konto {{name}}.",
+    "allow": "Zezwól na dostęp",
+    "revokeLater": "Ten dostęp możesz w każdej chwili unieważnić w sekcji Agenci."
+  }
+}

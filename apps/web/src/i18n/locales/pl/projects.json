@@ -1,0 +1,32 @@
+{
+  "edit": "Edytuj",
+  "delete": "Usuń projekt",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_one": "{{count}} tablica",
+  "boardCount_few": "{{count}} tablice",
+  "boardCount_many": "{{count}} tablic",
+  "boardCount_other": "{{count}} tablicy",
+  "pageCount_one": "{{count}} strona",
+  "pageCount_few": "{{count}} strony",
+  "pageCount_many": "{{count}} stron",
+  "pageCount_other": "{{count}} strony",
+  "boards": {
+    "title": "Tablice",
+    "new": "Nowa tablica",
+    "openCards_one": "{{count}} otwarta karta",
+    "openCards_few": "{{count}} otwarte karty",
+    "openCards_many": "{{count}} otwartych kart",
+    "openCards_other": "{{count}} otwartej karty",
+    "empty": "Utwórz tablicę Kanban, aby uporządkować zadania w tym projekcie."
+  },
+  "docs": {
+    "title": "Dokumenty",
+    "new": "Nowa strona",
+    "subpages_one": "{{count}} podstrona",
+    "subpages_few": "{{count}} podstrony",
+    "subpages_many": "{{count}} podstron",
+    "subpages_other": "{{count}} podstrony",
+    "empty": "Napisz stronę, aby udokumentować ten projekt, np. specyfikacje, decyzje lub notatki ze spotkań."
+  },
+  "recent": "Ostatnio edytowane"
+}

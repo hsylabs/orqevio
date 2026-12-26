@@ -1,0 +1,38 @@
+{
+  "title": "Hem",
+  "greeting": "{{greeting}}, <name>{{name}}</name>.",
+  "onboarding": {
+    "title": "Kom igång",
+    "dismiss": "Dölj Kom igång",
+    "progress": "{{done}} av {{total}} klara",
+    "project": {
+      "title": "Skapa ett projekt",
+      "body": "Samla tavlor och dokument."
+    },
+    "page": {
+      "title": "Skriv en sida",
+      "body": "Dokumentera i Markdown, med ”/” och ”@”."
+    },
+    "vault": {
+      "title": "Konfigurera valvet",
+      "body": "Totalsträckskrypterat."
+    },
+    "agent": {
+      "title": "Anslut en agent",
+      "body": "Claude, Cursor eller VS Code, via MCP."
+    }
+  },
+  "due": {
+    "title": "Förfaller snart",
+    "empty": "Inget förfaller de närmaste 7 dagarna."
+  },
+  "recent": {
+    "title": "Senaste dokumenten",
+    "empty": "Inga dokument än."
+  },
+  "activity": {
+    "title": "Aktivitet",
+    "agents": "Agentaktivitet",
+    "empty": "Det du och dina agenter gör visas här."
+  }
+}

@@ -3,6 +3,7 @@ import type { Node as PMNode } from '@tiptap/pm/model'
 import { type EditorState, Plugin, PluginKey } from '@tiptap/pm/state'
 import type { EditorView } from '@tiptap/pm/view'
 import i18next, { t } from 'i18next'
+import { readingSign } from '../../../lib/direction'
 import { localPref, setLocalPref } from '../../../lib/theme'
 import { icon } from './svg-icons'
 import { type ColumnTotal, TOTAL_MODES, type TotalMode, columnsOf, decimalSignOf, defaultModeOf, modesOf, totalOf } from './totals'
@@ -117,7 +118,7 @@ function footOf(table: HTMLTableElement, open: (button: HTMLButtonElement) => vo
     const all = [...foot.querySelectorAll('button')]
     const at = all.indexOf(event.target as HTMLButtonElement)
     if (at < 0 || event.altKey || event.ctrlKey || event.metaKey) return
-    const next = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: all.length - 1 }[event.key]
+    const next = { ArrowLeft: at - readingSign(), ArrowRight: at + readingSign(), Home: 0, End: all.length - 1 }[event.key]
     if (next === undefined) return
     event.preventDefault()
     const button = all[Math.max(0, Math.min(all.length - 1, next))]

@@ -1,0 +1,20 @@
+{
+  "edit": "Sửa",
+  "delete": "Xóa dự án",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_other": "{{count}} bảng",
+  "pageCount_other": "{{count}} trang",
+  "boards": {
+    "title": "Bảng",
+    "new": "Bảng mới",
+    "openCards_other": "{{count}} thẻ đang mở",
+    "empty": "Tạo một bảng Kanban để sắp xếp công việc của dự án này."
+  },
+  "docs": {
+    "title": "Tài liệu",
+    "new": "Trang mới",
+    "subpages_other": "{{count}} trang con",
+    "empty": "Viết một trang để lưu tài liệu cho dự án này, như đặc tả, quyết định hay biên bản họp."
+  },
+  "recent": "Sửa gần đây"
+}

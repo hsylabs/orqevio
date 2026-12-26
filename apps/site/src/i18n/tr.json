@@ -1,0 +1,39 @@
+{
+  "name": "Türkçe",
+  "skip": "İçeriğe geç",
+  "newTab": "(yeni sekmede açılır)",
+  "home": "Orqevio, ana sayfa",
+  "nav": {
+    "main": "Ana menü",
+    "footer": "Alt bilgi",
+    "languages": "Dil",
+    "install": "Kurulum",
+    "privacy": "Gizlilik",
+    "license": "Lisans"
+  },
+  "copy": {
+    "button": "Kopyala",
+    "label": "Komutu kopyala",
+    "done": "Kopyalandı",
+    "failed": "Kopyalanamadı"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · Yalnızca size ait bir kurulumda görevler, belgeler ve kasa",
+      "description": "Orqevio; görevleri, dokümantasyonu ve uçtan uca şifreli bir kasayı, Cloudflare hesabınızda veya sunucunuzda yaşayan bir kurulumda bir araya getirir. Yapay zekâ ajanlarınız, seçtiğiniz izinlerle MCP üzerinden orada çalışır.",
+      "share": "Yalnızca size ait bir kurulumda görevler, belgeler ve şifreli bir kasa; MCP üzerinden yapay zekâ ajanlarınıza açık."
+    },
+    "install": {
+      "title": "Orqevio kurulumu · Cloudflare üzerinde veya Docker ile",
+      "description": "Orqevio kurulumunuzu Cloudflare hesabınızda tek bir komutla, “Deploy to Cloudflare” düğmesiyle veya sunucunuzda Docker ile yapın. Adım adım kılavuz, ilk oturum açma ve güncellemeler."
+    },
+    "privacy": {
+      "title": "Gizlilik · Orqevio",
+      "description": "orqevio.com kimsenin verisini tutmaz: çerez yok, analiz aracı yok, form yok. Her Orqevio kurulumu sahibine aittir ve onun Cloudflare hesabında veya sunucusunda yaşar."
+    },
+    "404": {
+      "title": "Sayfa bulunamadı · Orqevio",
+      "description": "Aradığınız sayfa orqevio.com’da yok. Ana sayfaya veya Orqevio kurulum kılavuzuna dönün."
+    }
+  }
+}

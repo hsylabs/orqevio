@@ -8,7 +8,25 @@ import type { Access } from './access'
 import type { Deps } from './deps'
 
 /** Lowercase, without accents: the same folding the FTS5 tokenizers apply. */
-const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ')
+const unaccented = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ')
+
+/**
+ * Polish «ł» and Vietnamese «đ» have no accent to take off, so the indexes keep them, but they are
+ * typed without it: «lodz» for «Łódź». A term is looked for with them too (withStrokes).
+ */
+const STROKED: Record<string, string> = { l: 'ł', d: 'đ' }
+
+/** A text as it is shown to match a term: without accents or those strokes. */
+const fold = (value: string) => unaccented(value).replace(/ł/g, 'l').replace(/đ/g, 'd')
+
+/** `text` and the ways to write it with strokes: every one for a few letters, one or all of them for more. */
+function withStrokes(text: string) {
+  const at = [...text.matchAll(/[ld]/gi)].map((match) => match.index)
+  if (!at.length) return [text]
+  const stroked = (positions: number[]) => positions.reduce((word, i) => word.slice(0, i) + STROKED[word[i]!.toLowerCase()]! + word.slice(i + 1), text)
+  const choices = at.length <= 4 ? at.reduce<number[][]>((sets, i) => [...sets, ...sets.map((set) => [...set, i])], [[]]) : [[], at, ...at.map((i) => [i])]
+  return choices.map(stroked)
+}
 
 /** Each character folded, as `fold` folds it, kept for the characters met again. */
 const foldedChars = new Map<string, string>()
@@ -63,7 +81,8 @@ export function searchTerms(raw: string) {
  *   that Markdown holds.
  *
  * `forms` are the term as typed (NFC) and decomposed (NFD) if that differs: text is indexed as it
- * was written, and some of it comes decomposed (がんばる pasted from a macOS file name).
+ * was written, and some of it comes decomposed (がんばる pasted from a macOS file name). Each also
+ * with «ł» and «đ» for its «l» and «d».
  */
 export interface Term {
   text: string
@@ -78,12 +97,12 @@ export interface Term {
 const trigramLength = (text: string) => [...text.replace(/[\u0300-\u036f]/g, '')].length
 
 const kindOf = (text: string): Term['by'] => {
-  if (!/^[\p{L}\p{M}\p{N}]+$/u.test(text) || /^[0-9a-f]+$/.test(fold(text))) return 'word'
+  if (!/^[\p{L}\p{M}\p{N}]+$/u.test(text) || /^[0-9a-f]+$/.test(unaccented(text))) return 'word'
   return trigramLength(text) >= 3 ? 'trigram' : UNSPACED_SCRIPT.test(text) ? 'text' : 'word'
 }
 
 export function planTerms(terms: string[]): Term[] {
-  return terms.map((text) => ({ text, forms: [...new Set([text, text.normalize('NFD')])], by: kindOf(text) }))
+  return terms.map((text) => ({ text, forms: [...new Set([text, text.normalize('NFD')].flatMap(withStrokes))], by: kindOf(text) }))
 }
 
 /**
@@ -199,6 +218,9 @@ export class SearchService {
     const limit = Math.min(opts.limit ?? 20, 50)
     const types = opts.types ?? ['card', 'page']
     const results: SearchResultDTO[] = []
+    // An agent limited to some projects finds nothing of the others.
+    const reach = this.access.projectsOf(actor)
+    const reached = reach ? inList(sql`p.id`, reach) : sql`1`
 
     if (types.includes('card') && hasScope(actor, 'tasks:read')) {
       const cards = finder(CARDS, planned)
@@ -219,7 +241,7 @@ export class SearchService {
         JOIN boards b ON b.id = c.board_id
         JOIN board_columns col ON col.id = c.column_id
         JOIN projects p ON p.id = b.project_id
-        WHERE c.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL) AND ${cards.where}
+        WHERE c.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL) AND ${reached} AND ${cards.where}
         ORDER BY (${cards.inTitle}) DESC, f.rank, c.updated_at DESC
         LIMIT ${limit}`)
       for (const r of rows) {
@@ -268,7 +290,7 @@ export class SearchService {
             JOIN boards b ON b.id = c.board_id
             JOIN board_columns col ON col.id = c.column_id
             JOIN projects p ON p.id = b.project_id
-            WHERE cm.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL)
+            WHERE cm.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL) AND ${reached}
               AND NOT ${inList(sql`c.id`, results.map((r) => r.id))} AND ${found.where}
           )
           WHERE place = 1
@@ -299,7 +321,7 @@ export class SearchService {
         SELECT pg.id, pg.title, pg.icon, pg.content, p.id AS projectId, p.name AS projectName
         FROM ${pages.from}
         JOIN projects p ON p.id = pg.project_id
-        WHERE pg.workspace_id = ${workspaceId} AND ${pages.where}
+        WHERE pg.workspace_id = ${workspaceId} AND ${reached} AND ${pages.where}
         ORDER BY (${pages.inTitle}) DESC, f.rank, pg.updated_at DESC
         LIMIT ${limit}`)
       for (const r of rows) {

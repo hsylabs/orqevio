@@ -6,15 +6,16 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useReturnFocus } from '../../components/ui/return-focus'
+import { Joined } from '../../components/Joined'
 import { patch } from '../../lib/api'
 import { keepOpenOnOwnEscape } from '../../lib/ime'
 import { useSearch } from '../../lib/queries'
 import { applyTheme } from '../../lib/theme'
 import { lockVault, useVaultLocked } from '../vault/session'
 import { useWorkspace } from './workspace'
+import { fold } from '../vault/fold'
 
 /** Accents and case never matter when searching: "pagina" finds "Página". */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const filter = (value: string, search: string, keywords?: string[]) => defaultFilter(fold(value), fold(search), keywords?.map(fold))
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -73,7 +74,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                 placeholder={t('palette.placeholder')}
                 className="h-14 min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-ink-3"
               />
-              <label className="flex w-full shrink-0 cursor-pointer items-center gap-1.5 pl-[30px] text-[12px] text-ink-3 select-none sm:w-auto sm:pl-0">
+              <label className="flex w-full shrink-0 cursor-pointer items-center gap-1.5 ps-[30px] text-[12px] text-ink-3 select-none sm:w-auto sm:ps-0">
                 <input type="checkbox" checked={withArchived} onChange={(e) => setWithArchived(e.target.checked)} className="accent-[var(--accent)]" />
                 {t('palette.includeArchived')}
               </label>
@@ -93,10 +94,10 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                       keywords={[debounced]}
                       icon={r.type === 'card' ? <SquareKanban /> : r.icon ? <span className="text-[14px]">{r.icon}</span> : <FileText />}
                       onSelect={() => go(r.type === 'card' ? `${base}/b/${r.boardId}?card=${r.id}` : `${base}/d/${r.id}`)}
-                      hint={r.type === 'card' ? `${r.archived ? `${t('palette.archived')} · ` : ''}${r.boardName} · ${r.columnName}` : r.projectName}
+                      hint={r.type === 'card' ? <Joined parts={[r.archived ? t('palette.archived') : null, r.boardName, r.columnName]} /> : r.projectName}
                     >
-                      <span className="block truncate">{r.title || t('common:untitled')}</span>
-                      {r.excerpt && <span className="block truncate text-[12px] text-ink-3">{r.excerpt}</span>}
+                      <span dir="auto" className="block truncate">{r.title || t('common:untitled')}</span>
+                      {r.excerpt && <span dir="auto" className="block truncate text-[12px] text-ink-3">{r.excerpt}</span>}
                     </Item>
                   ))}
                 </Command.Group>
@@ -182,7 +183,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
               <span className="flex items-center gap-1.5">
                 <kbd className="kbd">↵</kbd> {t('palette.hintOpen')}
               </span>
-              {search.isFetching && <span className="ml-auto">{t('palette.searching')}</span>}
+              {search.isFetching && <span className="ms-auto">{t('palette.searching')}</span>}
             </div>
           </Command>
         </D.Content>
@@ -191,7 +192,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   )
 }
 
-function Item({ value, icon, children, onSelect, hint, keywords }: { value: string; icon: ReactNode; children: ReactNode; onSelect: () => void; hint?: string; keywords?: string[] }) {
+function Item({ value, icon, children, onSelect, hint, keywords }: { value: string; icon: ReactNode; children: ReactNode; onSelect: () => void; hint?: ReactNode; keywords?: string[] }) {
   return (
     <Command.Item
       value={value}
@@ -203,7 +204,7 @@ function Item({ value, icon, children, onSelect, hint, keywords }: { value: stri
       {/* On a phone the hint goes under the name, not beside it: there is no room for both on one line. */}
       <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
         <span className="min-w-0 flex-1">{children}</span>
-        {hint && <span className="truncate text-[12px] text-ink-3 sm:max-w-[40%] sm:shrink-0">{hint}</span>}
+        {hint && <span dir={typeof hint === 'string' ? 'auto' : undefined} className="truncate text-[12px] text-ink-3 sm:max-w-[40%] sm:shrink-0">{hint}</span>}
       </span>
     </Command.Item>
   )

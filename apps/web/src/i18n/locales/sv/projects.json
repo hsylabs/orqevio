@@ -1,0 +1,24 @@
+{
+  "edit": "Redigera",
+  "delete": "Radera projekt",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_one": "{{count}} tavla",
+  "boardCount_other": "{{count}} tavlor",
+  "pageCount_one": "{{count}} sida",
+  "pageCount_other": "{{count}} sidor",
+  "boards": {
+    "title": "Tavlor",
+    "new": "Ny tavla",
+    "openCards_one": "{{count}} öppet kort",
+    "openCards_other": "{{count}} öppna kort",
+    "empty": "Skapa en Kanban-tavla för att organisera projektets uppgifter."
+  },
+  "docs": {
+    "title": "Dokument",
+    "new": "Ny sida",
+    "subpages_one": "{{count}} undersida",
+    "subpages_other": "{{count}} undersidor",
+    "empty": "Skriv en sida för att dokumentera projektet, till exempel specifikationer, beslut eller mötesanteckningar."
+  },
+  "recent": "Nyligen redigerat"
+}

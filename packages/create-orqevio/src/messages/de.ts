@@ -12,7 +12,7 @@ Verwendung:
 Optionen:
   --name <name>     Name der Instanz (standardmäßig ${defaultName}). Er wird Teil ihrer Adresse.
   --account <id>    Zu verwendendes Cloudflare-Konto, falls du mehrere hast (oder CLOUDFLARE_ACCOUNT_ID)
-  --lang <code>     Sprache dieser Meldungen: en, es, fr, pt, it, de, nl oder ja
+  --lang <code>     Sprache dieser Meldungen: en, es, fr, pt, it, de, nl, pl, sv, ru, tr, id, vi, ar, hi, th, ja, ko, zh-Hans oder zh-Hant
   -h, --help        Zeigt diese Hilfe an
   -v, --version     Zeigt die Orqevio-Version an, die installiert wird
 
@@ -100,7 +100,7 @@ sich dein Browser, damit du dich anmelden kannst.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Der Bucket „${bucket}“ enthält noch Anhänge, und Cloudflare löscht nur leere Buckets. Es wurde nichts gelöscht.`,
+      `Der Bucket „${bucket}“ enthält noch Anhänge, und Cloudflare löscht nur leere Buckets.`,
       `Leere ihn auf eine dieser beiden Arten und führe dann ${retryCommand} noch einmal aus:`,
       '  · in deiner Instanz: Einstellungen → Orqevio deinstallieren, was auch die übrigen Daten löscht;',
       `  · im Cloudflare-Dashboard: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -131,7 +131,7 @@ sich dein Browser, damit du dich anmelden kannst.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Der Bucket „${bucket}“ enthält noch Sicherungen, und Cloudflare löscht nur leere Buckets. Es wurde nichts gelöscht.`,
+      `Der Bucket „${bucket}“ enthält noch Sicherungen, und Cloudflare löscht nur leere Buckets.`,
       `Leere ihn im Cloudflare-Dashboard (R2 → ${bucket} → Settings → Empty Bucket) und führe dann ${retryCommand} noch einmal aus.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -143,10 +143,10 @@ sich dein Browser, damit du dich anmelden kannst.`,
   badAddress: (address) => `„${address}“ ist keine Adresse: Nimm die, die du im Browser öffnest.`,
   notOrqevio: (origin) => `Unter ${origin} antwortet keine Orqevio-Instanz.`,
   otherCopy: (origin, other, name) => `${origin} ist die Instanz „${other}“, nicht „${name}“.`,
-  copyUnreachable: (origin, detail) => `Deine Instanz unter ${origin} war nicht erreichbar (${detail}). Es wurde nichts gelöscht.`,
+  copyUnreachable: (origin, detail) => `Deine Instanz unter ${origin} war nicht erreichbar (${detail}).`,
   authorizingCopy: 'Deine Instanz wird über dein Cloudflare-Konto autorisiert; warte auf ihre Antwort (ein paar Sekunden) …',
-  waitingForCopy: (minutes) => `Deine Instanz hat die Autorisierung noch nicht erhalten: Manchmal braucht Cloudflare ein paar Minuten. Ich warte weiter (bis zu ${minutes} Minuten); bisher wurde nichts gelöscht.`,
-  notThisAccount: (origin, name) => `${origin} ist nicht die Instanz „${name}“ dieses Cloudflare-Kontos: Sie hat die Autorisierung nicht erhalten. Es wurde nichts gelöscht.`,
+  waitingForCopy: (minutes) => `Deine Instanz hat die Autorisierung noch nicht erhalten: Manchmal braucht Cloudflare ein paar Minuten. Ich warte weiter (bis zu ${minutes} Minuten).`,
+  notThisAccount: (origin, name) => `${origin} ist nicht die Instanz „${name}“ dieses Cloudflare-Kontos: Sie hat die Autorisierung nicht erhalten.`,
   copyTooOld: (updateCommand) => `Deine Instanz hat eine ältere Version, die das noch nicht kann. Aktualisiere sie mit ${updateCommand} und führe diesen Befehl noch einmal aus, oder leere den Bucket in der App oder im Dashboard.`,
   copyEmptied: 'Deine Instanz hat ihre Daten und Anhänge gelöscht.',
 }

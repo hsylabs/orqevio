@@ -1,0 +1,441 @@
+{
+  "page": {
+    "status": {
+      "saving": "Sparar…",
+      "pending": "Osparade ändringar",
+      "saved": "Sparat",
+      "error": "Inte sparat"
+    },
+    "actions": "Sidans åtgärder",
+    "newSubpage": "Ny undersida",
+    "move": "Flytta till…",
+    "delete": "Radera sida",
+    "titleLabel": "Sidans titel",
+    "editedBy": "Redigerad av <name>{{name}}</name> · {{time}}",
+    "agentWorking": "{{name}} arbetar här",
+    "agentUpdated": "{{name}} uppdaterade sidan",
+    "linkedTasks": "Länkade uppgifter",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> ändrade sidan medan du redigerade. Dina senaste ändringar sparades inte.",
+      "byOtherSession": "<strong>En annan session</strong> ändrade sidan medan du redigerade. Dina senaste ändringar sparades inte.",
+      "loadTheirs": "Läs in den andra versionen",
+      "keepMine": "Behåll min"
+    },
+    "content": "Sidans innehåll",
+    "subpages": "Undersidor",
+    "attachments": "Bilagor",
+    "history": "Historik",
+    "download": "Ladda ner som Markdown",
+    "print": "Skriv ut eller spara som PDF",
+    "downloadUnsaved": "Det går inte att ladda ner förrän dina senaste ändringar har sparats.",
+    "downloadAsk": {
+      "title": "Ladda ner ”{{title}}”",
+      "description": "Sidan har undersidor. Ska de tas med i nedladdningen?",
+      "only": "Bara den här sidan",
+      "withSubpages": "Med undersidorna"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> raderade den här sidan.",
+      "byYou": "Du raderade den här sidan i en annan flik eller session.",
+      "withByName": "<strong>{{name}}</strong> raderade ”{{title}}”, och den här sidan med den.",
+      "withByYou": "Du raderade ”{{title}}” i en annan flik eller session, och den här sidan med den.",
+      "unknown": "Den här sidan har raderats.",
+      "inTrash": "Den ligger i papperskorgen.",
+      "unsaved": "Dina senaste ändringar sparades inte: de sparas när du återställer sidan.",
+      "unsavedLost": "Dina senaste ändringar sparades inte och kan inte längre sparas: kopiera dem innan du lämnar sidan.",
+      "restore": "Återställ"
+    },
+    "problem": {
+      "tooLong": "Det här dokumentet har {{length}} tecken och gränsen är {{max}}. Korta ner det så att det kan sparas: tills dess sparas inte dina ändringar.",
+      "retrying": "Det gick inte att spara dina senaste ändringar. {{reason}} Ett nytt försök görs automatiskt.",
+      "refused": "Det gick inte att spara dina senaste ändringar. {{reason}}",
+      "retry": "Försök igen"
+    },
+    "leave": {
+      "title": "Lämna utan att spara?",
+      "body": "Dina senaste ändringar på sidan har inte sparats och går förlorade.",
+      "confirm": "Lämna utan att spara"
+    },
+    "subpage": {
+      "title": "Ny sida",
+      "label": "Sidans namn",
+      "placeholder": "t.ex. Anteckningar",
+      "confirm": "Skapa sida"
+    }
+  },
+  "editor": {
+    "placeholder": "Skriv, eller tryck på ”/” för att infoga…",
+    "lineHint": "Tryck på ”/” för att infoga…",
+    "headingPlaceholder": "Rubrik",
+    "label": "Innehåll",
+    "uploading": "Laddar upp {{name}}…",
+    "uploaded": "Filen har bifogats",
+    "noBlocks": "Inga block matchar",
+    "mentionHint": "Skriv för att söka bland uppgifter och sidor",
+    "groups": {
+      "blocks": "Block",
+      "lists": "Listor",
+      "insert": "Infoga",
+      "tasks": "Uppgifter",
+      "pages": "Sidor",
+      "suggested": "Förslag",
+      "recent": "Senaste",
+      "emoji": "Emoji"
+    },
+    "slash": {
+      "p": {
+        "title": "Text",
+        "subtitle": "Vanligt stycke",
+        "keywords": "text stycke brödtext paragraph body",
+        "hint": "Vanlig text. Det är bara att börja skriva."
+      },
+      "h1": {
+        "title": "Rubrik 1",
+        "subtitle": "Stor rubrik",
+        "keywords": "rubrik titel heading h1",
+        "hint": "Den största rubriken, för sidans huvudavsnitt."
+      },
+      "h2": {
+        "title": "Rubrik 2",
+        "subtitle": "Avsnittsrubrik",
+        "keywords": "rubrik titel heading h2",
+        "hint": "En rubrik för ett avsnitt."
+      },
+      "h3": {
+        "title": "Rubrik 3",
+        "subtitle": "Underavsnitt",
+        "keywords": "rubrik titel heading h3",
+        "hint": "En rubrik för ett underavsnitt."
+      },
+      "h4": {
+        "title": "Rubrik 4",
+        "subtitle": "Liten rubrik",
+        "keywords": "rubrik titel heading h4",
+        "hint": "En liten rubrik inom ett underavsnitt."
+      },
+      "h5": {
+        "title": "Rubrik 5",
+        "subtitle": "Mindre rubrik",
+        "keywords": "rubrik titel heading h5",
+        "hint": "En ännu mindre rubrik."
+      },
+      "h6": {
+        "title": "Rubrik 6",
+        "subtitle": "Minsta rubriken",
+        "keywords": "rubrik titel heading h6",
+        "hint": "Den minsta rubriken."
+      },
+      "ul": {
+        "title": "Lista",
+        "subtitle": "Punktlista",
+        "keywords": "lista punkt punktlista bullet list ul",
+        "hint": "En lista med punkter, var och en med en punktmarkör."
+      },
+      "ol": {
+        "title": "Numrerad lista",
+        "subtitle": "1, 2, 3…",
+        "keywords": "lista numrerad ordnad numbered list ol",
+        "hint": "En lista med steg, numrerade i ordning."
+      },
+      "todo": {
+        "title": "Att göra-lista",
+        "subtitle": "Rutor att bocka av",
+        "keywords": "att göra todo uppgift checklista bocka check",
+        "hint": "En lista med uppgifter, var och en med en ruta att bocka av när den är klar."
+      },
+      "quote": {
+        "title": "Citat",
+        "subtitle": "Lyft fram ett textstycke",
+        "keywords": "citat blockcitat quote blockquote",
+        "hint": "Skiljer ut ett stycke som ett citat."
+      },
+      "callout": {
+        "title": "Inforuta",
+        "subtitle": "En markerad ruta: obs, tips, varning…",
+        "keywords": "inforuta ruta callout obs tips viktigt varning försiktighet note tip important warning caution",
+        "hint": "Drar uppmärksamheten till en anmärkning, ett tips eller en varning, i en färgad ruta."
+      },
+      "toggle": {
+        "title": "Fällbart block",
+        "subtitle": "En titel som visar eller döljer det som står under",
+        "keywords": "fällbar hopfällbar utfällbar fäll ihop visa dölj dragspel toggle details accordion",
+        "hint": "En titel som döljer det som står under den tills den öppnas."
+      },
+      "toggleH1": {
+        "title": "Fällbar rubrik 1",
+        "subtitle": "Stor rubrik som fäller ihop det som står under",
+        "keywords": "fällbar rubrik h1 toggle details visa dölj fäll ihop",
+        "hint": "En rubrik för ett huvudavsnitt på sidan som visar eller döljer det som står under den."
+      },
+      "toggleH2": {
+        "title": "Fällbar rubrik 2",
+        "subtitle": "Mellanstor rubrik som fäller ihop det som står under",
+        "keywords": "fällbar rubrik h2 toggle details visa dölj fäll ihop",
+        "hint": "En rubrik för ett avsnitt som visar eller döljer det som står under den."
+      },
+      "toggleH3": {
+        "title": "Fällbar rubrik 3",
+        "subtitle": "Liten rubrik som fäller ihop det som står under",
+        "keywords": "fällbar rubrik h3 toggle details visa dölj fäll ihop",
+        "hint": "En liten rubrik som visar eller döljer det som står under den."
+      },
+      "code": {
+        "title": "Kod",
+        "subtitle": "Kodblock",
+        "keywords": "kod kodsnutt code snippet",
+        "hint": "Kod i ett typsnitt med fast teckenbredd, färgad efter språket."
+      },
+      "mermaid": {
+        "title": "Mermaid-diagram",
+        "subtitle": "Ett diagram som ritas från sin kod",
+        "keywords": "diagram mermaid flödesschema schema sekvens gantt graf flowchart chart",
+        "hint": "Ett diagram skrivet i Mermaid, ritat så som GitHub gör: koden sparas och teckningen visas."
+      },
+      "math": {
+        "title": "Ekvation",
+        "subtitle": "En ekvation på en egen rad, i LaTeX",
+        "keywords": "ekvation formel matte matematik math latex katex tex block",
+        "hint": "Visar en ekvation centrerad på en egen rad. Skriv den i LaTeX."
+      },
+      "inlineMath": {
+        "title": "Ekvation i text",
+        "subtitle": "En ekvation inne i texten, i LaTeX",
+        "keywords": "ekvation formel matte matematik math latex katex tex inline text",
+        "hint": "En ekvation inne i en textrad, skriven i LaTeX."
+      },
+      "table": {
+        "title": "Tabell",
+        "subtitle": "3 × 3 med en rubrikrad",
+        "keywords": "tabell rutnät table grid",
+        "hint": "Rader och kolumner, med en rubrikrad."
+      },
+      "hr": {
+        "title": "Avdelare",
+        "subtitle": "Vågrät linje",
+        "keywords": "avdelare avgränsare skiljelinje linje divider separator hr",
+        "hint": "En linje mellan två delar av sidan."
+      },
+      "mention": {
+        "title": "Länka en uppgift eller sida",
+        "subtitle": "Skriv @ och sök",
+        "keywords": "omnämnande länk länka uppgift sida mention link",
+        "hint": "En länk till en uppgift eller sida: skriv @ och dess namn."
+      },
+      "emoji": {
+        "title": "Emoji",
+        "subtitle": "Skriv : och namnet",
+        "keywords": "emoji emoticon smiley ikon ansikte",
+        "hint": "En emoji i texten. Du kan också skriva : och dess namn, eller hela koden, till exempel :rocket:."
+      },
+      "date": {
+        "title": "Datum",
+        "subtitle": "Idag eller en annan dag, som text",
+        "keywords": "datum idag imorgon igår dag kalender date today",
+        "hint": "Ett datum skrivet som text på appens språk: idag, imorgon, igår eller den dag du väljer."
+      },
+      "page": {
+        "title": "Sida",
+        "subtitle": "En sida inuti den här",
+        "keywords": "sida undersida dokument underordnad ny page subpage",
+        "hint": "Skapar en sida inuti den här och infogar en länk till den nya sidan."
+      },
+      "image": {
+        "title": "Bild",
+        "subtitle": "Ladda upp PNG, JPG, GIF, WebP eller AVIF",
+        "keywords": "bild foto image photo picture",
+        "hint": "En bild som laddas upp från din enhet och visas på sidan."
+      },
+      "video": {
+        "title": "Video",
+        "subtitle": "Ladda upp MP4, WebM eller MOV",
+        "keywords": "video film inspelning klipp mp4 webm mov",
+        "hint": "En video som laddas upp från din enhet och spelas upp på sidan. Markdown-koden behåller länken."
+      },
+      "audio": {
+        "title": "Ljud",
+        "subtitle": "Ladda upp MP3, M4A, WAV, Ogg eller FLAC",
+        "keywords": "ljud musik inspelning röst podd audio podcast mp3",
+        "hint": "Ett ljud som laddas upp från din enhet och spelas upp på sidan. Markdown-koden behåller länken."
+      },
+      "file": {
+        "title": "Fil",
+        "subtitle": "Bifoga valfri fil",
+        "keywords": "fil bilaga ladda upp file attachment upload",
+        "hint": "Valfri fil, bifogad och länkad från sidan."
+      }
+    },
+    "mention": {
+      "card": "Uppgift · {{board}} · {{column}}",
+      "page": "Sida · {{project}}"
+    },
+    "menu": {
+      "slash": "Infoga block",
+      "mention": "Länka en uppgift eller sida",
+      "emoji": "Infoga emoji",
+      "searching": "Söker…",
+      "noMatches": "Inga träffar",
+      "shortcut": "Markdown-genväg: {{keys}}",
+      "close": "Stäng menyn"
+    },
+    "format": {
+      "linkPlaceholder": "https://… eller /doc/…",
+      "linkLabel": "Länkadress",
+      "openLink": "Öppna länken",
+      "editLink": "Redigera länken",
+      "removeLink": "Ta bort länken",
+      "bold": "Fet",
+      "italic": "Kursiv",
+      "strike": "Genomstruken",
+      "code": "Kod",
+      "link": "Länk",
+      "math": "Ekvation"
+    },
+    "table": {
+      "toolbar": "Tabell",
+      "hint": "Tabell. Tryck på Alt+F10 för att redigera rader och kolumner.",
+      "rowAbove": "Infoga rad ovanför",
+      "rowBelow": "Infoga rad nedanför",
+      "columnLeft": "Infoga kolumn till vänster",
+      "columnRight": "Infoga kolumn till höger",
+      "alignLeft": "Vänsterjustera kolumnen",
+      "alignCenter": "Centrera kolumnen",
+      "alignRight": "Högerjustera kolumnen",
+      "more": "Fler tabellalternativ",
+      "moveRowUp": "Flytta raden upp",
+      "moveRowDown": "Flytta raden ner",
+      "moveColumnLeft": "Flytta kolumnen åt vänster",
+      "moveColumnRight": "Flytta kolumnen åt höger",
+      "deleteRows_one": "Radera rad",
+      "deleteRows_other": "Radera {{count}} rader",
+      "deleteColumns_one": "Radera kolumn",
+      "deleteColumns_other": "Radera {{count}} kolumner",
+      "deleteTable": "Radera tabell",
+      "rowMenu": "Radalternativ",
+      "columnMenu": "Kolumnalternativ",
+      "addRow": "Lägg till en rad",
+      "addColumn": "Lägg till en kolumn",
+      "totals": {
+        "sum": "Summa",
+        "average": "Medelvärde",
+        "count": "Antal",
+        "none": "Ingen",
+        "calculate": "Beräkna",
+        "label": "Beräkning för ”{{column}}”: {{shown}}",
+        "menu": "Beräkning för ”{{column}}”",
+        "column": "kolumn {{n}}"
+      },
+      "view": {
+        "open": "Visa, sortera och filtrera",
+        "title": "Visa tabellen",
+        "description": "Bara vyn ändras: sidan förblir som den är.",
+        "as": "Visa som",
+        "rows": "Rader",
+        "months": "Per månad",
+        "calendar": "Kalender",
+        "search": "Filtrera rader…",
+        "dateColumn": "Datumkolumn",
+        "month": "Månad",
+        "allMonths": "Alla månader",
+        "noDate": "Inget datum",
+        "sortBy": "Sortera efter ”{{column}}”",
+        "empty": "Ingen rad matchar.",
+        "previousMonth": "Föregående månad",
+        "nextMonth": "Nästa månad",
+        "shown_one": "{{shown}} av {{count}} rad",
+        "shown_other": "{{shown}} av {{count}} rader",
+        "day_one": "{{day}}: {{count}} rad",
+        "day_other": "{{day}}: {{count}} rader"
+      }
+    },
+    "block": {
+      "handle": "Blockalternativ",
+      "handleHint": "Dra för att flytta. Klicka, eller tryck på {{key}}, för att se alternativen.",
+      "insertBelow": "Infoga nedanför",
+      "insertHint": "Klicka för att infoga ett block nedanför.",
+      "turnInto": "Gör om till",
+      "duplicate": "Duplicera",
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ner",
+      "language": "Språk…",
+      "delete": "Radera"
+    },
+    "callout": {
+      "note": "Obs",
+      "tip": "Tips",
+      "important": "Viktigt",
+      "warning": "Varning",
+      "caution": "Försiktighet",
+      "typeOf": "Typ av inforuta: {{type}}",
+      "menu": "Typ av inforuta",
+      "remove": "Ta bort inforutan"
+    },
+    "toggle": {
+      "expand": "Visa innehållet",
+      "collapse": "Dölj innehållet",
+      "title": "Det fällbara blockets titel"
+    },
+    "image": {
+      "toolbar": "Bild",
+      "hint": "Bild. Tryck på Alt+F10 för att ändra bredden eller bildtexten.",
+      "width": "Bredd: {{size}}",
+      "original": "Originalstorlek",
+      "caption": "Bildtext",
+      "captionPlaceholder": "Skriv en bildtext",
+      "resize": "Dra för att ändra bredden"
+    },
+    "math": {
+      "field": "Ekvation i LaTeX",
+      "placeholder": "Till exempel: E = mc^2",
+      "done": "Klar",
+      "keysInline": "Enter för att spara · Esc för att avbryta",
+      "keysBlock": "Enter för att spara · Shift+Enter för ny rad · Esc för att avbryta",
+      "empty": "Tom ekvation",
+      "error": "Fel i ekvationen",
+      "hint": "Ekvation. Tryck på Enter för att redigera den.",
+      "dialog": "Redigera ekvation",
+      "preview": "Förhandsvisning"
+    },
+    "code": {
+      "plain": "Vanlig text",
+      "language": "Språk: {{name}}",
+      "copy": "Kopiera koden",
+      "copied": "Koden har kopierats",
+      "search": "Sök efter ett språk…",
+      "picker": "Kodblockets språk",
+      "noResults": "Inget språk matchar",
+      "use": "Använd ”{{name}}”"
+    },
+    "diagram": {
+      "views": "Visa diagrammet som",
+      "diagram": "Diagram",
+      "code": "Kod",
+      "both": "Båda",
+      "empty": "Skriv diagrammet i Mermaid.",
+      "error": "Diagrammet kan inte ritas:",
+      "slow": "Det tog för lång tid att rita diagrammet."
+    },
+    "media": {
+      "video": "Video: {{name}}",
+      "audio": "Ljud: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "Infoga ett datum"
+    },
+    "taskCheckbox": "Att göra: {{text}}",
+    "taskCheckboxEmpty": "Tom att göra-punkt"
+  },
+  "icon": {
+    "change": "Byt ikon",
+    "add": "Lägg till ikon",
+    "use": "Använd {{icon}}",
+    "remove": "Ta bort ikonen"
+  },
+  "move": {
+    "title": "Flytta sida",
+    "description": "Välj var den ska ligga, i det här projektet eller ett annat. Undersidorna följer med.",
+    "root": "projektets översta nivå",
+    "moved": "Sidan har flyttats",
+    "movedToProject": "Sidan har flyttats till ”{{project}}”"
+  }
+}

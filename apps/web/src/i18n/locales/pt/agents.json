@@ -115,7 +115,16 @@
       "on": "{{name}} agora pode excluir e mover",
       "off": "{{name}} não pode mais excluir nem mover"
     },
-    "expired": "Expirou"
+    "expired": "Expirou",
+    "projects": {
+      "all": "Todos os projetos",
+      "noneLeft": "Os projetos dele não estão mais: não vê nada.",
+      "change": "Alterar",
+      "changeOf": "Alterar os projetos de “{{name}}”",
+      "title": "Projetos de “{{name}}”",
+      "saved": "Projetos atualizados",
+      "noCreate": "Não cria projetos"
+    }
   },
   "access": {
     "levels": {
@@ -143,6 +152,21 @@
       "label": "Pode excluir e mover",
       "hint": "O que ele excluir vai para a lixeira, de onde você pode trazê-lo de volta. Mover inclui levar quadros e páginas a outro projeto, cartões a outro quadro e anexos a outro cartão ou página.",
       "needsWrite": "Precisa de leitura e escrita em alguma área."
+    },
+    "projects": {
+      "label": "Projetos",
+      "group": "Projetos a que tem acesso",
+      "all": "Todos",
+      "some": "Só alguns",
+      "hintAll": "Todos, incluindo os que você criar depois.",
+      "hintSome": "Só os marcados. Os que você criar depois ficam de fora.",
+      "list": "Projetos para escolher",
+      "empty": "Este espaço ainda não tem projetos.",
+      "pickOne": "Marque pelo menos um projeto.",
+      "documentation": "Documentação",
+      "create": "Pode criar projetos",
+      "createHintAll": "Também documentação nova.",
+      "createHintSome": "Os que criar entram na lista."
     }
   },
   "kit": {

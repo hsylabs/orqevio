@@ -1,0 +1,182 @@
+{
+  "notifications": "Bildirimler",
+  "nav": {
+    "label": "Ana gezinme",
+    "search": "Ara veya git…",
+    "home": "Ana sayfa",
+    "vault": "Kasa",
+    "agents": "Ajanlar",
+    "agentLive": "Ajan etkin",
+    "projects": "Projeler",
+    "newProject": "Yeni proje",
+    "documentation": "Dokümantasyon",
+    "newDocumentation": "Yeni dokümantasyon",
+    "firstProject": {
+      "title": "İlk projenizi oluşturun",
+      "body": "Panoları ve belgeleri tek bir yerde toplayın."
+    },
+    "vaultLocked": "Kilitli",
+    "vaultUnlocked": "Kilit açık",
+    "trash": "Çöp kutusu",
+    "resize": "Kenar çubuğunu yeniden boyutlandır",
+    "resizeHint": "Boyutlandırmak için sürükleyin. Çift tıklama: normal genişlik."
+  },
+  "workspace": {
+    "fallback": "Çalışma alanı",
+    "heading": "Çalışma alanları",
+    "new": "Yeni çalışma alanı",
+    "newDescription": "Çalışma alanları, kişisel ve iş gibi farklı bağlamları ayrı tutar. Her ajan belirteci tek bir çalışma alanına aittir.",
+    "name": "Ad",
+    "create": "Çalışma alanı oluştur",
+    "settings": "Ayarlar"
+  },
+  "project": {
+    "collapse": "Daralt: {{name}}",
+    "expand": "Genişlet: {{name}}",
+    "actions": "{{name}} için işlemler",
+    "newBoard": "Yeni pano",
+    "newPage": "Yeni sayfa",
+    "newPageIn": "{{name}} içinde yeni sayfa",
+    "rename": "Ad ve renk",
+    "toDocumentation": "Dokümantasyon bölümüne taşı",
+    "toProjects": "Projeler bölümüne taşı",
+    "delete": "Projeyi sil",
+    "empty": "Boş"
+  },
+  "tree": {
+    "collapse": "Daralt",
+    "expand": "Genişlet",
+    "newSubpage": "Yeni alt sayfa"
+  },
+  "user": {
+    "updateAvailable": "Orqevio’nun yeni bir sürümü var",
+    "settings": "Ayarlar",
+    "newVersion": "Yeni sürüm",
+    "appearance": "Görünüm",
+    "theme": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
+    "signOut": "Oturumu kapat"
+  },
+  "header": {
+    "hideSidebar": "Kenar çubuğunu gizle",
+    "showSidebar": "Kenar çubuğunu göster",
+    "toggleSidebar": "Kenar çubuğunu aç/kapat",
+    "breadcrumb": "Gezinme yolu",
+    "moreCrumbs": "Aradaki düzeyleri göster"
+  },
+  "newProject": {
+    "title": "Yeni proje",
+    "description": "Proje, birbiriyle ilgili panoları ve belgeleri bir araya getirir.",
+    "name": "Ad",
+    "namePlaceholder": "örn. Web sitesi lansmanı",
+    "color": "Renk",
+    "withBoard": "Pano oluştur",
+    "startWithBoard": "Bir panoyla başla",
+    "boardHint": "Sütunlar: {{columns}}. İstediğiniz zaman değiştirebilirsiniz.",
+    "boardName": "Görevler",
+    "create": "Proje oluştur",
+    "documentationTitle": "Yeni genel dokümantasyon",
+    "documentation": "Genel dokümantasyon",
+    "documentationHint": "Projelerin üstünde, “Dokümantasyon” altında gösterilir.",
+    "documentationPlaceholder": "örn. Ekip el kitabı"
+  },
+  "projectSettings": {
+    "title": "Proje",
+    "name": "Ad",
+    "description": "Açıklama",
+    "optional": "İsteğe bağlı",
+    "color": "Renk",
+    "documentation": "Genel dokümantasyon",
+    "documentationHint": "Projelerin üstünde, “Dokümantasyon” altında gösterilir."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "Yeni pano",
+      "label": "Pano adı",
+      "placeholder": "örn. Lansman sprinti",
+      "confirm": "Pano oluştur"
+    },
+    "deleteBoard": {
+      "title": "“{{name}}” silinsin mi?",
+      "body": "Sütunları ve kartları da onunla birlikte çöp kutusuna gider.",
+      "confirm": "Panoyu sil",
+      "done": "Pano çöp kutusuna taşındı"
+    },
+    "deletePage": {
+      "title": "“{{name}}” silinsin mi?",
+      "body": "Alt sayfaları ve ekleri de onunla birlikte çöp kutusuna gider.",
+      "confirm": "Sayfayı sil",
+      "done": "Sayfa çöp kutusuna taşındı"
+    },
+    "deleteProject": {
+      "title": "“{{name}}” projesi silinsin mi?",
+      "body": "Tüm panoları, kartları, sayfaları ve ekleri de onunla birlikte çöp kutusuna gider.",
+      "confirm": "Projeyi sil",
+      "done": "Proje çöp kutusuna taşındı"
+    },
+    "renamePage": {
+      "title": "Sayfayı yeniden adlandır",
+      "label": "Sayfa başlığı"
+    },
+    "renameBoard": {
+      "title": "Panoyu yeniden adlandır",
+      "label": "Ad"
+    }
+  },
+  "palette": {
+    "label": "Komut paleti",
+    "title": "Ara",
+    "description": "Projelerde, panolarda, sayfalarda ve kartlarda arayın ya da bir işlem çalıştırın.",
+    "placeholder": "Görev, belge veya işlem arayın…",
+    "searching": "Aranıyor…",
+    "noResults": "Sonuç yok. Başka sözcükler deneyin.",
+    "inContent": "İçerikte",
+    "navigate": "Git",
+    "structure": "Projeler, panolar ve sayfalar",
+    "project": "Proje",
+    "actions": "İşlemler",
+    "newProject": "Yeni proje",
+    "lightTheme": "Açık temaya geç",
+    "darkTheme": "Koyu temaya geç",
+    "lockVault": "Kasayı kilitle",
+    "hintNavigate": "gezin",
+    "hintOpen": "aç",
+    "keywords": {
+      "home": "Ana sayfa",
+      "vault": "Kasa parolalar şifreler",
+      "agents": "Ajanlar MCP belirteçler token",
+      "settings": "Ayarlar hesap",
+      "project": "proje",
+      "board": "pano",
+      "page": "sayfa",
+      "newProject": "Yeni proje oluştur",
+      "theme": "Temayı değiştir açık koyu görünüm",
+      "lockVault": "Kasayı kilitle",
+      "trash": "çöp kutusu silinenler geri yükle"
+    },
+    "includeArchived": "Arşivlenenleri dahil et",
+    "archived": "Arşivlendi"
+  },
+  "row": {
+    "actions": "{{name}} için işlemler",
+    "rename": "Yeniden adlandır",
+    "icon": "Simgeyi değiştir",
+    "newSubpage": "Yeni alt sayfa",
+    "move": "Taşı…",
+    "deletePage": "Sayfayı sil",
+    "deleteBoard": "Panoyu sil"
+  },
+  "order": {
+    "at": "“{{name}}”: {{position}}. sırada (toplam {{total}}).",
+    "atIn": "“{{name}}”: “{{parent}}” içinde, {{position}}. sırada (toplam {{total}}).",
+    "atTop": "“{{name}}”: en üst düzeyde, {{position}}. sırada (toplam {{total}}).",
+    "dropped": "“{{name}}” bırakıldı.",
+    "cancelled": "“{{name}}” taşıma işlemi iptal edildi.",
+    "moved": "“{{name}}” taşındı",
+    "undo": "Geri al",
+    "instructions": "Sırayı değiştirmek için boşluk tuşuna basın. Taşımak için yukarı ve aşağı okları kullanın; sol ve sağ oklarla bir sayfa başka bir sayfanın içine girer veya dışına çıkar. Bırakmak için boşluk tuşuna yeniden basın. Escape iptal eder. Enter açar."
+  }
+}

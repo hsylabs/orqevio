@@ -13,6 +13,8 @@ export interface Kept {
   ownerId: string | null
   /** Agent accesses (OAuth grants included) and when each was revoked, if it was. */
   tokens: Map<string, number | null>
+  /** Which projects each reaches, as stored, and whether it creates them. */
+  limits: Map<string, { projectIds: string | null; createProjects: number | null }>
   /** OAuth tokens there are now, and when each refresh token was exchanged, if it was. */
   oauthTokens: Map<string, number | null>
   /** OAuth codes there are now, and whether each was exchanged. */
@@ -36,6 +38,12 @@ export function readKept(sql: RawSql): Kept {
   return {
     ownerId: instance ? String(instance[0]) : null,
     tokens: new Map([...sql.rows('SELECT id, revoked_at FROM api_tokens')].map(([id, revokedAt]) => [String(id), num(revokedAt)])),
+    limits: new Map(
+      [...sql.rows('SELECT id, project_ids, create_projects FROM api_tokens')].map(([id, projectIds, createProjects]) => [
+        String(id),
+        { projectIds: projectIds === null || projectIds === undefined ? null : String(projectIds), createProjects: num(createProjects) },
+      ]),
+    ),
     oauthTokens: new Map([...sql.rows('SELECT id, rotated_at FROM oauth_tokens')].map(([id, rotatedAt]) => [String(id), num(rotatedAt)])),
     oauthCodes: new Map([...sql.rows('SELECT id, used_at FROM oauth_codes')].map(([id, usedAt]) => [String(id), usedAt !== null && usedAt !== undefined])),
     vaults: new Map(readVaults(sql).map(({ userId, ...vault }) => [userId, vault])),
@@ -58,6 +66,14 @@ export function applyKept(sql: RawSql, kept: Kept, restoredOwnerId: string, now 
     for (const id of column(sql, 'SELECT id FROM api_tokens WHERE revoked_at IS NULL')) {
       const current = kept.tokens.get(id)
       if (current === undefined || current !== null) sql.run('UPDATE api_tokens SET revoked_at = ? WHERE id = ?', current ?? now, id)
+    }
+    // What an access reaches stays as it is now. A backup from before accesses could be limited
+    // has nowhere to hold a limit: a limited access is revoked rather than given everything back.
+    const holdsLimits = hasColumn(sql, 'api_tokens', 'project_ids')
+    for (const id of column(sql, 'SELECT id FROM api_tokens WHERE revoked_at IS NULL')) {
+      const limit = kept.limits.get(id)!
+      if (holdsLimits) sql.run('UPDATE api_tokens SET project_ids = ?, create_projects = ? WHERE id = ?', limit.projectIds, limit.createProjects, id)
+      else if (limit.projectIds !== null || limit.createProjects === 0) sql.run('UPDATE api_tokens SET revoked_at = ? WHERE id = ?', now, id)
     }
     // OAuth tokens: one deleted since (revoked, or past its time) stays deleted, and a refresh
     // token exchanged since cannot be exchanged again: presenting it ends the grant, as it does now.

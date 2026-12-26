@@ -1,0 +1,40 @@
+{
+  "edit": "تعديل",
+  "delete": "حذف المشروع",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_zero": "{{count}} لوحة",
+  "boardCount_one": "{{count}} لوحة",
+  "boardCount_two": "لوحتان ({{count}})",
+  "boardCount_few": "{{count}} لوحات",
+  "boardCount_many": "{{count}} لوحة",
+  "boardCount_other": "{{count}} لوحة",
+  "pageCount_zero": "{{count}} صفحة",
+  "pageCount_one": "{{count}} صفحة",
+  "pageCount_two": "صفحتان ({{count}})",
+  "pageCount_few": "{{count}} صفحات",
+  "pageCount_many": "{{count}} صفحة",
+  "pageCount_other": "{{count}} صفحة",
+  "boards": {
+    "title": "اللوحات",
+    "new": "لوحة جديدة",
+    "openCards_zero": "{{count}} بطاقة مفتوحة",
+    "openCards_one": "{{count}} بطاقة مفتوحة",
+    "openCards_two": "بطاقتان مفتوحتان ({{count}})",
+    "openCards_few": "{{count}} بطاقات مفتوحة",
+    "openCards_many": "{{count}} بطاقة مفتوحة",
+    "openCards_other": "{{count}} بطاقة مفتوحة",
+    "empty": "أنشئ لوحة كانبان لتنظيم مهام هذا المشروع."
+  },
+  "docs": {
+    "title": "المستندات",
+    "new": "صفحة جديدة",
+    "subpages_zero": "{{count}} صفحة فرعية",
+    "subpages_one": "{{count}} صفحة فرعية",
+    "subpages_two": "صفحتان فرعيتان ({{count}})",
+    "subpages_few": "{{count}} صفحات فرعية",
+    "subpages_many": "{{count}} صفحة فرعية",
+    "subpages_other": "{{count}} صفحة فرعية",
+    "empty": "اكتب صفحة لتوثيق هذا المشروع، مثل المواصفات أو القرارات أو محاضر الاجتماعات."
+  },
+  "recent": "المعدّلة مؤخرًا"
+}

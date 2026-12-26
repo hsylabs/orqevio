@@ -48,7 +48,12 @@ describe('the emoji list', () => {
   it('has the names in the language asked, and English for one there is no list for', async () => {
     expect(es.find((e) => e.char === '🚀')?.label).toBe('cohete')
     expect(en.find((e) => e.char === '🚀')?.label).toBe('rocket')
-    expect(await loadEmoji('ko')).toBe(en)
+    expect(await loadEmoji('ar')).toBe(en)
+
+    const rocket = async (locale: string) => (await loadEmoji(locale)).find((e) => e.char === '🚀')?.label
+    expect(await rocket('ko')).toBe('로켓')
+    expect(await rocket('zh-Hant')).toBe('火箭')
+    expect(await rocket('pl')).toBe('rakieta')
   })
 
   it('is loaded once per language', async () => {

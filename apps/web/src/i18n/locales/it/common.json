@@ -22,6 +22,12 @@
     "cleared": "Appunti svuotati",
     "clearFailed": "Impossibile svuotare gli appunti"
   },
+  "crash": {
+    "title": "Qualcosa è andato storto",
+    "body": "Non è stato possibile mostrare questa schermata. Ricarica la pagina per continuare: quello che era già salvato resta salvato.",
+    "reload": "Ricarica",
+    "details": "Dettagli dell’errore"
+  },
   "notFound": {
     "title": "Qui non c’è niente",
     "body": "La pagina non esiste o non hai accesso."

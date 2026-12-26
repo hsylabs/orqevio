@@ -323,6 +323,28 @@
         "label": "Calculation for “{{column}}”: {{shown}}",
         "menu": "Calculation for “{{column}}”",
         "column": "column {{n}}"
+      },
+      "view": {
+        "open": "View, sort and filter",
+        "title": "View the table",
+        "description": "Only the view changes: the page stays as it is.",
+        "as": "View as",
+        "rows": "Rows",
+        "months": "By month",
+        "calendar": "Calendar",
+        "search": "Filter rows…",
+        "dateColumn": "Date column",
+        "month": "Month",
+        "allMonths": "All months",
+        "noDate": "No date",
+        "sortBy": "Sort by “{{column}}”",
+        "empty": "No row matches.",
+        "previousMonth": "Previous month",
+        "nextMonth": "Next month",
+        "shown_one": "{{shown}} of {{count}} row",
+        "shown_other": "{{shown}} of {{count}} rows",
+        "day_one": "{{day}}: {{count}} row",
+        "day_other": "{{day}}: {{count}} rows"
       }
     },
     "block": {

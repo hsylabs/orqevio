@@ -1,0 +1,38 @@
+{
+  "problems": {
+    "unknown_client": "Orqevio 無法辨識這個應用程式，或它發布的描述資料無效。",
+    "bad_redirect": "它要返回的網址不屬於這個應用程式。為了保護你，不會傳送任何資料到該網址。"
+  },
+  "problem": {
+    "title": "無法連接這個應用程式",
+    "home": "前往 Orqevio"
+  },
+  "leaving": {
+    "title": "正在返回應用程式…",
+    "subtitle": {
+      "plain": "正在帶你返回 {{name}}。",
+      "computer": "正在帶你返回這台電腦上的 {{name}}。",
+      "app": "正在帶你返回這台電腦上的「{{name}}」應用程式。"
+    }
+  },
+  "consent": {
+    "title": "連接 {{name}}",
+    "subtitle": "有個應用程式想透過 MCP 在你的 Orqevio 站台中作業。請選擇它可以存取的內容。",
+    "app": "應用程式",
+    "returnsTo": {
+      "plain": "完成後，你會返回 {{name}}",
+      "computer": "完成後，你會返回這台電腦上的 {{name}}",
+      "app": "完成後，你會返回這台電腦上的「{{name}}」應用程式"
+    },
+    "publishedBy": "它的描述資料由 {{publisher}} 發布。",
+    "unverified": "它是自行註冊的，因此名稱未經驗證。只有在你剛剛親自發起連接時，才繼續。",
+    "local": "這台電腦上的一個程式將取得存取權。",
+    "workspace": "工作區",
+    "existing": "{{name}} 已經可以存取這個工作區（上次使用：{{when}}）。",
+    "existingUnused": "{{name}} 已經可以存取這個工作區，但還沒使用過。",
+    "replace": "取代先前的存取權",
+    "replaceHint": "這個新連線一完成，舊的就會立即失效。如果你要連接另一個 {{name}} 帳號，請取消勾選。",
+    "allow": "允許存取",
+    "revokeLater": "你隨時可以在「代理程式」中撤銷這項存取權。"
+  }
+}

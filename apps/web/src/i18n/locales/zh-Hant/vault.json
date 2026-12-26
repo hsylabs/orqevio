@@ -1,0 +1,305 @@
+{
+  "title": "保險庫",
+  "back": "← 返回",
+  "reveal": {
+    "show": "顯示",
+    "hide": "隱藏"
+  },
+  "types": {
+    "login": "登入資訊",
+    "note": "安全筆記"
+  },
+  "untitled": {
+    "login": "未命名",
+    "note": "未命名筆記"
+  },
+  "master": {
+    "label": "主密碼",
+    "new": "新的主密碼",
+    "repeatNew": "再次輸入新密碼",
+    "newTooShort": "新密碼至少需要 12 個字元。",
+    "mismatch": "兩次輸入的密碼不一致。",
+    "wrong": "主密碼錯誤。"
+  },
+  "unsupported": {
+    "insecureTitle": "保險庫需要安全連線",
+    "browserTitle": "這個瀏覽器無法使用保險庫",
+    "blockers": {
+      "secure_context": "你是透過未加密的連線（http://）開啟 Orqevio。瀏覽器只允許在安全連線上使用保險庫的加密功能：請改用 https:// 開啟你的站台（例如架在 Caddy、Nginx 或 Traefik 後方），或在同一台電腦上使用 http://localhost。",
+      "webcrypto": "這個瀏覽器未提供 WebCrypto，保險庫需要用它加密你的資料。",
+      "workers": "這個瀏覽器不支援 Web Workers，保險庫需要用它推導你的金鑰而不讓頁面卡住。",
+      "webassembly": "這個瀏覽器不支援 WebAssembly，保險庫需要用它以 Argon2id 推導你的金鑰。"
+    },
+    "updateBrowser": "請使用最新版的 Chrome、Edge、Firefox 或 Safari。",
+    "restWorks": "你的任務和文件仍可照常使用。"
+  },
+  "toolbar": {
+    "autoLockTimer": "閒置一段時間後自動鎖定",
+    "generator": "產生器",
+    "options": "保險庫選項",
+    "changeMaster": "變更主密碼",
+    "import": "匯入…",
+    "export": "匯出…",
+    "autoLock": "自動鎖定",
+    "autoLockMinutes_other": "閒置 {{count}} 分鐘後",
+    "autoLockHours_other": "閒置 {{count}} 小時後",
+    "lock": "鎖定",
+    "generatorTitle": "密碼產生器",
+    "generatorDescription": "使用你瀏覽器提供的無偏差密碼學亂數。"
+  },
+  "list": {
+    "search": "搜尋保險庫",
+    "new": "新增",
+    "filter": "篩選",
+    "filters": {
+      "all": "全部",
+      "logins": "登入資訊",
+      "notes": "筆記",
+      "favorites": "我的最愛"
+    },
+    "label": "保險庫項目",
+    "noMatches": "沒有符合的項目。",
+    "empty": "你的保險庫是空的。",
+    "footer_other": "{{count}} 個項目 · 僅在這個瀏覽器中解密"
+  },
+  "empty": {
+    "select": "選取一個項目",
+    "first": "儲存第一筆登入資訊",
+    "newLogin": "新增登入資訊",
+    "body": "所有內容在傳送到伺服器之前，都會先在你的瀏覽器中加密。伺服器和代理程式都無法讀取。"
+  },
+  "delete": {
+    "title": "要刪除「{{title}}」嗎？",
+    "description": "它會從你的保險庫中永久刪除。",
+    "confirm": "刪除"
+  },
+  "detail": {
+    "updatedLogin": "登入資訊 · {{time}}更新",
+    "updatedNote": "安全筆記 · {{time}}更新",
+    "favorite": "加入我的最愛",
+    "unfavorite": "從我的最愛移除",
+    "edit": "編輯",
+    "delete": "刪除",
+    "username": "使用者名稱",
+    "copyUsername": "複製使用者名稱",
+    "usernameCopied": "已複製使用者名稱",
+    "password": "密碼",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
+    "copyPassword": "複製密碼",
+    "passwordCopied": "已複製密碼 · 30 秒後從剪貼簿清除，若無法清除會提醒你",
+    "website": "網站",
+    "openWebsite": "開啟網站",
+    "copyUrl": "複製網址",
+    "urlCopied": "已複製網址",
+    "content": "內容",
+    "notes": "備註",
+    "copyNotes": "複製備註",
+    "notesCopied": "已複製",
+    "clipboardClears": "複製密碼、筆記或驗證碼後，剪貼簿會在 30 秒後清除。如果瀏覽器不允許（例如你當時在另一個分頁），回來時按一下即可清除。"
+  },
+  "totp": {
+    "label": "驗證碼",
+    "copy": "複製驗證碼",
+    "copied": "已複製驗證碼 · 30 秒後從剪貼簿清除，若無法清除會提醒你",
+    "current": "目前的驗證碼",
+    "changesIn_other": "{{count}} 秒後更新",
+    "problems": {
+      "empty": "請輸入密鑰或 otpauth:// 連結。",
+      "not_totp": "僅支援時間型驗證碼（TOTP）。",
+      "bad_secret": "密鑰只能包含字母 A 到 Z 和數字 2 到 7。",
+      "too_short": "密鑰太短。",
+      "bad_parameters": "otpauth:// 連結的參數無效。"
+    },
+    "seconds": "{{count}} 秒"
+  },
+  "editor": {
+    "editTitle": "編輯項目",
+    "changedElsewhere": "這個項目已在另一個分頁或裝置上變更。你的變更仍在這裡：再儲存一次即可取代另一邊的變更。",
+    "newLogin": "新增登入資訊",
+    "newNote": "新增安全筆記",
+    "name": "名稱",
+    "namePlaceholderLogin": "例如：銀行、GitHub、辦公室 Wi-Fi",
+    "namePlaceholderNote": "例如：備用碼",
+    "username": "使用者名稱或電子郵件",
+    "password": "密碼",
+    "generate": "產生密碼",
+    "website": "網站",
+    "websitePlaceholder": "example.com",
+    "totp": "兩步驟驗證（TOTP）",
+    "totpPlaceholder": "密鑰或 otpauth:// 連結",
+    "totpHint": "開啟兩步驟驗證時，該服務在 QR Code 旁顯示給你的密鑰。",
+    "content": "內容",
+    "notes": "備註",
+    "save": "加密並儲存"
+  },
+  "changeMaster": {
+    "title": "變更主密碼",
+    "description": "你的項目不會重新加密：只有保險庫金鑰會改用新密碼保護。你的復原金鑰仍然有效。",
+    "current": "目前的主密碼",
+    "submit": "變更",
+    "wrongCurrent": "目前的主密碼不正確。",
+    "done": "已更新主密碼"
+  },
+  "strength": {
+    "emptyHint": "請使用至少 12 個字元。由幾個詞組成的片語好記又難猜。",
+    "tooShort": "太短",
+    "tooShortHint": "至少需要 12 個字元。",
+    "fair": "可以更強",
+    "fairHint": "多加幾個詞，或混用更多種類的字元。",
+    "good": "良好",
+    "veryGood": "非常好",
+    "rememberHint": "請記住：如果忘記了，只有復原金鑰能開啟保險庫。",
+    "labelled": "{{label}}。"
+  },
+  "generator": {
+    "regenerate": "重新產生",
+    "copied": "已複製 · 30 秒後從剪貼簿清除，若無法清除會提醒你",
+    "entropy": "≈ {{bits}} 位元熵值",
+    "length": "長度",
+    "sets": {
+      "upper": "大寫字母",
+      "lower": "小寫字母",
+      "digits": "數字",
+      "symbols": "符號"
+    },
+    "avoidAmbiguous": "避免易混淆的字元（I、l、1、O、0）",
+    "use": "使用這組密碼",
+    "rating": {
+      "weak": "弱",
+      "fair": "普通",
+      "strong": "強",
+      "excellent": "極強"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "在瀏覽器中以 AES-256-GCM 加密",
+      "kdf": "以 Argon2id 推導金鑰",
+      "agents": "代理程式和 MCP 無法存取"
+    },
+    "decryptFailed_other": "有 {{count}} 個項目無法解密，已略過。",
+    "setup": {
+      "title": "設定你的保險庫",
+      "subtitle": "請選擇主密碼。它會在你的瀏覽器中用來加密你的機密資料，絕不會傳送到伺服器。",
+      "tooShort": "請使用至少 12 個字元。",
+      "failed": "無法在這個瀏覽器中建立保險庫。",
+      "repeat": "再次輸入主密碼",
+      "busy": "正在產生金鑰…",
+      "submit": "建立保險庫",
+      "ready": "你的保險庫已就緒。只有你能開啟它。",
+      "elsewhere": "保險庫已先在另一個分頁或裝置上完成設定，所以這裡顯示的復原金鑰打不開任何東西。請使用那邊顯示的復原金鑰，以及那邊設定的主密碼。"
+    },
+    "recoveryKey": {
+      "title": "儲存你的復原金鑰",
+      "subtitle": "如果忘記主密碼，這是復原保險庫的唯一方法。它只會顯示一次。",
+      "copied": "已複製復原金鑰",
+      "download": "下載 .txt",
+      "fileName": "orqevio-recovery-key.txt",
+      "fileText": "Orqevio — 保險庫復原金鑰\n\n{{recoveryKey}}\n\n請保存在 Orqevio 以外的地方（例如列印出來，或存在其他密碼管理工具）。\n可用它重設主密碼。沒有其他人能替你找回。\n",
+      "saved": "我已經把它存放在 Orqevio 以外的安全地方。",
+      "open": "開啟我的保險庫"
+    },
+    "unlock": {
+      "title": "保險庫已鎖定",
+      "subtitle": "輸入主密碼，在這個瀏覽器中解密你的登入資訊。",
+      "busy": "解密中…",
+      "submit": "解鎖",
+      "forgot": "忘記主密碼了嗎？"
+    },
+    "recover": {
+      "title": "復原保險庫",
+      "subtitle": "使用建立保險庫時儲存的復原金鑰，設定新的主密碼。",
+      "recoveryKey": "復原金鑰",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "重設並開啟",
+      "noKey": "我沒有復原金鑰",
+      "invalidKey": "復原金鑰無效。",
+      "done": "已重設主密碼"
+    },
+    "reset": {
+      "title": "重設保險庫",
+      "description": "沒有主密碼或復原金鑰，任何人都無法解密你的資料，連我們也不行。重設會永久刪除所有項目。",
+      "accessKey": "存取金鑰",
+      "accessKeyHint": "請用這個站台的存取金鑰（不是主密碼）確認是你本人。",
+      "submit": "刪除並重設",
+      "done": "保險庫已重設。你可以重新設定。"
+    }
+  },
+  "import": {
+    "title": "匯入保險庫",
+    "description": "檔案在這個瀏覽器中讀取並加密：伺服器只會收到已加密的項目。",
+    "formats": "支援 Chrome、Edge、Firefox 和 Safari 匯出的 CSV、Bitwarden 的 CSV 和未加密 JSON，以及加密的 Orqevio 匯出檔。",
+    "choose": "選擇檔案",
+    "fileLabel": "要匯入的檔案",
+    "tooLarge": "檔案太大（超過 {{size}} MB）。",
+    "problems": {
+      "empty": "檔案是空的。",
+      "unknown_format": "Orqevio 無法辨識這個檔案。請使用 Chrome、Edge、Firefox 或 Safari 匯出的 CSV、Bitwarden 的 CSV 或 JSON，或 Orqevio 匯出檔。",
+      "bitwarden_encrypted": "這是加密的 Bitwarden 匯出檔。請重新匯出成未加密的「.json」或「.csv」，再匯入這裡。",
+      "no_items": "檔案中沒有任何登入資訊或筆記。",
+      "unclosed_quote": "第 {{line}} 行開啟的引號一直沒有閉合，表示檔案不完整或已損毀。請用試算表開啟、檢查後重新另存為 CSV。"
+    },
+    "encrypted_other": "這是包含 {{count}} 個項目的加密 Orqevio 匯出檔。請輸入匯出時使用的主密碼。",
+    "exportPassword": "匯出密碼",
+    "decrypt": "解密",
+    "wrongPassword": "這不是製作這份匯出檔時使用的密碼。",
+    "sources": {
+      "chromeOrEdge": "從 Chrome 或 Edge：",
+      "firefox": "從 Firefox：",
+      "safari": "從 Safari：",
+      "bitwardenCsv": "從 Bitwarden（CSV）：",
+      "bitwardenJson": "從 Bitwarden（JSON）：",
+      "csv": "從 CSV 檔案：",
+      "orqevio": "從 Orqevio（已加密）："
+    },
+    "newLogins_other": "{{count}} 筆新的登入資訊",
+    "newNotes_other": "{{count}} 則新筆記",
+    "nothingNew": "沒有新內容可匯入",
+    "duplicates_other": "有 {{count}} 個項目已在你的保險庫中，將會略過",
+    "room_other": "{{total}} 個項目中只放得下 {{count}} 個：保險庫最多可存放 {{max}} 個項目。將匯入前 {{count}} 個。",
+    "full_other": "保險庫已滿（最多存放 {{max}} 個項目）：有 {{count}} 個項目未匯入。請刪除一些項目空出位置，再重新匯入檔案：已匯入的項目會略過。",
+    "folders_other": "有 {{count}} 個項目原本放在資料夾中：各自的資料夾名稱會寫進它的備註",
+    "reprompt_other": "有 {{count}} 個項目在 Bitwarden 中要再次輸入主密碼才會顯示；在這裡，解鎖後的保險庫會直接顯示",
+    "noRoom": "保險庫已滿：最多可存放 {{max}} 個項目。請刪除一些項目空出位置。",
+    "extras_other": "有 {{count}} 個項目包含自訂欄位、更多網址或舊密碼：這些內容會寫進備註",
+    "passkeys_other": "有 {{count}} 筆登入資訊含通行金鑰（passkey），通行金鑰無法匯入；其餘內容可以匯入",
+    "unsupported_other": "有 {{count}} 個項目不受支援（付款卡、身分資料或 SSH 金鑰），不會匯入",
+    "tooLong_other": "有 {{count}} 個項目超過保險庫可容納的大小，不會匯入：{{titles}}",
+    "latin1": "檔案不是 UTF-8 編碼，因此以 Windows-1252（Latin-1，舊版試算表使用的編碼）讀取。匯入前請確認重音符號和特殊字元顯示正確。",
+    "unencryptedWarning": "你選擇的檔案沒有加密：完成後請從電腦中刪除。",
+    "chooseAnother": "選擇其他檔案",
+    "progress": "正在加密 {{done}} / {{total}}…",
+    "submit_other": "匯入 {{count}} 個項目",
+    "failed_other": "有 {{count}} 個項目無法匯入。請重新匯入檔案：已匯入的項目會略過。",
+    "done_other": "已匯入 {{count}} 個項目",
+    "locked": "匯入完成前，保險庫已鎖定。請解鎖後重新匯入檔案：已匯入的內容會略過。",
+    "untitledNote": "筆記",
+    "untitledLogin": "未命名",
+    "damaged": "這份匯出檔已損毀，無法讀取。",
+    "extra": {
+      "fields": "自訂欄位：",
+      "uris": "其他網址：",
+      "history": "舊密碼：",
+      "folder": "資料夾："
+    }
+  },
+  "export": {
+    "title": "匯出保險庫",
+    "description": "將所有項目下載成一個檔案，檔案在這個瀏覽器中產生。",
+    "kind": "匯出類型",
+    "kinds": {
+      "encrypted": "加密",
+      "plain": "未加密"
+    },
+    "encryptedInfo": "只有你目前的主密碼能開啟。可以當作備份，或用來把項目移到另一個 Orqevio 站台。",
+    "plainInfo": "採用 Bitwarden 的 JSON 格式，多數密碼管理工具都能匯入。任何拿到檔案的人都能讀取內容。",
+    "understood": "我了解這個檔案沒有加密，任何拿到它的人都能讀取我的所有密碼。",
+    "submitPlain": "匯出未加密檔案",
+    "submitEncrypted": "匯出加密檔案",
+    "fileNameEncrypted": "orqevio-vault-encrypted-{{date}}.json",
+    "fileNamePlain": "orqevio-vault-unencrypted-{{date}}.json",
+    "done_other": "已匯出 {{count}} 個項目",
+    "tooLarge": "匯出檔超過 {{size}} MB：Orqevio 將無法匯入它。"
+  }
+}

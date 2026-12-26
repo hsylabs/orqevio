@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 만들었어요",
+      "created_self": "<actor>{{actor}}</actor>님이 이 카드를 만들었어요",
+      "updated": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 수정했어요",
+      "updated_self": "<actor>{{actor}}</actor>님이 이 카드를 수정했어요",
+      "moved": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 옮겼어요",
+      "moved_self": "<actor>{{actor}}</actor>님이 이 카드를 옮겼어요",
+      "reordered": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드의 순서를 바꿨어요",
+      "reordered_self": "<actor>{{actor}}</actor>님이 이 카드의 순서를 바꿨어요",
+      "archived": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 아카이브했어요",
+      "archived_self": "<actor>{{actor}}</actor>님이 이 카드를 아카이브했어요",
+      "restored": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 복원했어요",
+      "restored_self": "<actor>{{actor}}</actor>님이 이 카드를 복원했어요",
+      "completed": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 완료로 표시했어요",
+      "completed_self": "<actor>{{actor}}</actor>님이 이 카드를 완료로 표시했어요",
+      "uncompleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 미완료로 표시했어요",
+      "uncompleted_self": "<actor>{{actor}}</actor>님이 이 카드를 미완료로 표시했어요",
+      "deleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드를 삭제했어요",
+      "deleted_self": "<actor>{{actor}}</actor>님이 이 카드를 삭제했어요",
+      "checklist": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드의 체크리스트를 업데이트했어요",
+      "checklist_self": "<actor>{{actor}}</actor>님이 체크리스트를 업데이트했어요",
+      "linked": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드에 문서를 연결했어요",
+      "linked_self": "<actor>{{actor}}</actor>님이 문서를 연결했어요",
+      "unlinked": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드에서 문서 연결을 해제했어요",
+      "unlinked_self": "<actor>{{actor}}</actor>님이 문서 연결을 해제했어요",
+      "commented": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드에 댓글을 남겼어요",
+      "commented_self": "<actor>{{actor}}</actor>님이 댓글을 남겼어요",
+      "comment_edited": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드의 댓글을 수정했어요",
+      "comment_edited_self": "<actor>{{actor}}</actor>님이 댓글을 수정했어요",
+      "comment_deleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드의 댓글을 삭제했어요",
+      "comment_deleted_self": "<actor>{{actor}}</actor>님이 댓글을 삭제했어요"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 열을 만들었어요",
+      "updated": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 열의 이름을 바꿨어요",
+      "moved": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 열의 순서를 바꿨어요",
+      "deleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 열을 삭제했어요"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 보드를 만들었어요",
+      "updated": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 보드의 이름을 바꿨어요",
+      "moved": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 보드를 옮겼어요",
+      "reordered": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 보드의 순서를 바꿨어요",
+      "deleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 보드를 삭제했어요"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 페이지를 만들었어요",
+      "updated": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 페이지를 수정했어요",
+      "moved": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 페이지를 옮겼어요",
+      "deleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 페이지를 삭제했어요"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 프로젝트를 만들었어요",
+      "updated": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 프로젝트를 업데이트했어요",
+      "reordered": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 프로젝트의 순서를 바꿨어요",
+      "deleted": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 프로젝트를 삭제했어요"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor>님이 라벨을 만들었어요",
+      "updated": "<actor>{{actor}}</actor>님이 라벨을 수정했어요",
+      "deleted": "<actor>{{actor}}</actor>님이 라벨을 삭제했어요"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor>님이 휴지통에서 <target>‘{{target}}’</target> 항목을 복원했어요",
+      "purged": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 항목을 영구 삭제했어요",
+      "restoredComment": "<actor>{{actor}}</actor>님이 휴지통에서 <target>‘{{target}}’</target> 카드의 댓글을 복원했어요",
+      "purgedComment": "<actor>{{actor}}</actor>님이 <target>‘{{target}}’</target> 카드의 댓글을 영구 삭제했어요"
+    },
+    "other": "<actor>{{actor}}</actor>님이 변경했어요"
+  },
+  "detail": {
+    "movedTo": "→ {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "‘{{column}}’ 열",
+    "linkedPage": "‘{{page}}’"
+  },
+  "viaMcp": "MCP 경유",
+  "inTrash": "휴지통에 있음"
+}

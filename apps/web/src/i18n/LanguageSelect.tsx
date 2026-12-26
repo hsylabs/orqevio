@@ -21,7 +21,7 @@ export function LanguageSelect({ onChange, className, compact = false, hideLabel
         id={id}
         value={currentLocale()}
         onChange={(e) => onChange(e.target.value as Locale)}
-        className={cn('field cursor-pointer', compact ? 'h-8 w-auto py-0 pr-8 text-[12.5px]' : 'h-10')}
+        className={cn('field cursor-pointer', compact ? 'h-8 w-auto py-0 pe-8 text-[12.5px]' : 'h-10')}
       >
         {AVAILABLE_LOCALES.map((locale) => (
           <option key={locale} value={locale} lang={locale}>

@@ -63,8 +63,8 @@ export function MenuItem({ icon, children, onSelect, danger, shortcut, disabled,
       )}
     >
       {icon}
-      <span className="flex-1 truncate">{children}</span>
-      {shortcut && <span className="font-mono text-[11px] text-ink-3">{shortcut}</span>}
+      <span dir="auto" className="flex-1 truncate">{children}</span>
+      {shortcut && <span dir="ltr" className="font-mono text-[11px] text-ink-3">{shortcut}</span>}
     </M.Item>
   )
 }
@@ -101,8 +101,8 @@ export function MenuSubTrigger({ icon, children }: { icon?: ReactNode; children:
   return (
     <M.SubTrigger className="flex h-8 cursor-default items-center gap-2.5 rounded-[8px] px-2 text-[13px] text-ink outline-none select-none data-[highlighted]:bg-hover data-[state=open]:bg-hover [&_svg]:size-[15px] [&_svg]:text-ink-3">
       {icon}
-      <span className="flex-1 truncate">{children}</span>
-      <ChevronRight className="size-3.5!" />
+      <span dir="auto" className="flex-1 truncate">{children}</span>
+      <ChevronRight className="size-3.5! rtl:-scale-x-100" />
     </M.SubTrigger>
   )
 }

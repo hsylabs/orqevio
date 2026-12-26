@@ -16,7 +16,7 @@ export function Sheet({ open, onOpenChange, title, children, width = 'max-w-[640
         <D.Content
           aria-label={label}
           className={cn(
-            'fixed top-2 right-2 bottom-2 z-50 flex w-[calc(100vw-16px)] flex-col overflow-hidden rounded-[18px] border border-line bg-sheet shadow-lg outline-none data-[state=open]:animate-[sheet-in_0.32s_var(--ease-out-quint)]',
+            'fixed top-2 end-2 bottom-2 z-50 flex w-[calc(100vw-16px)] flex-col overflow-hidden rounded-[18px] border border-line bg-sheet shadow-lg outline-none data-[state=open]:animate-[sheet-in_0.32s_var(--ease-out-quint)]',
             width,
           )}
           // The sheet itself takes the focus, not its first field: Tab goes on inside it, not on the

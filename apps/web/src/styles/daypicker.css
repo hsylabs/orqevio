@@ -14,12 +14,12 @@
   font-weight: 560;
   font-size: 15px;
   text-transform: capitalize;
-  padding-left: 6px;
+  padding-inline-start: 6px;
 }
 .orq-daypicker .rdp-nav {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   display: flex;
   gap: 2px;
 }

@@ -47,7 +47,7 @@ export class BoardService {
     this.access.requireScope(actor, scope)
     const [board] = await this.deps.db.select().from(boards).where(eq(boards.id, boardId))
     if (!board) throw notFound('Board')
-    await this.access.workspace(actor, board.workspaceId)
+    await this.access.project(actor, board.workspaceId, board.projectId, 'Board')
     return board
   }
 
@@ -61,7 +61,7 @@ export class BoardService {
     const data = parse(boardCreateInput, input)
     const [project] = await this.deps.db.select().from(projects).where(eq(projects.id, projectId))
     if (!project) throw notFound('Project')
-    await this.access.workspace(actor, project.workspaceId)
+    await this.access.project(actor, project.workspaceId, project.id)
     // Default columns are named in the language of whoever the board is for (an agent works for its owner).
     const columnNames = data.columns?.length ? data.columns : DEFAULT_COLUMNS[await this.localeOf(actor.userId)]
     const board = this.deps.db.transaction((tx) => {
@@ -115,7 +115,7 @@ export class BoardService {
       name: board.name,
       project: { id: project!.id, name: project!.name, color: project!.color as ProjectColor },
       columns: columnRows.map((c) => ({ ...toColumnDTO(c), archivedCards: archived.get(c.id) ?? 0 })),
-      cards: await this.cards.summarize(cardRows),
+      cards: await this.cards.summarize(cardRows, this.access.projectsOf(actor)),
       labels: labelRows.map(toLabelDTO),
       labelCards: Object.fromEntries(labelCardRows.map((r) => [r.labelId, r.total])),
     }
@@ -139,7 +139,7 @@ export class BoardService {
       .where(and(eq(cards.boardId, boardId), isNotNull(cards.archivedAt), after))
       .orderBy(desc(cards.archivedAt), desc(cards.id))
       .limit(Math.min(Math.max(1, Math.floor(page.limit ?? ARCHIVED_PAGE)), ARCHIVED_PAGE))
-    return this.cards.summarize(rows)
+    return this.cards.summarize(rows, this.access.projectsOf(actor))
   }
 
   /**
@@ -157,6 +157,7 @@ export class BoardService {
     let projectNames: { from: string; to: string } | undefined
     if (otherProject) {
       this.access.requireScope(actor, 'organize')
+      if (!this.access.reaches(actor, to)) throw notFound('Project')
       const found = await this.deps.db.select({ id: projects.id, name: projects.name, workspaceId: projects.workspaceId }).from(projects).where(inList(projects.id, [board.projectId, to]))
       const target = found.find((p) => p.id === to)
       if (!target || target.workspaceId !== board.workspaceId) throw badRequest('The project must belong to the same workspace')
@@ -216,7 +217,7 @@ export class BoardService {
     this.access.requireScope(actor, scope)
     const [column] = await this.deps.db.select().from(columns).where(eq(columns.id, columnId))
     if (!column) throw notFound('Column')
-    await this.access.workspace(actor, column.workspaceId)
+    await this.access.board(actor, column.workspaceId, column.boardId, 'Column')
     return column
   }
 
@@ -279,7 +280,7 @@ export class BoardService {
     this.access.requireScope(actor, 'tasks:write')
     const [label] = await this.deps.db.select().from(labels).where(eq(labels.id, labelId))
     if (!label) throw notFound('Label')
-    await this.access.workspace(actor, label.workspaceId)
+    await this.access.board(actor, label.workspaceId, label.boardId, 'Label')
     return label
   }
 

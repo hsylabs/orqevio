@@ -54,7 +54,10 @@ describe('catalogs', () => {
         for (const [key, text] of Object.entries(catalog)) {
           expect(text.trim(), `${where}: ${key} is empty`).not.toBe('')
           const english = reference[key] ?? reference[`${base(key)}_other`]!
-          expect(variables(text), `${where}: variables of ${key}`).toEqual(variables(english))
+          // Where «one» is also 21 or 31 (Russian), it may name the count that English leaves out of its «one».
+          const allowed = [variables(english)]
+          if (key.endsWith('_one') && new Intl.PluralRules(locale).select(21) === 'one') allowed.push(variables(reference[`${base(key)}_other`] ?? english))
+          expect(allowed, `${where}: variables of ${key}`).toContainEqual(variables(text))
           expect(tags(text), `${where}: tags of ${key}`).toEqual(tags(english))
         }
       }
@@ -68,6 +71,35 @@ describe('French typography', () => {
     for (const ns of namespaces) {
       for (const [key, text] of Object.entries(flatten(load('fr', ns)))) {
         expect(text, `fr/${ns}.json: ${key}`).not.toMatch(/\S [:;!?»]|« /)
+      }
+    }
+  })
+})
+
+describe('Chinese typography', () => {
+  // Full-width punctuation after a Chinese character: a half-width sign leaves no room and looks wrong.
+  it.each(['zh-Hans', 'zh-Hant'])('%s writes its sentences with full-width punctuation', (language) => {
+    for (const ns of namespaces) {
+      for (const [key, text] of Object.entries(flatten(load(language, ns)))) {
+        expect(text, `${language}/${ns}.json: ${key}`).not.toMatch(/\p{Script=Han}(?:[,;!?]|:(?![/\\])|\.(?![\p{L}\p{N}]))/u)
+      }
+    }
+  })
+
+  it('quotes with 「」 in Traditional Chinese and “” in Simplified', () => {
+    for (const ns of namespaces) {
+      for (const [key, text] of Object.entries(flatten(load('zh-Hant', ns)))) expect(text, `zh-Hant/${ns}.json: ${key}`).not.toMatch(/[“”]/)
+      for (const [key, text] of Object.entries(flatten(load('zh-Hans', ns)))) expect(text, `zh-Hans/${ns}.json: ${key}`).not.toMatch(/[「」]/)
+    }
+  })
+})
+
+describe('Polish typography', () => {
+  // „…”: the opening quote sits low.
+  it('opens its quotes low', () => {
+    for (const ns of namespaces) {
+      for (const [key, text] of Object.entries(flatten(load('pl', ns)))) {
+        expect(text, `pl/${ns}.json: ${key}`).not.toMatch(/(?:^|[\s(])["“]/)
       }
     }
   })

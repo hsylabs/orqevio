@@ -1,6 +1,7 @@
 import { DEFAULT_LOCALE, LOCALES, type Locale, isLocale, matchLocale } from '@orqevio/shared'
 import i18n, { type BackendModule, type FormatFunction, type ResourceKey } from 'i18next'
 import { initReactI18next } from 'react-i18next'
+import { intlLocale } from '../lib/intl-locale'
 import { followLanguageForPhrases } from '../lib/phrases'
 import { NAMESPACES, en } from './resources'
 
@@ -49,6 +50,7 @@ const lazyCatalogs: BackendModule = {
 export async function setupI18n() {
   i18n.on('languageChanged', (language) => {
     document.documentElement.lang = language
+    document.documentElement.dir = i18n.dir(language)
   })
   await i18n
     .use(lazyCatalogs)
@@ -80,7 +82,7 @@ export async function setupI18n() {
 export function numbersAsWritten(instance: typeof i18n) {
   const { interpolator, formatter } = instance.services
   const format: FormatFunction = (value, name, lng, options) =>
-    name ? formatter!.format(value, name, lng!, options ?? {}) : typeof value === 'number' ? new Intl.NumberFormat(lng).format(value) : value
+    name ? formatter!.format(value, name, lng!, options ?? {}) : typeof value === 'number' ? new Intl.NumberFormat(lng && intlLocale(lng)).format(value) : value
   ;(interpolator as unknown as { format: FormatFunction }).format = format
 }
 

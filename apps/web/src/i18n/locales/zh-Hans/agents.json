@@ -1,0 +1,197 @@
+{
+  "title": "智能体",
+  "connect": "连接智能体",
+  "intro": {
+    "title": "你的智能体，权限清晰可控",
+    "body": "连接任何兼容 MCP 的客户端，让它查阅文档、创建任务、整理看板。每个令牌只属于一个工作区，只能做你允许的事。",
+    "endpoint": "端点",
+    "copyEndpoint": "复制端点",
+    "endpointCopied": "端点已复制",
+    "oauth": "在 Claude（网页版、桌面版和移动版）中，用此端点添加一个自定义连接器。无需令牌：系统会在这里向你请求授权。任何支持 OAuth 的客户端都可以这样连接。"
+  },
+  "vault": {
+    "title": "保险库在它们够不到的地方",
+    "unreadable": "任何令牌都无法读取保险库，连加密数据也不行：请求在接触任何数据之前就会被服务器拒绝。",
+    "noDeletes": "智能体删除的内容会进入回收站：只有你能清空回收站，并且可以从历史记录中撤销任何更改。",
+    "logged": "每个操作都有记录，你可以在应用中实时查看。"
+  },
+  "tokens": {
+    "active": "活跃连接",
+    "emptyTitle": "你还没有连接任何智能体",
+    "emptyBody": "创建一个令牌，把配置粘贴到 Claude Code、Cursor、VS Code 或 Claude Desktop 中。",
+    "inactive_other": "{{count}} 个已吊销或已过期",
+    "elsewhere": "你在其他工作区中也有访问授权：",
+    "elsewhereLink": "{{name}}（{{count}}）"
+  },
+  "activity": {
+    "title": "智能体动态",
+    "titleFor": "“{{name}}”的动态",
+    "showAll": "显示全部",
+    "loading": "正在加载…",
+    "empty": "当智能体在此工作区中工作时，你会在这里看到。",
+    "older": "显示更早的动态"
+  },
+  "tools": {
+    "title": "MCP 工具",
+    "show_other": "显示全部 {{count}} 个工具",
+    "hide": "隐藏工具",
+    "footnote": "每个智能体只能看到其权限允许使用的工具。",
+    "scopes": {
+      "read": "读取",
+      "write": "写入",
+      "tasksRead": "任务 · 读取",
+      "tasksWrite": "任务 · 写入",
+      "docsRead": "文档 · 读取",
+      "docsWrite": "文档 · 写入",
+      "organize": "可删除和移动"
+    },
+    "descriptions": {
+      "listProjects": "项目、看板和页面大纲",
+      "search": "在卡片和页面中搜索",
+      "readAttachments": "读取文本和图片附件",
+      "readBoards": "列、卡片、评论、清单和链接",
+      "editCards": "创建、编辑和移动卡片",
+      "archiveCard": "归档（可在应用中恢复）",
+      "comments": "评论卡片，并编辑自己的评论",
+      "organizeBoards": "整理看板",
+      "labels": "标签和清单",
+      "readPages": "页面树和 Markdown 内容",
+      "writePages": "创建和更新，带版本控制",
+      "movePage": "在项目内移动页面",
+      "uploadAttachment": "向卡片和页面添加附件并重命名",
+      "linkCard": "关联任务和文档",
+      "createProject": "创建项目",
+      "deleteTasks": "删除卡片、看板、列、标签、清单和自己的评论（移入回收站）",
+      "deleteDocs": "删除页面、项目和附件（移入回收站）",
+      "moveElsewhere": "将看板和页面移到其他项目、移动附件，以及取消卡片与页面的关联"
+    }
+  },
+  "revoke": {
+    "action": "吊销",
+    "title": "吊销“{{name}}”？",
+    "description": "该智能体会立即失去访问权限。它过去的活动记录会保留。",
+    "confirm": "吊销访问权限",
+    "done": "访问权限已吊销"
+  },
+  "rename": {
+    "action": "重命名“{{name}}”",
+    "title": "重命名连接",
+    "done": "连接已重命名"
+  },
+  "token": {
+    "oauth": {
+      "plain": "通过 OAuth 连接 · 返回 {{name}}",
+      "computer": "通过 OAuth 连接 · 返回这台电脑上的 {{name}}",
+      "app": "通过 OAuth 连接 · 返回这台电脑上的“{{name}}”应用"
+    },
+    "access": {
+      "tasks": {
+        "none": "任务：无权限",
+        "read": "任务：只读",
+        "write": "任务：读写"
+      },
+      "docs": {
+        "none": "文档：无权限",
+        "read": "文档：只读",
+        "write": "文档：读写"
+      }
+    },
+    "vaultNever": "保险库：永不开放",
+    "lastUsed": "上次使用",
+    "created": "创建时间",
+    "revoked": "吊销时间",
+    "expires": "到期时间",
+    "expiresUnused": "闲置到期时间",
+    "never": "无",
+    "idle": "已 {{days}} 天未使用",
+    "showActivity": "查看它的动态",
+    "organize": {
+      "pill": "删除和移动",
+      "hint": "删除的内容进入回收站；是否找回由你决定。",
+      "on": "{{name}} 现在可以删除和移动了",
+      "off": "{{name}} 不能再删除或移动了"
+    },
+    "expired": "已过期",
+    "projects": {
+      "all": "所有项目",
+      "noneLeft": "它的项目已不存在：它什么也看不到。",
+      "change": "更改",
+      "changeOf": "更改“{{name}}”可访问的项目",
+      "title": "“{{name}}”可访问的项目",
+      "saved": "项目已更新",
+      "noCreate": "不能创建项目"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "无权限",
+      "read": "只读",
+      "write": "读写"
+    },
+    "tasks": {
+      "label": "任务",
+      "hint": "看板、列、卡片和清单",
+      "group": "任务访问权限"
+    },
+    "docs": {
+      "label": "文档",
+      "hint": "页面及其 Markdown 内容",
+      "group": "文档访问权限"
+    },
+    "vault": {
+      "label": "保险库",
+      "hint": "智能体永远无法访问",
+      "blocked": "已禁止"
+    },
+    "atLeastOne": "请至少授予一个领域的读取权限。",
+    "organize": {
+      "label": "可删除和移动",
+      "hint": "它删除的内容会进入回收站，你可以在那里找回。移动包括：将看板和页面移到其他项目、将卡片移到其他看板、将附件移到其他卡片或页面。",
+      "needsWrite": "需要某个领域的读写权限。"
+    },
+    "projects": {
+      "label": "项目",
+      "group": "可访问的项目",
+      "all": "全部",
+      "some": "仅部分",
+      "hintAll": "所有项目，包括你以后创建的。",
+      "hintSome": "仅限勾选的项目。以后创建的项目不包括在内。",
+      "list": "可选项目",
+      "empty": "此工作区还没有项目。",
+      "pickOne": "请至少选择一个项目。",
+      "documentation": "文档库",
+      "create": "可创建项目",
+      "createHintAll": "也包括新建文档库。",
+      "createHintSome": "它创建的项目会加入它的可访问列表。"
+    }
+  },
+  "kit": {
+    "clients": "MCP 客户端",
+    "terminal": "终端",
+    "copy": "复制配置",
+    "copied": "配置已复制",
+    "desktopNote": "Claude Desktop 使用 mcp-remote 桥接工具（Node.js）发送身份验证标头。",
+    "httpNote": "使用带 Bearer 身份验证的 Streamable HTTP 传输。如果客户端找不到服务器，请重启客户端。"
+  },
+  "create": {
+    "description": "为“{{workspace}}”创建令牌。它只能访问此工作区，且仅限你在此处允许的内容。",
+    "descriptionFallback": "为此工作区创建令牌。它只能访问此工作区，且仅限你在此处允许的内容。",
+    "name": "智能体名称",
+    "namePlaceholder": "例如：Claude Code、Cursor、客服助手",
+    "expiry": "有效期",
+    "expiries": {
+      "30": "30 天",
+      "90": "90 天",
+      "365": "1 年",
+      "never": "永不过期"
+    },
+    "submit": "创建令牌"
+  },
+  "created": {
+    "title": "“{{name}}”已就绪",
+    "description": "请立即复制令牌。出于安全考虑，我们只保存它的指纹，之后你将无法再次查看。",
+    "copy": "复制令牌",
+    "copied": "令牌已复制",
+    "done": "完成"
+  }
+}

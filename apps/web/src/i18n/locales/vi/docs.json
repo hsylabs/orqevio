@@ -1,0 +1,437 @@
+{
+  "page": {
+    "status": {
+      "saving": "Đang lưu…",
+      "pending": "Có thay đổi chưa lưu",
+      "saved": "Đã lưu",
+      "error": "Chưa lưu được"
+    },
+    "actions": "Thao tác với trang",
+    "newSubpage": "Trang con mới",
+    "move": "Chuyển đến…",
+    "delete": "Xóa trang",
+    "titleLabel": "Tiêu đề trang",
+    "editedBy": "<name>{{name}}</name> đã sửa · {{time}}",
+    "agentWorking": "{{name}} đang làm việc ở đây",
+    "agentUpdated": "{{name}} đã cập nhật trang này",
+    "linkedTasks": "Công việc liên kết",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> đã sửa trang này trong khi bạn đang chỉnh sửa. Những thay đổi mới nhất của bạn chưa được lưu.",
+      "byOtherSession": "<strong>Một phiên khác</strong> đã sửa trang này trong khi bạn đang chỉnh sửa. Những thay đổi mới nhất của bạn chưa được lưu.",
+      "loadTheirs": "Tải nội dung của họ",
+      "keepMine": "Giữ của tôi"
+    },
+    "content": "Nội dung trang",
+    "subpages": "Trang con",
+    "attachments": "Tệp đính kèm",
+    "history": "Lịch sử",
+    "download": "Tải xuống dạng Markdown",
+    "print": "In hoặc lưu thành PDF",
+    "downloadUnsaved": "Chưa tải xuống được cho đến khi những thay đổi mới nhất của bạn được lưu.",
+    "downloadAsk": {
+      "title": "Tải xuống “{{title}}”",
+      "description": "Trang này có trang con. Tải cả các trang con?",
+      "only": "Chỉ trang này",
+      "withSubpages": "Kèm các trang con"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> đã xóa trang này.",
+      "byYou": "Bạn đã xóa trang này ở một tab hoặc phiên khác.",
+      "withByName": "<strong>{{name}}</strong> đã xóa “{{title}}”, kéo theo cả trang này.",
+      "withByYou": "Bạn đã xóa “{{title}}” ở một tab hoặc phiên khác, kéo theo cả trang này.",
+      "unknown": "Trang này đã bị xóa.",
+      "inTrash": "Trang đang ở trong thùng rác.",
+      "unsaved": "Những thay đổi mới nhất của bạn chưa được lưu: chúng sẽ được lưu khi bạn khôi phục trang.",
+      "unsavedLost": "Những thay đổi mới nhất của bạn chưa được lưu và không còn lưu được nữa: hãy sao chép lại trước khi rời đi.",
+      "restore": "Khôi phục"
+    },
+    "problem": {
+      "tooLong": "Tài liệu này có {{length}} ký tự, còn giới hạn là {{max}}. Hãy rút ngắn để lưu được: cho đến lúc đó, các thay đổi của bạn chưa được lưu.",
+      "retrying": "Không lưu được những thay đổi mới nhất của bạn. {{reason}} Hệ thống sẽ tự thử lại.",
+      "refused": "Không lưu được những thay đổi mới nhất của bạn. {{reason}}",
+      "retry": "Thử lại"
+    },
+    "leave": {
+      "title": "Rời đi mà không lưu?",
+      "body": "Những thay đổi mới nhất của bạn ở trang này chưa được lưu và sẽ bị mất.",
+      "confirm": "Rời đi không lưu"
+    },
+    "subpage": {
+      "title": "Trang mới",
+      "label": "Tên trang",
+      "placeholder": "vd: Ghi chú",
+      "confirm": "Tạo trang"
+    }
+  },
+  "editor": {
+    "placeholder": "Viết nội dung, hoặc nhấn “/” để chèn…",
+    "lineHint": "Nhấn “/” để chèn…",
+    "headingPlaceholder": "Tiêu đề",
+    "label": "Nội dung",
+    "uploading": "Đang tải lên {{name}}…",
+    "uploaded": "Đã đính kèm tệp",
+    "noBlocks": "Không có khối nào khớp",
+    "mentionHint": "Gõ để tìm công việc và trang",
+    "groups": {
+      "blocks": "Khối",
+      "lists": "Danh sách",
+      "insert": "Chèn",
+      "tasks": "Công việc",
+      "pages": "Trang",
+      "suggested": "Gợi ý",
+      "recent": "Gần đây",
+      "emoji": "Emoji"
+    },
+    "slash": {
+      "p": {
+        "title": "Văn bản",
+        "subtitle": "Đoạn văn thường",
+        "keywords": "văn bản đoạn đoan text paragraph",
+        "hint": "Văn bản thuần. Cứ bắt đầu viết."
+      },
+      "h1": {
+        "title": "Tiêu đề 1",
+        "subtitle": "Tiêu đề lớn",
+        "keywords": "tiêu đề tieu de heading h1",
+        "hint": "Tiêu đề lớn nhất, cho các phần chính của trang."
+      },
+      "h2": {
+        "title": "Tiêu đề 2",
+        "subtitle": "Tiêu đề phần",
+        "keywords": "tiêu đề tieu de heading h2",
+        "hint": "Tiêu đề cho một phần."
+      },
+      "h3": {
+        "title": "Tiêu đề 3",
+        "subtitle": "Tiểu mục",
+        "keywords": "tiêu đề tieu de heading h3",
+        "hint": "Tiêu đề cho một tiểu mục."
+      },
+      "h4": {
+        "title": "Tiêu đề 4",
+        "subtitle": "Tiêu đề nhỏ",
+        "keywords": "tiêu đề tieu de heading h4",
+        "hint": "Tiêu đề nhỏ, bên trong một tiểu mục."
+      },
+      "h5": {
+        "title": "Tiêu đề 5",
+        "subtitle": "Tiêu đề nhỏ hơn",
+        "keywords": "tiêu đề tieu de heading h5",
+        "hint": "Tiêu đề nhỏ hơn nữa."
+      },
+      "h6": {
+        "title": "Tiêu đề 6",
+        "subtitle": "Tiêu đề nhỏ nhất",
+        "keywords": "tiêu đề tieu de heading h6",
+        "hint": "Tiêu đề nhỏ nhất."
+      },
+      "ul": {
+        "title": "Danh sách",
+        "subtitle": "Danh sách dấu đầu dòng",
+        "keywords": "danh sách dấu đầu dòng dau dau dong list bullet ul",
+        "hint": "Danh sách các ý, mỗi ý có một dấu đầu dòng."
+      },
+      "ol": {
+        "title": "Danh sách đánh số",
+        "subtitle": "1, 2, 3…",
+        "keywords": "danh sách đánh số danh sach danh so list numbered ordered ol",
+        "hint": "Danh sách các bước, đánh số theo thứ tự."
+      },
+      "todo": {
+        "title": "Danh sách việc cần làm",
+        "subtitle": "Ô đánh dấu khi xong",
+        "keywords": "việc cần làm công việc kiểm tra todo task checklist check",
+        "hint": "Danh sách công việc, mỗi việc có một ô để đánh dấu khi làm xong."
+      },
+      "quote": {
+        "title": "Trích dẫn",
+        "subtitle": "Làm nổi bật một đoạn",
+        "keywords": "trích dẫn trich dan quote blockquote",
+        "hint": "Tách riêng một đoạn thành lời trích dẫn."
+      },
+      "callout": {
+        "title": "Khung chú thích",
+        "subtitle": "Khung nổi bật: ghi chú, mẹo, cảnh báo…",
+        "keywords": "khung chú thích ghi chú mẹo quan trọng cảnh báo thận trọng callout alert note tip warning caution",
+        "hint": "Thu hút sự chú ý đến ghi chú, mẹo hoặc cảnh báo bằng một khung màu."
+      },
+      "toggle": {
+        "title": "Khối thu gọn",
+        "subtitle": "Tiêu đề để hiện hoặc ẩn nội dung bên dưới",
+        "keywords": "thu gọn mở rộng ẩn hiện toggle details collapse accordion",
+        "hint": "Tiêu đề ẩn phần nội dung bên dưới cho đến khi được mở ra."
+      },
+      "toggleH1": {
+        "title": "Tiêu đề thu gọn 1",
+        "subtitle": "Tiêu đề lớn gập được nội dung bên dưới",
+        "keywords": "tiêu đề tieu de thu gọn toggle heading h1 details collapse",
+        "hint": "Tiêu đề cho một phần chính của trang, dùng để hiện hoặc ẩn nội dung bên dưới."
+      },
+      "toggleH2": {
+        "title": "Tiêu đề thu gọn 2",
+        "subtitle": "Tiêu đề vừa gập được nội dung bên dưới",
+        "keywords": "tiêu đề tieu de thu gọn toggle heading h2 details collapse",
+        "hint": "Tiêu đề cho một phần, dùng để hiện hoặc ẩn nội dung bên dưới."
+      },
+      "toggleH3": {
+        "title": "Tiêu đề thu gọn 3",
+        "subtitle": "Tiêu đề nhỏ gập được nội dung bên dưới",
+        "keywords": "tiêu đề tieu de thu gọn toggle heading h3 details collapse",
+        "hint": "Tiêu đề nhỏ dùng để hiện hoặc ẩn nội dung bên dưới."
+      },
+      "code": {
+        "title": "Mã",
+        "subtitle": "Khối mã",
+        "keywords": "mã lập trình code snippet",
+        "hint": "Mã bằng phông chữ đơn cách, tô màu theo ngôn ngữ."
+      },
+      "mermaid": {
+        "title": "Sơ đồ Mermaid",
+        "subtitle": "Sơ đồ được vẽ từ mã",
+        "keywords": "sơ đồ so do biểu đồ bieu do lưu đồ luu do diagram mermaid flowchart sequence gantt",
+        "hint": "Sơ đồ viết bằng Mermaid, vẽ giống GitHub: lưu mã và hiển thị hình vẽ."
+      },
+      "math": {
+        "title": "Công thức",
+        "subtitle": "Công thức LaTeX trên một dòng riêng",
+        "keywords": "công thức phương trình toán toan equation formula math latex katex tex",
+        "hint": "Hiển thị công thức căn giữa trên một dòng riêng. Viết bằng LaTeX."
+      },
+      "inlineMath": {
+        "title": "Công thức trong dòng",
+        "subtitle": "Công thức LaTeX nằm trong văn bản",
+        "keywords": "công thức trong dòng trong dong toán equation formula math latex katex tex inline",
+        "hint": "Công thức nằm trong một dòng văn bản, viết bằng LaTeX."
+      },
+      "table": {
+        "title": "Bảng biểu",
+        "subtitle": "3 × 3 có hàng tiêu đề",
+        "keywords": "bảng biểu lưới luoi table grid",
+        "hint": "Hàng và cột, có hàng tiêu đề."
+      },
+      "hr": {
+        "title": "Đường phân cách",
+        "subtitle": "Đường kẻ ngang",
+        "keywords": "đường phân cách duong phan cach kẻ ngang divider separator hr line",
+        "hint": "Đường kẻ giữa hai phần của trang."
+      },
+      "mention": {
+        "title": "Liên kết công việc hoặc trang",
+        "subtitle": "Gõ @ rồi tìm",
+        "keywords": "nhắc đến liên kết công việc trang mention link task page",
+        "hint": "Liên kết đến một công việc hoặc trang: gõ @ và tên của nó."
+      },
+      "emoji": {
+        "title": "Emoji",
+        "subtitle": "Gõ : và tên emoji",
+        "keywords": "emoji biểu tượng cảm xúc mặt cười mat cuoi icon smiley",
+        "hint": "Emoji trong văn bản. Bạn cũng có thể gõ : và tên, hoặc cả mã của nó, như :rocket:."
+      },
+      "date": {
+        "title": "Ngày",
+        "subtitle": "Hôm nay hoặc ngày khác, dạng chữ",
+        "keywords": "ngày hôm nay mai hôm qua lịch date today tomorrow yesterday calendar",
+        "hint": "Ngày được viết thành chữ, theo ngôn ngữ của ứng dụng: hôm nay, ngày mai, hôm qua hoặc ngày bạn chọn."
+      },
+      "page": {
+        "title": "Trang",
+        "subtitle": "Một trang bên trong trang này",
+        "keywords": "trang con tài liệu mới page subpage document new",
+        "hint": "Tạo một trang bên trong trang này và liên kết đến nó tại đây."
+      },
+      "image": {
+        "title": "Hình ảnh",
+        "subtitle": "Tải lên PNG, JPG, GIF, WebP hoặc AVIF",
+        "keywords": "hình ảnh ảnh chụp image photo picture",
+        "hint": "Ảnh tải lên từ thiết bị của bạn, hiển thị ngay trong trang."
+      },
+      "video": {
+        "title": "Video",
+        "subtitle": "Tải lên MP4, WebM hoặc MOV",
+        "keywords": "video phim bản ghi clip mp4 webm mov",
+        "hint": "Video tải lên từ thiết bị của bạn, phát ngay trong trang. Markdown giữ liên kết của nó."
+      },
+      "audio": {
+        "title": "Âm thanh",
+        "subtitle": "Tải lên MP3, M4A, WAV, Ogg hoặc FLAC",
+        "keywords": "âm thanh nhạc ghi âm giọng nói podcast audio sound mp3",
+        "hint": "Âm thanh tải lên từ thiết bị của bạn, phát ngay trong trang. Markdown giữ liên kết của nó."
+      },
+      "file": {
+        "title": "Tệp",
+        "subtitle": "Đính kèm tệp bất kỳ",
+        "keywords": "tệp đính kèm dinh kem tải lên file attachment upload",
+        "hint": "Tệp bất kỳ, được đính kèm và liên kết từ trang."
+      }
+    },
+    "mention": {
+      "card": "Công việc · {{board}} · {{column}}",
+      "page": "Trang · {{project}}"
+    },
+    "menu": {
+      "slash": "Chèn khối",
+      "mention": "Liên kết công việc hoặc trang",
+      "emoji": "Chèn emoji",
+      "searching": "Đang tìm…",
+      "noMatches": "Không có kết quả",
+      "shortcut": "Phím tắt Markdown: {{keys}}",
+      "close": "Đóng menu"
+    },
+    "format": {
+      "linkPlaceholder": "https://… hoặc /doc/…",
+      "linkLabel": "Địa chỉ liên kết",
+      "openLink": "Mở liên kết",
+      "editLink": "Sửa liên kết",
+      "removeLink": "Gỡ liên kết",
+      "bold": "Đậm",
+      "italic": "Nghiêng",
+      "strike": "Gạch ngang",
+      "code": "Mã",
+      "link": "Liên kết",
+      "math": "Công thức"
+    },
+    "table": {
+      "toolbar": "Bảng biểu",
+      "hint": "Bảng biểu. Nhấn Alt+F10 để sửa hàng và cột.",
+      "rowAbove": "Chèn hàng phía trên",
+      "rowBelow": "Chèn hàng phía dưới",
+      "columnLeft": "Chèn cột bên trái",
+      "columnRight": "Chèn cột bên phải",
+      "alignLeft": "Căn trái cột",
+      "alignCenter": "Căn giữa cột",
+      "alignRight": "Căn phải cột",
+      "more": "Thêm tùy chọn bảng biểu",
+      "moveRowUp": "Chuyển hàng lên",
+      "moveRowDown": "Chuyển hàng xuống",
+      "moveColumnLeft": "Chuyển cột sang trái",
+      "moveColumnRight": "Chuyển cột sang phải",
+      "deleteRows_other": "Xóa {{count}} hàng",
+      "deleteColumns_other": "Xóa {{count}} cột",
+      "deleteTable": "Xóa bảng biểu",
+      "rowMenu": "Tùy chọn hàng",
+      "columnMenu": "Tùy chọn cột",
+      "addRow": "Thêm một hàng",
+      "addColumn": "Thêm một cột",
+      "totals": {
+        "sum": "Tổng",
+        "average": "Trung bình",
+        "count": "Đếm",
+        "none": "Không",
+        "calculate": "Tính",
+        "label": "Phép tính cho “{{column}}”: {{shown}}",
+        "menu": "Phép tính cho “{{column}}”",
+        "column": "cột {{n}}"
+      },
+      "view": {
+        "open": "Xem, sắp xếp và lọc",
+        "title": "Xem bảng biểu",
+        "description": "Chỉ cách xem thay đổi: trang vẫn giữ nguyên.",
+        "as": "Xem dưới dạng",
+        "rows": "Hàng",
+        "months": "Theo tháng",
+        "calendar": "Lịch",
+        "search": "Lọc hàng…",
+        "dateColumn": "Cột ngày",
+        "month": "Tháng",
+        "allMonths": "Mọi tháng",
+        "noDate": "Không có ngày",
+        "sortBy": "Sắp xếp theo “{{column}}”",
+        "empty": "Không có hàng nào khớp.",
+        "previousMonth": "Tháng trước",
+        "nextMonth": "Tháng sau",
+        "shown_other": "{{shown}}/{{count}} hàng",
+        "day_other": "{{day}}: {{count}} hàng"
+      }
+    },
+    "block": {
+      "handle": "Tùy chọn khối",
+      "handleHint": "Kéo để di chuyển. Nhấp, hoặc nhấn {{key}}, để mở tùy chọn.",
+      "insertBelow": "Chèn bên dưới",
+      "insertHint": "Nhấp để chèn một khối bên dưới.",
+      "turnInto": "Chuyển thành",
+      "duplicate": "Nhân bản",
+      "moveUp": "Chuyển lên",
+      "moveDown": "Chuyển xuống",
+      "language": "Ngôn ngữ…",
+      "delete": "Xóa"
+    },
+    "callout": {
+      "note": "Ghi chú",
+      "tip": "Mẹo",
+      "important": "Quan trọng",
+      "warning": "Cảnh báo",
+      "caution": "Thận trọng",
+      "typeOf": "Loại khung chú thích: {{type}}",
+      "menu": "Loại khung chú thích",
+      "remove": "Gỡ khung chú thích"
+    },
+    "toggle": {
+      "expand": "Hiện nội dung",
+      "collapse": "Ẩn nội dung",
+      "title": "Tiêu đề khối thu gọn"
+    },
+    "image": {
+      "toolbar": "Hình ảnh",
+      "hint": "Hình ảnh. Nhấn Alt+F10 để đổi chiều rộng hoặc chú thích.",
+      "width": "Chiều rộng: {{size}}",
+      "original": "Kích thước gốc",
+      "caption": "Chú thích",
+      "captionPlaceholder": "Viết chú thích",
+      "resize": "Kéo để đổi chiều rộng"
+    },
+    "math": {
+      "field": "Công thức bằng LaTeX",
+      "placeholder": "Ví dụ: E = mc^2",
+      "done": "Xong",
+      "keysInline": "Enter để lưu · Esc để hủy",
+      "keysBlock": "Enter để lưu · Shift+Enter để xuống dòng · Esc để hủy",
+      "empty": "Công thức trống",
+      "error": "Công thức có lỗi",
+      "hint": "Công thức. Nhấn Enter để sửa.",
+      "dialog": "Sửa công thức",
+      "preview": "Xem trước"
+    },
+    "code": {
+      "plain": "Văn bản thuần",
+      "language": "Ngôn ngữ: {{name}}",
+      "copy": "Sao chép mã",
+      "copied": "Đã sao chép mã",
+      "search": "Tìm ngôn ngữ…",
+      "picker": "Ngôn ngữ của khối mã",
+      "noResults": "Không có ngôn ngữ nào khớp",
+      "use": "Dùng “{{name}}”"
+    },
+    "diagram": {
+      "views": "Hiển thị sơ đồ dưới dạng",
+      "diagram": "Sơ đồ",
+      "code": "Mã",
+      "both": "Cả hai",
+      "empty": "Viết sơ đồ bằng Mermaid.",
+      "error": "Không vẽ được sơ đồ:",
+      "slow": "Vẽ sơ đồ mất quá nhiều thời gian."
+    },
+    "media": {
+      "video": "Video: {{name}}",
+      "audio": "Âm thanh: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "Chèn ngày"
+    },
+    "taskCheckbox": "Việc cần làm: {{text}}",
+    "taskCheckboxEmpty": "Việc cần làm trống"
+  },
+  "icon": {
+    "change": "Đổi biểu tượng",
+    "add": "Thêm biểu tượng",
+    "use": "Dùng {{icon}}",
+    "remove": "Gỡ biểu tượng"
+  },
+  "move": {
+    "title": "Di chuyển trang",
+    "description": "Chọn nơi đặt trang, trong dự án này hoặc dự án khác. Các trang con đi cùng.",
+    "root": "gốc dự án",
+    "moved": "Đã di chuyển trang",
+    "movedToProject": "Đã chuyển trang sang “{{project}}”"
+  }
+}

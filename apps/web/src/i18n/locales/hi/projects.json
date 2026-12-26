@@ -1,0 +1,24 @@
+{
+  "edit": "एडिट करें",
+  "delete": "प्रोजेक्ट डिलीट करें",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_one": "{{count}} बोर्ड",
+  "boardCount_other": "{{count}} बोर्ड",
+  "pageCount_one": "{{count}} पेज",
+  "pageCount_other": "{{count}} पेज",
+  "boards": {
+    "title": "बोर्ड",
+    "new": "नया बोर्ड",
+    "openCards_one": "{{count}} खुला कार्ड",
+    "openCards_other": "{{count}} खुले कार्ड",
+    "empty": "इस प्रोजेक्ट के टास्क व्यवस्थित करने के लिए Kanban बोर्ड बनाएँ।"
+  },
+  "docs": {
+    "title": "दस्तावेज़",
+    "new": "नया पेज",
+    "subpages_one": "{{count}} सब-पेज",
+    "subpages_other": "{{count}} सब-पेज",
+    "empty": "इस प्रोजेक्ट को डॉक्यूमेंट करने के लिए पेज लिखें, जैसे स्पेसिफ़िकेशन, फ़ैसले या मीटिंग के नोट।"
+  },
+  "recent": "हाल ही में एडिट किए गए"
+}

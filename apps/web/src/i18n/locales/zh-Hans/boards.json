@@ -1,0 +1,280 @@
+{
+  "actions": {
+    "delete": "删除",
+    "restore": "恢复",
+    "archive": "归档",
+    "rename": "重命名",
+    "back": "返回",
+    "undo": "撤销"
+  },
+  "board": {
+    "region": "看板 {{name}}",
+    "archived": "已归档",
+    "actions": "看板操作",
+    "rename": "重命名看板",
+    "delete": "删除看板",
+    "empty": {
+      "title": "此看板还没有列",
+      "body": "为工作的各个阶段创建列。"
+    },
+    "filterActive": "筛选已开启 · 拖动已停用",
+    "removeFilter": "移除筛选"
+  },
+  "drag": {
+    "instructions": "要拾起某一项，请按空格键。用方向键移动，再按一次空格键放下。按 Esc 取消。",
+    "card": {
+      "picked": "已拾起卡片“{{title}}”。列“{{column}}”，第 {{position}} 位，共 {{total}} 位。",
+      "over": "卡片“{{title}}”在列“{{column}}”中，第 {{position}} 位，共 {{total}} 位。",
+      "outside": "卡片“{{title}}”不在可放置的区域内。",
+      "dropped": "已放下卡片“{{title}}”。列“{{column}}”，第 {{position}} 位，共 {{total}} 位。",
+      "droppedOutside": "已放下卡片“{{title}}”。",
+      "cancelled": "已取消移动卡片“{{title}}”。"
+    },
+    "column": {
+      "picked": "已拾起列“{{title}}”。第 {{position}} 位，共 {{total}} 位。",
+      "over": "列“{{title}}”在第 {{position}} 位，共 {{total}} 位。",
+      "outside": "列“{{title}}”不在可放置的区域内。",
+      "dropped": "已放下列“{{title}}”。第 {{position}} 位，共 {{total}} 位。",
+      "droppedOutside": "已放下列“{{title}}”。",
+      "cancelled": "已取消移动列“{{title}}”。"
+    },
+    "item": {
+      "picked": "已拾起清单项“{{title}}”。第 {{position}} 位，共 {{total}} 位。",
+      "over": "清单项“{{title}}”在第 {{position}} 位，共 {{total}} 位。",
+      "dropped": "已放下清单项“{{title}}”。第 {{position}} 位，共 {{total}} 位。",
+      "cancelled": "已取消移动清单项“{{title}}”。"
+    },
+    "checklist": {
+      "picked": "已拾起清单“{{title}}”。第 {{position}} 位，共 {{total}} 位。",
+      "over": "清单“{{title}}”在第 {{position}} 位，共 {{total}} 位。",
+      "dropped": "已放下清单“{{title}}”。第 {{position}} 位，共 {{total}} 位。",
+      "cancelled": "已取消移动清单“{{title}}”。"
+    }
+  },
+  "filter": {
+    "button": "筛选",
+    "search": "按标题搜索…",
+    "searchLabel": "按标题搜索",
+    "hideCompleted": "隐藏已完成卡片",
+    "due": "截止日期",
+    "dues": {
+      "all": "全部",
+      "overdue": "已逾期",
+      "week": "本周",
+      "none": "无日期"
+    },
+    "labels": "标签",
+    "clear": "清除筛选"
+  },
+  "column": {
+    "region": "列 {{name}}",
+    "roleDescription": "列",
+    "handle": "{{name}}。双击重命名，按空格键移动",
+    "name": "列名称",
+    "add": "添加列",
+    "addCardTo": "向 {{name}} 添加卡片",
+    "actions": "{{name}} 的操作",
+    "addCard": "添加卡片",
+    "delete": "删除列",
+    "cards": "{{name}} 中的卡片",
+    "noMatches": "没有符合筛选条件的内容",
+    "dropHere": "将卡片拖到这里",
+    "deleteConfirm": {
+      "title": "删除列“{{name}}”？",
+      "empty": "此列是空的。",
+      "withCards_other": "其中的 {{count}} 张卡片会一起移入回收站。",
+      "withArchived_other": "其中的 {{count}} 张已归档卡片会一起移入回收站。"
+    },
+    "deleted": "列“{{name}}”已移入回收站"
+  },
+  "composer": {
+    "placeholder": "要做什么？",
+    "hint": "<kbd>↵</kbd> 添加 · <kbd>esc</kbd> 关闭",
+    "submit": "添加"
+  },
+  "card": {
+    "title": "卡片标题",
+    "roleDescription": "卡片",
+    "checklist": "清单",
+    "hasDescription": "有描述",
+    "linkedDocs": "关联文档",
+    "attachments": "附件",
+    "comments": "评论",
+    "createdByName": "由 {{name}} 创建",
+    "completedFor": "已完成：{{title}}",
+    "a11y": {
+      "labels": "标签：{{list}}",
+      "due": "截止日期：{{date}}",
+      "checklist": "清单：已完成 {{done}}/{{total}}",
+      "completed": "已完成"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "卡片",
+    "label": "卡片详情",
+    "gone": "此卡片已不存在",
+    "archived": "已归档",
+    "completed": "已完成",
+    "agentEditing": "{{name}} 正在编辑",
+    "agentUpdated": "{{name}} 更新了描述",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> 在你编辑时修改了描述。你最新的更改没有保存。",
+      "byOtherSession": "<strong>另一个会话</strong>在你编辑时修改了描述。你最新的更改没有保存。",
+      "loadTheirs": "载入对方的版本",
+      "keepMine": "保留我的版本",
+      "notSaved": "你对描述的更改没有保存：有人同时修改了它。"
+    },
+    "saving": "正在保存…",
+    "saved": "已保存",
+    "actions": "卡片操作",
+    "archivedToast": "卡片已归档",
+    "deleteConfirm": {
+      "title": "删除这张卡片？",
+      "description": "它会连同清单、评论和附件一起移入回收站。如果只是想隐藏它，请改用归档。"
+    },
+    "labels": "标签",
+    "addLabels": "添加标签",
+    "due": "截止日期",
+    "noDate": "无日期",
+    "createdBy": "创建者",
+    "unknownCreator": "未知",
+    "description": "描述",
+    "descriptionPlaceholder": "添加背景、验收标准或备注。按“/”插入内容。",
+    "descriptionLabel": "卡片描述",
+    "checklists": "清单",
+    "addChecklist": "+ 添加",
+    "newChecklistTitle": "清单",
+    "checklistsEmpty": "把任务拆成可逐项勾选的步骤。",
+    "linkedDocs": "关联文档",
+    "attachments": "附件",
+    "comments": {
+      "title": "评论",
+      "titleCount_other": "评论 · {{count}}",
+      "list": "评论",
+      "empty": "还没有评论。在这里记录进展、问题或决定；智能体也可以在这里写。",
+      "placeholder": "写评论，或按“/”插入内容… 支持 Markdown。",
+      "label": "新评论",
+      "hint": "按 <kbd>{{mod}}</kbd>+<kbd>Enter</kbd> 发送",
+      "submit": "评论",
+      "edit": "编辑",
+      "editLabel": "编辑评论",
+      "save": "保存",
+      "cancel": "取消",
+      "delete": "删除",
+      "deleted": "评论已移入回收站",
+      "edited": "（已编辑）",
+      "actions": "{{name}} 的评论的操作",
+      "older": "显示更早的评论",
+      "tooLong_other": "超过了 {{max}} 个字符的上限，多出 {{count}} 个字符。"
+    },
+    "activity": "动态",
+    "deleted": "卡片已移入回收站",
+    "history": "历史记录",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "moveBoard": "移到其他看板…"
+  },
+  "checklist": {
+    "titleLabel": "清单标题",
+    "actions": "清单操作",
+    "delete": "删除清单",
+    "progress": "进度",
+    "item": "清单项",
+    "deleteItem": "删除“{{text}}”",
+    "addItem": "添加清单项",
+    "newItemPlaceholder": "输入新项，按 Enter",
+    "newItem": "新清单项",
+    "deleted": "清单“{{name}}”已移入回收站",
+    "itemDeleted": "“{{text}}”已移入回收站",
+    "move": "移动清单“{{title}}”",
+    "moveItem": "移动“{{text}}”"
+  },
+  "due": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "monday": "周一",
+    "inAWeek": "一周后",
+    "remove": "移除日期"
+  },
+  "labels": {
+    "title": "标签",
+    "newTitle": "新建标签",
+    "editTitle": "编辑标签",
+    "namePlaceholder": "名称（选填）",
+    "nameLabel": "标签名称",
+    "empty": "此看板还没有标签。",
+    "unnamed": "未命名",
+    "editNamed": "编辑 {{name}}",
+    "editUnnamed": "编辑标签",
+    "create": "创建标签",
+    "deleted": "标签“{{name}}”已移入回收站",
+    "deletedUnnamed": "未命名标签已移入回收站",
+    "manage": "标签…",
+    "manageTitle": "看板标签",
+    "manageDescription": "此看板上的所有卡片共用这些标签。",
+    "cards_other": "{{count}} 张卡片",
+    "deleteNamed": "删除 {{name}}",
+    "deleteUnnamed": "删除标签",
+    "deleteConfirm": "删除标签“{{name}}”？",
+    "deleteConfirmUnnamed": "删除这个未命名标签？",
+    "deleteUsed_other": "它将从使用它的 {{count}} 张卡片上移除。",
+    "changed": "标签“{{name}}”已修改",
+    "changedUnnamed": "未命名标签已修改"
+  },
+  "linked": {
+    "mentioned": "已提及",
+    "unlinkNamed": "取消关联 {{title}}",
+    "unlinkUntitled": "取消关联页面",
+    "link": "关联文档",
+    "search": "搜索页面…",
+    "searchLabel": "搜索页面",
+    "noResults": "没有结果。",
+    "hint": "输入内容即可搜索整个工作区。",
+    "unlinked": "关联已移入回收站"
+  },
+  "archived": {
+    "sheetTitle": "已归档卡片",
+    "heading": "已归档",
+    "emptyTitle": "没有归档内容",
+    "emptyBody": "你或智能体归档的卡片会显示在这里，可以随时恢复。",
+    "deleteConfirm": "将“{{title}}”移入回收站？",
+    "loadMore": "加载更多",
+    "showing": "已显示 {{shown}}/{{total}}"
+  },
+  "attachments": {
+    "deleteConfirm": "删除“{{name}}”？",
+    "download": "下载 {{name}}",
+    "actions": "{{name}} 的操作",
+    "move": "移动到…",
+    "renameTitle": "重命名文件",
+    "renameLabel": "文件名",
+    "moveTitle": "移动文件",
+    "moveDescription": "选择要把“{{name}}”移到哪张卡片或哪个页面。已有的链接继续有效。",
+    "moveSearch": "搜索卡片或页面",
+    "moveHint": "输入内容搜索卡片和页面。",
+    "moveNone": "没有包含该文字的卡片或页面。",
+    "moveCards": "卡片",
+    "movePages": "页面",
+    "moved": "“{{name}}”已移到“{{to}}”",
+    "uploading": "正在上传…",
+    "attach": "添加附件",
+    "deleted": "“{{name}}”已移入回收站"
+  },
+  "moveBoard": {
+    "title": "移到其他看板",
+    "pickBoard": "选择看板。卡片会排到所选列的末尾。",
+    "pickColumn": "选择列。卡片会排到该列末尾。",
+    "back": "换一个看板",
+    "labels": "卡片的标签属于当前看板，不会添加到另一个看板上。撤销移动即可找回它们。",
+    "none": "此工作区中没有其他看板。",
+    "moved": "卡片已移到“{{board}}”",
+    "noColumns": "此看板没有列。"
+  },
+  "toProject": {
+    "menu": "移到其他项目…",
+    "title": "移到其他项目",
+    "description": "“{{name}}”会连同它的列、卡片和标签一起移动。",
+    "empty": "没有其他项目。",
+    "moved": "看板已移到“{{project}}”"
+  }
+}

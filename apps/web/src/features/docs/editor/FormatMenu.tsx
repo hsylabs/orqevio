@@ -106,7 +106,7 @@ export function FormatMenu({ editor }: { editor: Editor }) {
           </form>
         ) : state.empty && state.link ? (
           <>
-            <span className="max-w-[220px] truncate px-2 font-mono text-[12px] text-ink-2">{state.href}</span>
+            <span dir="ltr" className="max-w-[220px] truncate px-2 font-mono text-[12px] text-ink-2">{state.href}</span>
             <Tool
               label={t('editor.format.openLink')}
               onClick={() => (/^\/(card|doc)\//.test(state.href) ? navigate(state.href) : window.open(state.href, '_blank', 'noopener,noreferrer'))}

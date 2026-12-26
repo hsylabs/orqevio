@@ -1,0 +1,39 @@
+{
+  "name": "繁體中文",
+  "skip": "跳到主要內容",
+  "newTab": "（在新分頁中開啟）",
+  "home": "Orqevio 首頁",
+  "nav": {
+    "main": "主要導覽",
+    "footer": "頁尾",
+    "languages": "語言",
+    "install": "安裝",
+    "privacy": "隱私權",
+    "license": "授權條款"
+  },
+  "copy": {
+    "button": "複製",
+    "label": "複製指令",
+    "done": "已複製",
+    "failed": "無法複製"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · 任務、文件與保險庫，就在只屬於你的站台",
+      "description": "Orqevio 把任務、文件和端對端加密的保險庫集中在一個站台，部署在你的 Cloudflare 帳號或你的伺服器上。你的 AI 代理程式透過 MCP 在其中作業，權限由你決定。",
+      "share": "任務、文件與加密保險庫，就在只屬於你的站台，並透過 MCP 開放給你的 AI 代理程式。"
+    },
+    "install": {
+      "title": "安裝 Orqevio · 把站台架在 Cloudflare 或用 Docker",
+      "description": "用一個指令、「Deploy to Cloudflare」按鈕，在你的 Cloudflare 帳號中安裝 Orqevio 站台，或用 Docker 架在你的伺服器上。包含逐步安裝指南、首次登入和更新方式。"
+    },
+    "privacy": {
+      "title": "隱私權 · Orqevio",
+      "description": "orqevio.com 不保存任何人的資料：沒有 Cookie、沒有流量分析，也沒有表單。每個 Orqevio 站台都屬於它的擁有者，部署在對方的 Cloudflare 帳號或伺服器上。"
+    },
+    "404": {
+      "title": "找不到頁面 · Orqevio",
+      "description": "orqevio.com 上沒有你要找的頁面。請回到首頁，或前往 Orqevio 的安裝指南。"
+    }
+  }
+}

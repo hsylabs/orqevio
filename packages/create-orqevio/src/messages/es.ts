@@ -12,7 +12,7 @@ Uso:
 Opciones:
   --name <nombre>   Nombre de la copia (por defecto, ${defaultName}). Forma parte de su dirección.
   --account <id>    Cuenta de Cloudflare que usar, si tienes varias (o CLOUDFLARE_ACCOUNT_ID)
-  --lang <código>   Idioma de estos mensajes: en, es, fr, pt, it, de, nl o ja
+  --lang <código>   Idioma de estos mensajes: en, es, fr, pt, it, de, nl, pl, sv, ru, tr, id, vi, ar, hi, th, ja, ko, zh-Hans o zh-Hant
   -h, --help        Muestra esta ayuda
   -v, --version     Muestra la versión de Orqevio que se instala
 
@@ -99,7 +99,7 @@ navegador para que inicies sesión.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `El bucket «${bucket}» todavía guarda adjuntos, y Cloudflare solo borra buckets vacíos. No se ha borrado nada.`,
+      `El bucket «${bucket}» todavía guarda adjuntos, y Cloudflare solo borra buckets vacíos.`,
       `Vacíalo de una de estas dos formas y vuelve a ejecutar ${retryCommand}:`,
       '  · en tu copia: Ajustes → Desinstalar Orqevio, que además borra el resto de sus datos;',
       `  · en el panel de Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ navegador para que inicies sesión.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `El bucket «${bucket}» todavía guarda copias de seguridad, y Cloudflare solo borra buckets vacíos. No se ha borrado nada.`,
+      `El bucket «${bucket}» todavía guarda copias de seguridad, y Cloudflare solo borra buckets vacíos.`,
       `Vacíalo en el panel de Cloudflare (R2 → ${bucket} → Settings → Empty Bucket) y vuelve a ejecutar ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ navegador para que inicies sesión.`,
   badAddress: (address) => `«${address}» no es una dirección: usa la que abres en el navegador.`,
   notOrqevio: (origin) => `En ${origin} no responde ninguna copia de Orqevio.`,
   otherCopy: (origin, other, name) => `${origin} es la copia «${other}», no «${name}».`,
-  copyUnreachable: (origin, detail) => `No he podido conectar con tu copia en ${origin} (${detail}). No se ha borrado nada.`,
+  copyUnreachable: (origin, detail) => `No he podido conectar con tu copia en ${origin} (${detail}).`,
   authorizingCopy: 'Autorizando a tu copia desde tu cuenta de Cloudflare y esperando su respuesta (unos segundos)…',
-  waitingForCopy: (minutes) => `Tu copia todavía no ha recibido la autorización: a veces Cloudflare tarda unos minutos. Sigo esperando (hasta ${minutes} minutos); no se ha borrado nada todavía.`,
-  notThisAccount: (origin, name) => `${origin} no es la copia «${name}» de esta cuenta de Cloudflare: no ha recibido la autorización. No se ha borrado nada.`,
+  waitingForCopy: (minutes) => `Tu copia todavía no ha recibido la autorización: a veces Cloudflare tarda unos minutos. Sigo esperando (hasta ${minutes} minutos).`,
+  notThisAccount: (origin, name) => `${origin} no es la copia «${name}» de esta cuenta de Cloudflare: no ha recibido la autorización.`,
   copyTooOld: (updateCommand) => `Tu copia es de una versión anterior que no sabe hacer esto. Actualízala con ${updateCommand} y vuelve a ejecutar este comando, o vacía el bucket desde la app o desde el panel.`,
   copyEmptied: 'Tu copia ha borrado sus datos y sus adjuntos.',
 }

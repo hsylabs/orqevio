@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> 创建了卡片<target>“{{target}}”</target>",
+      "created_self": "<actor>{{actor}}</actor> 创建了这张卡片",
+      "updated": "<actor>{{actor}}</actor> 编辑了卡片<target>“{{target}}”</target>",
+      "updated_self": "<actor>{{actor}}</actor> 编辑了这张卡片",
+      "moved": "<actor>{{actor}}</actor> 移动了卡片<target>“{{target}}”</target>",
+      "moved_self": "<actor>{{actor}}</actor> 移动了这张卡片",
+      "reordered": "<actor>{{actor}}</actor> 调整了卡片<target>“{{target}}”</target>的顺序",
+      "reordered_self": "<actor>{{actor}}</actor> 调整了这张卡片的顺序",
+      "archived": "<actor>{{actor}}</actor> 归档了卡片<target>“{{target}}”</target>",
+      "archived_self": "<actor>{{actor}}</actor> 归档了这张卡片",
+      "restored": "<actor>{{actor}}</actor> 恢复了卡片<target>“{{target}}”</target>",
+      "restored_self": "<actor>{{actor}}</actor> 恢复了这张卡片",
+      "completed": "<actor>{{actor}}</actor> 将卡片<target>“{{target}}”</target>标记为已完成",
+      "completed_self": "<actor>{{actor}}</actor> 将这张卡片标记为已完成",
+      "uncompleted": "<actor>{{actor}}</actor> 将卡片<target>“{{target}}”</target>标记为未完成",
+      "uncompleted_self": "<actor>{{actor}}</actor> 将这张卡片标记为未完成",
+      "deleted": "<actor>{{actor}}</actor> 删除了卡片<target>“{{target}}”</target>",
+      "deleted_self": "<actor>{{actor}}</actor> 删除了这张卡片",
+      "checklist": "<actor>{{actor}}</actor> 更新了<target>“{{target}}”</target>的清单",
+      "checklist_self": "<actor>{{actor}}</actor> 更新了清单",
+      "linked": "<actor>{{actor}}</actor> 将一个文档关联到<target>“{{target}}”</target>",
+      "linked_self": "<actor>{{actor}}</actor> 关联了一个文档",
+      "unlinked": "<actor>{{actor}}</actor> 从<target>“{{target}}”</target>取消关联了一个文档",
+      "unlinked_self": "<actor>{{actor}}</actor> 取消关联了一个文档",
+      "commented": "<actor>{{actor}}</actor> 评论了卡片<target>“{{target}}”</target>",
+      "commented_self": "<actor>{{actor}}</actor> 发表了评论",
+      "comment_edited": "<actor>{{actor}}</actor> 编辑了<target>“{{target}}”</target>上的一条评论",
+      "comment_edited_self": "<actor>{{actor}}</actor> 编辑了一条评论",
+      "comment_deleted": "<actor>{{actor}}</actor> 删除了<target>“{{target}}”</target>上的一条评论",
+      "comment_deleted_self": "<actor>{{actor}}</actor> 删除了一条评论"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> 创建了列<target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> 重命名了列<target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> 调整了列<target>“{{target}}”</target>的顺序",
+      "deleted": "<actor>{{actor}}</actor> 删除了列<target>“{{target}}”</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> 创建了看板<target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> 重命名了看板<target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> 移动了看板<target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> 调整了看板<target>“{{target}}”</target>的顺序",
+      "deleted": "<actor>{{actor}}</actor> 删除了看板<target>“{{target}}”</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> 创建了页面<target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> 编辑了页面<target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> 移动了页面<target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> 删除了页面<target>“{{target}}”</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> 创建了项目<target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> 更新了项目<target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> 调整了项目<target>“{{target}}”</target>的顺序",
+      "deleted": "<actor>{{actor}}</actor> 删除了项目<target>“{{target}}”</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> 创建了一个标签",
+      "updated": "<actor>{{actor}}</actor> 编辑了一个标签",
+      "deleted": "<actor>{{actor}}</actor> 删除了一个标签"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> 从回收站恢复了<target>“{{target}}”</target>",
+      "purged": "<actor>{{actor}}</actor> 永久删除了<target>“{{target}}”</target>",
+      "restoredComment": "<actor>{{actor}}</actor> 从回收站恢复了<target>“{{target}}”</target>上的一条评论",
+      "purgedComment": "<actor>{{actor}}</actor> 永久删除了<target>“{{target}}”</target>上的一条评论"
+    },
+    "other": "<actor>{{actor}}</actor> 做了一处更改"
+  },
+  "detail": {
+    "movedTo": "移到 {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "位于 {{column}}",
+    "linkedPage": "“{{page}}”"
+  },
+  "viaMcp": "通过 MCP",
+  "inTrash": "在回收站中"
+}

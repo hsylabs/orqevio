@@ -1,0 +1,71 @@
+{
+  "language": "Bahasa",
+  "skipToContent": "Langsung ke konten",
+  "loading": "Memuat",
+  "actions": {
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "save": "Simpan",
+    "close": "Tutup",
+    "copy": "Salin",
+    "view": "Lihat",
+    "backHome": "Kembali ke beranda"
+  },
+  "dialog": {
+    "fallbackTitle": "Dialog",
+    "details": "Detail"
+  },
+  "copyFailed": "Tidak dapat menyalin ke papan klip",
+  "clipboard": {
+    "stillThere": "Yang Anda salin dari brankas mungkin masih ada di papan klip.",
+    "clear": "Kosongkan",
+    "cleared": "Papan klip dikosongkan",
+    "clearFailed": "Tidak dapat mengosongkan papan klip"
+  },
+  "crash": {
+    "title": "Terjadi kesalahan",
+    "body": "Layar ini tidak dapat ditampilkan. Muat ulang halaman untuk melanjutkan: yang sudah tersimpan tetap tersimpan.",
+    "reload": "Muat ulang",
+    "details": "Detail kesalahan"
+  },
+  "notFound": {
+    "title": "Tidak ada apa-apa di sini",
+    "body": "Halaman ini tidak ada atau Anda tidak punya akses ke sana."
+  },
+  "gone": {
+    "card": "Kartu ini sudah tidak ada",
+    "page": "Halaman ini sudah tidak ada",
+    "cardBody": "Kartu ini sudah dihapus permanen, atau berada di ruang kerja yang tidak bisa Anda akses.",
+    "pageBody": "Halaman ini sudah dihapus permanen, atau berada di ruang kerja yang tidak bisa Anda akses."
+  },
+  "time": {
+    "justNow": "baru saja"
+  },
+  "due": {
+    "today": "Hari ini",
+    "tomorrow": "Besok",
+    "yesterday": "Kemarin"
+  },
+  "greeting": {
+    "night": "Selamat malam",
+    "morning": "Selamat pagi",
+    "afternoon": "Selamat sore",
+    "evening": "Selamat malam"
+  },
+  "color": "Warna",
+  "colors": {
+    "tomato": "Kesemek",
+    "amber": "Ambar",
+    "lime": "Hijau limau",
+    "jade": "Giok",
+    "teal": "Toska",
+    "cobalt": "Kobalt",
+    "iris": "Iris",
+    "rose": "Merah muda",
+    "slate": "Abu-abu batu",
+    "custom": "Warna khusus",
+    "customValue": "Warna khusus ({{value}})"
+  },
+  "untitled": "Tanpa judul",
+  "quoted": "“{{text}}”"
+}

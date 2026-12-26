@@ -8,6 +8,7 @@
         <a href="#button">With the button</a>
         <a href="#docker">With Docker</a>
         <a href="#access">First sign-in</a>
+        <a href="#app">As an app</a>
         <a href="#backups">Backups and export</a>
         <a href="#agents">Connect agents</a>
         <a href="#update">Update</a>
@@ -69,8 +70,17 @@
       <li><strong>Save your access key.</strong> Orqevio generates a random 160-bit key and shows it only once. Save it in your password manager: it’s all you need to sign in from any device.</li>
       <li><strong>If you lose it,</strong> generate a new code with <code>npx create-orqevio@latest recover</code> (Cloudflare) or <code>docker compose exec app node dist/cli.js reset-access</code> (Docker), and use it in “Lost your key?”. Your vault isn’t affected: the server never knows its master password.</li>
     </ol>
-    <p>Your copy speaks the language your browser uses when you claim it, in English, Spanish, French, Portuguese, Italian, German, Dutch or Japanese. You can change it at any time in <strong>Settings</strong>.</p>
+    <p>Your copy speaks the language your browser uses when you claim it, in English, Spanish, French, Portuguese, Italian, German, Dutch, Polish, Swedish, Russian, Turkish, Indonesian, Vietnamese, Arabic, Hindi, Thai, Japanese, Korean or Chinese (Simplified or Traditional). You can change it at any time in <strong>Settings</strong>.</p>
     <p class="note"><strong>Your data, your responsibility.</strong> Orqevio is provided as is, without warranty. Keep your access key and your vault’s recovery key safe, keep your backups somewhere else too, and export your vault from time to time.</p>
+
+    <h2 id="app">As an app on your phone and computer</h2>
+    <p>Your copy can be installed as an app, with its own icon and window. It still needs to reach your copy, and it is updated with it. Your copy must be served over HTTPS.</p>
+    <ul>
+      <li><strong>iPhone and iPad:</strong> open your copy in Safari, tap <strong>Share</strong> and choose <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Android:</strong> open your copy in Chrome, open the ⋮ menu and choose <strong>Install and create shortcut</strong> → <strong>Install</strong> (or <strong>Add to Home screen</strong>).</li>
+      <li><strong>Computer:</strong> in Chrome or Edge, use the install icon in the address bar; in Safari on a Mac, <strong>File → Add to Dock</strong>.</li>
+    </ul>
+    <p>The first time, it may ask for your access key again.</p>
 
     <h2 id="backups">Backups and export</h2>
     <p>Your copy backs itself up every day, with the vault, the trash, the history and the attachments, and keeps the 7 newest daily backups, the 7 newest made by hand and the one made before the last restore: with Docker, in the <code>backups</code> folder of its volume; on Cloudflare, in the R2 bucket <code>&lt;name&gt;-backups</code> of your account. In <strong>Settings → Backups</strong> you see them, make one with <strong>Back up now</strong> and restore any of them after typing your access key. Before restoring, your copy backs itself up as it is, so you can go back.</p>
@@ -101,19 +111,25 @@
     </div>
 
     <h2 id="uninstall">Uninstall</h2>
-    <p><strong>Settings → Uninstall Orqevio</strong> deletes everything for good: workspaces, documents, attachments, the vault and your agents’ access. You confirm with your access key and by typing the copy’s name. Then the copy shows how to remove what’s left:</p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Installation</th><th scope="col">How to remove the rest</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>With a command</td><td><code>npx create-orqevio@latest uninstall</code> deletes the Worker and its bucket. It can also do everything in one step, without going through Settings: it asks for your copy’s address to empty it first</td></tr>
-          <tr><td>With the button</td><td>The Worker and its R2 bucket, in the Cloudflare dashboard; then the repository the button created</td></tr>
-          <tr><td>With Docker</td><td><code>docker compose down -v</code>, then the folder where you installed it</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p><strong>Settings → Uninstall Orqevio</strong> deletes everything for good: workspaces, documents, attachments, the vault and your agents’ access. You confirm with your access key and by typing the copy’s name. Then the copy shows how to remove what’s left.</p>
+    <p class="note"><strong>First, take what you want to keep.</strong> <strong>Settings → Export your data</strong> downloads a ZIP; the vault has its own encrypted export.</p>
+    <h3>Installed with a command</h3>
+    <p>From your computer, <code>npx create-orqevio@latest uninstall</code> does it all, without going through Settings: it asks whether to delete the backups too, has you type the copy’s name and, if its buckets still hold files, asks for your copy’s address to empty them first. Add <code>--name &lt;name&gt;</code> if your copy isn’t called <code>orqevio</code>.</p>
+    <h3>Installed with the button</h3>
+    <p>In this order:</p>
+    <ol>
+      <li>In your copy, <strong>Settings → Uninstall Orqevio</strong>: it deletes your data and attachments, and lets you keep or delete the backups. It then shows what is left, with the names of its Worker and buckets.</li>
+      <li>In Cloudflare, delete the Worker: <strong>Workers &amp; Pages → your Worker → Settings → Delete</strong>.</li>
+      <li>Delete the two R2 buckets that screen names, for attachments and for backups: <strong>R2 → bucket → Settings → Delete Bucket</strong>. A bucket has to be empty first (<strong>Empty Bucket</strong>, in the same place). Keep the backups one if you may install a copy again and restore them.</li>
+      <li>In GitHub or GitLab, delete the repository the button created.</li>
+      <li>In Cloudflare, <strong>My Profile → API Tokens</strong>: delete its build token, if nothing else uses it.</li>
+    </ol>
+    <h3>With Docker</h3>
+    <ol>
+      <li>To keep the backups, first copy them out of the folder you installed in: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. If you changed <code>BACKUP_DIR</code>, copy that folder instead. There is nothing to copy if it is a folder of your server that you mounted into the container: the backups stay there.</li>
+      <li><code>docker compose down -v</code> deletes the containers and the volume, with everything in it.</li>
+      <li>Delete the files you downloaded, <code>docker-compose.yml</code> and <code>.env</code>.</li>
+    </ol>
 
     <h2 id="costs">Costs</h2>
     <p>Orqevio costs nothing. With Docker you pay for your server. On Cloudflare, the free plan is enough for personal use:</p>

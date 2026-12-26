@@ -6,6 +6,61 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-26
+
+### Added
+- **Eight more languages: Arabic, Russian, Turkish, Hindi, Indonesian, Vietnamese, Thai and Swedish.** The app, the installer (`--lang`), the website and the default columns and workspace of a new copy speak them, which makes twenty.
+  - **Arabic reads from right to left**: the whole app and the website’s Arabic pages are mirrored.
+  - **Each block of a text reads in its own direction**, whatever the app’s language: an Arabic paragraph, list or quote in an app in English, and the other way round. Titles and comments too. The Markdown stays as it is.
+  - A browser set to one of them now gets Orqevio in it instead of English, at sign-in and when a copy is claimed. A language already chosen in **Settings** stays.
+  - Tables read dates and times as these languages write them, and add up their currencies.
+  - In Thai, dates are written with Gregorian years, so they match what others see; a table with Buddhist-era years is read too.
+- **Four more languages: Chinese (Simplified and Traditional), Korean and Polish.** The app, the installer, the website and the default columns and workspace of a new copy speak them, which makes twelve.
+  - A browser set to one of them now gets Orqevio in it instead of English: at sign-in, and when a copy is claimed. A language already chosen in **Settings** stays as it is.
+  - Chinese follows the browser's script or region: Traditional for Taiwan, Hong Kong and Macau, Simplified otherwise.
+  - Emoji are found by their names in these languages, and tables read dates as they write them (`2026. 3. 5.` in Korean).
+  - Chinese titles break between phrases, never inside a word, as Japanese ones do (the website’s Chinese pages too), and Korean text breaks between words.
+  - The installer takes them in `--lang` (`ko`, `pl`, `zh-Hans`, `zh-Hant`).
+- **How to uninstall, step by step.** The READMEs and the website’s guide say what to take with
+  you first, what to delete and in which order: for copies installed with the command, with the
+  button or with Docker, backups included. The command an uninstalled Docker copy shows to save its
+  backups now puts them outside the folder you delete next.
+- **Install it as an app.** Your copy can be installed on a phone, a tablet or a computer, with its own icon and window: on iPhone and iPad from Safari's Share menu (**Add to Home Screen**), on Android and on Chrome or Edge from the browser's menu or address bar, and on a Mac from Safari (**File → Add to Dock**). It still needs to reach your copy, and shows each new version without reinstalling.
+- **A table, seen in other ways.** **View, sort and filter**, in a table's menu, opens it in a window where you can sort by any column, search its rows and, when a column holds dates, filter by month, see each month's totals or lay the rows on a calendar. Dates are read as each language of the app writes them (`2026-03-05`, `5/3/2026`, «5 de marzo de 2026»…). Only the view changes: the page keeps the same Markdown table.
+- **Agent access limited by project.** Each token and each OAuth connection now reaches either **all** the projects of its workspace, those created later included, or **only some** of them, chosen when it is created or approved and changed at any time in **Agents**.
+  - A limited access finds, reads and changes nothing outside its projects, over MCP or the REST API: they are left out of lists, search and linked pages and tasks, and their ids answer as not found. It can't move anything into or out of them.
+  - Since a card or a page keeps its history when it moves, a limited access can't read history (REST API), and the recent activity of a card reaches it without details or earlier titles.
+  - **Can create projects** is chosen apart, and is off to begin with when only some projects are chosen. A project it creates joins its list.
+  - If none of its projects is left (moved to the trash, say), the access sees nothing and **Agents** says so; restoring one gives it back.
+  - The REST API takes and returns `projectIds` (`null` for all) and `createProjects` on tokens.
+  - Existing tokens and connections keep reaching everything, and creating projects if they could.
+  - Restoring a backup never widens an access: each keeps what it reaches now, and a backup from before this version revokes the limited ones rather than give them everything again.
+- **A section for general documentation.** A project can be marked as general documentation, when it is created or from its menu and settings: the sidebar then lists it under **Documentation**, above **Projects**. In every other way it is a project like any other, and its boards and pages stay as they were.
+  - Each section is ordered on its own by dragging.
+  - Agents: `list_projects` says which projects are documentation, and `create_project` takes `documentation`. The REST API has `documentation` on projects, and so does the ZIP export (`tasks.json`).
+  - Existing projects are unchanged.
+
+### Changed
+- **`POST /api/uninstall`, which `npx create-orqevio uninstall` calls, takes one more request on an uninstalled copy:** deleting the backups it kept, with the installer's authorization. Every other request there still answers `410`.
+
+### Fixed
+- **Search ignores the stroke of Polish «ł» and Vietnamese «đ»**, as it already ignored accents:
+  «lodz» finds «Łódź» and «duong» finds «đường», also in emoji names, the command palette and the
+  view of a table.
+- `npx create-orqevio uninstall` deletes the backups when asked to even if the copy had been
+  uninstalled from Settings keeping them: it said the copy was empty and left them there.
+- The uninstaller no longer says nothing was deleted when one of the two buckets already was.
+- The uninstaller keeps waiting when Cloudflare takes more than half a minute to hand your copy the
+  authorization, instead of giving up with «HTTP 429».
+- **Spacing in “Edited by”** in Japanese: the name and what follows it are no longer pushed apart under a document’s title. A long search label in the side panel is shortened instead of wrapping onto a second line.
+- **Moving a card to another column could break the whole screen.** Resting a dragged card where no column is under the pointer, such as just below a short column, could make it jump back and forth between two columns until the app was replaced by «Unexpected Application Error» (React error #185). With a mouse or a finger, the card now goes to the column the pointer is level with, however high or low it is.
+- **A screen that fails to draw or to load now says so in your language**, with a button to reload and the technical details to report, instead of an English error message.
+- **Undoing a move in the sidebar right after it** no longer shows the row back where it was moved to for a moment.
+- **Moving, ticking or deleting a checklist item** no longer shows it for a moment as it was before.
+- **The totals menu of a table** gives the focus back to its button when used right after another one.
+- **What you type the moment a comment opens for editing** goes after its text; in Safari it could
+  land before it.
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

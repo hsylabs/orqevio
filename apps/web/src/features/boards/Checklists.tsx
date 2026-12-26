@@ -141,9 +141,15 @@ export function Checklists({ card }: { card: CardDetailDTO }) {
       queryClient.invalidateQueries({ queryKey: keys.board(card.boardId) }),
     ])
 
-  /** Optimistically changes the checklists inside the cached card detail. */
-  const patchLocally = (fn: (lists: ChecklistDTO[]) => ChecklistDTO[]) =>
+  /**
+   * Optimistically changes the checklists inside the cached card detail. A reading of the card
+   * already on its way holds them as they were, and would show that again: it is called off, which
+   * keeps what was just written.
+   */
+  const patchLocally = (fn: (lists: ChecklistDTO[]) => ChecklistDTO[]) => {
     queryClient.setQueryData<CardDetailDTO>(keys.card(card.id), (prev) => (prev ? { ...prev, checklists: fn(prev.checklists) } : prev))
+    void queryClient.cancelQueries({ queryKey: keys.card(card.id) })
+  }
 
   /** Optimistically patches one item inside the cached card detail. */
   const patchItemLocally = (itemId: string, fn: (i: Item) => Item | null) =>
@@ -185,7 +191,7 @@ export function Checklists({ card }: { card: CardDetailDTO }) {
                 <Checklist
                   list={cl}
                   said={said}
-                  handle={<Handle sortable={sortable} label={t('checklist.move', { title: cl.title })} className="top-1/2 -left-8 -translate-y-1/2" />}
+                  handle={<Handle sortable={sortable} label={t('checklist.move', { title: cl.title })} className="top-1/2 -start-8 -translate-y-1/2" />}
                   run={run}
                   patchItemLocally={patchItemLocally}
                   moveItem={(move, itemId) => {
@@ -232,7 +238,7 @@ function Checklist({
         {handle}
         <ListChecks className="size-4 text-ink-3" />
         <EditableText value={cl.title} onSave={(title) => run(() => patch(`/checklists/${cl.id}`, { title }))} className="text-[13.5px] font-semibold" label={t('checklist.titleLabel')} />
-        <span className="ml-auto font-mono text-[11px] text-ink-3 tabular">
+        <span className="ms-auto font-mono text-[11px] text-ink-3 tabular">
           {done}/{cl.items.length}
         </span>
         <MenuRoot>
@@ -267,7 +273,7 @@ function Checklist({
               <Sortable key={item.id} id={item.id} as="li" className="group group/drag flex items-start gap-2.5 rounded-[8px] px-1 py-1 hover:bg-hover">
                 {(sortable) => (
                   <>
-                    <Handle sortable={sortable} label={t('checklist.moveItem', { text: item.text })} className="top-0.5 -left-8" />
+                    <Handle sortable={sortable} label={t('checklist.moveItem', { text: item.text })} className="top-0.5 -start-8" />
                     <Checkbox
                       checked={item.done}
                       label={item.text}
@@ -290,7 +296,7 @@ function Checklist({
                         void run(async () => toastTrashed(t('checklist.itemDeleted', { text: item.text }), await del<TrashedDTO>(`/checklist-items/${item.id}`)))
                       }}
                       aria-label={t('checklist.deleteItem', { text: item.text })}
-                      className="ml-auto grid size-6 shrink-0 place-items-center rounded-[6px] text-ink-3 opacity-0 group-hover:opacity-100 hover:bg-press hover:text-ink focus-visible:opacity-100"
+                      className="ms-auto grid size-6 shrink-0 place-items-center rounded-[6px] text-ink-3 opacity-0 group-hover:opacity-100 hover:bg-press hover:text-ink focus-visible:opacity-100"
                     >
                       <X className="size-3.5" />
                     </button>
@@ -326,7 +332,7 @@ function AddItem({ onAdd }: { onAdd: (text: string) => Promise<void> }) {
     )
   }
   return (
-    <form onSubmit={submit} className="mt-1 flex items-center gap-2 pl-1">
+    <form onSubmit={submit} className="mt-1 flex items-center gap-2 ps-1">
       <span className="size-[18px] shrink-0 rounded-[6px] border-[1.5px] border-dashed border-line-strong" />
       <input
         autoFocus
@@ -356,6 +362,7 @@ export function EditableText({ value, onSave, className, label }: { value: strin
     return (
       <input
         autoFocus
+        dir="auto"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
@@ -375,11 +382,12 @@ export function EditableText({ value, onSave, className, label }: { value: strin
   return (
     <button
       type="button"
+      dir="auto"
       onClick={() => {
         setDraft(value)
         setEditing(true)
       }}
-      className={`min-w-0 flex-1 cursor-text text-left [overflow-wrap:anywhere] ${className ?? ''}`}
+      className={`min-w-0 flex-1 cursor-text text-start [overflow-wrap:anywhere] ${className ?? ''}`}
     >
       {value}
     </button>

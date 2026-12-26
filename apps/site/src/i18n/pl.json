@@ -1,0 +1,39 @@
+{
+  "name": "Polski",
+  "skip": "Przejdź do treści",
+  "newTab": "(otwiera się w nowej karcie)",
+  "home": "Orqevio, strona główna",
+  "nav": {
+    "main": "Główna",
+    "footer": "Stopka",
+    "languages": "Język",
+    "install": "Instalacja",
+    "privacy": "Prywatność",
+    "license": "Licencja"
+  },
+  "copy": {
+    "button": "Kopiuj",
+    "label": "Kopiuj polecenie",
+    "done": "Skopiowano",
+    "failed": "Nie udało się skopiować"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · Zadania, dokumenty i sejf w instancji tylko dla Ciebie",
+      "description": "Orqevio łączy zadania, dokumentację i sejf szyfrowany end-to-end w instancji, która działa na Twoim koncie Cloudflare lub na Twoim serwerze. Twoi agenci AI pracują w niej przez MCP, z uprawnieniami, które im nadasz.",
+      "share": "Zadania, dokumenty i zaszyfrowany sejf w instancji tylko dla Ciebie, otwartej dla Twoich agentów AI przez MCP."
+    },
+    "install": {
+      "title": "Zainstaluj Orqevio · Twoja instancja na Cloudflare lub w Dockerze",
+      "description": "Zainstaluj swoją instancję Orqevio jednym poleceniem na koncie Cloudflare, przyciskiem „Deploy to Cloudflare” albo w Dockerze na swoim serwerze. Przewodnik krok po kroku, pierwsze logowanie i aktualizacje."
+    },
+    "privacy": {
+      "title": "Prywatność · Orqevio",
+      "description": "orqevio.com nie przechowuje niczyich danych: bez ciasteczek, bez analityki i bez formularzy. Każda instancja Orqevio należy do swojego właściciela i działa na jego koncie Cloudflare lub serwerze."
+    },
+    "404": {
+      "title": "Nie znaleziono strony · Orqevio",
+      "description": "Szukana strona nie istnieje w serwisie orqevio.com. Wróć na stronę główną lub do przewodnika instalacji Orqevio."
+    }
+  }
+}

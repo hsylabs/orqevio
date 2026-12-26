@@ -72,7 +72,7 @@ export function Attachments({ items, target, onChanged }: { items: AttachmentDTO
   return (
     <div className="flex flex-col gap-1.5">
       {items.map((a) => (
-        <div key={a.id} className="group flex items-center gap-2.5 rounded-[10px] border border-line bg-surface p-1.5 pr-2">
+        <div key={a.id} className="group flex items-center gap-2.5 rounded-[10px] border border-line bg-surface p-1.5 pe-2">
           {a.isImage ? (
             <img src={a.url} alt="" className="size-10 shrink-0 rounded-[7px] object-cover ring-1 ring-line" loading="lazy" />
           ) : (
@@ -81,7 +81,7 @@ export function Attachments({ items, target, onChanged }: { items: AttachmentDTO
             </span>
           )}
           <span className="min-w-0 flex-1">
-            <a href={named(a)} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-medium hover:underline">
+            <a href={named(a)} target="_blank" rel="noopener noreferrer" dir="auto" className="block truncate text-[13px] font-medium hover:underline">
               {a.filename}
             </a>
             <span className="text-[11.5px] text-ink-3">{bytes(a.size)}</span>

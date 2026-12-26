@@ -1,0 +1,71 @@
+{
+  "language": "Ngôn ngữ",
+  "skipToContent": "Chuyển đến nội dung",
+  "loading": "Đang tải",
+  "actions": {
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "save": "Lưu",
+    "close": "Đóng",
+    "copy": "Sao chép",
+    "view": "Xem",
+    "backHome": "Về trang chủ"
+  },
+  "dialog": {
+    "fallbackTitle": "Hộp thoại",
+    "details": "Chi tiết"
+  },
+  "copyFailed": "Không sao chép được vào bảng nhớ tạm",
+  "clipboard": {
+    "stillThere": "Nội dung bạn sao chép từ kho bảo mật có thể vẫn còn trong bảng nhớ tạm.",
+    "clear": "Xóa nó",
+    "cleared": "Đã xóa bảng nhớ tạm",
+    "clearFailed": "Không xóa được bảng nhớ tạm"
+  },
+  "crash": {
+    "title": "Đã xảy ra lỗi",
+    "body": "Không hiển thị được màn hình này. Tải lại trang để tiếp tục: những gì đã lưu vẫn được giữ.",
+    "reload": "Tải lại",
+    "details": "Chi tiết lỗi"
+  },
+  "notFound": {
+    "title": "Không có gì ở đây",
+    "body": "Trang không tồn tại hoặc bạn không có quyền truy cập."
+  },
+  "gone": {
+    "card": "Thẻ này không còn tồn tại",
+    "page": "Trang này không còn tồn tại",
+    "cardBody": "Thẻ đã bị xóa vĩnh viễn, hoặc nằm trong không gian làm việc bạn không có quyền truy cập.",
+    "pageBody": "Trang đã bị xóa vĩnh viễn, hoặc nằm trong không gian làm việc bạn không có quyền truy cập."
+  },
+  "time": {
+    "justNow": "vừa xong"
+  },
+  "due": {
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "yesterday": "Hôm qua"
+  },
+  "greeting": {
+    "night": "Chào buổi tối",
+    "morning": "Chào buổi sáng",
+    "afternoon": "Chào buổi chiều",
+    "evening": "Chào buổi tối"
+  },
+  "color": "Màu",
+  "colors": {
+    "tomato": "Đỏ cam",
+    "amber": "Hổ phách",
+    "lime": "Xanh chanh",
+    "jade": "Ngọc bích",
+    "teal": "Xanh ngọc lam",
+    "cobalt": "Xanh coban",
+    "iris": "Tím diên vĩ",
+    "rose": "Hồng",
+    "slate": "Xám đá",
+    "custom": "Màu tùy chỉnh",
+    "customValue": "Màu tùy chỉnh ({{value}})"
+  },
+  "untitled": "Chưa đặt tên",
+  "quoted": "“{{text}}”"
+}
