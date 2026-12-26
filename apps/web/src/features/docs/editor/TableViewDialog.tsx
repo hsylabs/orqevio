@@ -7,7 +7,7 @@ import { Segmented } from '../../../components/ui/Segmented'
 import { currentLocale } from '../../../i18n'
 import { cn } from '../../../lib/cn'
 import { choicesOf } from './table-totals'
-import { type Column, type Sort, type TableData, columnsIn, filteredRows, monthKey, monthsIn, sortedRows } from './table-view'
+import { type Column, type Sort, type TableData, columnsIn, countedOf, filteredRows, monthKey, monthsIn, sortedRows } from './table-view'
 import { decimalSignOf, decimalSignOfColumn, defaultModeOf, figuresOf, modesOf, totalOf } from './totals'
 
 type Tab = 'rows' | 'months' | 'calendar'
@@ -29,7 +29,7 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
   const readings = useMemo(
     () =>
       data.headers.map((_, col) => {
-        const texts = data.rows.map((row) => row[col]!)
+        const texts = countedOf(data).map((row) => row[col]!)
         const sign = decimalSignOfColumn(texts, decimalSignOf(locale))
         return { sign, all: figuresOf(texts, sign, sign) }
       }),
@@ -44,16 +44,21 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
   const date = columns[dateColumn]
 
   const names = data.headers.map((header, i) => header || t('editor.table.totals.column', { n: i + 1 }))
-  const numbers = columns.flatMap((column, i) => (column.kind === 'number' ? [i] : []))
   const title = columns.findIndex((column) => column.kind === 'text')
   const choices = choicesOf(scope)
+  /** The calculation of each column: the one chosen under the table, a count included, else the sum of its numbers. */
+  const modes = readings.map(({ all }, col) => {
+    const chosen = choices[data.keys?.[col] ?? (data.headers[col] || `#${col + 1}`)]
+    return chosen && modesOf(all).includes(chosen) ? chosen : defaultModeOf(all)
+  })
+  const totaled = modes.flatMap((mode, col) => (mode === 'none' ? [] : [col]))
 
   /** The total of a column over some rows, calculated as chosen under the table. */
   function total(col: number, rows: number[]) {
-    const { sign, all } = readings[col]!
-    const chosen = choices[data.headers[col] || `#${col + 1}`]
-    const mode = chosen && modesOf(all).includes(chosen) ? chosen : defaultModeOf(all)
-    const figures = figuresOf(rows.map((i) => data.rows[i]![col]!), sign, sign)
+    const { sign } = readings[col]!
+    const mode = modes[col]!
+    const counted = countedOf(data)
+    const figures = figuresOf(rows.map((i) => counted[i]![col]!), sign, sign)
     // With nothing in these rows: no figure, rather than a zero without its unit.
     if (figures.filled === 0) return null
     const value = totalOf(figures, mode, locale)
@@ -126,18 +131,18 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
                 {sortedRows(rows, columns, sort, locale).map((i) => (
                   <tr key={i} className="border-b border-line last:border-0">
                     {data.rows[i]!.map((cell, col) => (
-                      <td key={col} className="px-3 py-1.5 align-top" style={{ textAlign: data.align[col] ?? undefined }}>
+                      <td key={col} className="px-3 py-1.5 align-top whitespace-pre-line" style={{ textAlign: data.align[col] ?? undefined }}>
                         {cell}
                       </td>
                     ))}
                   </tr>
                 ))}
               </tbody>
-              {rows.length > 0 && numbers.some((col) => total(col, rows)) && (
+              {rows.length > 0 && totaled.some((col) => total(col, rows)) && (
                 <tfoot>
                   <tr className="border-t border-line bg-sunken">
-                    {columns.map((column, col) => {
-                      const shown = column.kind === 'number' ? total(col, rows) : null
+                    {columns.map((_, col) => {
+                      const shown = total(col, rows)
                       return (
                         <td key={col} className="px-3 py-2 whitespace-nowrap" style={{ textAlign: data.align[col] ?? undefined }}>
                           {shown && (
@@ -167,9 +172,10 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
               <tr className="border-b border-line bg-sunken text-left">
                 <th className="px-3 py-2 font-semibold">{t('editor.table.view.month')}</th>
                 <th className="px-3 py-2 text-right font-semibold">{t('editor.table.view.rows')}</th>
-                {numbers.map((col) => (
+                {totaled.map((col) => (
                   <th key={col} className="px-3 py-2 text-right font-semibold whitespace-nowrap">
                     {names[col]}
+                    <span className="block text-[11px] font-normal text-ink-3">{t(`editor.table.totals.${modes[col]!}`)}</span>
                   </th>
                 ))}
               </tr>
@@ -183,7 +189,7 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
                     </button>
                   </th>
                   <td className="px-3 py-1.5 text-right">{inMonth.length}</td>
-                  {numbers.map((col) => (
+                  {totaled.map((col) => (
                     <td key={col} className="px-3 py-1.5 text-right whitespace-nowrap">
                       {total(col, inMonth)?.value}
                     </td>

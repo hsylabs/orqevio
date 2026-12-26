@@ -1,7 +1,7 @@
 import { LOCALES, type Locale } from '@orqevio/shared'
 import type { Node as PMNode } from '@tiptap/pm/model'
 import { TableMap } from '@tiptap/pm/tables'
-import { type DecimalSign, decimalSignOf, figuresOf, isFilled, valuesOf } from './totals'
+import { type DecimalSign, decimalSignOf, figuresOf, isFilled, textOf, valuesOf } from './totals'
 
 /**
  * A table of a page looked at in other ways: sorted, filtered, added up by month or on a calendar.
@@ -12,18 +12,25 @@ import { type DecimalSign, decimalSignOf, figuresOf, isFilled, valuesOf } from '
 export interface TableData {
   /** The names in the header row; empty ones included. */
   headers: string[]
-  /** The text of each cell of the other rows. */
+  /** The text of each cell of the other rows, as shown. */
   rows: string[][]
   align: Array<'left' | 'center' | 'right' | null>
+  /** The text of each cell as the totals under the table read it, where it is not the one shown. */
+  counted?: string[][]
+  /** What the total chosen for each column is remembered by, where it is not its name. */
+  keys?: string[]
 }
+
+/** The cells the calculations of a table read. */
+export const countedOf = (data: TableData) => data.counted ?? data.rows
 
 /** How an inline piece with no text of its own reads in a cell: a formula, an image, what is kept as written. */
 function leafText(node: PMNode) {
   if (node.type.name === 'inlineMath') return `$${String(node.attrs.latex ?? '')}$`
   if (node.type.name === 'image') return String(node.attrs.alt ?? '')
-  if (node.type.name === 'hardBreak') return ' '
+  if (node.type.name === 'hardBreak') return '\n'
   const written = String(node.attrs.html ?? node.attrs.markdown ?? '')
-  return /^<br\b/i.test(written) ? ' ' : written
+  return /^<br\b/i.test(written) ? '\n' : written
 }
 
 /** What a table says, cell by cell; a merged cell says it where it starts. */
@@ -35,13 +42,24 @@ export function tableData(table: PMNode): TableData {
     return rect.left === col && rect.top === row ? table.nodeAt(pos) : null
   }
   const header = map.height > 0 && Array.from({ length: map.width }, (_, col) => cellAt(0, col)).some((cell) => cell?.type.spec.tableRole === 'header_cell')
-  const line = (row: number) => Array.from({ length: map.width }, (_, col) => {
+  const line = (row: number, read: (cell: PMNode) => string) => Array.from({ length: map.width }, (_, col) => {
     const cell = cellAt(row, col)
-    return cell ? cell.textBetween(0, cell.content.size, ' ', leafText).replace(/\s+/g, ' ').trim() : ''
+    return cell ? read(cell) : ''
   })
+  // Lines stay apart: «1» over «234» is not 1234.
+  const shown = (cell: PMNode) =>
+    cell
+      .textBetween(0, cell.content.size, '\n', leafText)
+      .replace(/[^\S\n]+/g, ' ')
+      .replace(/ ?\n[\n ]*/g, '\n')
+      .trim()
+  const body = <T,>(read: (row: number) => T) => Array.from({ length: map.height - (header ? 1 : 0) }, (_, i) => read(i + (header ? 1 : 0)))
+  const name = (cell: PMNode) => textOf(cell).replace(/\s+/g, ' ').trim()
   return {
-    headers: header ? line(0) : Array<string>(map.width).fill(''),
-    rows: Array.from({ length: map.height - (header ? 1 : 0) }, (_, i) => line(i + (header ? 1 : 0))),
+    headers: header ? line(0, (cell) => shown(cell).replace(/\n/g, ' ')) : Array<string>(map.width).fill(''),
+    keys: (header ? line(0, name) : Array<string>(map.width).fill('')).map((key, col) => key || `#${col + 1}`),
+    rows: body((row) => line(row, shown)),
+    counted: body((row) => line(row, textOf)),
     align: Array.from({ length: map.width }, (_, col) => {
       for (let row = 0; row < map.height; row++) {
         const align = cellAt(row, col)?.attrs.align as TableData['align'][number] | undefined
@@ -274,7 +292,8 @@ export function columnsIn(data: TableData, locale: Locale, now = new Date()): Co
       return { kind: 'date', days, values: days.map((day) => (day ? Date.UTC(day.year, day.month - 1, day.day) : null)) }
     }
     const none = data.rows.map(() => null)
-    if (figuresOf(texts, decimal).numeric) return { kind: 'number', days: none, values: valuesOf(texts, decimal) }
+    const counted = countedOf(data).map((row) => row[col]!)
+    if (figuresOf(counted, decimal).numeric) return { kind: 'number', days: none, values: valuesOf(counted, decimal) }
     return { kind: 'text', days: none, values: texts.map((text) => (isFilled(text) ? text : null)) }
   })
 }

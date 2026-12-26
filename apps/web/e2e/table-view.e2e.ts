@@ -24,6 +24,10 @@ test('a table is sorted, filtered, added up by month and laid on a calendar, and
   const read = async () => (await (await page.request.get(`/api/pages/${pageId}`)).json()) as { content: string; version: number }
   const first = await read()
 
+  // A count chosen under the table for the names: the view shows it too.
+  await editor.getByRole('button', { name: 'Cálculo de «Nombre»: Calcular' }).click()
+  await page.getByRole('menuitemradio', { name: 'Recuento' }).click()
+
   // From the table's menu.
   await editor.getByRole('cell', { name: 'Eva' }).click()
   await page.getByRole('button', { name: 'Opciones de la tabla' }).click()
@@ -35,6 +39,7 @@ test('a table is sorted, filtered, added up by month and laid on a calendar, and
   const names = dialog.locator('tbody tr td:first-child')
   await expect(names).toHaveText(['Ana', 'Luis', 'Eva', 'Sin día', 'Ana'])
   await expect(dialog.locator('tfoot')).toContainText('18,5 h')
+  await expect(dialog.locator('tfoot')).toContainText('Recuento 5')
 
   // Sorted by date, both ways and back to the table's order; a date that isn't one goes last.
   const byDate = dialog.getByRole('button', { name: 'Fecha' })
@@ -58,7 +63,7 @@ test('a table is sorted, filtered, added up by month and laid on a calendar, and
 
   // By month.
   await dialog.getByRole('radio', { name: 'Por mes' }).click()
-  await expect(dialog.locator('tbody tr')).toHaveText([/Noviembre de 2026\s*2\s*7 h/, /Diciembre de 2026\s*2\s*3,5 h/, /Sin fecha\s*1\s*8 h/])
+  await expect(dialog.locator('tbody tr')).toHaveText([/Noviembre de 2026\s*2\s*2\s*7 h/, /Diciembre de 2026\s*2\s*2\s*3,5 h/, /Sin fecha\s*1\s*1\s*8 h/])
   await dialog.getByRole('button', { name: 'Diciembre de 2026' }).click()
   await expect(names).toHaveText(['Ana', 'Eva'])
 
