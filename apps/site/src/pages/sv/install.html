@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Installationsguide</span>
+      <h1>Installera din instans</h1>
+      <p class="lead">Välj var den ska finnas: i ditt Cloudflare-konto, med ett kommando eller en knapp, eller på din server med Docker. I alla tre fallen är instansen din och fungerar likadant.</p>
+      <nav class="toc" aria-label="På den här sidan">
+        <a href="#command">Med ett kommando</a>
+        <a href="#button">Med knappen</a>
+        <a href="#docker">Med Docker</a>
+        <a href="#access">Första inloggningen</a>
+        <a href="#app">Som app</a>
+        <a href="#backups">Säkerhetskopior och export</a>
+        <a href="#agents">Anslut agenter</a>
+        <a href="#update">Uppdatera</a>
+        <a href="#uninstall">Avinstallera</a>
+        <a href="#costs">Kostnader</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">Med ett kommando <span class="badge">Rekommenderas</span></h2>
+    <p>Din instans installeras i ditt eget Cloudflare-konto: en Worker med webbappen, API:et och MCP, en SQLite-databas och R2-buckets för bilagor och säkerhetskopior.</p>
+    <p><strong>Du behöver</strong> ett Cloudflare-konto (gratisplanen räcker) och Node.js 22.12 eller senare.</p>
+    <p class="note"><strong>Aktivera R2 innan du börjar</strong> i Cloudflare-panelen, under <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>. Den inkluderade användningen är gratis (10 GB lagring i månaden), men Cloudflare kan be om en betalningsmetod. Båda sätten att installera på Cloudflare kräver det: kommandot och knappen.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>Din webbläsare öppnas så att du kan logga in på Cloudflare.</li>
+      <li>Du väljer ett namn för instansen (<code>orqevio</code> som standard), som blir en del av adressen.</li>
+      <li>Installationsprogrammet driftsätter instansen och skapar dess buckets, för bilagor och för säkerhetskopior.</li>
+      <li>Det visar adressen (<code>https://orqevio.&lt;din-subdomän&gt;.workers.dev</code>) och en <strong>installationskod</strong> för engångsbruk.</li>
+    </ol>
+    <p>Öppna adressen och följ stegen för <a href="#access">första inloggningen</a>.</p>
+    <ul>
+      <li><strong>Flera instanser:</strong> lägg till <code>--name &lt;namn&gt;</code> till valfritt kommando.</li>
+      <li><strong>Flera Cloudflare-konton:</strong> installationsprogrammet frågar vilket som ska användas, eller ange det med <code>--account &lt;id&gt;</code>.</li>
+      <li><strong>Om webbläsaren inte öppnas</strong> för inloggning, öppna länken som installationsprogrammet visar. Om inte heller det fungerar kan du logga in separat med <code>npx wrangler login --browser=false</code> och köra installationsprogrammet igen.</li>
+      <li><strong>Språk:</strong> installationsprogrammet talar terminalens språk; välj ett annat med <code>--lang &lt;kod&gt;</code>.</li>
+      <li><strong>Integritet:</strong> installationsprogrammet stänger av Wranglers telemetri, om du inte själv har slagit på den, och arbetar i en tillfällig mapp som det raderar när det är klart.</li>
+    </ul>
+
+    <h2 id="button">Med knappen</h2>
+    <p>Om du hellre vill ha din instans i ett eget repository på GitHub eller GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare skapar ett litet repository i ditt GitHub- eller GitLab-konto, ber dig om installationskoden (<code>SETUP_CODE</code>), som du väljer själv, och driftsätter instansen. Därefter:</p>
+    <ul>
+      <li>Varje ändring i det repositoryt driftsätts automatiskt.</li>
+      <li>Dependabot föreslår nya versioner av Orqevio i en pull request; när du slår ihop den uppdateras din instans.</li>
+      <li>Om du tappar bort nyckeln, ändra hemligheten <code>SETUP_CODE</code> i Cloudflare-panelen och använd ”Har du tappat bort nyckeln?” på inloggningsskärmen.</li>
+    </ul>
+
+    <h2 id="docker">Med Docker på din server</h2>
+    <p>En enda container (för amd64 och arm64) med sin SQLite-databas och bilagorna i en volym. Ladda ner konfigurationen:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>Redigera <code>.env</code>: sätt <code>APP_URL</code> till instansens publika adress (till exempel <code>https://orqevio.din-domän.com</code>) och, om du vill, en egen <code>SETUP_CODE</code> med minst 12 bokstäver eller siffror. Sedan:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>Instansen lyssnar på port 3000. Placera den bakom en omvänd proxy med HTTPS (Caddy, Nginx eller Traefik) och lägg till <code>TRUST_PROXY=true</code> i <code>.env</code>.</p>
+    <p><strong>Säkerhetskopior:</strong> din instans säkerhetskopierar sig själv varje dag till mappen <code>backups</code> i sin volym och behåller de 7 senaste dagliga säkerhetskopiorna, de 7 senaste som har gjorts för hand och den som gjordes före den senaste återställningen (se <a href="#backups">Säkerhetskopior och export</a>). Vill du ha dem även utanför servern kan du kopiera ut dem då och då:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>Vill du säkerhetskopiera för hand medan instansen körs, gör en säkerhetskopia av databasen under drift och kopiera ut den ur containern, tillsammans med bilagorna i mappen <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>För att återställa den, stoppa instansen och följ stegen i <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (öppnas i en ny flik)</span></a>. Du kan också kopiera hela volymen <code>orqevio-data</code> medan instansen är stoppad.</p>
+
+    <h2 id="access">Första inloggningen</h2>
+    <ol>
+      <li><strong>Konfigurera din instans.</strong> Öppna dess adress och ange installationskoden och ditt namn. På Cloudflare får du koden av installationsprogrammet; med Docker är det <code>SETUP_CODE</code> i <code>.env</code> eller, om du inte angav någon, den som står i containerloggen (<code>docker compose logs app</code>).</li>
+      <li><strong>Spara din åtkomstnyckel.</strong> Orqevio genererar en slumpmässig nyckel på 160 bitar och visar den bara en gång. Spara den i din lösenordshanterare: den är allt du behöver för att logga in från vilken enhet som helst.</li>
+      <li><strong>Om du tappar bort den,</strong> skapa en ny kod med <code>npx create-orqevio@latest recover</code> (Cloudflare) eller <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) och använd den under ”Har du tappat bort nyckeln?”. Ditt valv påverkas inte: servern känner aldrig till dess huvudlösenord.</li>
+    </ol>
+    <p>Din instans talar det språk som din webbläsare använder när du konfigurerar den: engelska, spanska, franska, portugisiska, italienska, tyska, nederländska, polska, svenska, ryska, turkiska, indonesiska, vietnamesiska, arabiska, hindi, thailändska, japanska, koreanska eller kinesiska (förenklad eller traditionell). Du kan byta språk när som helst i <strong>Inställningar</strong>.</p>
+    <p class="note"><strong>Dina data, ditt ansvar.</strong> Orqevio tillhandahålls i befintligt skick, utan garanti. Förvara din åtkomstnyckel och valvets återställningsnyckel säkert, förvara säkerhetskopiorna även någon annanstans och exportera valvet då och då.</p>
+
+    <h2 id="app">Som app på mobilen och datorn</h2>
+    <p>Din instans kan installeras som en app, med egen ikon och eget fönster. Appen behöver fortfarande kunna nå din instans och uppdateras tillsammans med den. Instansen måste levereras över HTTPS.</p>
+    <ul>
+      <li><strong>iPhone och iPad:</strong> öppna din instans i Safari, tryck på <strong>Dela</strong> och välj <strong>Lägg till på hemskärmen</strong>.</li>
+      <li><strong>Android:</strong> öppna din instans i Chrome, öppna menyn ⋮ och välj <strong>Installera och skapa genväg</strong> → <strong>Installera</strong> (eller <strong>Lägg till på startskärmen</strong>).</li>
+      <li><strong>Dator:</strong> i Chrome eller Edge använder du installationsikonen i adressfältet; i Safari på en Mac väljer du <strong>Arkiv → Lägg till i Dock</strong>.</li>
+    </ul>
+    <p>Första gången kan appen be om din åtkomstnyckel igen.</p>
+
+    <h2 id="backups">Säkerhetskopior och export</h2>
+    <p>Din instans säkerhetskopierar sig själv varje dag, med valvet, papperskorgen, historiken och bilagorna, och behåller de 7 senaste dagliga säkerhetskopiorna, de 7 senaste som har gjorts för hand och den som gjordes före den senaste återställningen: med Docker i mappen <code>backups</code> i sin volym; på Cloudflare i R2-bucketen <code>&lt;namn&gt;-backups</code> i ditt konto. Under <strong>Inställningar → Säkerhetskopior</strong> ser du dem, skapar en ny med <strong>Säkerhetskopiera nu</strong> och återställer valfri säkerhetskopia efter att ha skrivit in din åtkomstnyckel. Före en återställning säkerhetskopierar instansen sig själv som den är, så att du kan gå tillbaka.</p>
+    <p><strong>Inställningar → Exportera dina data</strong> laddar ner en ZIP-fil som du kan läsa utan Orqevio: uppgifterna i varje arbetsyta i JSON, dokumenten i Markdown och bilagorna. Valvet har en egen krypterad export.</p>
+    <p>Instanser som installerades på Cloudflare före version 1.2.0 får sin bucket för säkerhetskopior vid nästa uppdatering.</p>
+
+    <h2 id="agents">Anslut agenter</h2>
+    <p>MCP-adressen för din instans är <code>https://&lt;din-instans&gt;/mcp</code>.</p>
+    <ul>
+      <li><strong>Claude på webben, datorn och mobilen:</strong> lägg till en anpassad connector med den adressen. Din instans ber om ditt godkännande på en skärm där du väljer arbetsyta och vad Claude får göra. Instansen måste kunna nås via HTTPS från internet; på Cloudflare går det redan.</li>
+      <li><strong>Claude Code, Cursor, VS Code och andra:</strong> under <strong>Agenter → Anslut en agent</strong> skapar du en token, och appen ger dig konfigurationen att klistra in.</li>
+    </ul>
+    <p class="note agent">Ingen agent kan läsa valvet, inte ens krypterat. Det en agent raderar hamnar i papperskorgen, och bara du kan tömma den eller hämta tillbaka det.</p>
+
+    <h2 id="update">Uppdatera</h2>
+    <p>Din instans säger till under <strong>Inställningar → Den här instansen</strong> när det finns en ny version, med exakt vad du ska göra för just din installation. Dina data, din nyckel och ditt valv behålls alltid.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Installation</th><th scope="col">Så här uppdaterar du</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Med ett kommando</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>Med knappen</td><td>Slå ihop Dependabots pull request i ditt repository</td></tr>
+          <tr><td>Med Docker</td><td><code>docker compose pull</code> och <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">Avinstallera</h2>
+    <p><strong>Inställningar → Avinstallera Orqevio</strong> raderar allt permanent: arbetsytor, dokument, bilagor, valvet och dina agenters åtkomst. Du bekräftar med din åtkomstnyckel och genom att skriva instansens namn. Sedan visar instansen hur du tar bort det som finns kvar.</p>
+    <p class="note"><strong>Ta först med dig det du vill behålla.</strong> <strong>Inställningar → Exportera dina data</strong> laddar ner en ZIP-fil; valvet har en egen krypterad export.</p>
+    <h3>Installerad med ett kommando</h3>
+    <p>Från din dator gör <code>npx create-orqevio@latest uninstall</code> allt, utan att du behöver gå via Inställningar: det frågar om säkerhetskopiorna också ska raderas, låter dig skriva instansens namn och, om dess buckets fortfarande innehåller filer, frågar efter instansens adress för att tömma dem först. Lägg till <code>--name &lt;namn&gt;</code> om din instans inte heter <code>orqevio</code>.</p>
+    <h3>Installerad med knappen</h3>
+    <p>I den här ordningen:</p>
+    <ol>
+      <li>I din instans, gå till <strong>Inställningar → Avinstallera Orqevio</strong>: det raderar dina data och bilagor och låter dig behålla eller radera säkerhetskopiorna. Sedan visas vad som finns kvar, med namnen på dess Worker och buckets.</li>
+      <li>I Cloudflare, radera Workern: <strong>Workers &amp; Pages → din Worker → Settings → Delete</strong>.</li>
+      <li>Radera de två R2-buckets som den skärmen nämner, för bilagor och för säkerhetskopior: <strong>R2 → bucket → Settings → Delete Bucket</strong>. En bucket måste vara tom först (<strong>Empty Bucket</strong>, på samma ställe). Behåll den för säkerhetskopior om du kanske installerar en instans igen och vill återställa dem.</li>
+      <li>I GitHub eller GitLab, radera det repository som knappen skapade.</li>
+      <li>I Cloudflare, <strong>My Profile → API Tokens</strong>: radera dess build-token, om inget annat använder den.</li>
+    </ol>
+    <h3>Med Docker</h3>
+    <ol>
+      <li>Vill du behålla säkerhetskopiorna, kopiera först ut dem ur mappen du installerade i: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Om du har ändrat <code>BACKUP_DIR</code> kopierar du den mappen istället. Det finns inget att kopiera om det är en mapp på din server som du har monterat i containern: säkerhetskopiorna ligger kvar där.</li>
+      <li><code>docker compose down -v</code> raderar containrarna och volymen, med allt i den.</li>
+      <li>Radera filerna som du laddade ner, <code>docker-compose.yml</code> och <code>.env</code>.</li>
+    </ol>
+
+    <h2 id="costs">Kostnader</h2>
+    <p>Orqevio kostar ingenting. Med Docker betalar du för din server. På Cloudflare räcker gratisplanen för privat bruk:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Resurs</th><th scope="col">Gratisplanen</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Förfrågningar</td><td>100 000 per dag</td></tr>
+          <tr><td>CPU</td><td>10 ms per förfrågan; normal användning ligger på 1–5 ms</td></tr>
+          <tr><td>Databas</td><td>1 GB per instans</td></tr>
+          <tr><td>Bilagor (R2)</td><td>10 GB och 1 miljon skrivningar i månaden</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Gränserna gäller i november 2026. Kontrollera de aktuella gränserna i Cloudflares dokumentation.</p>
+  </div>

@@ -1,0 +1,168 @@
+{
+  "title": "Riwayat “{{name}}”",
+  "intro_other": "Semua perubahan dari {{count}} hari terakhir, beserta siapa yang membuatnya.",
+  "empty_other": "Tidak ada perubahan dalam {{count}} hari terakhir.",
+  "list": "Perubahan",
+  "entry": "{{name}}, {{when}}",
+  "older": "Tampilkan perubahan yang lebih lama",
+  "showChanges": "Lihat yang berubah",
+  "hideChanges": "Sembunyikan yang berubah",
+  "lines": "Baris ditambahkan: {{added}}. Baris dihapus: {{removed}}.",
+  "loadFailed": "Perubahannya tidak dapat dimuat. Coba lagi.",
+  "diff": "Yang berubah, baris demi baris",
+  "added": "Ditambahkan: ",
+  "removed": "Dihapus: ",
+  "unchanged_other": "{{count}} baris tanpa perubahan",
+  "noLineChanges": "Tidak ada baris yang berubah.",
+  "movedTo": "Tempat asalnya sudah tidak ada, jadi dipindahkan ke {{place}}",
+  "quoted": "“{{name}}”",
+  "unnamedLabel": "(tanpa nama)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> membuat halaman ini",
+      "title": "<actor>{{actor}}</actor> mengganti namanya dari “{{before}}” menjadi “{{after}}”",
+      "iconSet": "<actor>{{actor}}</actor> mengubah ikon menjadi {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor> menghapus ikon",
+      "content": "<actor>{{actor}}</actor> mengedit konten",
+      "movedInto": "<actor>{{actor}}</actor> memindahkannya ke dalam “{{to}}”",
+      "movedTop": "<actor>{{actor}}</actor> memindahkannya ke tingkat teratas proyek",
+      "movedToProject": "<actor>{{actor}}</actor> memindahkannya ke proyek “{{project}}”",
+      "movedIntoProject": "<actor>{{actor}}</actor> memindahkannya ke dalam “{{to}}”, di proyek “{{project}}”",
+      "deleted": "<actor>{{actor}}</actor> memindahkannya ke Sampah",
+      "restored": "<actor>{{actor}}</actor> mengembalikannya dari Sampah"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> membuat kartu ini di “{{column}}”",
+      "title": "<actor>{{actor}}</actor> mengganti namanya dari “{{before}}” menjadi “{{after}}”",
+      "description": "<actor>{{actor}}</actor> mengedit deskripsi",
+      "dueSet": "<actor>{{actor}}</actor> mengatur tenggat ke {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor> menghapus tenggat",
+      "labelsAdded_other": "<actor>{{actor}}</actor> menambahkan label {{added}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> melepas label {{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor> menambahkan {{added}} dan melepas {{removed}}",
+      "moved": "<actor>{{actor}}</actor> memindahkannya dari “{{from}}” ke “{{to}}”",
+      "archived": "<actor>{{actor}}</actor> mengarsipkannya",
+      "unarchived": "<actor>{{actor}}</actor> mengeluarkannya dari arsip",
+      "completed": "<actor>{{actor}}</actor> menandainya selesai",
+      "uncompleted": "<actor>{{actor}}</actor> menandainya belum selesai",
+      "deleted": "<actor>{{actor}}</actor> memindahkannya ke Sampah",
+      "restored": "<actor>{{actor}}</actor> mengembalikannya dari Sampah",
+      "linked": "<actor>{{actor}}</actor> menautkannya ke halaman “{{page}}”",
+      "unlinked": "<actor>{{actor}}</actor> melepas tautannya ke halaman “{{page}}”",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> memindahkannya dari “{{from}}” ke “{{to}}” dan melepas label {{removed}}, yang merupakan milik papan lainnya"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> menambahkan daftar periksa “{{title}}”",
+      "title": "<actor>{{actor}}</actor> mengganti nama daftar periksa “{{before}}” menjadi “{{after}}”",
+      "moved": "<actor>{{actor}}</actor> memindahkan daftar periksa “{{title}}” dari posisi {{from}} ke {{to}}",
+      "deleted": "<actor>{{actor}}</actor> memindahkan daftar periksa “{{title}}” ke Sampah",
+      "restored": "<actor>{{actor}}</actor> mengembalikan daftar periksa “{{title}}”"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> menambahkan “{{text}}” ke “{{checklist}}”",
+      "text": "<actor>{{actor}}</actor> mengubah item “{{before}}” menjadi “{{after}}”",
+      "done": "<actor>{{actor}}</actor> mencentang “{{text}}”",
+      "undone": "<actor>{{actor}}</actor> menghapus centang “{{text}}”",
+      "moved": "<actor>{{actor}}</actor> memindahkan item “{{text}}” dari posisi {{from}} ke {{to}}",
+      "deleted": "<actor>{{actor}}</actor> memindahkan item “{{text}}” ke Sampah",
+      "restored": "<actor>{{actor}}</actor> mengembalikan item “{{text}}”"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> berkomentar “{{text}}”",
+      "body": "<actor>{{actor}}</actor> mengedit komentar, kini “{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> memindahkan komentar “{{text}}” ke Sampah",
+      "restored": "<actor>{{actor}}</actor> mengembalikan komentar “{{text}}”"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> melampirkan “{{name}}”",
+      "deleted": "<actor>{{actor}}</actor> memindahkan file “{{name}}” ke Sampah",
+      "restored": "<actor>{{actor}}</actor> mengembalikan file “{{name}}”",
+      "moved": "<actor>{{actor}}</actor> memindahkan file “{{name}}” dari “{{from}}” ke “{{to}}”",
+      "name": "<actor>{{actor}}</actor> mengganti nama file “{{before}}” menjadi “{{after}}”"
+    }
+  },
+  "actions": {
+    "undo": "Urungkan",
+    "undoSince": "Urungkan semua yang dilakukan {{name}} mulai dari sini",
+    "restore": "Pulihkan versi ini"
+  },
+  "note": {
+    "undoOf": "mengurungkan perubahan sebelumnya",
+    "restoredFrom": "memulihkan versi sebelumnya"
+  },
+  "undo": {
+    "done_other": "{{count}} perubahan diurungkan",
+    "nothing": "Sudah seperti sebelumnya.",
+    "skipped_other": "{{count}} perubahan yang sudah diubah lagi sejak itu dilewati.",
+    "failed_other": "{{count}} perubahan tidak dapat diurungkan.",
+    "versionRestored": "Versi dipulihkan",
+    "impossible": {
+      "gone": "“{{title}}” sudah tidak ada.",
+      "place_gone": "Tempat asal “{{title}}” sudah tidak ada.",
+      "place_in_trash": "Tempat asal “{{title}}” ada di Sampah.",
+      "trash_gone": "“{{title}}” sudah dihapus permanen dari Sampah.",
+      "refused": "“{{title}}” tidak dapat diurungkan."
+    },
+    "one": {
+      "title": "Ada yang mengubahnya sejak itu",
+      "body": "{{name}} mengubahnya setelah perubahan ini. Jika diurungkan sekarang, hasil perubahannya akan hilang.",
+      "bodyUnknown": "Ini berubah setelah perubahan tersebut. Jika diurungkan sekarang, yang berubah sejak itu akan hilang.",
+      "current": "Sekarang: “{{value}}”",
+      "confirm": "Tetap urungkan"
+    },
+    "bulk": {
+      "title_other": "Urungkan {{count}} perubahan oleh {{name}}?",
+      "body": "Setiap hal kembali seperti sebelum perubahannya, mulai dari yang terbaru. Pengurungan ini juga dicatat di riwayat.",
+      "nothing": "Tidak ada lagi yang bisa diurungkan",
+      "conflicts_other": "{{count}} sudah diubah orang lain sejak itu:",
+      "conflictsList": "Diubah sejak itu",
+      "conflict": "“{{title}}”: diubah oleh {{name}} sejak itu",
+      "conflictUnknown": "“{{title}}”: diubah sejak itu",
+      "impossible_other": "{{count}} tidak dapat diurungkan:",
+      "skip_other": "Urungkan {{count}}, lewati sisanya",
+      "force": "Tetap urungkan semuanya",
+      "confirm_other": "Urungkan {{count}} perubahan",
+      "nothingInBatch": "Tidak ada lagi yang bisa diurungkan di kelompok ini",
+      "next_other": "Tampilkan {{count}} yang sebelumnya",
+      "undoneBefore_other": "{{count}} perubahan sudah diurungkan; ini kelompok berikutnya.",
+      "remaining_other": "Maksimal 500 perubahan diurungkan sekaligus. Masih tersisa {{count}} yang lebih lama, termasuk yang Anda pilih: akan ditampilkan setelah kelompok ini selesai."
+    },
+    "left": {
+      "title": "Tidak diurungkan di sini",
+      "body": "Proyek, papan, kolom, dan label tidak memiliki riwayat: yang diubah {{name}} di dalamnya tetap seperti adanya.",
+      "item": {
+        "project": "Proyek “{{title}}”: {{actions}}",
+        "board": "Papan “{{title}}”: {{actions}}",
+        "column": "Kolom “{{title}}”: {{actions}}",
+        "label": "Label “{{title}}”: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "dibuat",
+          "updated": "diubah",
+          "moved": "dipindahkan",
+          "deleted": "dihapus"
+        },
+        "board": {
+          "created": "dibuat",
+          "updated": "diubah",
+          "moved": "dipindahkan",
+          "deleted": "dihapus"
+        },
+        "column": {
+          "created": "dibuat",
+          "updated": "diubah",
+          "moved": "dipindahkan",
+          "deleted": "dihapus"
+        },
+        "label": {
+          "created": "dibuat",
+          "updated": "diubah",
+          "moved": "dipindahkan",
+          "deleted": "dihapus"
+        }
+      },
+      "more_other": "Dan {{count}} lainnya."
+    }
+  }
+}

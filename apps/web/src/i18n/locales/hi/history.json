@@ -1,0 +1,186 @@
+{
+  "title": "“{{name}}” का इतिहास",
+  "intro_one": "पिछले {{count}} दिन का हर बदलाव, और वह किसने किया।",
+  "intro_other": "पिछले {{count}} दिनों का हर बदलाव, और वह किसने किया।",
+  "empty_one": "पिछले {{count}} दिन में कोई बदलाव नहीं हुआ।",
+  "empty_other": "पिछले {{count}} दिनों में कोई बदलाव नहीं हुआ।",
+  "list": "बदलाव",
+  "entry": "{{name}}, {{when}}",
+  "older": "पुराने बदलाव दिखाएँ",
+  "showChanges": "देखें कि क्या बदला",
+  "hideChanges": "बदलाव छिपाएँ",
+  "lines": "जोड़ी गई पंक्तियाँ: {{added}}। हटाई गई पंक्तियाँ: {{removed}}।",
+  "loadFailed": "क्या बदला, यह लोड नहीं हो सका। फिर कोशिश करें।",
+  "diff": "क्या बदला, पंक्ति-दर-पंक्ति",
+  "added": "जोड़ी गई: ",
+  "removed": "हटाई गई: ",
+  "unchanged_one": "{{count}} पंक्ति में कोई बदलाव नहीं",
+  "unchanged_other": "{{count}} पंक्तियों में कोई बदलाव नहीं",
+  "noLineChanges": "कोई पंक्ति नहीं बदली।",
+  "movedTo": "इसकी पुरानी जगह अब नहीं थी, इसलिए यह {{place}} में गया",
+  "quoted": "“{{name}}”",
+  "unnamedLabel": "(बिना नाम)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor> ने यह पेज बनाया",
+      "title": "<actor>{{actor}}</actor> ने इसका नाम “{{before}}” से बदलकर “{{after}}” किया",
+      "iconSet": "<actor>{{actor}}</actor> ने आइकन बदलकर {{icon}} किया",
+      "iconRemoved": "<actor>{{actor}}</actor> ने आइकन हटाया",
+      "content": "<actor>{{actor}}</actor> ने कॉन्टेंट एडिट किया",
+      "movedInto": "<actor>{{actor}}</actor> ने इसे “{{to}}” के अंदर मूव किया",
+      "movedTop": "<actor>{{actor}}</actor> ने इसे प्रोजेक्ट में सबसे ऊपर मूव किया",
+      "movedToProject": "<actor>{{actor}}</actor> ने इसे प्रोजेक्ट “{{project}}” में मूव किया",
+      "movedIntoProject": "<actor>{{actor}}</actor> ने इसे प्रोजेक्ट “{{project}}” में “{{to}}” के अंदर मूव किया",
+      "deleted": "<actor>{{actor}}</actor> ने इसे ट्रैश में भेजा",
+      "restored": "<actor>{{actor}}</actor> ने इसे ट्रैश से वापस निकाला"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor> ने यह कार्ड “{{column}}” में बनाया",
+      "title": "<actor>{{actor}}</actor> ने इसका नाम “{{before}}” से बदलकर “{{after}}” किया",
+      "description": "<actor>{{actor}}</actor> ने विवरण एडिट किया",
+      "dueSet": "<actor>{{actor}}</actor> ने नियत तारीख {{date}} तय की",
+      "dueRemoved": "<actor>{{actor}}</actor> ने नियत तारीख हटाई",
+      "labelsAdded_one": "<actor>{{actor}}</actor> ने लेबल {{added}} जोड़ा",
+      "labelsAdded_other": "<actor>{{actor}}</actor> ने लेबल {{added}} जोड़े",
+      "labelsRemoved_one": "<actor>{{actor}}</actor> ने लेबल {{removed}} हटाया",
+      "labelsRemoved_other": "<actor>{{actor}}</actor> ने लेबल {{removed}} हटाए",
+      "labelsChanged": "<actor>{{actor}}</actor> ने लेबल बदले: जोड़े गए {{added}}, हटाए गए {{removed}}",
+      "moved": "<actor>{{actor}}</actor> ने इसे “{{from}}” से “{{to}}” में मूव किया",
+      "archived": "<actor>{{actor}}</actor> ने इसे आर्काइव किया",
+      "unarchived": "<actor>{{actor}}</actor> ने इसे आर्काइव से बाहर निकाला",
+      "completed": "<actor>{{actor}}</actor> ने इसे पूरा हुआ मार्क किया",
+      "uncompleted": "<actor>{{actor}}</actor> ने इसे अधूरा मार्क किया",
+      "deleted": "<actor>{{actor}}</actor> ने इसे ट्रैश में भेजा",
+      "restored": "<actor>{{actor}}</actor> ने इसे ट्रैश से वापस निकाला",
+      "linked": "<actor>{{actor}}</actor> ने इसे पेज “{{page}}” से लिंक किया",
+      "unlinked": "<actor>{{actor}}</actor> ने पेज “{{page}}” से इसका लिंक हटाया",
+      "movedWithoutLabels_one": "<actor>{{actor}}</actor> ने इसे “{{from}}” से “{{to}}” में मूव किया और लेबल {{removed}} हटा दिया, जो दूसरे बोर्ड का था",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor> ने इसे “{{from}}” से “{{to}}” में मूव किया और लेबल {{removed}} हटा दिए, जो दूसरे बोर्ड के थे"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor> ने चेकलिस्ट “{{title}}” जोड़ी",
+      "title": "<actor>{{actor}}</actor> ने चेकलिस्ट “{{before}}” का नाम बदलकर “{{after}}” किया",
+      "moved": "<actor>{{actor}}</actor> ने चेकलिस्ट “{{title}}” को स्थान {{from}} से {{to}} पर मूव किया",
+      "deleted": "<actor>{{actor}}</actor> ने चेकलिस्ट “{{title}}” को ट्रैश में भेजा",
+      "restored": "<actor>{{actor}}</actor> ने चेकलिस्ट “{{title}}” को वापस निकाला"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor> ने “{{checklist}}” में “{{text}}” जोड़ा",
+      "text": "<actor>{{actor}}</actor> ने आइटम “{{before}}” को बदलकर “{{after}}” किया",
+      "done": "<actor>{{actor}}</actor> ने “{{text}}” पर टिक लगाया",
+      "undone": "<actor>{{actor}}</actor> ने “{{text}}” से टिक हटाया",
+      "moved": "<actor>{{actor}}</actor> ने आइटम “{{text}}” को स्थान {{from}} से {{to}} पर मूव किया",
+      "deleted": "<actor>{{actor}}</actor> ने आइटम “{{text}}” को ट्रैश में भेजा",
+      "restored": "<actor>{{actor}}</actor> ने आइटम “{{text}}” को वापस निकाला"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor> ने कमेंट किया “{{text}}”",
+      "body": "<actor>{{actor}}</actor> ने कमेंट एडिट किया, जो अब है “{{text}}”",
+      "deleted": "<actor>{{actor}}</actor> ने कमेंट “{{text}}” को ट्रैश में भेजा",
+      "restored": "<actor>{{actor}}</actor> ने कमेंट “{{text}}” को वापस निकाला"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor> ने “{{name}}” अटैच किया",
+      "deleted": "<actor>{{actor}}</actor> ने फ़ाइल “{{name}}” को ट्रैश में भेजा",
+      "restored": "<actor>{{actor}}</actor> ने फ़ाइल “{{name}}” को वापस निकाला",
+      "moved": "<actor>{{actor}}</actor> ने फ़ाइल “{{name}}” को “{{from}}” से “{{to}}” में मूव किया",
+      "name": "<actor>{{actor}}</actor> ने फ़ाइल “{{before}}” का नाम बदलकर “{{after}}” किया"
+    }
+  },
+  "actions": {
+    "undo": "अनडू करें",
+    "undoSince": "यहाँ से {{name}} ने जो कुछ किया, सब अनडू करें",
+    "restore": "यह वर्शन रिस्टोर करें"
+  },
+  "note": {
+    "undoOf": "पहले के एक बदलाव को अनडू करते हुए",
+    "restoredFrom": "पहले का एक वर्शन रिस्टोर करते हुए"
+  },
+  "undo": {
+    "done_one": "अनडू पूरा हुआ",
+    "done_other": "{{count}} बदलाव अनडू किए गए",
+    "nothing": "यह पहले से वैसा ही था।",
+    "skipped_one": "{{count}} बदलाव को छोड़ दिया गया, क्योंकि बाद में उसे छेड़ा गया था।",
+    "skipped_other": "{{count}} बदलावों को छोड़ दिया गया, क्योंकि बाद में उन्हें छेड़ा गया था।",
+    "failed_one": "{{count}} बदलाव अनडू नहीं हो सका।",
+    "failed_other": "{{count}} बदलाव अनडू नहीं हो सके।",
+    "versionRestored": "वर्शन रिस्टोर हो गया",
+    "impossible": {
+      "gone": "“{{title}}” अब मौजूद नहीं है।",
+      "place_gone": "“{{title}}” जहाँ था, वह जगह अब मौजूद नहीं है।",
+      "place_in_trash": "“{{title}}” जहाँ था, वह जगह ट्रैश में है।",
+      "trash_gone": "“{{title}}” को ट्रैश से हमेशा के लिए डिलीट कर दिया गया।",
+      "refused": "“{{title}}” को अनडू नहीं किया जा सका।"
+    },
+    "one": {
+      "title": "इसके बाद किसी ने इसे बदला है",
+      "body": "{{name}} ने इस बदलाव के बाद इसे बदला। इसे अभी अनडू करने से उनका किया हुआ हट जाएगा।",
+      "bodyUnknown": "इस बदलाव के बाद यह बदला है। इसे अभी अनडू करने से उसके बाद के बदलाव हट जाएँगे।",
+      "current": "अभी: “{{value}}”",
+      "confirm": "फिर भी अनडू करें"
+    },
+    "bulk": {
+      "title_one": "{{name}} का {{count}} बदलाव अनडू करें?",
+      "title_other": "{{name}} के {{count}} बदलाव अनडू करें?",
+      "body": "हर चीज़ अपने बदलाव से पहले वाली हालत में लौटती है, सबसे नए बदलाव से शुरू करके। अनडू करना भी इतिहास में दर्ज होता है।",
+      "nothing": "अनडू करने के लिए कुछ नहीं बचा",
+      "conflicts_one": "{{count}} को बाद में किसी और ने बदला है:",
+      "conflicts_other": "{{count}} को बाद में किसी और ने बदला है:",
+      "conflictsList": "बाद में बदले गए",
+      "conflict": "“{{title}}”: बाद में {{name}} ने बदला",
+      "conflictUnknown": "“{{title}}”: बाद में बदला गया",
+      "impossible_one": "{{count}} को अनडू नहीं किया जा सकता:",
+      "impossible_other": "{{count}} को अनडू नहीं किया जा सकता:",
+      "skip_one": "{{count}} अनडू करें, बाकी छोड़ें",
+      "skip_other": "{{count}} अनडू करें, बाकी छोड़ें",
+      "force": "फिर भी सब अनडू करें",
+      "confirm_one": "{{count}} बदलाव अनडू करें",
+      "confirm_other": "{{count}} बदलाव अनडू करें",
+      "nothingInBatch": "इस बैच में अनडू करने के लिए कुछ नहीं बचा",
+      "next_one": "पहले वाला दिखाएँ",
+      "next_other": "पहले वाले {{count}} दिखाएँ",
+      "undoneBefore_one": "{{count}} बदलाव पहले ही अनडू हो चुका है; यह अगला बैच है।",
+      "undoneBefore_other": "{{count}} बदलाव पहले ही अनडू हो चुके हैं; यह अगला बैच है।",
+      "remaining_one": "एक बार में ज़्यादा से ज़्यादा 500 बदलाव अनडू होते हैं। {{count}} पुराना बदलाव बाकी है, वही जिसे आपने चुना था: यह बैच पूरा होने पर वह दिखेगा।",
+      "remaining_other": "एक बार में ज़्यादा से ज़्यादा 500 बदलाव अनडू होते हैं। {{count}} पुराने बदलाव बाकी हैं, जिनमें आपका चुना हुआ बदलाव भी है: यह बैच पूरा होने पर वे दिखेंगे।"
+    },
+    "left": {
+      "title": "यहाँ अनडू नहीं हुआ",
+      "body": "प्रोजेक्ट, बोर्ड, कॉलम और लेबल का कोई इतिहास नहीं होता: {{name}} ने इनमें जो बदला, वह वैसा ही रहता है।",
+      "item": {
+        "project": "प्रोजेक्ट “{{title}}”: {{actions}}",
+        "board": "बोर्ड “{{title}}”: {{actions}}",
+        "column": "कॉलम “{{title}}”: {{actions}}",
+        "label": "लेबल “{{title}}”: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "बनाया गया",
+          "updated": "बदला गया",
+          "moved": "मूव किया गया",
+          "deleted": "डिलीट किया गया"
+        },
+        "board": {
+          "created": "बनाया गया",
+          "updated": "बदला गया",
+          "moved": "मूव किया गया",
+          "deleted": "डिलीट किया गया"
+        },
+        "column": {
+          "created": "बनाया गया",
+          "updated": "बदला गया",
+          "moved": "मूव किया गया",
+          "deleted": "डिलीट किया गया"
+        },
+        "label": {
+          "created": "बनाया गया",
+          "updated": "बदला गया",
+          "moved": "मूव किया गया",
+          "deleted": "डिलीट किया गया"
+        }
+      },
+      "more_one": "और {{count}}।",
+      "more_other": "और {{count}}।"
+    }
+  }
+}

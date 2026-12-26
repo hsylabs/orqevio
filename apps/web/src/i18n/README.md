@@ -48,6 +48,10 @@ i18next picks the form with `Intl.PluralRules`. Give every form the language has
 | es, fr, it, pt | `_one`, `_many`, `_other` (`_many` is for exact millions; usually the same text as `_other`) |
 | ja, ko, zh-Hans, zh-Hant | `_other` |
 | pl | `_one`, `_few`, `_many`, `_other` |
+| sv, tr, hi | `_one`, `_other` |
+| id, vi, th | `_other` |
+| ru | `_one`, `_few`, `_many`, `_other` (`_one` is also 21, 31…: name the count where it matters) |
+| ar | `_zero`, `_one`, `_two`, `_few`, `_many`, `_other` |
 
 A missing form shows the key instead of the text.
 
@@ -70,6 +74,14 @@ A missing form shows the key instead of the text.
   whose ending it would depend on.
 - **Chinese**: `zh-Hans` as written in mainland China, `zh-Hant` as in Taiwan, each with its own
   words (页面 / 頁面, 项目 / 專案). Full-width punctuation; 「 」 in `zh-Hant`.
+- **Swedish**: informal *du*. Quotes ” ”.
+- **Russian**: *вы*. Quotes « ». History lines name the author first, as verbs would show gender.
+- **Turkish**: polite *siz*. Quotes “ ”. No suffix on an inserted value.
+- **Indonesian**: *Anda*. Quotes “ ”.
+- **Vietnamese**: *bạn*. Quotes “ ”.
+- **Arabic**: Modern Standard Arabic, right to left, Latin digits. Quotes « ».
+- **Hindi**: *आप*. Quotes “ ”.
+- **Thai**: no spaces between words. Quotes “ ”. Gregorian years.
 - Keep product words consistent:
 
 | English | es | fr | it | pt | de | nl | ja |
@@ -113,6 +125,24 @@ A missing form shows the key instead of the text.
 | agent · token | agent · token | 에이전트 · 토큰 | 智能体 · 令牌 | 代理程式 · 權杖 |
 | archive · restore | archiwizuj · przywróć | 아카이브 · 복원 | 归档 · 恢复 | 封存 · 還原 |
 | Settings | Ustawienia | 설정 | 设置 | 設定 |
+
+| English | sv | ru | tr | id | vi | ar | hi | th |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| workspace | arbetsyta | рабочее пространство | çalışma alanı | ruang kerja | không gian làm việc | مساحة العمل | वर्कस्पेस | พื้นที่ทำงาน |
+| project | projekt | проект | proje | proyek | dự án | مشروع | प्रोजेक्ट | โปรเจกต์ |
+| board | tavla | доска | pano | papan | bảng | لوحة | बोर्ड | บอร์ด |
+| column | kolumn | колонка | sütun | kolom | cột | عمود | कॉलम | คอลัมน์ |
+| card | kort | карточка | kart | kartu | thẻ | بطاقة | कार्ड | การ์ด |
+| page · document | sida · dokument | страница · документ | sayfa · belge | halaman · dokumen | trang · tài liệu | صفحة · مستند | पेज · दस्तावेज़ | หน้า · เอกสาร |
+| vault | valv | хранилище | kasa | brankas | kho bảo mật | الخزنة | वॉल्ट | ตู้นิรภัย |
+| master password | huvudlösenord | мастер-пароль | ana parola | kata sandi utama | mật khẩu chính | كلمة المرور الرئيسية | मास्टर पासवर्ड | รหัสผ่านหลัก |
+| recovery key | återställningsnyckel | ключ восстановления | kurtarma anahtarı | kunci pemulihan | khóa khôi phục | مفتاح الاستعادة | रिकवरी कुंजी | คีย์กู้คืน |
+| access key | åtkomstnyckel | ключ доступа | erişim anahtarı | kunci akses | khóa truy cập | مفتاح الوصول | एक्सेस कुंजी | คีย์การเข้าถึง |
+| setup code | installationskod | код настройки | kurulum kodu | kode penyiapan | mã thiết lập | رمز الإعداد | सेटअप कोड | รหัสตั้งค่า |
+| copy (an installation) | instans | экземпляр | kurulum | instans | bản | مثيل | इंस्टेंस | อินสแตนซ์ |
+| agent · token | agent · token | агент · токен | ajan · belirteç | agen · token | agent · token | وكيل · رمز مميّز | एजेंट · टोकन | เอเจนต์ · โทเค็น |
+| trash | papperskorg | корзина | çöp kutusu | Sampah | thùng rác | سلة المهملات | ट्रैश | ถังขยะ |
+| Settings | Inställningar | Настройки | Ayarlar | Pengaturan | Cài đặt | الإعدادات | सेटिंग | การตั้งค่า |
 
 Every language except English and Spanish was translated with care but without a native
 speaker yet; reviews by native speakers are welcome.

@@ -1,0 +1,326 @@
+{
+  "title": "Kasa",
+  "back": "← Geri",
+  "reveal": {
+    "show": "Göster",
+    "hide": "Gizle"
+  },
+  "types": {
+    "login": "Giriş bilgisi",
+    "note": "Güvenli not"
+  },
+  "untitled": {
+    "login": "Adsız",
+    "note": "Adsız not"
+  },
+  "master": {
+    "label": "Ana parola",
+    "new": "Yeni ana parola",
+    "repeatNew": "Yeni parolayı tekrarlayın",
+    "newTooShort": "Yeni parola en az 12 karakter olmalı.",
+    "mismatch": "Parolalar eşleşmiyor.",
+    "wrong": "Ana parola yanlış."
+  },
+  "unsupported": {
+    "insecureTitle": "Kasa için güvenli bağlantı gerekiyor",
+    "browserTitle": "Kasa bu tarayıcıda çalışmıyor",
+    "blockers": {
+      "secure_context": "Orqevio’yu şifrelenmemiş bir bağlantı (http://) üzerinden açtınız. Tarayıcılar kasanın şifrelemesine yalnızca güvenli bağlantılarda izin verir: kurulumunuzu https:// üzerinden (örneğin Caddy, Nginx veya Traefik arkasında) ya da aynı bilgisayarda http://localhost adresinden açın.",
+      "webcrypto": "Bu tarayıcıda, kasanın verilerinizi şifrelemek için kullandığı WebCrypto yok.",
+      "workers": "Bu tarayıcı, kasanın sayfayı dondurmadan anahtarınızı türetmek için kullandığı Web Workers’ı desteklemiyor.",
+      "webassembly": "Bu tarayıcı, kasanın Argon2id ile anahtarınızı türetmek için kullandığı WebAssembly’yi desteklemiyor."
+    },
+    "updateBrowser": "Chrome, Edge, Firefox veya Safari’nin güncel bir sürümünü kullanın.",
+    "restWorks": "Görevleriniz ve belgeleriniz her zamanki gibi çalışmaya devam eder."
+  },
+  "toolbar": {
+    "autoLockTimer": "Hareketsizlik sonrasında kendiliğinden kilitlenir",
+    "generator": "Üretici",
+    "options": "Kasa seçenekleri",
+    "changeMaster": "Ana parolayı değiştir",
+    "import": "İçe aktar…",
+    "export": "Dışa aktar…",
+    "autoLock": "Otomatik kilit",
+    "autoLockMinutes_one": "{{count}} dakikalık hareketsizlikten sonra",
+    "autoLockMinutes_other": "{{count}} dakikalık hareketsizlikten sonra",
+    "autoLockHours_one": "{{count}} saatlik hareketsizlikten sonra",
+    "autoLockHours_other": "{{count}} saatlik hareketsizlikten sonra",
+    "lock": "Kilitle",
+    "generatorTitle": "Parola üretici",
+    "generatorDescription": "Tarayıcınızdan gelen yansız kriptografik rastgelelik."
+  },
+  "list": {
+    "search": "Kasada ara",
+    "new": "Yeni",
+    "filter": "Filtrele",
+    "filters": {
+      "all": "Tümü",
+      "logins": "Girişler",
+      "notes": "Notlar",
+      "favorites": "Favoriler"
+    },
+    "label": "Kasa öğeleri",
+    "noMatches": "Eşleşme yok.",
+    "empty": "Kasanız boş.",
+    "footer_one": "{{count}} öğe · şifresi yalnızca bu tarayıcıda çözülür",
+    "footer_other": "{{count}} öğe · şifreleri yalnızca bu tarayıcıda çözülür"
+  },
+  "empty": {
+    "select": "Bir öğe seçin",
+    "first": "İlk giriş bilginizi kaydedin",
+    "newLogin": "Yeni giriş bilgisi",
+    "body": "Her şey sunucuya gönderilmeden önce tarayıcınızda şifrelenir. Ne sunucu ne de ajanlarınız okuyabilir."
+  },
+  "delete": {
+    "title": "“{{title}}” silinsin mi?",
+    "description": "Kasanızdan kalıcı olarak silinecek.",
+    "confirm": "Sil"
+  },
+  "detail": {
+    "updatedLogin": "Giriş bilgisi · güncellendi: {{time}}",
+    "updatedNote": "Güvenli not · güncellendi: {{time}}",
+    "favorite": "Favorilere ekle",
+    "unfavorite": "Favorilerden çıkar",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "username": "Kullanıcı adı",
+    "copyUsername": "Kullanıcı adını kopyala",
+    "usernameCopied": "Kullanıcı adı kopyalandı",
+    "password": "Parola",
+    "showPassword": "Parolayı göster",
+    "hidePassword": "Parolayı gizle",
+    "copyPassword": "Parolayı kopyala",
+    "passwordCopied": "Parola kopyalandı · 30 sn sonra panodan silinir, silinemezse size hatırlatılır",
+    "website": "Web sitesi",
+    "openWebsite": "Web sitesini aç",
+    "copyUrl": "URL’yi kopyala",
+    "urlCopied": "URL kopyalandı",
+    "content": "İçerik",
+    "notes": "Notlar",
+    "copyNotes": "Notları kopyala",
+    "notesCopied": "Kopyalandı",
+    "clipboardClears": "Parola, not veya kod kopyaladığınızda pano 30 saniye sonra temizlenir. Tarayıcı buna izin vermezse (örneğin başka bir sekmedeyseniz) geri döndüğünüzde tek tıklamayla temizleyebilirsiniz."
+  },
+  "totp": {
+    "label": "Doğrulama kodu",
+    "copy": "Kodu kopyala",
+    "copied": "Kod kopyalandı · 30 sn sonra panodan silinir, silinemezse size hatırlatılır",
+    "current": "Geçerli doğrulama kodu",
+    "changesIn_one": "{{count}} saniye sonra değişir",
+    "changesIn_other": "{{count}} saniye sonra değişir",
+    "problems": {
+      "empty": "Gizli anahtarı veya otpauth:// bağlantısını girin.",
+      "not_totp": "Yalnızca zamana dayalı kodlar (TOTP) desteklenir.",
+      "bad_secret": "Gizli anahtar yalnızca A’dan Z’ye harfler ve 2’den 7’ye rakamlar içerebilir.",
+      "too_short": "Gizli anahtar çok kısa.",
+      "bad_parameters": "otpauth:// bağlantısında geçersiz parametreler var."
+    },
+    "seconds": "{{count}} sn"
+  },
+  "editor": {
+    "editTitle": "Öğeyi düzenle",
+    "changedElsewhere": "Bu öğe başka bir sekmede veya cihazda değişti. Değişiklikleriniz hâlâ burada: diğerlerinin üzerine yazmak için yeniden kaydedin.",
+    "newLogin": "Yeni giriş bilgisi",
+    "newNote": "Yeni güvenli not",
+    "name": "Ad",
+    "namePlaceholderLogin": "örn. Banka, GitHub, ofis Wi-Fi",
+    "namePlaceholderNote": "örn. Yedek kodlar",
+    "username": "Kullanıcı adı veya e-posta",
+    "password": "Parola",
+    "generate": "Parola üret",
+    "website": "Web sitesi",
+    "websitePlaceholder": "example.com",
+    "totp": "İki adımlı doğrulama (TOTP)",
+    "totpPlaceholder": "Gizli anahtar veya otpauth:// bağlantısı",
+    "totpHint": "İki adımlı doğrulamayı açtığınızda hizmetin QR kodunun yanında gösterdiği anahtar.",
+    "content": "İçerik",
+    "notes": "Notlar",
+    "save": "Şifrele ve kaydet"
+  },
+  "changeMaster": {
+    "title": "Ana parolayı değiştir",
+    "description": "Öğeleriniz yeniden şifrelenmez: yalnızca kasa anahtarı yeni parolayla korunur. Kurtarma anahtarınız geçerli kalır.",
+    "current": "Geçerli ana parola",
+    "submit": "Değiştir",
+    "wrongCurrent": "Geçerli ana parola yanlış.",
+    "done": "Ana parola güncellendi"
+  },
+  "strength": {
+    "emptyHint": "En az 12 karakter kullanın. Birkaç sözcükten oluşan bir ifadeyi hatırlamak kolay, tahmin etmek zordur.",
+    "tooShort": "Çok kısa",
+    "tooShortHint": "En az 12 karakter gerekir.",
+    "fair": "Daha güçlü olabilir",
+    "fairHint": "Daha fazla sözcük veya daha çeşitli karakterler ekleyin.",
+    "good": "İyi",
+    "veryGood": "Çok iyi",
+    "rememberHint": "Unutmayın: onu unutursanız kasayı yalnızca kurtarma anahtarı açabilir.",
+    "labelled": "{{label}}. "
+  },
+  "generator": {
+    "regenerate": "Yenisini üret",
+    "copied": "Kopyalandı · 30 sn sonra panodan silinir, silinemezse size hatırlatılır",
+    "entropy": "≈ {{bits}} bit entropi",
+    "length": "Uzunluk",
+    "sets": {
+      "upper": "Büyük harf",
+      "lower": "Küçük harf",
+      "digits": "Rakam",
+      "symbols": "Sembol"
+    },
+    "avoidAmbiguous": "Karıştırılabilecek karakterlerden kaçın (I, l, 1, O, 0)",
+    "use": "Bu parolayı kullan",
+    "rating": {
+      "weak": "Zayıf",
+      "fair": "Orta",
+      "strong": "Güçlü",
+      "excellent": "Mükemmel"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "Tarayıcınızda AES-256-GCM şifreleme",
+      "kdf": "Argon2id ile türetilen anahtar",
+      "agents": "Ajanların ve MCP’nin erişimi yok"
+    },
+    "decryptFailed_one": "{{count}} öğenin şifresi çözülemedi ve atlandı.",
+    "decryptFailed_other": "{{count}} öğenin şifresi çözülemedi ve atlandı.",
+    "setup": {
+      "title": "Kasanızı kurun",
+      "subtitle": "Bir ana parola seçin. Sırlarınızı şifrelemek için tarayıcınızda kullanılır ve sunucuya hiçbir zaman gönderilmez.",
+      "tooShort": "En az 12 karakter kullanın.",
+      "failed": "Kasa bu tarayıcıda oluşturulamadı.",
+      "repeat": "Ana parolayı tekrarlayın",
+      "busy": "Anahtarlar üretiliyor…",
+      "submit": "Kasayı oluştur",
+      "ready": "Kasanız hazır. Onu yalnızca siz açabilirsiniz.",
+      "elsewhere": "Kasa önce başka bir sekmede veya cihazda kurulmuş, bu yüzden burada gösterilen kurtarma anahtarı hiçbir şeyi açmaz. Orada gösterileni, oradaki ana parolayla birlikte kullanın."
+    },
+    "recoveryKey": {
+      "title": "Kurtarma anahtarınızı kaydedin",
+      "subtitle": "Ana parolanızı unutursanız kasayı kurtarmanın tek yolu budur. Yalnızca bir kez gösterilir.",
+      "copied": "Kurtarma anahtarı kopyalandı",
+      "download": ".txt indir",
+      "fileName": "orqevio-kurtarma-anahtari.txt",
+      "fileText": "Orqevio — Kasa kurtarma anahtarı\n\n{{recoveryKey}}\n\nOrqevio dışında saklayın (örneğin basılı olarak veya başka bir parola yöneticisinde).\nAna parolayı sıfırlamanızı sağlar. Sizin yerinize başka kimse kurtaramaz.\n",
+      "saved": "Orqevio dışında güvenli bir yere kaydettim.",
+      "open": "Kasamı aç"
+    },
+    "unlock": {
+      "title": "Kasa kilitli",
+      "subtitle": "Giriş bilgilerinizin şifresini bu tarayıcıda çözmek için ana parolanızı girin.",
+      "busy": "Şifre çözülüyor…",
+      "submit": "Kilidi aç",
+      "forgot": "Ana parolanızı mı unuttunuz?"
+    },
+    "recover": {
+      "title": "Kasayı kurtar",
+      "subtitle": "Yeni bir ana parola seçmek için kasayı oluştururken kaydettiğiniz kurtarma anahtarını kullanın.",
+      "recoveryKey": "Kurtarma anahtarı",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "Sıfırla ve aç",
+      "noKey": "Anahtar bende yok",
+      "invalidKey": "Kurtarma anahtarı geçerli değil.",
+      "done": "Ana parola sıfırlandı"
+    },
+    "reset": {
+      "title": "Kasayı sıfırla",
+      "description": "Ana parola veya kurtarma anahtarı olmadan verilerinizin şifresini kimse çözemez, biz bile. Sıfırlamak tüm öğeleri kalıcı olarak siler.",
+      "accessKey": "Erişim anahtarı",
+      "accessKeyHint": "Siz olduğunuzu bu kurulumun erişim anahtarıyla (ana parolayla değil) doğrulayın.",
+      "submit": "Sil ve sıfırla",
+      "done": "Kasa sıfırlandı. Yeniden kurabilirsiniz."
+    }
+  },
+  "import": {
+    "title": "Kasaya içe aktar",
+    "description": "Dosya bu tarayıcıda okunup şifrelenir: sunucu yalnızca şifrelenmiş öğeleri alır.",
+    "formats": "Chrome, Edge, Firefox ve Safari’nin dışa aktardığı CSV’yi, Bitwarden’ın CSV ve şifrelenmemiş JSON dosyalarını ve şifreli Orqevio dışa aktarımlarını destekler.",
+    "choose": "Dosya seç",
+    "fileLabel": "İçe aktarılacak dosya",
+    "tooLarge": "Dosya çok büyük ({{size}} MB üzerinde).",
+    "problems": {
+      "empty": "Dosya boş.",
+      "unknown_format": "Orqevio bu dosyayı tanımıyor. Chrome, Edge, Firefox veya Safari’nin dışa aktardığı CSV’yi, Bitwarden’ın CSV veya JSON dosyasını ya da bir Orqevio dışa aktarımını kullanın.",
+      "bitwarden_encrypted": "Bu, şifreli bir Bitwarden dışa aktarımı. Şifrelenmemiş “.json” veya “.csv” olarak yeniden dışa aktarıp buraya içe aktarın.",
+      "no_items": "Dosyada giriş bilgisi veya not yok.",
+      "unclosed_quote": "{{line}}. satırda açılan bir tırnak kapanmıyor; dosya yarım kalmış veya hasarlı. Bir elektronik tablo programında açıp denetleyin ve CSV olarak yeniden kaydedin."
+    },
+    "encrypted_one": "Bu, {{count}} öğe içeren şifreli bir Orqevio dışa aktarımı. Dışa aktardığınız sırada kullandığınız ana parolayı girin.",
+    "encrypted_other": "Bu, {{count}} öğe içeren şifreli bir Orqevio dışa aktarımı. Dışa aktardığınız sırada kullandığınız ana parolayı girin.",
+    "exportPassword": "Dışa aktarma parolası",
+    "decrypt": "Şifreyi çöz",
+    "wrongPassword": "Bu dışa aktarım bu parolayla yapılmadı.",
+    "sources": {
+      "chromeOrEdge": "Chrome veya Edge’den:",
+      "firefox": "Firefox’tan:",
+      "safari": "Safari’den:",
+      "bitwardenCsv": "Bitwarden’dan (CSV):",
+      "bitwardenJson": "Bitwarden’dan (JSON):",
+      "csv": "CSV dosyasından:",
+      "orqevio": "Orqevio’dan (şifreli):"
+    },
+    "newLogins_one": "{{count}} yeni giriş bilgisi",
+    "newLogins_other": "{{count}} yeni giriş bilgisi",
+    "newNotes_one": "{{count}} yeni not",
+    "newNotes_other": "{{count}} yeni not",
+    "nothingNew": "İçe aktarılacak yeni bir şey yok",
+    "duplicates_one": "{{count}} öğe zaten kasanızda, atlanacak",
+    "duplicates_other": "{{count}} öğe zaten kasanızda, atlanacak",
+    "room_one": "{{total}} öğeden yalnızca {{count}} tanesi sığıyor: kasa en fazla {{max}} öğe alır. İlki içe aktarılır.",
+    "room_other": "{{total}} öğeden yalnızca {{count}} tanesi sığıyor: kasa en fazla {{max}} öğe alır. İlk {{count}} tanesi içe aktarılır.",
+    "full_one": "Kasa doldu (en fazla {{max}} öğe alır): {{count}} öğe içe aktarılmadı. Yer açmak için bazılarını silip dosyayı yeniden içe aktarın: daha önce aktarılan öğeler atlanır.",
+    "full_other": "Kasa doldu (en fazla {{max}} öğe alır): {{count}} öğe içe aktarılmadı. Yer açmak için bazılarını silip dosyayı yeniden içe aktarın: daha önce aktarılan öğeler atlanır.",
+    "folders_one": "{{count}} öğe bir klasördeydi: klasörün adı öğenin notlarına eklenir",
+    "folders_other": "{{count}} öğe klasörlerdeydi: her birinin klasör adı kendi notlarına eklenir",
+    "reprompt_one": "Bitwarden, {{count}} öğeyi göstermeden önce ana parolayı yeniden soruyordu; burada kilidi açık kasa onu gösterir",
+    "reprompt_other": "Bitwarden, {{count}} öğeyi göstermeden önce ana parolayı yeniden soruyordu; burada kilidi açık kasa onları gösterir",
+    "noRoom": "Kasa dolu: en fazla {{max}} öğe alır. Yer açmak için bazılarını silin.",
+    "extras_one": "{{count}} öğede özel alanlar, ek adresler veya eski parolalar var: bunlar öğenin notlarına eklenir",
+    "extras_other": "{{count}} öğede özel alanlar, ek adresler veya eski parolalar var: bunlar öğelerin notlarına eklenir",
+    "passkeys_one": "{{count}} giriş bilgisinde geçiş anahtarı var; bu içe aktarılamaz, geri kalanı aktarılır",
+    "passkeys_other": "{{count}} giriş bilgisinde geçiş anahtarı var; bunlar içe aktarılamaz, her birinin geri kalanı aktarılır",
+    "unsupported_one": "{{count}} öğe desteklenmiyor (kart, kimlik veya SSH anahtarı) ve içe aktarılmayacak",
+    "unsupported_other": "{{count}} öğe desteklenmiyor (kart, kimlik veya SSH anahtarı) ve içe aktarılmayacak",
+    "tooLong_one": "{{count}} öğe kasanın alabileceğinden büyük olduğu için içe aktarılmayacak: {{titles}}",
+    "tooLong_other": "{{count}} öğe kasanın alabileceğinden büyük olduğu için içe aktarılmayacak: {{titles}}",
+    "latin1": "Dosya UTF-8 olmadığı için eski elektronik tabloların kodlaması olan Windows-1252 (Latin-1) olarak okundu. İçe aktarmadan önce aksanlı ve özel karakterlerin doğru göründüğünü denetleyin.",
+    "unencryptedWarning": "Seçtiğiniz dosya şifrelenmemiş: işiniz bitince bilgisayarınızdan silin.",
+    "chooseAnother": "Başka bir dosya seç",
+    "progress": "Şifreleniyor: {{done}} / {{total}}…",
+    "submit_one": "{{count}} öğeyi içe aktar",
+    "submit_other": "{{count}} öğeyi içe aktar",
+    "failed_one": "{{count}} öğe içe aktarılamadı. Dosyayı yeniden içe aktarın: daha önce aktarılan öğeler atlanır.",
+    "failed_other": "{{count}} öğe içe aktarılamadı. Dosyayı yeniden içe aktarın: daha önce aktarılan öğeler atlanır.",
+    "done_one": "{{count}} öğe içe aktarıldı",
+    "done_other": "{{count}} öğe içe aktarıldı",
+    "locked": "İçe aktarma bitmeden kasa kilitlendi. Kilidi açıp dosyayı yeniden içe aktarın: daha önce aktarılanlar atlanır.",
+    "untitledNote": "Not",
+    "untitledLogin": "Adsız",
+    "damaged": "Bu dışa aktarım hasarlı ve okunamıyor.",
+    "extra": {
+      "fields": "Özel alanlar:",
+      "uris": "Diğer adresler:",
+      "history": "Eski parolalar:",
+      "folder": "Klasör:"
+    }
+  },
+  "export": {
+    "title": "Kasayı dışa aktar",
+    "description": "Tüm öğelerinizi, bu tarayıcıda hazırlanan bir dosya olarak indirin.",
+    "kind": "Dışa aktarma türü",
+    "kinds": {
+      "encrypted": "Şifreli",
+      "plain": "Şifrelenmemiş"
+    },
+    "encryptedInfo": "Yalnızca geçerli ana parolanızla açılır. Yedek olarak ya da öğelerinizi başka bir Orqevio kurulumuna taşımak için kullanın.",
+    "plainInfo": "Çoğu parola yöneticisinin içe aktarabildiği Bitwarden JSON biçimindedir. Dosyayı ele geçiren herkes okuyabilir.",
+    "understood": "Dosyanın şifrelenmediğini ve ona sahip olan herkesin tüm parolalarımı okuyabileceğini anlıyorum.",
+    "submitPlain": "Şifrelemeden dışa aktar",
+    "submitEncrypted": "Şifreli dışa aktar",
+    "fileNameEncrypted": "orqevio-kasa-sifreli-{{date}}.json",
+    "fileNamePlain": "orqevio-kasa-sifresiz-{{date}}.json",
+    "done_one": "{{count}} öğe dışa aktarıldı",
+    "done_other": "{{count}} öğe dışa aktarıldı",
+    "tooLarge": "Dışa aktarım {{size}} MB sınırından büyük: Orqevio onu içe aktaramaz."
+  }
+}

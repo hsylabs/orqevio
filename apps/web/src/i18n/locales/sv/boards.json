@@ -1,0 +1,286 @@
+{
+  "actions": {
+    "delete": "Radera",
+    "restore": "Återställ",
+    "archive": "Arkivera",
+    "rename": "Byt namn",
+    "back": "Tillbaka",
+    "undo": "Ångra"
+  },
+  "board": {
+    "region": "Tavlan {{name}}",
+    "archived": "Arkiverade",
+    "actions": "Tavlans åtgärder",
+    "rename": "Byt namn på tavla",
+    "delete": "Radera tavla",
+    "empty": {
+      "title": "Den här tavlan har inga kolumner",
+      "body": "Skapa kolumner för de olika stegen i ditt arbete."
+    },
+    "filterActive": "Filter på · det går inte att dra",
+    "removeFilter": "Ta bort filtret"
+  },
+  "drag": {
+    "instructions": "Tryck på blanksteg för att plocka upp ett objekt. Flytta det med piltangenterna och tryck sedan på blanksteg igen för att släppa det. Tryck på Escape för att avbryta.",
+    "card": {
+      "picked": "Du plockade upp kortet ”{{title}}”. Kolumnen ”{{column}}”, plats {{position}} av {{total}}.",
+      "over": "Kortet ”{{title}}” är i kolumnen ”{{column}}”, plats {{position}} av {{total}}.",
+      "outside": "Kortet ”{{title}}” är inte över någon yta där det kan släppas.",
+      "dropped": "Du släppte kortet ”{{title}}”. Kolumnen ”{{column}}”, plats {{position}} av {{total}}.",
+      "droppedOutside": "Du släppte kortet ”{{title}}”.",
+      "cancelled": "Flytten av kortet ”{{title}}” avbröts."
+    },
+    "column": {
+      "picked": "Du plockade upp kolumnen ”{{title}}”. Plats {{position}} av {{total}}.",
+      "over": "Kolumnen ”{{title}}” är på plats {{position}} av {{total}}.",
+      "outside": "Kolumnen ”{{title}}” är inte över någon yta där den kan släppas.",
+      "dropped": "Du släppte kolumnen ”{{title}}”. Plats {{position}} av {{total}}.",
+      "droppedOutside": "Du släppte kolumnen ”{{title}}”.",
+      "cancelled": "Flytten av kolumnen ”{{title}}” avbröts."
+    },
+    "item": {
+      "picked": "Du plockade upp punkten ”{{title}}”. Plats {{position}} av {{total}}.",
+      "over": "Punkten ”{{title}}” är på plats {{position}} av {{total}}.",
+      "dropped": "Du släppte punkten ”{{title}}”. Plats {{position}} av {{total}}.",
+      "cancelled": "Flytten av punkten ”{{title}}” avbröts."
+    },
+    "checklist": {
+      "picked": "Du plockade upp checklistan ”{{title}}”. Plats {{position}} av {{total}}.",
+      "over": "Checklistan ”{{title}}” är på plats {{position}} av {{total}}.",
+      "dropped": "Du släppte checklistan ”{{title}}”. Plats {{position}} av {{total}}.",
+      "cancelled": "Flytten av checklistan ”{{title}}” avbröts."
+    }
+  },
+  "filter": {
+    "button": "Filtrera",
+    "search": "Sök på titel…",
+    "searchLabel": "Sök på titel",
+    "hideCompleted": "Dölj slutförda kort",
+    "due": "Förfallodatum",
+    "dues": {
+      "all": "Alla",
+      "overdue": "Försenade",
+      "week": "Den här veckan",
+      "none": "Inget datum"
+    },
+    "labels": "Etiketter",
+    "clear": "Rensa filtret"
+  },
+  "column": {
+    "region": "Kolumnen {{name}}",
+    "roleDescription": "kolumn",
+    "handle": "{{name}}. Dubbelklicka för att byta namn, tryck på blanksteg för att flytta",
+    "name": "Kolumnens namn",
+    "add": "Lägg till kolumn",
+    "addCardTo": "Lägg till kort i {{name}}",
+    "actions": "Åtgärder för {{name}}",
+    "addCard": "Lägg till kort",
+    "delete": "Radera kolumn",
+    "cards": "Kort i {{name}}",
+    "noMatches": "Inget matchar filtret",
+    "dropHere": "Släpp kort här",
+    "deleteConfirm": {
+      "title": "Radera kolumnen ”{{name}}”?",
+      "empty": "Kolumnen är tom.",
+      "withCards_one": "Kortet i den hamnar i papperskorgen tillsammans med den.",
+      "withCards_other": "De {{count}} korten i den hamnar i papperskorgen tillsammans med den.",
+      "withArchived_one": "Det arkiverade kortet i den hamnar i papperskorgen tillsammans med den.",
+      "withArchived_other": "De {{count}} arkiverade korten i den hamnar i papperskorgen tillsammans med den."
+    },
+    "deleted": "Kolumnen ”{{name}}” har flyttats till papperskorgen"
+  },
+  "composer": {
+    "placeholder": "Vad behöver göras?",
+    "hint": "<kbd>↵</kbd> lägg till · <kbd>esc</kbd> stäng",
+    "submit": "Lägg till"
+  },
+  "card": {
+    "title": "Kortets titel",
+    "roleDescription": "kort",
+    "checklist": "Checklista",
+    "hasDescription": "Har en beskrivning",
+    "linkedDocs": "Länkade dokument",
+    "attachments": "Bilagor",
+    "comments": "Kommentarer",
+    "createdByName": "Skapat av {{name}}",
+    "completedFor": "Slutfört: {{title}}",
+    "a11y": {
+      "labels": "Etiketter: {{list}}",
+      "due": "Förfaller: {{date}}",
+      "checklist": "Checklista: {{done}} av {{total}} klara",
+      "completed": "Slutfört"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "Kort",
+    "label": "Kortdetaljer",
+    "gone": "Det här kortet finns inte längre",
+    "archived": "Arkiverat",
+    "completed": "Slutfört",
+    "agentEditing": "{{name}} redigerar",
+    "agentUpdated": "{{name}} uppdaterade beskrivningen",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> ändrade beskrivningen medan du redigerade. Dina senaste ändringar sparades inte.",
+      "byOtherSession": "<strong>En annan session</strong> ändrade beskrivningen medan du redigerade. Dina senaste ändringar sparades inte.",
+      "loadTheirs": "Läs in den andra versionen",
+      "keepMine": "Behåll min",
+      "notSaved": "Dina ändringar i beskrivningen sparades inte: någon annan ändrade den samtidigt."
+    },
+    "saving": "Sparar…",
+    "saved": "Sparat",
+    "actions": "Kortets åtgärder",
+    "archivedToast": "Kortet har arkiverats",
+    "deleteConfirm": {
+      "title": "Radera det här kortet?",
+      "description": "Det hamnar i papperskorgen med sina checklistor, kommentarer och bilagor. Arkivera det istället om du bara vill dölja det."
+    },
+    "labels": "Etiketter",
+    "addLabels": "Lägg till etiketter",
+    "due": "Förfaller",
+    "noDate": "Inget datum",
+    "createdBy": "Skapat av",
+    "unknownCreator": "Okänd",
+    "description": "Beskrivning",
+    "descriptionPlaceholder": "Lägg till sammanhang, acceptanskriterier eller anteckningar. Tryck på ”/” för att infoga.",
+    "descriptionLabel": "Kortets beskrivning",
+    "checklists": "Checklistor",
+    "addChecklist": "+ Lägg till",
+    "newChecklistTitle": "Checklista",
+    "checklistsEmpty": "Dela upp uppgiften i steg som du kan bocka av.",
+    "linkedDocs": "Länkade dokument",
+    "attachments": "Bilagor",
+    "comments": {
+      "title": "Kommentarer",
+      "titleCount_one": "Kommentarer · {{count}}",
+      "titleCount_other": "Kommentarer · {{count}}",
+      "list": "Kommentarer",
+      "empty": "Inga kommentarer än. Lämna en lägesrapport, en fråga eller ett beslut här; även agenter kan skriva här.",
+      "placeholder": "Skriv en kommentar eller tryck på ”/” för att infoga… Markdown fungerar.",
+      "label": "Ny kommentar",
+      "hint": "<kbd>{{mod}}</kbd>+<kbd>Enter</kbd> för att skicka",
+      "submit": "Kommentera",
+      "edit": "Redigera",
+      "editLabel": "Redigera kommentar",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "delete": "Radera",
+      "deleted": "Kommentaren har flyttats till papperskorgen",
+      "edited": "(redigerad)",
+      "actions": "Åtgärder för kommentaren av {{name}}",
+      "older": "Visa tidigare kommentarer",
+      "tooLong_one": "{{count}} tecken över gränsen på {{max}}.",
+      "tooLong_other": "{{count}} tecken över gränsen på {{max}}."
+    },
+    "activity": "Aktivitet",
+    "deleted": "Kortet har flyttats till papperskorgen",
+    "history": "Historik",
+    "moveUp": "Flytta upp",
+    "moveDown": "Flytta ner",
+    "moveBoard": "Flytta till en annan tavla…"
+  },
+  "checklist": {
+    "titleLabel": "Checklistans titel",
+    "actions": "Checklistans åtgärder",
+    "delete": "Radera checklista",
+    "progress": "Förlopp",
+    "item": "Punkt",
+    "deleteItem": "Radera ”{{text}}”",
+    "addItem": "Lägg till punkt",
+    "newItemPlaceholder": "Ny punkt, sedan Enter",
+    "newItem": "Ny punkt",
+    "deleted": "Checklistan ”{{name}}” har flyttats till papperskorgen",
+    "itemDeleted": "”{{text}}” har flyttats till papperskorgen",
+    "move": "Flytta checklistan ”{{title}}”",
+    "moveItem": "Flytta ”{{text}}”"
+  },
+  "due": {
+    "today": "Idag",
+    "tomorrow": "Imorgon",
+    "monday": "Måndag",
+    "inAWeek": "Om en vecka",
+    "remove": "Ta bort datum"
+  },
+  "labels": {
+    "title": "Etiketter",
+    "newTitle": "Ny etikett",
+    "editTitle": "Redigera etikett",
+    "namePlaceholder": "Namn (valfritt)",
+    "nameLabel": "Etikettens namn",
+    "empty": "Den här tavlan har inga etiketter än.",
+    "unnamed": "Namnlös",
+    "editNamed": "Redigera {{name}}",
+    "editUnnamed": "Redigera etikett",
+    "create": "Skapa etikett",
+    "deleted": "Etiketten ”{{name}}” har flyttats till papperskorgen",
+    "deletedUnnamed": "Den namnlösa etiketten har flyttats till papperskorgen",
+    "manage": "Etiketter…",
+    "manageTitle": "Tavlans etiketter",
+    "manageDescription": "Alla kort på tavlan delar på dem.",
+    "cards_one": "{{count}} kort",
+    "cards_other": "{{count}} kort",
+    "deleteNamed": "Radera {{name}}",
+    "deleteUnnamed": "Radera etikett",
+    "deleteConfirm": "Radera etiketten ”{{name}}”?",
+    "deleteConfirmUnnamed": "Radera den namnlösa etiketten?",
+    "deleteUsed_one": "Den tas bort från kortet som har den.",
+    "deleteUsed_other": "Den tas bort från de {{count}} kort som har den.",
+    "changed": "Etiketten ”{{name}}” har ändrats",
+    "changedUnnamed": "Den namnlösa etiketten har ändrats"
+  },
+  "linked": {
+    "mentioned": "omnämnd",
+    "unlinkNamed": "Koppla bort {{title}}",
+    "unlinkUntitled": "Koppla bort sidan",
+    "link": "Länka dokument",
+    "search": "Sök sidor…",
+    "searchLabel": "Sök sidor",
+    "noResults": "Inga resultat.",
+    "hint": "Skriv för att söka i hela arbetsytan.",
+    "unlinked": "Länken har flyttats till papperskorgen"
+  },
+  "archived": {
+    "sheetTitle": "Arkiverade kort",
+    "heading": "Arkiverade",
+    "emptyTitle": "Inget arkiverat",
+    "emptyBody": "Kort som du eller dina agenter arkiverar visas här, och du kan återställa dem.",
+    "deleteConfirm": "Flytta ”{{title}}” till papperskorgen?",
+    "loadMore": "Läs in fler",
+    "showing": "{{shown}} av {{total}}"
+  },
+  "attachments": {
+    "deleteConfirm": "Radera ”{{name}}”?",
+    "download": "Ladda ner {{name}}",
+    "actions": "Åtgärder för {{name}}",
+    "move": "Flytta till…",
+    "renameTitle": "Byt namn på fil",
+    "renameLabel": "Filnamn",
+    "moveTitle": "Flytta fil",
+    "moveDescription": "Välj kortet eller sidan som ”{{name}}” ska flyttas till. Länkarna som redan finns fortsätter att fungera.",
+    "moveSearch": "Sök efter ett kort eller en sida",
+    "moveHint": "Skriv för att söka bland kort och sidor.",
+    "moveNone": "Inga kort eller sidor med den texten.",
+    "moveCards": "Kort",
+    "movePages": "Sidor",
+    "moved": "”{{name}}” har flyttats till ”{{to}}”",
+    "uploading": "Laddar upp…",
+    "attach": "Bifoga fil",
+    "deleted": "”{{name}}” har flyttats till papperskorgen"
+  },
+  "moveBoard": {
+    "title": "Flytta till en annan tavla",
+    "pickBoard": "Välj tavla. Kortet hamnar sist i kolumnen du väljer.",
+    "pickColumn": "Välj kolumn. Kortet hamnar sist i den.",
+    "back": "En annan tavla",
+    "labels": "Kortets etiketter hör till den här tavlan: de läggs inte till på den andra. Om du ångrar flytten kommer de tillbaka.",
+    "none": "Det finns ingen annan tavla i den här arbetsytan.",
+    "moved": "Kortet har flyttats till ”{{board}}”",
+    "noColumns": "Den här tavlan har inga kolumner."
+  },
+  "toProject": {
+    "menu": "Flytta till ett annat projekt…",
+    "title": "Flytta till ett annat projekt",
+    "description": "”{{name}}” flyttas med sina kolumner, kort och etiketter.",
+    "empty": "Det finns inget annat projekt.",
+    "moved": "Tavlan har flyttats till ”{{project}}”"
+  }
+}

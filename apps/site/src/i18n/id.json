@@ -1,0 +1,39 @@
+{
+  "name": "Bahasa Indonesia",
+  "skip": "Langsung ke konten",
+  "newTab": "(terbuka di tab baru)",
+  "home": "Orqevio, beranda",
+  "nav": {
+    "main": "Utama",
+    "footer": "Kaki halaman",
+    "languages": "Bahasa",
+    "install": "Instal",
+    "privacy": "Privasi",
+    "license": "Lisensi"
+  },
+  "copy": {
+    "button": "Salin",
+    "label": "Salin perintah",
+    "done": "Disalin",
+    "failed": "Tidak dapat menyalin"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · Tugas, dokumen, dan brankas, di instans milik Anda sendiri",
+      "description": "Orqevio menyatukan tugas, dokumentasi, dan brankas terenkripsi ujung ke ujung di instans yang berada di akun Cloudflare atau server Anda. Agen AI Anda bekerja di dalamnya lewat MCP, dengan izin yang Anda pilih.",
+      "share": "Tugas, dokumen, dan brankas terenkripsi di instans milik Anda sendiri, terbuka bagi agen AI Anda lewat MCP."
+    },
+    "install": {
+      "title": "Instal Orqevio · Instans Anda di Cloudflare atau dengan Docker",
+      "description": "Instal instans Orqevio Anda dengan satu perintah di akun Cloudflare Anda, dengan tombol “Deploy to Cloudflare”, atau dengan Docker di server Anda. Panduan langkah demi langkah, masuk pertama kali, dan pembaruan."
+    },
+    "privacy": {
+      "title": "Privasi · Orqevio",
+      "description": "orqevio.com tidak menyimpan data siapa pun: tanpa cookie, tanpa analitik, dan tanpa formulir. Setiap instans Orqevio adalah milik pemiliknya dan berada di akun Cloudflare atau server pemiliknya."
+    },
+    "404": {
+      "title": "Halaman tidak ditemukan · Orqevio",
+      "description": "Halaman yang Anda cari tidak ada di orqevio.com. Kembali ke beranda atau ke panduan instalasi Orqevio."
+    }
+  }
+}

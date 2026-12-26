@@ -1,0 +1,280 @@
+{
+  "actions": {
+    "delete": "Hapus",
+    "restore": "Pulihkan",
+    "archive": "Arsipkan",
+    "rename": "Ganti nama",
+    "back": "Kembali",
+    "undo": "Urungkan"
+  },
+  "board": {
+    "region": "Papan {{name}}",
+    "archived": "Diarsipkan",
+    "actions": "Tindakan papan",
+    "rename": "Ganti nama papan",
+    "delete": "Hapus papan",
+    "empty": {
+      "title": "Papan ini belum punya kolom",
+      "body": "Buat kolom untuk tahap-tahap pekerjaan Anda."
+    },
+    "filterActive": "Filter aktif · penyeretan dinonaktifkan",
+    "removeFilter": "Hapus filter"
+  },
+  "drag": {
+    "instructions": "Untuk mengambil item, tekan Spasi. Gunakan tombol panah untuk memindahkannya, lalu tekan Spasi lagi untuk melepaskannya. Tekan Escape untuk membatalkan.",
+    "card": {
+      "picked": "Anda mengambil kartu “{{title}}”. Kolom “{{column}}”, posisi {{position}} dari {{total}}.",
+      "over": "Kartu “{{title}}” ada di kolom “{{column}}”, posisi {{position}} dari {{total}}.",
+      "outside": "Kartu “{{title}}” tidak berada di atas area pelepasan yang valid.",
+      "dropped": "Anda melepaskan kartu “{{title}}”. Kolom “{{column}}”, posisi {{position}} dari {{total}}.",
+      "droppedOutside": "Anda melepaskan kartu “{{title}}”.",
+      "cancelled": "Pemindahan kartu “{{title}}” dibatalkan."
+    },
+    "column": {
+      "picked": "Anda mengambil kolom “{{title}}”. Posisi {{position}} dari {{total}}.",
+      "over": "Kolom “{{title}}” berada di posisi {{position}} dari {{total}}.",
+      "outside": "Kolom “{{title}}” tidak berada di atas area pelepasan yang valid.",
+      "dropped": "Anda melepaskan kolom “{{title}}”. Posisi {{position}} dari {{total}}.",
+      "droppedOutside": "Anda melepaskan kolom “{{title}}”.",
+      "cancelled": "Pemindahan kolom “{{title}}” dibatalkan."
+    },
+    "item": {
+      "picked": "Anda mengambil item “{{title}}”. Posisi {{position}} dari {{total}}.",
+      "over": "Item “{{title}}” berada di posisi {{position}} dari {{total}}.",
+      "dropped": "Anda melepaskan item “{{title}}”. Posisi {{position}} dari {{total}}.",
+      "cancelled": "Pemindahan item “{{title}}” dibatalkan."
+    },
+    "checklist": {
+      "picked": "Anda mengambil daftar periksa “{{title}}”. Posisi {{position}} dari {{total}}.",
+      "over": "Daftar periksa “{{title}}” berada di posisi {{position}} dari {{total}}.",
+      "dropped": "Anda melepaskan daftar periksa “{{title}}”. Posisi {{position}} dari {{total}}.",
+      "cancelled": "Pemindahan daftar periksa “{{title}}” dibatalkan."
+    }
+  },
+  "filter": {
+    "button": "Filter",
+    "search": "Cari berdasarkan judul…",
+    "searchLabel": "Cari berdasarkan judul",
+    "hideCompleted": "Sembunyikan kartu yang selesai",
+    "due": "Tenggat",
+    "dues": {
+      "all": "Semua",
+      "overdue": "Terlambat",
+      "week": "Minggu ini",
+      "none": "Tanpa tanggal"
+    },
+    "labels": "Label",
+    "clear": "Bersihkan filter"
+  },
+  "column": {
+    "region": "Kolom {{name}}",
+    "roleDescription": "kolom",
+    "handle": "{{name}}. Klik dua kali untuk mengganti nama, tekan Spasi untuk memindahkan",
+    "name": "Nama kolom",
+    "add": "Tambah kolom",
+    "addCardTo": "Tambah kartu ke {{name}}",
+    "actions": "Tindakan untuk {{name}}",
+    "addCard": "Tambah kartu",
+    "delete": "Hapus kolom",
+    "cards": "Kartu di {{name}}",
+    "noMatches": "Tidak ada yang cocok dengan filter",
+    "dropHere": "Lepaskan kartu di sini",
+    "deleteConfirm": {
+      "title": "Hapus kolom “{{name}}”?",
+      "empty": "Kolom ini kosong.",
+      "withCards_other": "{{count}} kartunya ikut masuk ke Sampah.",
+      "withArchived_other": "{{count}} kartunya yang diarsipkan ikut masuk ke Sampah."
+    },
+    "deleted": "Kolom “{{name}}” dipindahkan ke Sampah"
+  },
+  "composer": {
+    "placeholder": "Apa yang perlu dikerjakan?",
+    "hint": "<kbd>↵</kbd> tambah · <kbd>esc</kbd> tutup",
+    "submit": "Tambah"
+  },
+  "card": {
+    "title": "Judul kartu",
+    "roleDescription": "kartu",
+    "checklist": "Daftar periksa",
+    "hasDescription": "Memiliki deskripsi",
+    "linkedDocs": "Dokumen tertaut",
+    "attachments": "Lampiran",
+    "comments": "Komentar",
+    "createdByName": "Dibuat oleh {{name}}",
+    "completedFor": "Selesai: {{title}}",
+    "a11y": {
+      "labels": "Label: {{list}}",
+      "due": "Tenggat: {{date}}",
+      "checklist": "Daftar periksa: {{done}} dari {{total}} selesai",
+      "completed": "Selesai"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "Kartu",
+    "label": "Detail kartu",
+    "gone": "Kartu ini sudah tidak ada",
+    "archived": "Diarsipkan",
+    "completed": "Selesai",
+    "agentEditing": "{{name}} sedang mengedit",
+    "agentUpdated": "{{name}} memperbarui deskripsi",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> mengubah deskripsi saat Anda sedang mengeditnya. Perubahan terakhir Anda tidak disimpan.",
+      "byOtherSession": "<strong>Sesi lain</strong> mengubah deskripsi saat Anda sedang mengeditnya. Perubahan terakhir Anda tidak disimpan.",
+      "loadTheirs": "Muat versi mereka",
+      "keepMine": "Pakai versi saya",
+      "notSaved": "Perubahan Anda pada deskripsi tidak disimpan: orang lain mengubahnya pada saat yang sama."
+    },
+    "saving": "Menyimpan…",
+    "saved": "Tersimpan",
+    "actions": "Tindakan kartu",
+    "archivedToast": "Kartu diarsipkan",
+    "deleteConfirm": {
+      "title": "Hapus kartu ini?",
+      "description": "Kartu masuk ke Sampah beserta daftar periksa, komentar, dan lampirannya. Jika hanya ingin menyembunyikannya, arsipkan saja."
+    },
+    "labels": "Label",
+    "addLabels": "Tambah label",
+    "due": "Tenggat",
+    "noDate": "Tanpa tanggal",
+    "createdBy": "Dibuat oleh",
+    "unknownCreator": "Tidak diketahui",
+    "description": "Deskripsi",
+    "descriptionPlaceholder": "Tambahkan konteks, kriteria penerimaan, atau catatan. Tekan “/” untuk menyisipkan.",
+    "descriptionLabel": "Deskripsi kartu",
+    "checklists": "Daftar periksa",
+    "addChecklist": "+ Tambah",
+    "newChecklistTitle": "Daftar periksa",
+    "checklistsEmpty": "Pecah tugas menjadi langkah-langkah yang bisa dicentang.",
+    "linkedDocs": "Dokumen tertaut",
+    "attachments": "Lampiran",
+    "comments": {
+      "title": "Komentar",
+      "titleCount_other": "Komentar · {{count}}",
+      "list": "Komentar",
+      "empty": "Belum ada komentar. Tulis perkembangan, pertanyaan, atau keputusan di sini; agen juga bisa menulis di sini.",
+      "placeholder": "Tulis komentar, atau tekan “/” untuk menyisipkan… Markdown bisa dipakai.",
+      "label": "Komentar baru",
+      "hint": "<kbd>{{mod}}</kbd>+<kbd>Enter</kbd> untuk mengirim",
+      "submit": "Kirim",
+      "edit": "Edit",
+      "editLabel": "Edit komentar",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete": "Hapus",
+      "deleted": "Komentar dipindahkan ke Sampah",
+      "edited": "(diedit)",
+      "actions": "Tindakan untuk komentar {{name}}",
+      "older": "Tampilkan komentar sebelumnya",
+      "tooLong_other": "{{count}} karakter melebihi batas {{max}}."
+    },
+    "activity": "Aktivitas",
+    "deleted": "Kartu dipindahkan ke Sampah",
+    "history": "Riwayat",
+    "moveUp": "Naikkan",
+    "moveDown": "Turunkan",
+    "moveBoard": "Pindahkan ke papan lain…"
+  },
+  "checklist": {
+    "titleLabel": "Judul daftar periksa",
+    "actions": "Tindakan daftar periksa",
+    "delete": "Hapus daftar periksa",
+    "progress": "Kemajuan",
+    "item": "Item",
+    "deleteItem": "Hapus “{{text}}”",
+    "addItem": "Tambah item",
+    "newItemPlaceholder": "Item baru, lalu Enter",
+    "newItem": "Item baru",
+    "deleted": "Daftar periksa “{{name}}” dipindahkan ke Sampah",
+    "itemDeleted": "“{{text}}” dipindahkan ke Sampah",
+    "move": "Pindahkan daftar periksa “{{title}}”",
+    "moveItem": "Pindahkan “{{text}}”"
+  },
+  "due": {
+    "today": "Hari ini",
+    "tomorrow": "Besok",
+    "monday": "Senin",
+    "inAWeek": "Seminggu lagi",
+    "remove": "Hapus tanggal"
+  },
+  "labels": {
+    "title": "Label",
+    "newTitle": "Label baru",
+    "editTitle": "Edit label",
+    "namePlaceholder": "Nama (opsional)",
+    "nameLabel": "Nama label",
+    "empty": "Papan ini belum punya label.",
+    "unnamed": "Tanpa nama",
+    "editNamed": "Edit {{name}}",
+    "editUnnamed": "Edit label",
+    "create": "Buat label",
+    "deleted": "Label “{{name}}” dipindahkan ke Sampah",
+    "deletedUnnamed": "Label tanpa nama dipindahkan ke Sampah",
+    "manage": "Label…",
+    "manageTitle": "Label papan",
+    "manageDescription": "Label ini dipakai bersama oleh semua kartu di papan ini.",
+    "cards_other": "{{count}} kartu",
+    "deleteNamed": "Hapus {{name}}",
+    "deleteUnnamed": "Hapus label",
+    "deleteConfirm": "Hapus label “{{name}}”?",
+    "deleteConfirmUnnamed": "Hapus label tanpa nama?",
+    "deleteUsed_other": "Label akan dilepas dari {{count}} kartu yang memakainya.",
+    "changed": "Label “{{name}}” diubah",
+    "changedUnnamed": "Label tanpa nama diubah"
+  },
+  "linked": {
+    "mentioned": "disebut",
+    "unlinkNamed": "Lepas tautan {{title}}",
+    "unlinkUntitled": "Lepas tautan halaman",
+    "link": "Tautkan dokumen",
+    "search": "Cari halaman…",
+    "searchLabel": "Cari halaman",
+    "noResults": "Tidak ada hasil.",
+    "hint": "Ketik untuk mencari di seluruh ruang kerja.",
+    "unlinked": "Tautan dipindahkan ke Sampah"
+  },
+  "archived": {
+    "sheetTitle": "Kartu yang diarsipkan",
+    "heading": "Diarsipkan",
+    "emptyTitle": "Belum ada yang diarsipkan",
+    "emptyBody": "Kartu yang diarsipkan oleh Anda atau agen Anda muncul di sini, dan Anda bisa memulihkannya.",
+    "deleteConfirm": "Pindahkan “{{title}}” ke Sampah?",
+    "loadMore": "Muat lebih banyak",
+    "showing": "{{shown}} dari {{total}}"
+  },
+  "attachments": {
+    "deleteConfirm": "Hapus “{{name}}”?",
+    "download": "Unduh {{name}}",
+    "actions": "Tindakan untuk {{name}}",
+    "move": "Pindahkan ke…",
+    "renameTitle": "Ganti nama file",
+    "renameLabel": "Nama file",
+    "moveTitle": "Pindahkan file",
+    "moveDescription": "Pilih kartu atau halaman tujuan untuk “{{name}}”. Tautan yang sudah ada tetap berfungsi.",
+    "moveSearch": "Cari kartu atau halaman",
+    "moveHint": "Ketik untuk mencari kartu dan halaman.",
+    "moveNone": "Tidak ada kartu atau halaman dengan teks itu.",
+    "moveCards": "Kartu",
+    "movePages": "Halaman",
+    "moved": "“{{name}}” dipindahkan ke “{{to}}”",
+    "uploading": "Mengunggah…",
+    "attach": "Lampirkan file",
+    "deleted": "“{{name}}” dipindahkan ke Sampah"
+  },
+  "moveBoard": {
+    "title": "Pindahkan ke papan lain",
+    "pickBoard": "Pilih papannya. Kartu masuk ke bagian paling bawah kolom yang Anda pilih.",
+    "pickColumn": "Pilih kolomnya. Kartu masuk ke bagian paling bawahnya.",
+    "back": "Papan lain",
+    "labels": "Labelnya milik papan ini: label tidak akan ditambahkan di papan lain. Mengurungkan pemindahan akan mengembalikannya.",
+    "none": "Tidak ada papan lain di ruang kerja ini.",
+    "moved": "Kartu dipindahkan ke “{{board}}”",
+    "noColumns": "Papan ini belum punya kolom."
+  },
+  "toProject": {
+    "menu": "Pindahkan ke proyek lain…",
+    "title": "Pindahkan ke proyek lain",
+    "description": "“{{name}}” pindah beserta kolom, kartu, dan labelnya.",
+    "empty": "Tidak ada proyek lain.",
+    "moved": "Papan dipindahkan ke “{{project}}”"
+  }
+}

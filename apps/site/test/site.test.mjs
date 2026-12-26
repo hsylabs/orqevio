@@ -23,7 +23,7 @@ describe('the public website', () => {
 
   it.each(pages)('$file is a complete page in its language without inline code', ({ lang, file }) => {
     const html = read(file)
-    expect(html).toMatch(new RegExp(`^<!doctype html>\\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}">`))
+    expect(html).toMatch(new RegExp(`^<!doctype html>\\n<html lang="${lang === 'pt' ? 'pt-BR' : lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`))
     expect(html).toMatch(/<title>[^<]+<\/title>/)
     expect(html).toMatch(/<meta name="description" content="[^"]{40,}" \/>/)
     expect(html).toContain('<meta name="viewport"')

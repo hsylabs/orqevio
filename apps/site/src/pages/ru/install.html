@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Руководство по установке</span>
+      <h1>Установите свой экземпляр</h1>
+      <p class="lead">Выберите, где он будет жить: в вашем аккаунте Cloudflare (командой или кнопкой) или на вашем сервере с Docker. Во всех трёх случаях экземпляр ваш и работает одинаково.</p>
+      <nav class="toc" aria-label="На этой странице">
+        <a href="#command">Командой</a>
+        <a href="#button">Кнопкой</a>
+        <a href="#docker">С Docker</a>
+        <a href="#access">Первый вход</a>
+        <a href="#app">Как приложение</a>
+        <a href="#backups">Резервные копии и экспорт</a>
+        <a href="#agents">Подключение агентов</a>
+        <a href="#update">Обновление</a>
+        <a href="#uninstall">Удаление</a>
+        <a href="#costs">Расходы</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">Командой <span class="badge">Рекомендуется</span></h2>
+    <p>Экземпляр устанавливается в ваш собственный аккаунт Cloudflare: Worker с веб-приложением, API и MCP, база данных SQLite и бакеты R2 для вложений и резервных копий.</p>
+    <p><strong>Вам понадобятся</strong> аккаунт Cloudflare (достаточно бесплатного тарифа) и Node.js 22.12 или новее.</p>
+    <p class="note"><strong>Прежде чем начать, включите R2</strong> в панели Cloudflare, в разделе <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>. Входящий в тариф объём бесплатен (10 ГБ места в месяц), хотя Cloudflare может попросить указать способ оплаты. R2 нужен для обоих способов установки на Cloudflare: и командой, и кнопкой.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>Открывается браузер, чтобы вы вошли в Cloudflare.</li>
+      <li>Вы выбираете имя экземпляра (по умолчанию <code>orqevio</code>), которое входит в его адрес.</li>
+      <li>Установщик разворачивает экземпляр и создаёт его бакеты — для вложений и резервных копий.</li>
+      <li>Он показывает адрес (<code>https://orqevio.&lt;your-subdomain&gt;.workers.dev</code>) и одноразовый <strong>код настройки</strong>.</li>
+    </ol>
+    <p>Откройте адрес и выполните <a href="#access">первый вход</a>.</p>
+    <ul>
+      <li><strong>Несколько экземпляров:</strong> добавьте <code>--name &lt;name&gt;</code> к любой команде.</li>
+      <li><strong>Несколько аккаунтов Cloudflare:</strong> установщик спросит, какой использовать, или укажите его через <code>--account &lt;id&gt;</code>.</li>
+      <li><strong>Если браузер не открывается</strong> для входа, откройте ссылку, которую покажет установщик. Если и это не помогает, войдите отдельно командой <code>npx wrangler login --browser=false</code> и запустите установщик ещё раз.</li>
+      <li><strong>Язык:</strong> установщик говорит на языке вашего терминала; другой выбирается через <code>--lang &lt;code&gt;</code>.</li>
+      <li><strong>Конфиденциальность:</strong> установщик отключает телеметрию Wrangler, если только вы не включили её сами, и работает во временной папке, которую удаляет по завершении.</li>
+    </ul>
+
+    <h2 id="button">Кнопкой</h2>
+    <p>Если вы хотите хранить экземпляр в собственном репозитории на GitHub или GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare создаст небольшой репозиторий в вашем аккаунте GitHub или GitLab, запросит код настройки (<code>SETUP_CODE</code>), который вы придумываете сами, и развернёт экземпляр. После этого:</p>
+    <ul>
+      <li>Каждое изменение в этом репозитории разворачивается автоматически.</li>
+      <li>Dependabot предлагает новые версии Orqevio в пул-реквесте; когда вы его объединяете, экземпляр обновляется.</li>
+      <li>Если вы потеряете ключ, измените секрет <code>SETUP_CODE</code> в панели Cloudflare и нажмите «Потеряли ключ?» на экране входа.</li>
+    </ul>
+
+    <h2 id="docker">С Docker на вашем сервере</h2>
+    <p>Один контейнер (для amd64 и arm64) с базой данных SQLite и вложениями в томе. Скачайте конфигурацию:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>Отредактируйте <code>.env</code>: укажите в <code>APP_URL</code> публичный адрес вашего экземпляра (например, <code>https://orqevio.your-domain.com</code>) и, если хотите, свой <code>SETUP_CODE</code> не менее чем из 12 букв или цифр. Затем:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>Экземпляр слушает порт 3000. Поставьте его за обратным прокси с HTTPS (Caddy, Nginx или Traefik) и добавьте <code>TRUST_PROXY=true</code> в <code>.env</code>.</p>
+    <p><strong>Резервные копии:</strong> экземпляр каждый день сам делает резервную копию в папку <code>backups</code> своего тома и хранит 7 самых свежих ежедневных копий, 7 самых свежих созданных вручную и копию, сделанную перед последним восстановлением (см. <a href="#backups">Резервные копии и экспорт</a>). Чтобы хранить их ещё и вне сервера, время от времени копируйте их наружу:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>Чтобы сделать резервную копию вручную, не останавливая экземпляр, сохраните копию базы данных на ходу и скопируйте её из контейнера вместе с вложениями из папки <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>Чтобы восстановить её, остановите экземпляр и следуйте шагам из <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (откроется в новой вкладке)</span></a>. Можно также скопировать весь том <code>orqevio-data</code>, пока экземпляр остановлен.</p>
+
+    <h2 id="access">Первый вход</h2>
+    <ol>
+      <li><strong>Закрепите экземпляр за собой.</strong> Откройте его адрес и введите код настройки и своё имя. На Cloudflare код выдаёт установщик; с Docker это <code>SETUP_CODE</code> из <code>.env</code> или, если вы его не задавали, код из журнала контейнера (<code>docker compose logs app</code>).</li>
+      <li><strong>Сохраните ключ доступа.</strong> Orqevio создаёт случайный 160-битный ключ и показывает его только один раз. Сохраните его в менеджере паролей: чтобы войти с любого устройства, нужен только он.</li>
+      <li><strong>Если вы его потеряете,</strong> получите новый код командой <code>npx create-orqevio@latest recover</code> (Cloudflare) или <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) и введите его в разделе «Потеряли ключ?». На хранилище это не влияет: сервер никогда не знает его мастер-пароль.</li>
+    </ol>
+    <p>Экземпляр говорит на языке, который использует ваш браузер в момент, когда вы закрепляете экземпляр за собой: на английском, испанском, французском, португальском, итальянском, немецком, нидерландском, польском, шведском, русском, турецком, индонезийском, вьетнамском, арабском, хинди, тайском, японском, корейском или китайском (упрощённом или традиционном). Сменить язык можно в любой момент в разделе <strong>Настройки</strong>.</p>
+    <p class="note"><strong>Ваши данные — ваша ответственность.</strong> Orqevio предоставляется «как есть», без гарантий. Берегите ключ доступа и ключ восстановления хранилища, храните резервные копии ещё где-нибудь и время от времени экспортируйте хранилище.</p>
+
+    <h2 id="app">Как приложение на телефоне и компьютере</h2>
+    <p>Ваш экземпляр можно установить как приложение со своим значком и окном. Ему по-прежнему нужна связь с экземпляром, и обновляется оно вместе с ним. Экземпляр должен быть доступен по HTTPS.</p>
+    <ul>
+      <li><strong>iPhone и iPad:</strong> откройте свой экземпляр в Safari, нажмите <strong>Share</strong> и выберите <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Android:</strong> откройте свой экземпляр в Chrome, откройте меню ⋮ и выберите <strong>Install and create shortcut</strong> → <strong>Install</strong> (или <strong>Add to Home screen</strong>).</li>
+      <li><strong>Компьютер:</strong> в Chrome или Edge нажмите значок установки в адресной строке; в Safari на Mac — <strong>File → Add to Dock</strong>.</li>
+    </ul>
+    <p>При первом запуске оно может снова запросить ключ доступа.</p>
+
+    <h2 id="backups">Резервные копии и экспорт</h2>
+    <p>Экземпляр каждый день сам делает резервную копию, включая хранилище, корзину, историю и вложения, и хранит 7 самых свежих ежедневных копий, 7 самых свежих созданных вручную и копию, сделанную перед последним восстановлением: с Docker — в папке <code>backups</code> своего тома, на Cloudflare — в R2-бакете <code>&lt;name&gt;-backups</code> вашего аккаунта. В разделе <strong>Настройки → Резервные копии</strong> их можно посмотреть, создать новую кнопкой <strong>Создать копию сейчас</strong> и восстановить любую, введя ключ доступа. Перед восстановлением экземпляр делает резервную копию себя в нынешнем виде, чтобы можно было вернуться.</p>
+    <p><strong>Настройки → Экспорт данных</strong> скачивает ZIP, который можно читать и без Orqevio: задачи каждого рабочего пространства в JSON, его документы в Markdown и вложения. У хранилища есть свой зашифрованный экспорт.</p>
+    <p>Экземпляры, установленные на Cloudflare до версии 1.2.0, получают бакет для резервных копий при следующем обновлении.</p>
+
+    <h2 id="agents">Подключение агентов</h2>
+    <p>MCP-адрес вашего экземпляра — <code>https://&lt;your-copy&gt;/mcp</code>.</p>
+    <ul>
+      <li><strong>Claude в вебе, на компьютере и мобильных устройствах:</strong> добавьте пользовательский коннектор с этим адресом. Экземпляр запросит ваше разрешение на экране, где вы выбираете рабочее пространство и что ему можно делать. Экземпляр должен быть доступен из интернета по HTTPS; на Cloudflare это уже так.</li>
+      <li><strong>Claude Code, Cursor, VS Code и другие:</strong> в разделе <strong>Агенты → Подключить агента</strong> вы создаёте токен, и приложение выдаёт конфигурацию, которую нужно вставить.</li>
+    </ul>
+    <p class="note agent">Ни один агент не может прочитать хранилище, даже в зашифрованном виде. Всё, что агент удаляет, попадает в корзину, и очистить её или вернуть удалённое можете только вы.</p>
+
+    <h2 id="update">Обновление</h2>
+    <p>Когда выходит новая версия, экземпляр сообщает об этом в разделе <strong>Настройки → Этот экземпляр</strong> и показывает точный шаг для вашего способа установки. Ваши данные, ключ и хранилище всегда сохраняются.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Способ установки</th><th scope="col">Как обновить</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Командой</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>Кнопкой</td><td>Объедините пул-реквест Dependabot в своём репозитории</td></tr>
+          <tr><td>С Docker</td><td><code>docker compose pull</code> и <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">Удаление</h2>
+    <p><strong>Настройки → Удаление Orqevio</strong> удаляет всё навсегда: рабочие пространства, документы, вложения, хранилище и доступ ваших агентов. Вы подтверждаете это ключом доступа и вводом имени экземпляра. Затем экземпляр показывает, как убрать то, что осталось.</p>
+    <p class="note"><strong>Сначала заберите то, что хотите сохранить.</strong> <strong>Настройки → Экспорт данных</strong> скачивает ZIP; у хранилища есть свой зашифрованный экспорт.</p>
+    <h3>Если устанавливали командой</h3>
+    <p>Со своего компьютера <code>npx create-orqevio@latest uninstall</code> делает всё сам, без захода в «Настройки»: спрашивает, удалить ли и резервные копии, просит ввести имя экземпляра и, если в бакетах ещё есть файлы, запрашивает адрес экземпляра, чтобы сначала их очистить. Добавьте <code>--name &lt;name&gt;</code>, если ваш экземпляр называется не <code>orqevio</code>.</p>
+    <h3>Если устанавливали кнопкой</h3>
+    <p>В таком порядке:</p>
+    <ol>
+      <li>В своём экземпляре: <strong>Настройки → Удаление Orqevio</strong>. Он удалит ваши данные и вложения и позволит сохранить или удалить резервные копии. Затем покажет, что осталось, с названиями Worker и бакетов.</li>
+      <li>В Cloudflare удалите Worker: <strong>Workers &amp; Pages → ваш Worker → Settings → Delete</strong>.</li>
+      <li>Удалите два R2-бакета, названные на том экране, — для вложений и для резервных копий: <strong>R2 → бакет → Settings → Delete Bucket</strong>. Сначала бакет нужно очистить (<strong>Empty Bucket</strong>, там же). Бакет с резервными копиями оставьте, если, возможно, снова установите экземпляр и восстановите их.</li>
+      <li>В GitHub или GitLab удалите репозиторий, созданный кнопкой.</li>
+      <li>В Cloudflare откройте <strong>My Profile → API Tokens</strong> и удалите токен сборки, если он больше нигде не используется.</li>
+    </ol>
+    <h3>С Docker</h3>
+    <ol>
+      <li>Чтобы сохранить резервные копии, сначала скопируйте их из папки, в которую вы устанавливали: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Если вы меняли <code>BACKUP_DIR</code>, скопируйте вместо этого ту папку. Если это папка вашего сервера, смонтированная в контейнер, копировать нечего: копии останутся там.</li>
+      <li><code>docker compose down -v</code> удаляет контейнеры и том со всем содержимым.</li>
+      <li>Удалите скачанные файлы, <code>docker-compose.yml</code> и <code>.env</code>.</li>
+    </ol>
+
+    <h2 id="costs">Расходы</h2>
+    <p>Orqevio бесплатен. С Docker вы платите за свой сервер. На Cloudflare для личного использования хватает бесплатного тарифа:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Ресурс</th><th scope="col">Бесплатный тариф</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Запросы</td><td>100 000 в день</td></tr>
+          <tr><td>Процессорное время</td><td>10 мс на запрос; при обычном использовании хватает 1–5 мс</td></tr>
+          <tr><td>База данных</td><td>1 ГБ на экземпляр</td></tr>
+          <tr><td>Вложения (R2)</td><td>10 ГБ и 1 миллион операций записи в месяц</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Лимиты указаны по состоянию на ноябрь 2026 года. Актуальные смотрите в документации Cloudflare.</p>
+  </div>

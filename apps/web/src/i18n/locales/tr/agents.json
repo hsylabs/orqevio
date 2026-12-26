@@ -1,0 +1,199 @@
+{
+  "title": "Ajanlar",
+  "connect": "Ajan bağla",
+  "intro": {
+    "title": "Ajanlarınız, net izinlerle",
+    "body": "Belgelere bakmak, görev oluşturmak ve panoları yeniden düzenlemek için MCP uyumlu herhangi bir istemciyi bağlayın. Her belirteç tek bir çalışma alanına aittir ve yalnızca izin verdiklerinizi yapabilir.",
+    "endpoint": "Uç nokta",
+    "copyEndpoint": "Uç noktayı kopyala",
+    "endpointCopied": "Uç nokta kopyalandı",
+    "oauth": "Claude’da (web, masaüstü ve mobil) bu uç noktayla özel bir bağlayıcı ekleyin. Belirteç gerekmez: izin burada istenir. OAuth destekleyen her istemci aynı şekilde çalışır."
+  },
+  "vault": {
+    "title": "Kasa onların erişemeyeceği yerde",
+    "unreadable": "Hiçbir belirteç kasayı şifreli hâliyle bile okuyamaz: sunucu, hiçbir veriye dokunmadan isteği reddeder.",
+    "noDeletes": "Ajanların sildikleri çöp kutusuna gider: onu yalnızca siz boşaltırsınız ve her değişikliği geçmişten geri alabilirsiniz.",
+    "logged": "Her işlem kaydedilir ve uygulamada canlı olarak izleyebilirsiniz."
+  },
+  "tokens": {
+    "active": "Etkin bağlantılar",
+    "emptyTitle": "Henüz hiç ajan bağlamadınız",
+    "emptyBody": "Bir belirteç oluşturup yapılandırmayı Claude Code, Cursor, VS Code veya Claude Desktop’a yapıştırın.",
+    "inactive_one": "{{count}} iptal edilmiş veya süresi dolmuş",
+    "inactive_other": "{{count}} iptal edilmiş veya süresi dolmuş",
+    "elsewhere": "Diğer çalışma alanlarında da erişimleriniz var:",
+    "elsewhereLink": "{{name}} ({{count}})"
+  },
+  "activity": {
+    "title": "Ajan etkinliği",
+    "titleFor": "“{{name}}” adlı ajanın etkinliği",
+    "showAll": "Tümünü göster",
+    "loading": "Yükleniyor…",
+    "empty": "Bu çalışma alanında bir ajan çalıştığında burada görürsünüz.",
+    "older": "Daha eski etkinlikleri göster"
+  },
+  "tools": {
+    "title": "MCP araçları",
+    "show_one": "{{count}} aracı göster",
+    "show_other": "{{count}} aracın tümünü göster",
+    "hide": "Araçları gizle",
+    "footnote": "Her ajan yalnızca izinlerinin elverdiği araçları görür.",
+    "scopes": {
+      "read": "Okuma",
+      "write": "Yazma",
+      "tasksRead": "Görevler · okuma",
+      "tasksWrite": "Görevler · yazma",
+      "docsRead": "Belgeler · okuma",
+      "docsWrite": "Belgeler · yazma",
+      "organize": "Silebilir ve taşıyabilir"
+    },
+    "descriptions": {
+      "listProjects": "Projeler, panolar ve sayfa ana hatları",
+      "search": "Kartlarda ve sayfalarda arama",
+      "readAttachments": "Metin ve görsel ekleri okuma",
+      "readBoards": "Sütunlar, kartlar, yorumlar, kontrol listeleri ve bağlantılar",
+      "editCards": "Kart oluşturma, düzenleme ve taşıma",
+      "archiveCard": "Arşivleme (uygulamadan geri yüklenebilir)",
+      "comments": "Kartlara yorum yapma ve kendi yorumlarını düzenleme",
+      "organizeBoards": "Panoları yeniden düzenleme",
+      "labels": "Etiketler ve kontrol listeleri",
+      "readPages": "Sayfa ağacı ve Markdown içeriği",
+      "writePages": "Sürüm denetimiyle oluşturma ve güncelleme",
+      "movePage": "Sayfaları kendi projeleri içinde taşıma",
+      "uploadAttachment": "Kartlara ve sayfalara dosya ekleme ve dosyaları yeniden adlandırma",
+      "linkCard": "Görevleri ve belgeleri bağlama",
+      "createProject": "Proje oluşturma",
+      "deleteTasks": "Kartları, panoları, sütunları, etiketleri, kontrol listelerini ve kendi yorumlarını silme (çöp kutusuna)",
+      "deleteDocs": "Sayfaları, projeleri ve ekleri silme (çöp kutusuna)",
+      "moveElsewhere": "Panoları ve sayfaları başka bir projeye taşıma, ekleri taşıma ve kartların sayfalarla bağlantısını kaldırma"
+    }
+  },
+  "revoke": {
+    "action": "İptal et",
+    "title": "“{{name}}” erişimi iptal edilsin mi?",
+    "description": "Ajan erişimini hemen kaybeder. Geçmiş etkinliği saklanır.",
+    "confirm": "Erişimi iptal et",
+    "done": "Erişim iptal edildi"
+  },
+  "rename": {
+    "action": "“{{name}}” adlı erişimi yeniden adlandır",
+    "title": "Erişimi yeniden adlandır",
+    "done": "Erişim yeniden adlandırıldı"
+  },
+  "token": {
+    "oauth": {
+      "plain": "OAuth ile bağlandı · dönüş: {{name}}",
+      "computer": "OAuth ile bağlandı · dönüş: bu bilgisayardaki {{name}}",
+      "app": "OAuth ile bağlandı · dönüş: bu bilgisayardaki “{{name}}” uygulaması"
+    },
+    "access": {
+      "tasks": {
+        "none": "Görevler: Erişim yok",
+        "read": "Görevler: Okuma",
+        "write": "Görevler: Okuma ve yazma"
+      },
+      "docs": {
+        "none": "Belgeler: Erişim yok",
+        "read": "Belgeler: Okuma",
+        "write": "Belgeler: Okuma ve yazma"
+      }
+    },
+    "vaultNever": "Kasa: asla",
+    "lastUsed": "Son kullanım",
+    "created": "Oluşturulma",
+    "revoked": "İptal edildi",
+    "expires": "Sona erme",
+    "expiresUnused": "Kullanılmazsa sona erme",
+    "never": "Hiçbir zaman",
+    "idle": "{{days}} gündür kullanılmadı",
+    "showActivity": "Etkinliğini görüntüle",
+    "organize": {
+      "pill": "Silme ve taşıma",
+      "hint": "Silinenler çöp kutusuna gider; geri gelip gelmeyeceğine siz karar verirsiniz.",
+      "on": "{{name}} artık silebilir ve taşıyabilir",
+      "off": "{{name}} artık silemez ve taşıyamaz"
+    },
+    "expired": "Süresi doldu",
+    "projects": {
+      "all": "Tüm projeler",
+      "noneLeft": "Projeleri artık yok: hiçbir şey görmüyor.",
+      "change": "Değiştir",
+      "changeOf": "“{{name}}” için projeleri değiştir",
+      "title": "“{{name}}” için projeler",
+      "saved": "Projeler güncellendi",
+      "noCreate": "Proje oluşturmaz"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "Erişim yok",
+      "read": "Okuma",
+      "write": "Okuma ve yazma"
+    },
+    "tasks": {
+      "label": "Görevler",
+      "hint": "Panolar, sütunlar, kartlar ve kontrol listeleri",
+      "group": "Görevlere erişim"
+    },
+    "docs": {
+      "label": "Belgeler",
+      "hint": "Sayfalar ve Markdown içerikleri",
+      "group": "Belgelere erişim"
+    },
+    "vault": {
+      "label": "Kasa",
+      "hint": "Ajanlar asla erişemez",
+      "blocked": "Engellendi"
+    },
+    "atLeastOne": "En az bir alana okuma erişimi verin.",
+    "organize": {
+      "label": "Silebilir ve taşıyabilir",
+      "hint": "Sildikleri çöp kutusuna gider; oradan geri getirebilirsiniz. Taşıma; panoları ve sayfaları başka bir projeye, kartları başka bir panoya, ekleri başka bir karta veya sayfaya taşımayı kapsar.",
+      "needsWrite": "Bir alana okuma ve yazma erişimi gerekir."
+    },
+    "projects": {
+      "label": "Projeler",
+      "group": "Erişebileceği projeler",
+      "all": "Tümü",
+      "some": "Yalnızca bazıları",
+      "hintAll": "Sonradan oluşturacaklarınız dahil tümü.",
+      "hintSome": "Yalnızca işaretlenenler. Sonradan oluşturacaklarınız dahil edilmez.",
+      "list": "Seçilebilecek projeler",
+      "empty": "Bu çalışma alanında henüz proje yok.",
+      "pickOne": "En az bir proje seçin.",
+      "documentation": "Dokümantasyon",
+      "create": "Proje oluşturabilir",
+      "createHintAll": "Yeni dokümantasyon da.",
+      "createHintSome": "Oluşturduğu projeler listesine eklenir."
+    }
+  },
+  "kit": {
+    "clients": "MCP istemcisi",
+    "terminal": "Terminal",
+    "copy": "Yapılandırmayı kopyala",
+    "copied": "Yapılandırma kopyalandı",
+    "desktopNote": "Claude Desktop, kimlik doğrulama üst bilgisini göndermek için mcp-remote köprüsünü (Node.js) kullanır.",
+    "httpNote": "Bearer kimlik doğrulamalı Streamable HTTP aktarımı. İstemci sunucuyu bulamazsa istemciyi yeniden başlatın."
+  },
+  "create": {
+    "description": "“{{workspace}}” için bir belirteç oluşturun. Belirteç yalnızca bu çalışma alanına erişebilir ve yalnızca burada izin verdiklerinizi yapabilir.",
+    "descriptionFallback": "Bu çalışma alanı için bir belirteç oluşturun. Belirteç yalnızca bu çalışma alanına erişebilir ve yalnızca burada izin verdiklerinizi yapabilir.",
+    "name": "Ajan adı",
+    "namePlaceholder": "örn. Claude Code, Cursor, Destek asistanı",
+    "expiry": "Geçerlilik süresi",
+    "expiries": {
+      "30": "30 gün",
+      "90": "90 gün",
+      "365": "1 yıl",
+      "never": "Süresiz"
+    },
+    "submit": "Belirteç oluştur"
+  },
+  "created": {
+    "title": "“{{name}}” hazır",
+    "description": "Belirteci şimdi kopyalayın. Güvenlik için yalnızca parmak izini saklıyoruz, bu yüzden onu bir daha göremeyeceksiniz.",
+    "copy": "Belirteci kopyala",
+    "copied": "Belirteç kopyalandı",
+    "done": "Tamam"
+  }
+}

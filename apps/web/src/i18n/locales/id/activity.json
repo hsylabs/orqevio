@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> membuat kartu <target>“{{target}}”</target>",
+      "created_self": "<actor>{{actor}}</actor> membuat kartu ini",
+      "updated": "<actor>{{actor}}</actor> mengedit kartu <target>“{{target}}”</target>",
+      "updated_self": "<actor>{{actor}}</actor> mengedit kartu ini",
+      "moved": "<actor>{{actor}}</actor> memindahkan kartu <target>“{{target}}”</target>",
+      "moved_self": "<actor>{{actor}}</actor> memindahkan kartu ini",
+      "reordered": "<actor>{{actor}}</actor> mengubah urutan kartu <target>“{{target}}”</target>",
+      "reordered_self": "<actor>{{actor}}</actor> mengubah urutan kartu ini",
+      "archived": "<actor>{{actor}}</actor> mengarsipkan kartu <target>“{{target}}”</target>",
+      "archived_self": "<actor>{{actor}}</actor> mengarsipkan kartu ini",
+      "restored": "<actor>{{actor}}</actor> memulihkan kartu <target>“{{target}}”</target>",
+      "restored_self": "<actor>{{actor}}</actor> memulihkan kartu ini",
+      "completed": "<actor>{{actor}}</actor> menandai kartu <target>“{{target}}”</target> selesai",
+      "completed_self": "<actor>{{actor}}</actor> menandai kartu ini selesai",
+      "uncompleted": "<actor>{{actor}}</actor> menandai kartu <target>“{{target}}”</target> belum selesai",
+      "uncompleted_self": "<actor>{{actor}}</actor> menandai kartu ini belum selesai",
+      "deleted": "<actor>{{actor}}</actor> menghapus kartu <target>“{{target}}”</target>",
+      "deleted_self": "<actor>{{actor}}</actor> menghapus kartu ini",
+      "checklist": "<actor>{{actor}}</actor> memperbarui daftar periksa di <target>“{{target}}”</target>",
+      "checklist_self": "<actor>{{actor}}</actor> memperbarui daftar periksa",
+      "linked": "<actor>{{actor}}</actor> menautkan dokumen ke <target>“{{target}}”</target>",
+      "linked_self": "<actor>{{actor}}</actor> menautkan dokumen",
+      "unlinked": "<actor>{{actor}}</actor> melepas tautan dokumen dari <target>“{{target}}”</target>",
+      "unlinked_self": "<actor>{{actor}}</actor> melepas tautan dokumen",
+      "commented": "<actor>{{actor}}</actor> mengomentari kartu <target>“{{target}}”</target>",
+      "commented_self": "<actor>{{actor}}</actor> berkomentar",
+      "comment_edited": "<actor>{{actor}}</actor> mengedit komentar di <target>“{{target}}”</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor> mengedit komentar",
+      "comment_deleted": "<actor>{{actor}}</actor> menghapus komentar di <target>“{{target}}”</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor> menghapus komentar"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> membuat kolom <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> mengganti nama kolom <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> mengubah urutan kolom <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> menghapus kolom <target>“{{target}}”</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> membuat papan <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> mengganti nama papan <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> memindahkan papan <target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> mengubah urutan papan <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> menghapus papan <target>“{{target}}”</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> membuat halaman <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> mengedit halaman <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> memindahkan halaman <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> menghapus halaman <target>“{{target}}”</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> membuat proyek <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> memperbarui proyek <target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> mengubah urutan proyek <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> menghapus proyek <target>“{{target}}”</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> membuat label",
+      "updated": "<actor>{{actor}}</actor> mengedit label",
+      "deleted": "<actor>{{actor}}</actor> menghapus label"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> memulihkan <target>“{{target}}”</target> dari Sampah",
+      "purged": "<actor>{{actor}}</actor> menghapus permanen <target>“{{target}}”</target>",
+      "restoredComment": "<actor>{{actor}}</actor> memulihkan komentar di <target>“{{target}}”</target> dari Sampah",
+      "purgedComment": "<actor>{{actor}}</actor> menghapus permanen komentar di <target>“{{target}}”</target>"
+    },
+    "other": "<actor>{{actor}}</actor> membuat perubahan"
+  },
+  "detail": {
+    "movedTo": "ke {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "di {{column}}",
+    "linkedPage": "“{{page}}”"
+  },
+  "viaMcp": "lewat MCP",
+  "inTrash": "di Sampah"
+}

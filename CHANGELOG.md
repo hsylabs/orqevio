@@ -7,6 +7,12 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **Eight more languages: Arabic, Russian, Turkish, Hindi, Indonesian, Vietnamese, Thai and Swedish.** The app, the installer (`--lang`), the website and the default columns and workspace of a new copy speak them, which makes twenty.
+  - **Arabic reads from right to left**: the whole app and the website’s Arabic pages are mirrored.
+  - **Each block of a text reads in its own direction**, whatever the app’s language: an Arabic paragraph, list or quote in an app in English, and the other way round. Titles and comments too. The Markdown stays as it is.
+  - A browser set to one of them now gets Orqevio in it instead of English, at sign-in and when a copy is claimed. A language already chosen in **Settings** stays.
+  - Tables read dates and times as these languages write them, and add up their currencies.
+  - In Thai, dates are written with Gregorian years, so they match what others see; a table with Buddhist-era years is read too.
 - **Four more languages: Chinese (Simplified and Traditional), Korean and Polish.** The app, the installer, the website and the default columns and workspace of a new copy speak them, which makes twelve.
   - A browser set to one of them now gets Orqevio in it instead of English: at sign-in, and when a copy is claimed. A language already chosen in **Settings** stays as it is.
   - Chinese follows the browser's script or region: Traditional for Taiwan, Hong Kong and Macau, Simplified otherwise.

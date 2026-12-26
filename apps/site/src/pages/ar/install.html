@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">دليل التثبيت</span>
+      <h1>ثبّت مثيلك</h1>
+      <p class="lead">اختر أين سيعمل: في حسابك على Cloudflare، بأمر أو بزر، أو على خادمك باستخدام Docker. وفي الحالات الثلاث يكون المثيل ملكك ويعمل بالطريقة نفسها.</p>
+      <nav class="toc" aria-label="في هذه الصفحة">
+        <a href="#command">بأمر</a>
+        <a href="#button">بالزر</a>
+        <a href="#docker">باستخدام Docker</a>
+        <a href="#access">أول تسجيل دخول</a>
+        <a href="#app">كتطبيق</a>
+        <a href="#backups">النسخ الاحتياطية والتصدير</a>
+        <a href="#agents">ربط الوكلاء</a>
+        <a href="#update">التحديث</a>
+        <a href="#uninstall">إلغاء التثبيت</a>
+        <a href="#costs">التكاليف</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">بأمر <span class="badge">موصى به</span></h2>
+    <p>يُثبَّت مثيلك في حسابك الخاص على Cloudflare: Worker يضم تطبيق الويب وواجهة API وMCP، وقاعدة بيانات SQLite، وحاويات R2 للمرفقات والنسخ الاحتياطية.</p>
+    <p><strong>تحتاج إلى</strong> حساب على Cloudflare (الخطة المجانية تكفي) وNode.js 22.12 أو أحدث.</p>
+    <p class="note"><strong>قبل أن تبدأ، فعّل R2</strong> في لوحة تحكم Cloudflare، ضمن <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>. الاستخدام المشمول مجاني (10 غيغابايت من التخزين شهريًا)، مع أن Cloudflare قد يطلب وسيلة دفع. وتحتاج إليه طريقتا التثبيت على Cloudflare كلتاهما: الأمر والزر.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>يُفتح متصفحك لتسجّل الدخول إلى Cloudflare.</li>
+      <li>تختار اسمًا للمثيل (<code>orqevio</code> افتراضيًا)، ويصبح جزءًا من عنوانه.</li>
+      <li>ينشر المثبِّت المثيل وينشئ حاوياته، للمرفقات وللنسخ الاحتياطية.</li>
+      <li>يعرض لك العنوان (<code>https://orqevio.&lt;your-subdomain&gt;.workers.dev</code>) و<strong>رمز إعداد</strong> يُستخدم مرة واحدة.</li>
+    </ol>
+    <p>افتح العنوان واتّبع خطوات <a href="#access">أول تسجيل دخول</a>.</p>
+    <ul>
+      <li><strong>عدة مثيلات:</strong> أضف <code>--name &lt;name&gt;</code> إلى أي أمر.</li>
+      <li><strong>عدة حسابات على Cloudflare:</strong> يسألك المثبِّت أيها تستخدم، أو مرّره باستخدام <code>--account &lt;id&gt;</code>.</li>
+      <li><strong>إن لم يُفتح المتصفح</strong> لتسجيل الدخول، فافتح الرابط الذي يعرضه المثبِّت. وإن لم ينجح ذلك أيضًا، فسجّل الدخول على حدة باستخدام <code>npx wrangler login --browser=false</code> ثم شغّل المثبِّت مجددًا.</li>
+      <li><strong>اللغة:</strong> يتحدث المثبِّت لغة طرفيتك؛ اختر غيرها باستخدام <code>--lang &lt;code&gt;</code>.</li>
+      <li><strong>الخصوصية:</strong> يوقف المثبِّت القياس عن بُعد في Wrangler، ما لم تكن قد فعّلته بنفسك، ويعمل في مجلد مؤقت يحذفه عند الانتهاء.</li>
+    </ul>
+
+    <h2 id="button">بالزر</h2>
+    <p>إن كنت تفضّل الاحتفاظ بمثيلك في مستودع خاص بك على GitHub أو GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>ينشئ Cloudflare مستودعًا صغيرًا في حسابك على GitHub أو GitLab، ويطلب منك رمز الإعداد (<code>SETUP_CODE</code>) الذي تختاره، وينشر المثيل. بعد ذلك:</p>
+    <ul>
+      <li>يُنشر تلقائيًا كل تغيير في ذلك المستودع.</li>
+      <li>يقترح Dependabot إصدارات Orqevio الجديدة في طلب سحب؛ ودمجه يحدّث مثيلك.</li>
+      <li>إن فقدت مفتاحك، غيّر السر <code>SETUP_CODE</code> في لوحة تحكم Cloudflare واستخدم «فقدت مفتاحك؟» في شاشة تسجيل الدخول.</li>
+    </ul>
+
+    <h2 id="docker">باستخدام Docker على خادمك</h2>
+    <p>حاوية واحدة (لمعالجات amd64 وarm64) بقاعدة بيانات SQLite ومرفقاتها في وحدة تخزين. نزّل ملفات الإعداد:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>حرّر <code>.env</code>: اضبط <code>APP_URL</code> على العنوان العام لمثيلك (مثلًا <code>https://orqevio.your-domain.com</code>)، وإن شئت فاضبط <code>SETUP_CODE</code> من اختيارك بما لا يقل عن 12 حرفًا أو رقمًا. ثم:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>يستمع المثيل على المنفذ 3000. ضعه خلف وكيل عكسي (reverse proxy) مع HTTPS (Caddy أو Nginx أو Traefik) وأضف <code>TRUST_PROXY=true</code> إلى <code>.env</code>.</p>
+    <p><strong>النسخ الاحتياطية:</strong> يأخذ مثيلك نسخة احتياطية من نفسه كل يوم في المجلد <code>backups</code> ضمن وحدة التخزين الخاصة به، ويحتفظ بأحدث 7 نسخ يومية، وأحدث 7 أُخذت يدويًا، والنسخة المأخوذة قبل آخر استعادة (انظر <a href="#backups">النسخ الاحتياطية والتصدير</a>). وللاحتفاظ بها خارج الخادم أيضًا، انسخها إلى الخارج من حين إلى آخر:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>لأخذ نسخة احتياطية يدويًا والمثيل يعمل، أنشئ نسخة احتياطية حية لقاعدة البيانات وانسخها خارج الحاوية، مع المرفقات الموجودة في المجلد <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>لاستعادتها، أوقف المثيل واتّبع الخطوات في ملف <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (يُفتح في تبويب جديد)</span></a>. ويمكنك أيضًا نسخ وحدة التخزين <code>orqevio-data</code> كاملةً والمثيل متوقف.</p>
+
+    <h2 id="access">أول تسجيل دخول</h2>
+    <ol>
+      <li><strong>امتلك مثيلك.</strong> افتح عنوانه وأدخل رمز الإعداد واسمك. على Cloudflare يعطيك المثبِّت الرمز؛ ومع Docker هو <code>SETUP_CODE</code> في <code>.env</code>، أو إن لم تضبطه، الرمز الموجود في سجل الحاوية (<code>docker compose logs app</code>).</li>
+      <li><strong>احفظ مفتاح الوصول.</strong> يولّد Orqevio مفتاحًا عشوائيًا بطول 160 بت ويعرضه مرة واحدة فقط. احفظه في مدير كلمات المرور: فهو كل ما تحتاج إليه لتسجيل الدخول من أي جهاز.</li>
+      <li><strong>إن فقدته،</strong> فولّد رمزًا جديدًا باستخدام <code>npx create-orqevio@latest recover</code> (على Cloudflare) أو <code>docker compose exec app node dist/cli.js reset-access</code> (مع Docker)، واستخدمه في «فقدت مفتاحك؟». ولا تتأثر خزنتك: فالخادم لا يعرف كلمة مرورها الرئيسية أبدًا.</li>
+    </ol>
+    <p>يتحدث مثيلك اللغة التي يستخدمها متصفحك حين تمتلكه: الإنجليزية أو الإسبانية أو الفرنسية أو البرتغالية أو الإيطالية أو الألمانية أو الهولندية أو البولندية أو السويدية أو الروسية أو التركية أو الإندونيسية أو الفيتنامية أو العربية أو الهندية أو التايلاندية أو اليابانية أو الكورية أو الصينية (المبسطة أو التقليدية). ويمكنك تغييرها في أي وقت من <strong>الإعدادات</strong>.</p>
+    <p class="note"><strong>بياناتك مسؤوليتك.</strong> يُقدَّم Orqevio كما هو، دون ضمان. احفظ مفتاح الوصول ومفتاح استعادة الخزنة في مكان آمن، واحتفظ بنسخك الاحتياطية في مكان آخر أيضًا، وصدّر خزنتك من حين إلى آخر.</p>
+
+    <h2 id="app">كتطبيق على هاتفك وحاسوبك</h2>
+    <p>يمكن تثبيت مثيلك كتطبيق، بأيقونة ونافذة خاصتين به. ويظل بحاجة إلى الوصول إلى مثيلك، ويتحدّث معه. ويجب أن يُقدَّم مثيلك عبر HTTPS.</p>
+    <ul>
+      <li><strong>iPhone وiPad:</strong> افتح مثيلك في Safari، واضغط <strong>مشاركة</strong> ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
+      <li><strong>Android:</strong> افتح مثيلك في Chrome، وافتح قائمة ⋮ ثم اختر <strong>تثبيت وإنشاء اختصار</strong> ← <strong>تثبيت</strong> (أو <strong>إضافة إلى الشاشة الرئيسية</strong>).</li>
+      <li><strong>الحاسوب:</strong> في Chrome أو Edge، استخدم أيقونة التثبيت في شريط العنوان؛ وفي Safari على Mac، <strong>ملف ← إضافة إلى Dock</strong>.</li>
+    </ul>
+    <p>في المرة الأولى، قد يطلب منك مفتاح الوصول مجددًا.</p>
+
+    <h2 id="backups">النسخ الاحتياطية والتصدير</h2>
+    <p>يأخذ مثيلك نسخة احتياطية من نفسه كل يوم، مع الخزنة وسلة المهملات والسجل والمرفقات، ويحتفظ بأحدث 7 نسخ يومية، وأحدث 7 أُخذت يدويًا، والنسخة المأخوذة قبل آخر استعادة: مع Docker في المجلد <code>backups</code> ضمن وحدة التخزين؛ وعلى Cloudflare في حاوية R2 المسمّاة <code>&lt;name&gt;-backups</code> في حسابك. تراها في <strong>الإعدادات ← النسخ الاحتياطية</strong>، وتأخذ نسخة عبر <strong>أخذ نسخة احتياطية الآن</strong>، وتستعيد أي نسخة منها بعد كتابة مفتاح الوصول. وقبل الاستعادة، يأخذ مثيلك نسخة احتياطية من نفسه كما هو، لتتمكن من الرجوع.</p>
+    <p>ينزّل <strong>الإعدادات ← تصدير بياناتك</strong> ملف ZIP يمكنك قراءته دون Orqevio: مهام كل مساحة عمل بصيغة JSON، ومستنداتها بصيغة Markdown، والمرفقات. وللخزنة تصديرها المشفّر الخاص.</p>
+    <p>المثيلات المثبّتة على Cloudflare قبل الإصدار 1.2.0 تحصل على حاوية النسخ الاحتياطية مع تحديثها التالي.</p>
+
+    <h2 id="agents">ربط الوكلاء</h2>
+    <p>عنوان MCP لمثيلك هو <code>https://&lt;your-copy&gt;/mcp</code>.</p>
+    <ul>
+      <li><strong>Claude على الويب وسطح المكتب والهاتف:</strong> أضف موصّلًا مخصصًا بهذا العنوان. يطلب مثيلك موافقتك على شاشة تختار فيها مساحة العمل وما يمكنه فعله. ويجب أن يكون مثيلك متاحًا عبر HTTPS من الإنترنت؛ وهو كذلك بالفعل على Cloudflare.</li>
+      <li><strong>Claude Code وCursor وVS Code وغيرها:</strong> في <strong>الوكلاء ← ربط وكيل</strong> تنشئ رمزًا مميّزًا ويعطيك التطبيق الإعدادات لتلصقها.</li>
+    </ul>
+    <p class="note agent">لا يستطيع أي وكيل قراءة الخزنة، ولا حتى مشفّرةً. وما يحذفه الوكيل ينتقل إلى سلة المهملات، ولا يستطيع أحد سواك إفراغها أو استعادته.</p>
+
+    <h2 id="update">التحديث</h2>
+    <p>يخبرك مثيلك في <strong>الإعدادات ← هذا المثيل</strong> عند صدور إصدار جديد، مع الخطوة الدقيقة لطريقة تثبيتك. وتبقى بياناتك ومفتاحك وخزنتك محفوظة دائمًا.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">طريقة التثبيت</th><th scope="col">كيفية التحديث</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>بأمر</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>بالزر</td><td>ادمج طلب السحب من Dependabot في مستودعك</td></tr>
+          <tr><td>باستخدام Docker</td><td><code>docker compose pull</code> و<code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">إلغاء التثبيت</h2>
+    <p>يحذف <strong>الإعدادات ← إلغاء تثبيت Orqevio</strong> كل شيء نهائيًا: مساحات العمل والمستندات والمرفقات والخزنة ووصول وكلائك. وتؤكد ذلك بمفتاح الوصول وبكتابة اسم المثيل. ثم يعرض المثيل كيفية إزالة ما تبقى.</p>
+    <p class="note"><strong>أولًا، خذ ما تريد الاحتفاظ به.</strong> ينزّل <strong>الإعدادات ← تصدير بياناتك</strong> ملف ZIP؛ وللخزنة تصديرها المشفّر الخاص.</p>
+    <h3>المثبَّت بأمر</h3>
+    <p>من حاسوبك، يقوم <code>npx create-orqevio@latest uninstall</code> بكل شيء، دون المرور بـ «الإعدادات»: يسألك إن كنت تريد حذف النسخ الاحتياطية أيضًا، ويطلب منك كتابة اسم المثيل، وإن كانت حاوياته ما زالت تحوي ملفات، يطلب عنوان مثيلك لإفراغها أولًا. أضف <code>--name &lt;name&gt;</code> إن لم يكن اسم مثيلك <code>orqevio</code>.</p>
+    <h3>المثبَّت بالزر</h3>
+    <p>بهذا الترتيب:</p>
+    <ol>
+      <li>في مثيلك، <strong>الإعدادات ← إلغاء تثبيت Orqevio</strong>: يحذف بياناتك ومرفقاتك، ويتيح لك الاحتفاظ بالنسخ الاحتياطية أو حذفها. ثم يعرض ما تبقى، مع أسماء الـ Worker والحاويات الخاصة به.</li>
+      <li>في Cloudflare، احذف الـ Worker الخاص بمثيلك: <strong>Workers &amp; Pages → Worker → Settings → Delete</strong>.</li>
+      <li>احذف حاويتَي R2 اللتين تذكرهما تلك الشاشة، للمرفقات وللنسخ الاحتياطية: <strong>R2 → bucket → Settings → Delete Bucket</strong>. ويجب أن تكون الحاوية فارغة أولًا (<strong>Empty Bucket</strong>، في المكان نفسه). أبقِ حاوية النسخ الاحتياطية إن كنت قد تثبّت مثيلًا من جديد وتستعيدها.</li>
+      <li>في GitHub أو GitLab، احذف المستودع الذي أنشأه الزر.</li>
+      <li>في Cloudflare، <strong>My Profile → API Tokens</strong>: احذف رمز البناء المميّز الخاص به، إن لم يكن هناك ما يستخدمه غيره.</li>
+    </ol>
+    <h3>باستخدام Docker</h3>
+    <ol>
+      <li>للاحتفاظ بالنسخ الاحتياطية، انسخها أولًا خارج المجلد الذي ثبّتّ فيه: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. إن كنت قد غيّرت <code>BACKUP_DIR</code>، فانسخ ذلك المجلد بدلًا منه. ولا شيء يُنسخ إن كان مجلدًا في خادمك وصلته بالحاوية: فالنسخ الاحتياطية تبقى فيه.</li>
+      <li>يحذف <code>docker compose down -v</code> الحاويات ووحدة التخزين، مع كل ما فيها.</li>
+      <li>احذف الملفين اللذين نزّلتهما، <code>docker-compose.yml</code> و<code>.env</code>.</li>
+    </ol>
+
+    <h2 id="costs">التكاليف</h2>
+    <p>Orqevio لا يكلّف شيئًا. مع Docker تدفع مقابل خادمك. وعلى Cloudflare، تكفي الخطة المجانية للاستخدام الشخصي:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">المورد</th><th scope="col">الخطة المجانية</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>الطلبات</td><td>100,000 يوميًا</td></tr>
+          <tr><td>المعالج (CPU)</td><td>10 مللي ثانية لكل طلب؛ ويبقى الاستخدام العادي بين 1 و5 مللي ثانية</td></tr>
+          <tr><td>قاعدة البيانات</td><td>1 غيغابايت لكل مثيل</td></tr>
+          <tr><td>المرفقات (R2)</td><td>10 غيغابايت ومليون عملية كتابة شهريًا</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>هذه الحدود بتاريخ نوفمبر 2026. تحقق من الحدود الحالية في توثيق Cloudflare.</p>
+  </div>

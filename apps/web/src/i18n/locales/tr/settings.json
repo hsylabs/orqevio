@@ -1,0 +1,154 @@
+{
+  "title": "Ayarlar",
+  "profile": {
+    "title": "Profil",
+    "description": "Adınız çalışma alanının etkinliğinde görünür.",
+    "name": "Ad",
+    "saved": "Profil güncellendi"
+  },
+  "appearance": {
+    "title": "Görünüm",
+    "description": "Kurulumunuza kaydedilir ve tüm cihazlarınızda uygulanır.",
+    "theme": "Tema",
+    "themes": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    }
+  },
+  "language": {
+    "title": "Dil",
+    "description": "Uygulama tüm cihazlarınızda bu dili kullanır, yeni panoların varsayılan sütunları da bu dilde oluşturulur."
+  },
+  "accessKey": {
+    "title": "Erişim anahtarı",
+    "description": "Bu kurulumda oturum açmak için bunu kullanırsınız. Yenisini oluşturmak diğer oturumlarınızı kapatır. Kasanın ana parolasını etkilemez.",
+    "current": "Geçerli anahtar",
+    "generate": "Yeni anahtar oluştur",
+    "newTitle": "Yeni erişim anahtarınız",
+    "newDescription": "Eski anahtar artık çalışmıyor ve diğer oturumlarınız kapatıldı. Yalnızca bir kez gösterilir.",
+    "done": "Tamam",
+    "updated": "Erişim anahtarı güncellendi"
+  },
+  "workspace": {
+    "title": "Çalışma alanı",
+    "description": "Ajan belirteçleri ve projeler belirli bir çalışma alanına aittir.",
+    "name": "Çalışma alanı adı",
+    "saved": "Çalışma alanı güncellendi",
+    "delete": "Çalışma alanını sil",
+    "deleteTitle": "“{{name}}” çalışma alanı silinsin mi?",
+    "deleteDescription": "Projeleri, panoları, belgeleri, ekleri, çöp kutusu ve belirteçleri silinecek. Bu işlem geri alınamaz.",
+    "deleted": "Çalışma alanı silindi"
+  },
+  "copy": {
+    "title": "Bu kurulum",
+    "description": "Çalıştırdığınız Orqevio sürümü. Kurulumunuz yeni sürümleri en fazla 12 saatte bir denetler."
+  },
+  "version": {
+    "upToDate": "Güncelsiniz.",
+    "available": "Yeni bir sürüm var: {{version}}",
+    "how": {
+      "cli": "Bilgisayarınızda şunu çalıştırın:",
+      "button": "Kurulumunuzun deposundaki Dependabot pull request’ini birleştirin; kendiliğinden dağıtılır. Böyle bir istek görünmüyorsa package.json dosyasındaki create-orqevio sürümünü yükseltin.",
+      "docker": "Kurulumunuzun klasöründe:",
+      "source": "Depoda çalıştırın, ardından sunucuyu yeniden başlatın:"
+    },
+    "copy": "Komutu kopyala",
+    "copied": "Komut kopyalandı",
+    "kept": "Verileriniz, erişim anahtarınız ve kasanız korunur.",
+    "releaseNotes": "Yenilikleri gör"
+  },
+  "backups": {
+    "title": "Yedekler",
+    "description": "Bu kurulum her gün kendini yedekler: şifreli kasa, çöp kutusu, geçmiş ve ekler dahil her şey olduğu gibi. Yedekler, kurulumun verilerinden ayrı tutulur.",
+    "whereFolder": "Sunucunun <code>{{name}}</code> klasöründe duruyorlar. Başka bir diskte veya birimde tutmak için BACKUP_DIR değişkenini ayarlayın.",
+    "whereBucket": "Cloudflare hesabınızdaki <code>{{name}}</code> adlı R2 bucket’ında, eklerden ayrı olarak duruyorlar.",
+    "off": "Bu kurulum yedek almıyor (BACKUPS=off).",
+    "now": "Şimdi yedekle",
+    "made": "Yedek alındı",
+    "none": "Henüz yedek yok: ilki bir saat içinde alınacak.",
+    "list": "Saklanan yedekler",
+    "kind": {
+      "daily": "Otomatik",
+      "manual": "Sizin aldığınız",
+      "before-restore": "Geri yükleme öncesi"
+    },
+    "contents": "Kartlar: {{cards}} · Belgeler: {{pages}} · Ekler: {{files}}",
+    "missingFiles_one": "{{count}} ek bu yedeğe kopyalanamadı.",
+    "missingFiles_other": "{{count}} ek bu yedeğe kopyalanamadı.",
+    "newer": "Orqevio {{version}} ile alınmış: geri yüklemek için bu kurulumu güncelleyin.",
+    "restore": "Geri yükle…",
+    "keep_one": "Son günlük yedek, sizin aldığınız son yedek ve son geri yüklemeden önce alınan yedek saklanır.",
+    "keep_other": "Son {{count}} günlük yedek, sizin aldığınız son {{count}} yedek ve son geri yüklemeden önce alınan yedek saklanır.",
+    "restoreTitle": "Bu yedek geri yüklensin mi?",
+    "restoreDescription": "Bu kurulum {{date}} tarihindeki hâline döner.",
+    "restoreLoses": "Her şey geri döner: çalışma alanları, belgeler, kartlar, kasa, ajanlar, çöp kutusu ve geçmiş. O zamandan beri yapılan değişiklikler kaybolur.",
+    "restoreSafety": "Önce kurulumun şu anki hâlinin bir yedeği alınıp ayrı tutulur; böylece ona dönebilirsiniz.",
+    "restoreSessions": "Tüm oturumlar sona erer. Burada oturumunuz açık kalır ve erişim anahtarınız şu an kullandığınız anahtar olur.",
+    "restoreAgents": "O zamandan beri erişimini kaldırdığınız ajanlar erişimi geri kazanmaz.",
+    "accessKey": "Erişim anahtarı",
+    "typeName": "Onaylamak için “{{name}}” yazın",
+    "restoreConfirm": "Geri yükle",
+    "problem": {
+      "title": "Oraya yedek alınamıyor",
+      "access": "Orqevio (sunucunun <code>{{user}}</code> kullanıcısı) <code>{{path}}</code> konumunu okuyamıyor veya oraya yazamıyor. Yedek klasörünü ona geri verin: klasör sunucudan bağlandıysa üzerinde <code>sudo chown -R {{user}}</code> çalıştırın; birimin içindeyse (<code>docker compose cp</code> ile içeri kopyalananların sahibi root olarak kalır) <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code> çalıştırın.",
+      "readonly": "<code>{{path}}</code> salt okunur.",
+      "full": "<code>{{path}}</code> konumunun bulunduğu disk dolu.",
+      "other": "<code>{{path}}</code> kullanılamıyor: {{detail}}"
+    },
+    "damaged": {
+      "title_one": "Bu yedeğin {{count}} eki hasarlı veya kayıp:",
+      "title_other": "Bu yedeğin {{count}} eki hasarlı veya kayıp:",
+      "list": "Hasarlı ekler",
+      "reason": {
+        "missing": "kayıp",
+        "size": "eksik kalmış",
+        "changed": "değişmiş"
+      },
+      "body": "Bu kurulum olduğu gibi kalır. Onlar olmadan geri yüklerseniz kartları ve belgeleri geri gelir, ancak bu dosyalar gelmez.",
+      "confirm": "Bu dosyalar olmadan geri yükle"
+    }
+  },
+  "export": {
+    "title": "Verilerinizi dışa aktarın",
+    "description": "Verilerinizi okumak veya başka bir yere taşımak için bir ZIP: her çalışma alanının görevleri JSON, belgeleri Markdown biçiminde ve ekler. Kendi şifreli dışa aktarımı olan kasa ile geçmiş ve çöp kutusu dahil değildir.",
+    "action": "ZIP indir"
+  },
+  "erase": {
+    "title": "Bu kurulumun verilerini sil",
+    "description": "Çalışma alanlarınızı, kasanızı ve belirteçlerinizi kalıcı olarak siler. Ardından kurulum kodu yeniden istenir.",
+    "action": "Tüm verilerimi sil",
+    "confirmDescription": "Bu işlem geri alınamaz. Onaylamak için erişim anahtarınızı girin.",
+    "accessKey": "Erişim anahtarı",
+    "confirm": "Kalıcı olarak sil",
+    "done": "Veriler silindi"
+  },
+  "uninstall": {
+    "title": "Orqevio’yu kaldır",
+    "description": "Ekler dahil her şeyi kalıcı olarak siler ve bu kurulumu kullanılamaz hâle getirir. Ardından kurulumun kendisini Cloudflare hesabınızdan veya sunucunuzdan nasıl kaldıracağınızı gösterir.",
+    "action": "Orqevio’yu kaldır…",
+    "confirmDescription": "Bu işlem geri alınamaz. Şunları kaybedeceksiniz:",
+    "loses": {
+      "data": "Çalışma alanlarınız, projeleriniz, panolarınız ve belgeleriniz.",
+      "files": "Tüm ekler.",
+      "vault": "Kasanız. Saklamak için önce kasayı şifreli olarak dışa aktarın.",
+      "agents": "Ajanlarınızın erişimi ve tüm oturumlar."
+    },
+    "afterwards": "Bu, 2 adımdan 1. adım. 2. adımda kurulumun kendisini Cloudflare hesabınızdan veya sunucunuzdan nasıl kaldıracağınızı göreceksiniz.",
+    "oneCommand": "Komutla mı kurdunuz? Bilgisayarınızda <code>{{command}}</code> iki adımı birden yapar.",
+    "accessKey": "Erişim anahtarı",
+    "typeName": "Onaylamak için “{{name}}” yazın",
+    "confirm": "Kalıcı olarak kaldır",
+    "backups": {
+      "legend": "Yedekleri",
+      "keep": {
+        "label": "Sakla",
+        "hint": "Aynı adla veya aynı yedek klasörüyle yeniden yapılan bir kurulum onları geri yükleyebilir. Artık ihtiyacınız kalmadığında elle silin."
+      },
+      "delete": {
+        "label": "Onları da sil",
+        "hint": "Sonrasında bu kurulumdan hiçbir şey geri getirilemez."
+      }
+    }
+  }
+}

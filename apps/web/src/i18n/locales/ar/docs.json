@@ -1,0 +1,457 @@
+{
+  "page": {
+    "status": {
+      "saving": "جارٍ الحفظ…",
+      "pending": "تغييرات غير محفوظة",
+      "saved": "تم الحفظ",
+      "error": "لم يُحفظ"
+    },
+    "actions": "إجراءات الصفحة",
+    "newSubpage": "صفحة فرعية جديدة",
+    "move": "نقل إلى…",
+    "delete": "حذف الصفحة",
+    "titleLabel": "عنوان الصفحة",
+    "editedBy": "آخر تعديل بواسطة <name>{{name}}</name> · {{time}}",
+    "agentWorking": "{{name}} يعمل هنا",
+    "agentUpdated": "حدّث {{name}} هذه الصفحة",
+    "linkedTasks": "المهام المرتبطة",
+    "conflict": {
+      "byName": "تغيّرت هذه الصفحة بواسطة <strong>{{name}}</strong> أثناء تحريرك. لم تُحفظ آخر تغييراتك.",
+      "byOtherSession": "<strong>جلسة أخرى</strong> غيّرت هذه الصفحة أثناء تحريرك. لم تُحفظ آخر تغييراتك.",
+      "loadTheirs": "تحميل التعديل الآخر",
+      "keepMine": "الإبقاء على تعديلي"
+    },
+    "content": "محتوى الصفحة",
+    "subpages": "الصفحات الفرعية",
+    "attachments": "المرفقات",
+    "history": "السجل",
+    "download": "تنزيل بصيغة Markdown",
+    "print": "طباعة أو حفظ بصيغة PDF",
+    "downloadUnsaved": "لا يمكن التنزيل قبل حفظ آخر تغييراتك.",
+    "downloadAsk": {
+      "title": "تنزيل «{{title}}»",
+      "description": "لهذه الصفحة صفحات فرعية. هل تريد تضمينها في التنزيل؟",
+      "only": "هذه الصفحة فقط",
+      "withSubpages": "مع صفحاتها الفرعية"
+    },
+    "gone": {
+      "byName": "حُذفت هذه الصفحة بواسطة <strong>{{name}}</strong>.",
+      "byYou": "حذفت هذه الصفحة من تبويب أو جلسة أخرى.",
+      "withByName": "حذف <strong>{{name}}</strong> «{{title}}»، ومعها هذه الصفحة.",
+      "withByYou": "حذفت «{{title}}» من تبويب أو جلسة أخرى، ومعها هذه الصفحة.",
+      "unknown": "حُذفت هذه الصفحة.",
+      "inTrash": "إنها في سلة المهملات.",
+      "unsaved": "لم تُحفظ آخر تغييراتك: ستُحفظ عند استعادة الصفحة.",
+      "unsavedLost": "لم تُحفظ آخر تغييراتك ولم يعد حفظها ممكنًا: انسخها قبل أن تغادر.",
+      "restore": "استعادة"
+    },
+    "problem": {
+      "tooLong": "عدد محارف هذا المستند {{length}}، والحد الأقصى {{max}}. اختصره حتى يمكن حفظه: وإلى أن تفعل، لن تُحفظ تغييراتك.",
+      "retrying": "تعذّر حفظ آخر تغييراتك. {{reason}} ستُعاد المحاولة تلقائيًا.",
+      "refused": "تعذّر حفظ آخر تغييراتك. {{reason}}",
+      "retry": "إعادة المحاولة"
+    },
+    "leave": {
+      "title": "المغادرة دون حفظ؟",
+      "body": "لم تُحفظ آخر تغييراتك على هذه الصفحة وستضيع.",
+      "confirm": "المغادرة دون حفظ"
+    },
+    "subpage": {
+      "title": "صفحة جديدة",
+      "label": "اسم الصفحة",
+      "placeholder": "مثال: ملاحظات",
+      "confirm": "إنشاء الصفحة"
+    }
+  },
+  "editor": {
+    "placeholder": "اكتب، أو اضغط على «/» للإدراج…",
+    "lineHint": "اضغط على «/» للإدراج…",
+    "headingPlaceholder": "عنوان",
+    "label": "المحتوى",
+    "uploading": "جارٍ رفع {{name}}…",
+    "uploaded": "تم إرفاق الملف",
+    "noBlocks": "لا توجد كتل مطابقة",
+    "mentionHint": "اكتب للبحث في المهام والصفحات",
+    "groups": {
+      "blocks": "الكتل",
+      "lists": "القوائم",
+      "insert": "إدراج",
+      "tasks": "المهام",
+      "pages": "الصفحات",
+      "suggested": "اقتراحات",
+      "recent": "الأخيرة",
+      "emoji": "الرموز التعبيرية"
+    },
+    "slash": {
+      "p": {
+        "title": "نص",
+        "subtitle": "فقرة عادية",
+        "keywords": "نص فقرة محتوى text paragraph body",
+        "hint": "نص عادي. ابدأ الكتابة فحسب."
+      },
+      "h1": {
+        "title": "عنوان 1",
+        "subtitle": "عنوان كبير",
+        "keywords": "عنوان ترويسة رأس heading title h1",
+        "hint": "أكبر العناوين، للأقسام الرئيسية في الصفحة."
+      },
+      "h2": {
+        "title": "عنوان 2",
+        "subtitle": "عنوان قسم",
+        "keywords": "عنوان ترويسة رأس heading title h2",
+        "hint": "عنوان لقسم."
+      },
+      "h3": {
+        "title": "عنوان 3",
+        "subtitle": "قسم فرعي",
+        "keywords": "عنوان ترويسة رأس heading title h3",
+        "hint": "عنوان لقسم فرعي."
+      },
+      "h4": {
+        "title": "عنوان 4",
+        "subtitle": "عنوان صغير",
+        "keywords": "عنوان ترويسة رأس heading title h4",
+        "hint": "عنوان صغير داخل قسم فرعي."
+      },
+      "h5": {
+        "title": "عنوان 5",
+        "subtitle": "عنوان أصغر",
+        "keywords": "عنوان ترويسة رأس heading title h5",
+        "hint": "عنوان أصغر من سابقه."
+      },
+      "h6": {
+        "title": "عنوان 6",
+        "subtitle": "أصغر عنوان",
+        "keywords": "عنوان ترويسة رأس heading title h6",
+        "hint": "أصغر العناوين."
+      },
+      "ul": {
+        "title": "قائمة",
+        "subtitle": "قائمة نقطية",
+        "keywords": "قائمة نقطية تعداد list bullet bulleted ul",
+        "hint": "قائمة من النقاط، لكل منها رمز تعداد."
+      },
+      "ol": {
+        "title": "قائمة مرقّمة",
+        "subtitle": "1، 2، 3…",
+        "keywords": "قائمة مرقمة ترتيب أرقام list numbered ordered ol",
+        "hint": "قائمة خطوات مرقّمة بالترتيب."
+      },
+      "todo": {
+        "title": "قائمة مهام",
+        "subtitle": "مربعات اختيار للتأشير عليها",
+        "keywords": "مهام مهمة قائمة تحقق todo task checklist check",
+        "hint": "قائمة مهام، لكل منها مربع تؤشّر عليه عند إنجازها."
+      },
+      "quote": {
+        "title": "اقتباس",
+        "subtitle": "إبراز مقطع",
+        "keywords": "اقتباس quote blockquote",
+        "hint": "يميّز مقطعًا بوصفه اقتباسًا."
+      },
+      "callout": {
+        "title": "تنويه",
+        "subtitle": "مربع مميّز: ملاحظة أو نصيحة أو تحذير…",
+        "keywords": "تنويه تنبيه ملاحظة نصيحة مهم تحذير احتراس callout alert note tip warning",
+        "hint": "يلفت الانتباه إلى ملاحظة أو نصيحة أو تحذير داخل مربع ملوّن."
+      },
+      "toggle": {
+        "title": "قسم قابل للطي",
+        "subtitle": "عنوان يُظهر ما تحته أو يخفيه",
+        "keywords": "طي توسيع إخفاء إظهار أكورديون toggle details collapse expand",
+        "hint": "عنوان يخفي ما تحته إلى أن تفتحه."
+      },
+      "toggleH1": {
+        "title": "عنوان قابل للطي 1",
+        "subtitle": "عنوان كبير يطوي ما تحته",
+        "keywords": "طي عنوان توسيع toggle heading h1",
+        "hint": "عنوان قسم رئيسي في الصفحة يُظهر ما تحته أو يخفيه."
+      },
+      "toggleH2": {
+        "title": "عنوان قابل للطي 2",
+        "subtitle": "عنوان متوسط يطوي ما تحته",
+        "keywords": "طي عنوان توسيع toggle heading h2",
+        "hint": "عنوان قسم يُظهر ما تحته أو يخفيه."
+      },
+      "toggleH3": {
+        "title": "عنوان قابل للطي 3",
+        "subtitle": "عنوان صغير يطوي ما تحته",
+        "keywords": "طي عنوان توسيع toggle heading h3",
+        "hint": "عنوان صغير يُظهر ما تحته أو يخفيه."
+      },
+      "code": {
+        "title": "شيفرة",
+        "subtitle": "كتلة شيفرة برمجية",
+        "keywords": "شيفرة كود برمجة code snippet",
+        "hint": "شيفرة بخط ثابت العرض، ملوّنة حسب لغتها."
+      },
+      "mermaid": {
+        "title": "مخطط Mermaid",
+        "subtitle": "مخطط مرسوم من شيفرته",
+        "keywords": "مخطط رسم انسيابي تسلسلي غانت diagram mermaid flowchart chart sequence gantt graph",
+        "hint": "مخطط مكتوب بلغة Mermaid، كما يرسمه GitHub: تُحفظ شيفرته ويظهر رسمه."
+      },
+      "math": {
+        "title": "معادلة",
+        "subtitle": "معادلة في سطر مستقل بصيغة LaTeX",
+        "keywords": "معادلة صيغة رياضيات كتلة equation formula math latex katex tex block",
+        "hint": "تعرض معادلة في منتصف سطر خاص بها. اكتبها بصيغة LaTeX."
+      },
+      "inlineMath": {
+        "title": "معادلة ضمن السطر",
+        "subtitle": "معادلة داخل النص بصيغة LaTeX",
+        "keywords": "معادلة صيغة رياضيات سطر نص equation formula math latex katex tex inline text",
+        "hint": "معادلة داخل سطر من النص، مكتوبة بصيغة LaTeX."
+      },
+      "table": {
+        "title": "جدول",
+        "subtitle": "3 × 3 مع صف ترويسة",
+        "keywords": "جدول شبكة table grid",
+        "hint": "صفوف وأعمدة مع صف ترويسة."
+      },
+      "hr": {
+        "title": "فاصل",
+        "subtitle": "خط أفقي",
+        "keywords": "فاصل خط divider separator hr line rule",
+        "hint": "خط يفصل بين جزأين من الصفحة."
+      },
+      "mention": {
+        "title": "ربط مهمة أو صفحة",
+        "subtitle": "اكتب @ وابحث",
+        "keywords": "إشارة رابط ربط مهمة صفحة mention link task page",
+        "hint": "رابط إلى مهمة أو صفحة: اكتب @ ثم اسمها."
+      },
+      "emoji": {
+        "title": "رمز تعبيري",
+        "subtitle": "اكتب : واسمه",
+        "keywords": "رمز تعبيري إيموجي وجه emoji emoticon smiley icon face",
+        "hint": "رمز تعبيري داخل النص. يمكنك أيضًا كتابة : واسمه، أو رمزه الكامل، مثل ⁨:rocket:⁩."
+      },
+      "date": {
+        "title": "تاريخ",
+        "subtitle": "اليوم أو يوم آخر، كنص",
+        "keywords": "تاريخ اليوم غدا أمس تقويم date today tomorrow yesterday day calendar",
+        "hint": "تاريخ مكتوب كنص بلغة التطبيق: اليوم أو غدًا أو أمس أو اليوم الذي تختاره."
+      },
+      "page": {
+        "title": "صفحة",
+        "subtitle": "صفحة داخل هذه الصفحة",
+        "keywords": "صفحة فرعية مستند جديدة page subpage document child new",
+        "hint": "تُنشئ صفحة داخل هذه الصفحة وتضع رابطًا إليها هنا."
+      },
+      "image": {
+        "title": "صورة",
+        "subtitle": "ارفع PNG أو JPG أو GIF أو WebP أو AVIF",
+        "keywords": "صورة image photo picture",
+        "hint": "صورة ترفعها من جهازك وتظهر في الصفحة."
+      },
+      "video": {
+        "title": "فيديو",
+        "subtitle": "ارفع MP4 أو WebM أو MOV",
+        "keywords": "فيديو مقطع تسجيل video movie recording clip mp4 webm mov",
+        "hint": "فيديو ترفعه من جهازك ويُشغَّل في الصفحة. ويحتفظ Markdown برابطه."
+      },
+      "audio": {
+        "title": "صوت",
+        "subtitle": "ارفع MP3 أو M4A أو WAV أو Ogg أو FLAC",
+        "keywords": "صوت موسيقى تسجيل بودكاست audio sound music recording voice podcast mp3",
+        "hint": "صوت ترفعه من جهازك ويُشغَّل في الصفحة. ويحتفظ Markdown برابطه."
+      },
+      "file": {
+        "title": "ملف",
+        "subtitle": "إرفاق أي ملف",
+        "keywords": "ملف مرفق رفع file attachment upload",
+        "hint": "أي ملف، يُرفق بالصفحة ويُربط منها."
+      }
+    },
+    "mention": {
+      "card": "مهمة · {{board}} · {{column}}",
+      "page": "صفحة · {{project}}"
+    },
+    "menu": {
+      "slash": "إدراج كتلة",
+      "mention": "ربط مهمة أو صفحة",
+      "emoji": "إدراج رمز تعبيري",
+      "searching": "جارٍ البحث…",
+      "noMatches": "لا توجد نتائج مطابقة",
+      "shortcut": "اختصار Markdown: {{keys}}",
+      "close": "إغلاق القائمة"
+    },
+    "format": {
+      "linkPlaceholder": "⁨https://…⁩ أو ⁨/doc/…⁩",
+      "linkLabel": "عنوان الرابط",
+      "openLink": "فتح الرابط",
+      "editLink": "تعديل الرابط",
+      "removeLink": "إزالة الرابط",
+      "bold": "غامق",
+      "italic": "مائل",
+      "strike": "يتوسطه خط",
+      "code": "شيفرة",
+      "link": "رابط",
+      "math": "معادلة"
+    },
+    "table": {
+      "toolbar": "جدول",
+      "hint": "جدول. اضغط على Alt+F10 لتعديل صفوفه وأعمدته.",
+      "rowAbove": "إدراج صف أعلاه",
+      "rowBelow": "إدراج صف أسفله",
+      "columnLeft": "إدراج عمود إلى اليسار",
+      "columnRight": "إدراج عمود إلى اليمين",
+      "alignLeft": "محاذاة العمود إلى اليسار",
+      "alignCenter": "توسيط العمود",
+      "alignRight": "محاذاة العمود إلى اليمين",
+      "more": "خيارات أخرى للجدول",
+      "moveRowUp": "تحريك الصف لأعلى",
+      "moveRowDown": "تحريك الصف لأسفل",
+      "moveColumnLeft": "تحريك العمود إلى اليسار",
+      "moveColumnRight": "تحريك العمود إلى اليمين",
+      "deleteRows_zero": "حذف {{count}} صف",
+      "deleteRows_one": "حذف الصف",
+      "deleteRows_two": "حذف صفّين ({{count}})",
+      "deleteRows_few": "حذف {{count}} صفوف",
+      "deleteRows_many": "حذف {{count}} صفًّا",
+      "deleteRows_other": "حذف {{count}} صف",
+      "deleteColumns_zero": "حذف {{count}} عمود",
+      "deleteColumns_one": "حذف العمود",
+      "deleteColumns_two": "حذف عمودين ({{count}})",
+      "deleteColumns_few": "حذف {{count}} أعمدة",
+      "deleteColumns_many": "حذف {{count}} عمودًا",
+      "deleteColumns_other": "حذف {{count}} عمود",
+      "deleteTable": "حذف الجدول",
+      "rowMenu": "خيارات الصف",
+      "columnMenu": "خيارات العمود",
+      "addRow": "إضافة صف",
+      "addColumn": "إضافة عمود",
+      "totals": {
+        "sum": "المجموع",
+        "average": "المتوسط",
+        "count": "العدد",
+        "none": "بلا",
+        "calculate": "احتساب",
+        "label": "الحساب في «{{column}}»: {{shown}}",
+        "menu": "الحساب في «{{column}}»",
+        "column": "العمود {{n}}"
+      },
+      "view": {
+        "open": "العرض والفرز والتصفية",
+        "title": "عرض الجدول",
+        "description": "يتغير العرض فقط: تبقى الصفحة كما هي.",
+        "as": "طريقة العرض",
+        "rows": "صفوف",
+        "months": "حسب الشهر",
+        "calendar": "تقويم",
+        "search": "تصفية الصفوف…",
+        "dateColumn": "عمود التاريخ",
+        "month": "الشهر",
+        "allMonths": "كل الأشهر",
+        "noDate": "بلا تاريخ",
+        "sortBy": "الفرز حسب «{{column}}»",
+        "empty": "لا يوجد صف مطابق.",
+        "previousMonth": "الشهر السابق",
+        "nextMonth": "الشهر التالي",
+        "shown_zero": "{{shown}} من {{count}} صف",
+        "shown_one": "{{shown}} من {{count}} صف",
+        "shown_two": "{{shown}} من صفّين ({{count}})",
+        "shown_few": "{{shown}} من {{count}} صفوف",
+        "shown_many": "{{shown}} من {{count}} صفًّا",
+        "shown_other": "{{shown}} من {{count}} صف",
+        "day_zero": "{{day}}: {{count}} صف",
+        "day_one": "{{day}}: {{count}} صف",
+        "day_two": "{{day}}: صفّان ({{count}})",
+        "day_few": "{{day}}: {{count}} صفوف",
+        "day_many": "{{day}}: {{count}} صفًّا",
+        "day_other": "{{day}}: {{count}} صف"
+      }
+    },
+    "block": {
+      "handle": "خيارات الكتلة",
+      "handleHint": "اسحب للنقل. انقر، أو اضغط على {{key}}، لعرض خياراتها.",
+      "insertBelow": "إدراج أسفل",
+      "insertHint": "انقر لإدراج كتلة أسفلها.",
+      "turnInto": "تحويل إلى",
+      "duplicate": "تكرار",
+      "moveUp": "تحريك لأعلى",
+      "moveDown": "تحريك لأسفل",
+      "language": "اللغة…",
+      "delete": "حذف"
+    },
+    "callout": {
+      "note": "ملاحظة",
+      "tip": "نصيحة",
+      "important": "مهم",
+      "warning": "تحذير",
+      "caution": "احتراس",
+      "typeOf": "نوع التنويه: {{type}}",
+      "menu": "نوع التنويه",
+      "remove": "إزالة التنويه"
+    },
+    "toggle": {
+      "expand": "إظهار المحتوى",
+      "collapse": "إخفاء المحتوى",
+      "title": "عنوان القسم القابل للطي"
+    },
+    "image": {
+      "toolbar": "صورة",
+      "hint": "صورة. اضغط على Alt+F10 لتغيير عرضها أو تعليقها التوضيحي.",
+      "width": "العرض: {{size}}",
+      "original": "الحجم الأصلي",
+      "caption": "التعليق التوضيحي",
+      "captionPlaceholder": "اكتب تعليقًا توضيحيًا",
+      "resize": "اسحب لتغيير العرض"
+    },
+    "math": {
+      "field": "المعادلة بصيغة LaTeX",
+      "placeholder": "مثال: E = mc^2",
+      "done": "تم",
+      "keysInline": "Enter للحفظ · Esc للإلغاء",
+      "keysBlock": "Enter للحفظ · Shift+Enter لسطر جديد · Esc للإلغاء",
+      "empty": "معادلة فارغة",
+      "error": "خطأ في المعادلة",
+      "hint": "معادلة. اضغط على Enter لتعديلها.",
+      "dialog": "تعديل المعادلة",
+      "preview": "معاينة"
+    },
+    "code": {
+      "plain": "نص عادي",
+      "language": "اللغة: {{name}}",
+      "copy": "نسخ الشيفرة",
+      "copied": "تم نسخ الشيفرة",
+      "search": "ابحث عن لغة…",
+      "picker": "لغة كتلة الشيفرة",
+      "noResults": "لا توجد لغة مطابقة",
+      "use": "استخدام «{{name}}»"
+    },
+    "diagram": {
+      "views": "طريقة عرض المخطط",
+      "diagram": "مخطط",
+      "code": "الشيفرة",
+      "both": "كلاهما",
+      "empty": "اكتب المخطط بلغة Mermaid.",
+      "error": "تعذّر رسم المخطط:",
+      "slow": "استغرق رسم المخطط وقتًا طويلًا جدًا."
+    },
+    "media": {
+      "video": "فيديو: {{name}}",
+      "audio": "صوت: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "إدراج تاريخ"
+    },
+    "taskCheckbox": "مهمة: {{text}}",
+    "taskCheckboxEmpty": "مهمة فارغة"
+  },
+  "icon": {
+    "change": "تغيير الأيقونة",
+    "add": "إضافة أيقونة",
+    "use": "استخدام {{icon}}",
+    "remove": "إزالة الأيقونة"
+  },
+  "move": {
+    "title": "نقل الصفحة",
+    "description": "اختر مكان وضعها، في هذا المشروع أو غيره. وتنتقل صفحاتها الفرعية معها.",
+    "root": "جذر المشروع",
+    "moved": "نُقلت الصفحة",
+    "movedToProject": "نُقلت الصفحة إلى «{{project}}»"
+  }
+}

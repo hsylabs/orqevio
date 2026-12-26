@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını oluşturdu",
+      "created_self": "<actor>{{actor}}</actor> bu kartı oluşturdu",
+      "updated": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını düzenledi",
+      "updated_self": "<actor>{{actor}}</actor> bu kartı düzenledi",
+      "moved": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını taşıdı",
+      "moved_self": "<actor>{{actor}}</actor> bu kartı taşıdı",
+      "reordered": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartının sırasını değiştirdi",
+      "reordered_self": "<actor>{{actor}}</actor> bu kartın sırasını değiştirdi",
+      "archived": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını arşivledi",
+      "archived_self": "<actor>{{actor}}</actor> bu kartı arşivledi",
+      "restored": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını geri yükledi",
+      "restored_self": "<actor>{{actor}}</actor> bu kartı geri yükledi",
+      "completed": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını tamamlandı olarak işaretledi",
+      "completed_self": "<actor>{{actor}}</actor> bu kartı tamamlandı olarak işaretledi",
+      "uncompleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını tamamlanmadı olarak işaretledi",
+      "uncompleted_self": "<actor>{{actor}}</actor> bu kartı tamamlanmadı olarak işaretledi",
+      "deleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartını sildi",
+      "deleted_self": "<actor>{{actor}}</actor> bu kartı sildi",
+      "checklist": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartının kontrol listesini güncelledi",
+      "checklist_self": "<actor>{{actor}}</actor> kontrol listesini güncelledi",
+      "linked": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartına bir belge bağladı",
+      "linked_self": "<actor>{{actor}}</actor> bir belge bağladı",
+      "unlinked": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartındaki bir belge bağlantısını kaldırdı",
+      "unlinked_self": "<actor>{{actor}}</actor> bir belge bağlantısını kaldırdı",
+      "commented": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartına yorum yaptı",
+      "commented_self": "<actor>{{actor}}</actor> yorum yaptı",
+      "comment_edited": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartındaki bir yorumu düzenledi",
+      "comment_edited_self": "<actor>{{actor}}</actor> bir yorumu düzenledi",
+      "comment_deleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> kartındaki bir yorumu sildi",
+      "comment_deleted_self": "<actor>{{actor}}</actor> bir yorumu sildi"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sütununu oluşturdu",
+      "updated": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sütununu yeniden adlandırdı",
+      "moved": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sütununun sırasını değiştirdi",
+      "deleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sütununu sildi"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> <target>“{{target}}”</target> panosunu oluşturdu",
+      "updated": "<actor>{{actor}}</actor> <target>“{{target}}”</target> panosunu yeniden adlandırdı",
+      "moved": "<actor>{{actor}}</actor> <target>“{{target}}”</target> panosunu taşıdı",
+      "reordered": "<actor>{{actor}}</actor> <target>“{{target}}”</target> panosunun sırasını değiştirdi",
+      "deleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> panosunu sildi"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sayfasını oluşturdu",
+      "updated": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sayfasını düzenledi",
+      "moved": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sayfasını taşıdı",
+      "deleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> sayfasını sildi"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> <target>“{{target}}”</target> projesini oluşturdu",
+      "updated": "<actor>{{actor}}</actor> <target>“{{target}}”</target> projesini güncelledi",
+      "reordered": "<actor>{{actor}}</actor> <target>“{{target}}”</target> projesinin sırasını değiştirdi",
+      "deleted": "<actor>{{actor}}</actor> <target>“{{target}}”</target> projesini sildi"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> bir etiket oluşturdu",
+      "updated": "<actor>{{actor}}</actor> bir etiketi düzenledi",
+      "deleted": "<actor>{{actor}}</actor> bir etiketi sildi"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> <target>“{{target}}”</target> öğesini çöp kutusundan geri yükledi",
+      "purged": "<actor>{{actor}}</actor> <target>“{{target}}”</target> öğesini kalıcı olarak sildi",
+      "restoredComment": "<actor>{{actor}}</actor> <target>“{{target}}”</target> üzerindeki bir yorumu çöp kutusundan geri yükledi",
+      "purgedComment": "<actor>{{actor}}</actor> <target>“{{target}}”</target> üzerindeki bir yorumu kalıcı olarak sildi"
+    },
+    "other": "<actor>{{actor}}</actor> bir değişiklik yaptı"
+  },
+  "detail": {
+    "movedTo": "yeni yeri: {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "{{column}} sütununda",
+    "linkedPage": "“{{page}}”"
+  },
+  "viaMcp": "MCP ile",
+  "inTrash": "çöp kutusunda"
+}

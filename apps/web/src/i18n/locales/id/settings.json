@@ -1,0 +1,151 @@
+{
+  "title": "Pengaturan",
+  "profile": {
+    "title": "Profil",
+    "description": "Nama Anda muncul di aktivitas ruang kerja.",
+    "name": "Nama",
+    "saved": "Profil diperbarui"
+  },
+  "appearance": {
+    "title": "Tampilan",
+    "description": "Disimpan di instans Anda dan diterapkan di semua perangkat Anda.",
+    "theme": "Tema",
+    "themes": {
+      "system": "Sistem",
+      "light": "Terang",
+      "dark": "Gelap"
+    }
+  },
+  "language": {
+    "title": "Bahasa",
+    "description": "Aplikasi memakai bahasa ini di semua perangkat Anda, dan papan baru mendapat kolom bawaan dalam bahasa ini."
+  },
+  "accessKey": {
+    "title": "Kunci akses",
+    "description": "Ini yang Anda gunakan untuk masuk ke instans ini. Membuat yang baru akan mengeluarkan sesi Anda yang lain. Ini tidak memengaruhi kata sandi utama brankas.",
+    "current": "Kunci saat ini",
+    "generate": "Buat kunci baru",
+    "newTitle": "Kunci akses baru Anda",
+    "newDescription": "Kunci lama tidak berlaku lagi, dan sesi Anda yang lain sudah dikeluarkan. Kunci ini hanya ditampilkan sekali.",
+    "done": "Selesai",
+    "updated": "Kunci akses diperbarui"
+  },
+  "workspace": {
+    "title": "Ruang kerja",
+    "description": "Token agen dan proyek milik ruang kerja tertentu.",
+    "name": "Nama ruang kerja",
+    "saved": "Ruang kerja diperbarui",
+    "delete": "Hapus ruang kerja",
+    "deleteTitle": "Hapus ruang kerja “{{name}}”?",
+    "deleteDescription": "Proyek, papan, dokumen, lampiran, Sampah, dan token di dalamnya akan dihapus. Ini tidak dapat diurungkan.",
+    "deleted": "Ruang kerja dihapus"
+  },
+  "copy": {
+    "title": "Instans ini",
+    "description": "Versi Orqevio yang sedang Anda jalankan. Instans Anda memeriksa versi baru paling sering setiap 12 jam."
+  },
+  "version": {
+    "upToDate": "Sudah versi terbaru.",
+    "available": "Versi baru tersedia: {{version}}",
+    "how": {
+      "cli": "Jalankan ini di komputer Anda:",
+      "button": "Gabungkan pull request Dependabot di repositori instans Anda, dan instans akan men-deploy dirinya sendiri. Jika tidak ada, naikkan versi create-orqevio di package.json repositori itu.",
+      "docker": "Di folder instans Anda:",
+      "source": "Di repositori, lalu mulai ulang server:"
+    },
+    "copy": "Salin perintah",
+    "copied": "Perintah disalin",
+    "kept": "Data, kunci akses, dan brankas Anda tetap terjaga.",
+    "releaseNotes": "Lihat yang baru"
+  },
+  "backups": {
+    "title": "Cadangan",
+    "description": "Setiap hari instans ini mencadangkan dirinya sendiri: semuanya apa adanya, termasuk brankas terenkripsi, Sampah, riwayat, dan lampiran. Cadangan disimpan terpisah dari datanya.",
+    "whereFolder": "Cadangan ada di folder server <code>{{name}}</code>. Untuk menyimpannya di disk atau volume lain, atur BACKUP_DIR.",
+    "whereBucket": "Cadangan ada di bucket R2 <code>{{name}}</code> pada akun Cloudflare Anda, terpisah dari lampiran.",
+    "off": "Instans ini tidak membuat cadangan (BACKUPS=off).",
+    "now": "Cadangkan sekarang",
+    "made": "Cadangan dibuat",
+    "none": "Belum ada cadangan: yang pertama dibuat dalam waktu satu jam.",
+    "list": "Cadangan yang disimpan",
+    "kind": {
+      "daily": "Otomatis",
+      "manual": "Dibuat oleh Anda",
+      "before-restore": "Dibuat sebelum pemulihan"
+    },
+    "contents": "Kartu: {{cards}} · Dokumen: {{pages}} · Lampiran: {{files}}",
+    "missingFiles_other": "{{count}} lampiran tidak dapat disalin ke dalamnya.",
+    "newer": "Dibuat dengan Orqevio {{version}}: perbarui instans ini untuk memulihkannya.",
+    "restore": "Pulihkan…",
+    "keep_other": "Yang disimpan: {{count}} cadangan harian terakhir, {{count}} cadangan terakhir yang Anda buat, dan cadangan yang dibuat sebelum pemulihan terakhir.",
+    "restoreTitle": "Pulihkan cadangan ini?",
+    "restoreDescription": "Instans ini kembali seperti keadaannya pada {{date}}.",
+    "restoreLoses": "Semuanya kembali ke keadaan itu: ruang kerja, dokumen, kartu, brankas, agen, Sampah, dan riwayat. Yang berubah sejak itu akan hilang.",
+    "restoreSafety": "Pertama, cadangan instans dalam keadaan sekarang dibuat dan disimpan terpisah, sehingga Anda bisa kembali ke sana.",
+    "restoreSessions": "Semua sesi berakhir. Anda tetap masuk di sini, dan kunci akses Anda adalah yang Anda gunakan sekarang.",
+    "restoreAgents": "Agen yang aksesnya sudah Anda cabut sejak itu tidak mendapatkannya kembali.",
+    "accessKey": "Kunci akses",
+    "typeName": "Ketik “{{name}}” untuk konfirmasi",
+    "restoreConfirm": "Pulihkan",
+    "problem": {
+      "title": "Cadangan tidak dapat dibuat di sana",
+      "access": "Orqevio (pengguna server <code>{{user}}</code>) tidak dapat membaca atau menulis <code>{{path}}</code>. Kembalikan kepemilikan folder cadangan kepadanya: jika folder itu di-mount dari server, jalankan <code>sudo chown -R {{user}}</code> pada folder tersebut; jika berada di dalam volume (yang disalin masuk oleh <code>docker compose cp</code> menjadi milik root), jalankan <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code>.",
+      "readonly": "<code>{{path}}</code> hanya bisa dibaca.",
+      "full": "Disk tempat <code>{{path}}</code> berada sudah penuh.",
+      "other": "<code>{{path}}</code> tidak dapat digunakan: {{detail}}"
+    },
+    "damaged": {
+      "title_other": "{{count}} lampiran dalam cadangan ini rusak atau hilang:",
+      "list": "Lampiran rusak",
+      "reason": {
+        "missing": "hilang",
+        "size": "terpotong",
+        "changed": "berubah"
+      },
+      "body": "Instans ini tetap apa adanya. Jika Anda memulihkan tanpa lampiran tersebut, kartu dan dokumennya kembali, tetapi file-file ini tidak.",
+      "confirm": "Pulihkan tanpa file ini"
+    }
+  },
+  "export": {
+    "title": "Ekspor data Anda",
+    "description": "File ZIP untuk membaca data Anda atau membawanya ke tempat lain: tugas setiap ruang kerja dalam JSON, dokumennya dalam Markdown, dan lampirannya. Tanpa brankas, yang punya ekspor terenkripsi sendiri, serta tanpa riwayat maupun Sampah.",
+    "action": "Unduh ZIP"
+  },
+  "erase": {
+    "title": "Kosongkan instans ini",
+    "description": "Menghapus permanen ruang kerja, brankas, dan token Anda. Instans akan meminta kode penyiapan lagi.",
+    "action": "Hapus semua data saya",
+    "confirmDescription": "Ini tidak dapat diurungkan. Masukkan kunci akses Anda untuk konfirmasi.",
+    "accessKey": "Kunci akses",
+    "confirm": "Hapus permanen",
+    "done": "Data dihapus"
+  },
+  "uninstall": {
+    "title": "Uninstal Orqevio",
+    "description": "Menghapus semuanya secara permanen, termasuk lampiran, dan membuat instans ini tidak bisa dipakai lagi. Setelah itu ditampilkan cara menghapus instans itu sendiri dari akun Cloudflare atau server Anda.",
+    "action": "Uninstal Orqevio…",
+    "confirmDescription": "Ini tidak dapat diurungkan. Anda akan kehilangan:",
+    "loses": {
+      "data": "Ruang kerja, proyek, papan, dan dokumen Anda.",
+      "files": "Semua lampiran.",
+      "vault": "Brankas Anda. Jika ingin menyimpannya, ekspor dulu file terenkripsinya dari brankas.",
+      "agents": "Akses agen Anda dan semua sesi."
+    },
+    "afterwards": "Ini langkah 1 dari 2. Pada langkah 2, Anda akan melihat cara menghapus instans itu sendiri dari akun Cloudflare atau server Anda.",
+    "oneCommand": "Menginstalnya dengan perintah? Dari komputer Anda, <code>{{command}}</code> melakukan kedua langkah sekaligus.",
+    "accessKey": "Kunci akses",
+    "typeName": "Ketik “{{name}}” untuk konfirmasi",
+    "confirm": "Uninstal permanen",
+    "backups": {
+      "legend": "Cadangannya",
+      "keep": {
+        "label": "Simpan cadangan",
+        "hint": "Instans yang diinstal lagi dengan nama yang sama, atau dengan folder cadangan yang sama, dapat memulihkannya. Hapus secara manual saat sudah tidak diperlukan."
+      },
+      "delete": {
+        "label": "Hapus juga",
+        "hint": "Setelah itu, tidak ada apa pun dari instans ini yang bisa dikembalikan."
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Panduan instalasi</span>
+      <h1>Instal instans Anda</h1>
+      <p class="lead">Pilih di mana instans Anda berada: di akun Cloudflare Anda, dengan perintah atau tombol, atau di server Anda dengan Docker. Dalam ketiga cara itu, instansnya milik Anda dan bekerja sama persis.</p>
+      <nav class="toc" aria-label="Di halaman ini">
+        <a href="#command">Dengan perintah</a>
+        <a href="#button">Dengan tombol</a>
+        <a href="#docker">Dengan Docker</a>
+        <a href="#access">Masuk pertama kali</a>
+        <a href="#app">Sebagai aplikasi</a>
+        <a href="#backups">Cadangan dan ekspor</a>
+        <a href="#agents">Hubungkan agen</a>
+        <a href="#update">Perbarui</a>
+        <a href="#uninstall">Uninstal</a>
+        <a href="#costs">Biaya</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">Dengan perintah <span class="badge">Disarankan</span></h2>
+    <p>Instans Anda diinstal di akun Cloudflare Anda sendiri: sebuah Worker dengan aplikasi web, API, dan MCP, basis data SQLite, serta bucket R2 untuk lampiran dan cadangan.</p>
+    <p><strong>Anda memerlukan</strong> akun Cloudflare (paket gratis sudah cukup) dan Node.js 22.12 atau yang lebih baru.</p>
+    <p class="note"><strong>Sebelum mulai, aktifkan R2</strong> di dashboard Cloudflare, di bagian <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>. Pemakaian yang termasuk di dalamnya gratis (penyimpanan 10 GB per bulan), meskipun Cloudflare mungkin meminta metode pembayaran. Kedua cara instalasi di Cloudflare memerlukannya: perintah maupun tombol.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>Browser Anda terbuka agar Anda bisa masuk ke Cloudflare.</li>
+      <li>Anda memilih nama untuk instans (bawaan: <code>orqevio</code>), yang menjadi bagian dari alamatnya.</li>
+      <li>Penginstal men-deploy instans dan membuat bucket-nya, untuk lampiran dan untuk cadangan.</li>
+      <li>Penginstal menampilkan alamatnya (<code>https://orqevio.&lt;subdomain-anda&gt;.workers.dev</code>) dan <strong>kode penyiapan</strong> sekali pakai.</li>
+    </ol>
+    <p>Buka alamat itu dan ikuti langkah <a href="#access">masuk pertama kali</a>.</p>
+    <ul>
+      <li><strong>Beberapa instans:</strong> tambahkan <code>--name &lt;nama&gt;</code> ke perintah apa pun.</li>
+      <li><strong>Beberapa akun Cloudflare:</strong> penginstal menanyakan akun mana yang dipakai, atau berikan dengan <code>--account &lt;id&gt;</code>.</li>
+      <li><strong>Jika browser tidak terbuka</strong> untuk masuk, buka tautan yang ditampilkan penginstal. Jika itu juga tidak berhasil, masuklah secara terpisah dengan <code>npx wrangler login --browser=false</code> lalu jalankan penginstal lagi.</li>
+      <li><strong>Bahasa:</strong> penginstal memakai bahasa terminal Anda; pilih bahasa lain dengan <code>--lang &lt;kode&gt;</code>.</li>
+      <li><strong>Privasi:</strong> penginstal mematikan telemetri Wrangler, kecuali Anda sendiri yang menyalakannya, dan bekerja di folder sementara yang dihapusnya setelah selesai.</li>
+    </ul>
+
+    <h2 id="button">Dengan tombol</h2>
+    <p>Jika Anda lebih suka menyimpan instans Anda di repositori sendiri di GitHub atau GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare membuat repositori kecil di akun GitHub atau GitLab Anda, meminta kode penyiapan (<code>SETUP_CODE</code>) yang Anda pilih sendiri, lalu men-deploy instans. Setelah itu:</p>
+    <ul>
+      <li>Setiap perubahan pada repositori itu di-deploy secara otomatis.</li>
+      <li>Dependabot mengusulkan versi baru Orqevio lewat pull request; menggabungkannya akan memperbarui instans Anda.</li>
+      <li>Jika kunci Anda hilang, ubah secret <code>SETUP_CODE</code> di dashboard Cloudflare lalu gunakan “Kunci Anda hilang?” di layar masuk.</li>
+    </ul>
+
+    <h2 id="docker">Dengan Docker di server Anda</h2>
+    <p>Satu container (untuk amd64 dan arm64) dengan basis data SQLite dan lampirannya di sebuah volume. Unduh konfigurasinya:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>Edit <code>.env</code>: atur <code>APP_URL</code> ke alamat publik instans Anda (misalnya, <code>https://orqevio.domain-anda.com</code>) dan, jika mau, <code>SETUP_CODE</code> pilihan Anda sendiri dengan minimal 12 huruf atau angka. Lalu:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>Instans mendengarkan di port 3000. Tempatkan di belakang reverse proxy dengan HTTPS (Caddy, Nginx, atau Traefik) dan tambahkan <code>TRUST_PROXY=true</code> ke <code>.env</code>.</p>
+    <p><strong>Cadangan:</strong> instans Anda mencadangkan dirinya setiap hari ke folder <code>backups</code> di volumenya dan menyimpan 7 cadangan harian terbaru, 7 cadangan manual terbaru, dan cadangan yang dibuat sebelum pemulihan terakhir (lihat <a href="#backups">Cadangan dan ekspor</a>). Agar cadangan juga tersimpan di luar server, salin keluar sesekali:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>Untuk mencadangkan secara manual saat instans berjalan, buat cadangan langsung dari basis data lalu salin keluar dari container, bersama lampiran di folder <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>Untuk memulihkannya, hentikan instans dan ikuti langkah-langkah di <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (terbuka di tab baru)</span></a>. Anda juga bisa menyalin seluruh volume <code>orqevio-data</code> saat instans dihentikan.</p>
+
+    <h2 id="access">Masuk pertama kali</h2>
+    <ol>
+      <li><strong>Klaim instans Anda.</strong> Buka alamatnya lalu masukkan kode penyiapan dan nama Anda. Di Cloudflare, penginstal yang memberikan kodenya; dengan Docker, kodenya adalah <code>SETUP_CODE</code> di <code>.env</code> atau, jika Anda tidak mengaturnya, kode di log container (<code>docker compose logs app</code>).</li>
+      <li><strong>Simpan kunci akses Anda.</strong> Orqevio membuat kunci acak 160-bit dan hanya menampilkannya sekali. Simpan di pengelola kata sandi Anda: hanya itu yang Anda perlukan untuk masuk dari perangkat mana pun.</li>
+      <li><strong>Jika kunci itu hilang,</strong> buat kode baru dengan <code>npx create-orqevio@latest recover</code> (Cloudflare) atau <code>docker compose exec app node dist/cli.js reset-access</code> (Docker), lalu gunakan di “Kunci Anda hilang?”. Brankas Anda tidak terpengaruh: server tidak pernah mengetahui kata sandi utamanya.</li>
+    </ol>
+    <p>Instans Anda memakai bahasa yang digunakan browser Anda saat Anda mengklaimnya, dalam bahasa Inggris, Spanyol, Prancis, Portugis, Italia, Jerman, Belanda, Polandia, Swedia, Rusia, Turki, Indonesia, Vietnam, Arab, Hindi, Thai, Jepang, Korea, atau Tionghoa (Sederhana atau Tradisional). Anda bisa mengubahnya kapan saja di <strong>Pengaturan</strong>.</p>
+    <p class="note"><strong>Data Anda, tanggung jawab Anda.</strong> Orqevio disediakan apa adanya, tanpa jaminan. Jaga kunci akses dan kunci pemulihan brankas Anda, simpan juga cadangan di tempat lain, dan ekspor brankas Anda sesekali.</p>
+
+    <h2 id="app">Sebagai aplikasi di ponsel dan komputer</h2>
+    <p>Instans Anda bisa diinstal sebagai aplikasi, dengan ikon dan jendelanya sendiri. Aplikasi itu tetap perlu menjangkau instans Anda, dan diperbarui bersamanya. Instans Anda harus disajikan lewat HTTPS.</p>
+    <ul>
+      <li><strong>iPhone dan iPad:</strong> buka instans Anda di Safari, ketuk <strong>Share</strong> lalu pilih <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Android:</strong> buka instans Anda di Chrome, buka menu ⋮ lalu pilih <strong>Install and create shortcut</strong> → <strong>Install</strong> (atau <strong>Add to Home screen</strong>).</li>
+      <li><strong>Komputer:</strong> di Chrome atau Edge, gunakan ikon instal di bilah alamat; di Safari pada Mac, <strong>File → Add to Dock</strong>.</li>
+    </ul>
+    <p>Saat pertama kali, Anda mungkin diminta memasukkan kunci akses lagi.</p>
+
+    <h2 id="backups">Cadangan dan ekspor</h2>
+    <p>Instans Anda mencadangkan dirinya setiap hari, beserta brankas, Sampah, riwayat, dan lampirannya, serta menyimpan 7 cadangan harian terbaru, 7 cadangan manual terbaru, dan cadangan yang dibuat sebelum pemulihan terakhir: dengan Docker, di folder <code>backups</code> pada volumenya; di Cloudflare, di bucket R2 <code>&lt;nama&gt;-backups</code> pada akun Anda. Di <strong>Pengaturan → Cadangan</strong> Anda bisa melihatnya, membuat cadangan baru dengan <strong>Cadangkan sekarang</strong>, dan memulihkan cadangan mana pun setelah mengetik kunci akses Anda. Sebelum memulihkan, instans mencadangkan keadaannya saat ini, sehingga Anda bisa kembali.</p>
+    <p><strong>Pengaturan → Ekspor data Anda</strong> mengunduh ZIP yang bisa Anda baca tanpa Orqevio: tugas setiap ruang kerja dalam JSON, dokumennya dalam Markdown, dan lampirannya. Brankas memiliki ekspor terenkripsi sendiri.</p>
+    <p>Instans yang diinstal di Cloudflare sebelum versi 1.2.0 mendapatkan bucket cadangannya pada pembaruan berikutnya.</p>
+
+    <h2 id="agents">Hubungkan agen</h2>
+    <p>Alamat MCP instans Anda adalah <code>https://&lt;instans-anda&gt;/mcp</code>.</p>
+    <ul>
+      <li><strong>Claude di web, desktop, dan seluler:</strong> tambahkan konektor khusus dengan alamat itu. Instans Anda meminta izin lewat layar tempat Anda memilih ruang kerja dan apa yang boleh dilakukannya. Instans Anda harus bisa dijangkau dari internet lewat HTTPS; di Cloudflare sudah demikian.</li>
+      <li><strong>Claude Code, Cursor, VS Code, dan lainnya:</strong> di <strong>Agen → Hubungkan agen</strong> Anda membuat token, dan aplikasi memberi Anda konfigurasi untuk ditempelkan.</li>
+    </ul>
+    <p class="note agent">Tidak ada agen yang bisa membaca brankas, bahkan dalam bentuk terenkripsi. Yang dihapus agen masuk ke Sampah, dan hanya Anda yang bisa mengosongkannya atau mengembalikannya.</p>
+
+    <h2 id="update">Perbarui</h2>
+    <p>Instans Anda memberi tahu di <strong>Pengaturan → Instans ini</strong> saat ada versi baru, beserta langkah persisnya untuk instalasi Anda. Data, kunci, dan brankas Anda selalu tetap ada.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Instalasi</th><th scope="col">Cara memperbarui</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dengan perintah</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>Dengan tombol</td><td>Gabungkan pull request Dependabot di repositori Anda</td></tr>
+          <tr><td>Dengan Docker</td><td><code>docker compose pull</code> dan <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">Uninstal</h2>
+    <p><strong>Pengaturan → Uninstal Orqevio</strong> menghapus semuanya secara permanen: ruang kerja, dokumen, lampiran, brankas, dan akses agen Anda. Anda mengonfirmasinya dengan kunci akses dan dengan mengetik nama instans. Setelah itu, instans menunjukkan cara menghapus yang tersisa.</p>
+    <p class="note"><strong>Pertama, ambil yang ingin Anda simpan.</strong> <strong>Pengaturan → Ekspor data Anda</strong> mengunduh ZIP; brankas memiliki ekspor terenkripsi sendiri.</p>
+    <h3>Diinstal dengan perintah</h3>
+    <p>Dari komputer Anda, <code>npx create-orqevio@latest uninstall</code> mengerjakan semuanya, tanpa perlu lewat Pengaturan: perintah ini menanyakan apakah cadangan juga dihapus, meminta Anda mengetik nama instans, dan, jika bucket-nya masih berisi file, menanyakan alamat instans Anda untuk mengosongkannya lebih dulu. Tambahkan <code>--name &lt;nama&gt;</code> jika instans Anda tidak bernama <code>orqevio</code>.</p>
+    <h3>Diinstal dengan tombol</h3>
+    <p>Dengan urutan ini:</p>
+    <ol>
+      <li>Di instans Anda, <strong>Pengaturan → Uninstal Orqevio</strong>: data dan lampiran Anda dihapus, dan Anda bisa memilih menyimpan atau menghapus cadangannya. Setelah itu ditampilkan apa yang tersisa, beserta nama Worker dan bucket-nya.</li>
+      <li>Di Cloudflare, hapus Worker-nya: <strong>Workers &amp; Pages → Worker Anda → Settings → Delete</strong>.</li>
+      <li>Hapus dua bucket R2 yang disebut layar itu, untuk lampiran dan untuk cadangan: <strong>R2 → bucket → Settings → Delete Bucket</strong>. Bucket harus kosong lebih dulu (<strong>Empty Bucket</strong>, di tempat yang sama). Pertahankan bucket cadangan jika Anda mungkin menginstal instans lagi dan memulihkannya.</li>
+      <li>Di GitHub atau GitLab, hapus repositori yang dibuat tombol itu.</li>
+      <li>Di Cloudflare, <strong>My Profile → API Tokens</strong>: hapus token build-nya, jika tidak dipakai untuk hal lain.</li>
+    </ol>
+    <h3>Dengan Docker</h3>
+    <ol>
+      <li>Untuk menyimpan cadangan, salin dulu keluar dari folder tempat Anda menginstalnya: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Jika Anda mengubah <code>BACKUP_DIR</code>, salin folder itu sebagai gantinya. Tidak ada yang perlu disalin jika folder itu adalah folder server yang Anda mount ke dalam container: cadangannya tetap di sana.</li>
+      <li><code>docker compose down -v</code> menghapus container dan volume, beserta semua isinya.</li>
+      <li>Hapus file yang Anda unduh, <code>docker-compose.yml</code> dan <code>.env</code>.</li>
+    </ol>
+
+    <h2 id="costs">Biaya</h2>
+    <p>Orqevio tidak dipungut biaya. Dengan Docker, Anda membayar server Anda. Di Cloudflare, paket gratis sudah cukup untuk pemakaian pribadi:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Sumber daya</th><th scope="col">Paket gratis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Permintaan</td><td>100.000 per hari</td></tr>
+          <tr><td>CPU</td><td>10 ms per permintaan; pemakaian normal berkisar 1–5 ms</td></tr>
+          <tr><td>Basis data</td><td>1 GB per instans</td></tr>
+          <tr><td>Lampiran (R2)</td><td>10 GB dan 1 juta operasi tulis per bulan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Batas per November 2026. Periksa batas yang berlaku saat ini di dokumentasi Cloudflare.</p>
+  </div>

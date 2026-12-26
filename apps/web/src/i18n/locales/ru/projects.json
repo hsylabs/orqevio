@@ -1,0 +1,32 @@
+{
+  "edit": "Изменить",
+  "delete": "Удалить проект",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_one": "{{count}} доска",
+  "boardCount_few": "{{count}} доски",
+  "boardCount_many": "{{count}} досок",
+  "boardCount_other": "{{count}} доски",
+  "pageCount_one": "{{count}} страница",
+  "pageCount_few": "{{count}} страницы",
+  "pageCount_many": "{{count}} страниц",
+  "pageCount_other": "{{count}} страницы",
+  "boards": {
+    "title": "Доски",
+    "new": "Новая доска",
+    "openCards_one": "{{count}} открытая карточка",
+    "openCards_few": "{{count}} открытые карточки",
+    "openCards_many": "{{count}} открытых карточек",
+    "openCards_other": "{{count}} открытой карточки",
+    "empty": "Создайте канбан-доску, чтобы организовать задачи этого проекта."
+  },
+  "docs": {
+    "title": "Документы",
+    "new": "Новая страница",
+    "subpages_one": "{{count}} подстраница",
+    "subpages_few": "{{count}} подстраницы",
+    "subpages_many": "{{count}} подстраниц",
+    "subpages_other": "{{count}} подстраницы",
+    "empty": "Напишите страницу, чтобы задокументировать проект: спецификации, решения или заметки со встреч."
+  },
+  "recent": "Недавно изменённые"
+}

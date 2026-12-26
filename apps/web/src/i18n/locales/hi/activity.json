@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> बनाया",
+      "created_self": "<actor>{{actor}}</actor> ने यह कार्ड बनाया",
+      "updated": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> एडिट किया",
+      "updated_self": "<actor>{{actor}}</actor> ने यह कार्ड एडिट किया",
+      "moved": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> मूव किया",
+      "moved_self": "<actor>{{actor}}</actor> ने यह कार्ड मूव किया",
+      "reordered": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> का क्रम बदला",
+      "reordered_self": "<actor>{{actor}}</actor> ने इस कार्ड का क्रम बदला",
+      "archived": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> आर्काइव किया",
+      "archived_self": "<actor>{{actor}}</actor> ने यह कार्ड आर्काइव किया",
+      "restored": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> रिस्टोर किया",
+      "restored_self": "<actor>{{actor}}</actor> ने यह कार्ड रिस्टोर किया",
+      "completed": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> को पूरा हुआ मार्क किया",
+      "completed_self": "<actor>{{actor}}</actor> ने इस कार्ड को पूरा हुआ मार्क किया",
+      "uncompleted": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> को अधूरा मार्क किया",
+      "uncompleted_self": "<actor>{{actor}}</actor> ने इस कार्ड को अधूरा मार्क किया",
+      "deleted": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> डिलीट किया",
+      "deleted_self": "<actor>{{actor}}</actor> ने यह कार्ड डिलीट किया",
+      "checklist": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> की चेकलिस्ट अपडेट की",
+      "checklist_self": "<actor>{{actor}}</actor> ने चेकलिस्ट अपडेट की",
+      "linked": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> से एक दस्तावेज़ लिंक किया",
+      "linked_self": "<actor>{{actor}}</actor> ने एक दस्तावेज़ लिंक किया",
+      "unlinked": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> से एक दस्तावेज़ अनलिंक किया",
+      "unlinked_self": "<actor>{{actor}}</actor> ने एक दस्तावेज़ अनलिंक किया",
+      "commented": "<actor>{{actor}}</actor> ने कार्ड <target>“{{target}}”</target> पर कमेंट किया",
+      "commented_self": "<actor>{{actor}}</actor> ने कमेंट किया",
+      "comment_edited": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> पर एक कमेंट एडिट किया",
+      "comment_edited_self": "<actor>{{actor}}</actor> ने एक कमेंट एडिट किया",
+      "comment_deleted": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> पर एक कमेंट डिलीट किया",
+      "comment_deleted_self": "<actor>{{actor}}</actor> ने एक कमेंट डिलीट किया"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> ने कॉलम <target>“{{target}}”</target> बनाया",
+      "updated": "<actor>{{actor}}</actor> ने कॉलम <target>“{{target}}”</target> का नाम बदला",
+      "moved": "<actor>{{actor}}</actor> ने कॉलम <target>“{{target}}”</target> का क्रम बदला",
+      "deleted": "<actor>{{actor}}</actor> ने कॉलम <target>“{{target}}”</target> डिलीट किया"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> ने बोर्ड <target>“{{target}}”</target> बनाया",
+      "updated": "<actor>{{actor}}</actor> ने बोर्ड <target>“{{target}}”</target> का नाम बदला",
+      "moved": "<actor>{{actor}}</actor> ने बोर्ड <target>“{{target}}”</target> मूव किया",
+      "reordered": "<actor>{{actor}}</actor> ने बोर्ड <target>“{{target}}”</target> का क्रम बदला",
+      "deleted": "<actor>{{actor}}</actor> ने बोर्ड <target>“{{target}}”</target> डिलीट किया"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> ने पेज <target>“{{target}}”</target> बनाया",
+      "updated": "<actor>{{actor}}</actor> ने पेज <target>“{{target}}”</target> एडिट किया",
+      "moved": "<actor>{{actor}}</actor> ने पेज <target>“{{target}}”</target> मूव किया",
+      "deleted": "<actor>{{actor}}</actor> ने पेज <target>“{{target}}”</target> डिलीट किया"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> ने प्रोजेक्ट <target>“{{target}}”</target> बनाया",
+      "updated": "<actor>{{actor}}</actor> ने प्रोजेक्ट <target>“{{target}}”</target> अपडेट किया",
+      "reordered": "<actor>{{actor}}</actor> ने प्रोजेक्ट <target>“{{target}}”</target> का क्रम बदला",
+      "deleted": "<actor>{{actor}}</actor> ने प्रोजेक्ट <target>“{{target}}”</target> डिलीट किया"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> ने एक लेबल बनाया",
+      "updated": "<actor>{{actor}}</actor> ने एक लेबल एडिट किया",
+      "deleted": "<actor>{{actor}}</actor> ने एक लेबल डिलीट किया"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> को ट्रैश से रिस्टोर किया",
+      "purged": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> को हमेशा के लिए डिलीट किया",
+      "restoredComment": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> पर का एक कमेंट ट्रैश से रिस्टोर किया",
+      "purgedComment": "<actor>{{actor}}</actor> ने <target>“{{target}}”</target> पर का एक कमेंट हमेशा के लिए डिलीट किया"
+    },
+    "other": "<actor>{{actor}}</actor> ने एक बदलाव किया"
+  },
+  "detail": {
+    "movedTo": "{{to}} में",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "{{column}} में",
+    "linkedPage": "“{{page}}”"
+  },
+  "viaMcp": "MCP के ज़रिए",
+  "inTrash": "ट्रैश में"
+}

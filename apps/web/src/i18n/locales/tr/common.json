@@ -1,0 +1,71 @@
+{
+  "language": "Dil",
+  "skipToContent": "İçeriğe geç",
+  "loading": "Yükleniyor",
+  "actions": {
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "copy": "Kopyala",
+    "view": "Görüntüle",
+    "backHome": "Ana sayfaya dön"
+  },
+  "dialog": {
+    "fallbackTitle": "İletişim kutusu",
+    "details": "Ayrıntılar"
+  },
+  "copyFailed": "Panoya kopyalanamadı",
+  "clipboard": {
+    "stillThere": "Kasadan kopyaladığınız bilgi hâlâ panoda olabilir.",
+    "clear": "Temizle",
+    "cleared": "Pano temizlendi",
+    "clearFailed": "Pano temizlenemedi"
+  },
+  "crash": {
+    "title": "Bir sorun oluştu",
+    "body": "Bu ekran gösterilemedi. Devam etmek için sayfayı yeniden yükleyin: kaydedilenler kayıtlı kalır.",
+    "reload": "Yeniden yükle",
+    "details": "Hata ayrıntıları"
+  },
+  "notFound": {
+    "title": "Burada bir şey yok",
+    "body": "Sayfa mevcut değil veya erişiminiz yok."
+  },
+  "gone": {
+    "card": "Bu kart artık yok",
+    "page": "Bu sayfa artık yok",
+    "cardBody": "Kalıcı olarak silinmiş ya da erişiminiz olmayan bir çalışma alanında.",
+    "pageBody": "Kalıcı olarak silinmiş ya da erişiminiz olmayan bir çalışma alanında."
+  },
+  "time": {
+    "justNow": "az önce"
+  },
+  "due": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "yesterday": "Dün"
+  },
+  "greeting": {
+    "night": "İyi akşamlar",
+    "morning": "Günaydın",
+    "afternoon": "İyi günler",
+    "evening": "İyi akşamlar"
+  },
+  "color": "Renk",
+  "colors": {
+    "tomato": "Kiremit",
+    "amber": "Kehribar",
+    "lime": "Fıstık yeşili",
+    "jade": "Yeşim",
+    "teal": "Turkuaz",
+    "cobalt": "Kobalt",
+    "iris": "Menekşe",
+    "rose": "Pembe",
+    "slate": "Arduvaz",
+    "custom": "Özel renk",
+    "customValue": "Özel renk ({{value}})"
+  },
+  "untitled": "Adsız",
+  "quoted": "“{{text}}”"
+}

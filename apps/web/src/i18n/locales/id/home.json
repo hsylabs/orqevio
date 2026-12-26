@@ -1,0 +1,38 @@
+{
+  "title": "Beranda",
+  "greeting": "{{greeting}}, <name>{{name}}</name>.",
+  "onboarding": {
+    "title": "Memulai",
+    "dismiss": "Sembunyikan panduan memulai",
+    "progress": "{{done}} dari {{total}} selesai",
+    "project": {
+      "title": "Buat proyek",
+      "body": "Kelompokkan papan dan dokumen."
+    },
+    "page": {
+      "title": "Tulis halaman",
+      "body": "Dokumentasikan dengan Markdown, dengan “/” dan “@”."
+    },
+    "vault": {
+      "title": "Siapkan brankas",
+      "body": "Terenkripsi ujung ke ujung."
+    },
+    "agent": {
+      "title": "Hubungkan agen",
+      "body": "Claude, Cursor, atau VS Code, lewat MCP."
+    }
+  },
+  "due": {
+    "title": "Segera jatuh tempo",
+    "empty": "Tidak ada tenggat dalam 7 hari ke depan."
+  },
+  "recent": {
+    "title": "Dokumen terbaru",
+    "empty": "Belum ada dokumen."
+  },
+  "activity": {
+    "title": "Aktivitas",
+    "agents": "Aktivitas agen",
+    "empty": "Yang Anda dan agen Anda lakukan akan muncul di sini."
+  }
+}

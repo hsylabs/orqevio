@@ -1,0 +1,39 @@
+{
+  "name": "Svenska",
+  "skip": "Hoppa till innehållet",
+  "newTab": "(öppnas i en ny flik)",
+  "home": "Orqevio, startsidan",
+  "nav": {
+    "main": "Huvudmeny",
+    "footer": "Sidfot",
+    "languages": "Språk",
+    "install": "Installera",
+    "privacy": "Integritet",
+    "license": "Licens"
+  },
+  "copy": {
+    "button": "Kopiera",
+    "label": "Kopiera kommandot",
+    "done": "Kopierat",
+    "failed": "Det gick inte att kopiera"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · Uppgifter, dokument och valv i en instans som bara är din",
+      "description": "Orqevio samlar uppgifter, dokumentation och ett totalsträckskrypterat valv i en instans som finns i ditt Cloudflare-konto eller på din server. Dina AI-agenter arbetar i den via MCP, med de behörigheter du väljer.",
+      "share": "Uppgifter, dokument och ett krypterat valv i en instans som bara är din, öppen för dina AI-agenter via MCP."
+    },
+    "install": {
+      "title": "Installera Orqevio · Din instans på Cloudflare eller med Docker",
+      "description": "Installera din instans av Orqevio med ett kommando i ditt Cloudflare-konto, med knappen ”Deploy to Cloudflare” eller med Docker på din server. Steg-för-steg-guide, första inloggningen och uppdateringar."
+    },
+    "privacy": {
+      "title": "Integritet · Orqevio",
+      "description": "orqevio.com sparar ingens data: inga cookies, ingen besöksanalys och inga formulär. Varje instans av Orqevio tillhör sin ägare och finns i ägarens Cloudflare-konto eller på ägarens server."
+    },
+    "404": {
+      "title": "Sidan hittades inte · Orqevio",
+      "description": "Sidan du söker finns inte på orqevio.com. Gå tillbaka till startsidan eller till installationsguiden för Orqevio."
+    }
+  }
+}

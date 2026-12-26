@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Kurulum kılavuzu</span>
+      <h1>Kurulumunuzu yapın</h1>
+      <p class="lead">Nerede yaşayacağını seçin: bir komutla veya bir düğmeyle Cloudflare hesabınızda ya da Docker ile sunucunuzda. Her üç durumda da kurulum sizindir ve aynı şekilde çalışır.</p>
+      <nav class="toc" aria-label="Bu sayfada">
+        <a href="#command">Komutla</a>
+        <a href="#button">Düğmeyle</a>
+        <a href="#docker">Docker ile</a>
+        <a href="#access">İlk oturum açma</a>
+        <a href="#app">Uygulama olarak</a>
+        <a href="#backups">Yedekler ve dışa aktarma</a>
+        <a href="#agents">Ajan bağlama</a>
+        <a href="#update">Güncelleme</a>
+        <a href="#uninstall">Kaldırma</a>
+        <a href="#costs">Maliyet</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">Komutla <span class="badge">Önerilen</span></h2>
+    <p>Kurulumunuz kendi Cloudflare hesabınıza yüklenir: web uygulamasını, API’yi ve MCP’yi içeren bir Worker, bir SQLite veritabanı ve ekler ile yedekler için R2 bucket’ları.</p>
+    <p><strong>Gerekenler:</strong> bir Cloudflare hesabı (ücretsiz plan yeterlidir) ve Node.js 22.12 veya üzeri.</p>
+    <p class="note"><strong>Başlamadan önce R2’yi etkinleştirin:</strong> Cloudflare kontrol panelinde, <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a> altında. Dahil olan kullanım ücretsizdir (ayda 10 GB depolama), ancak Cloudflare bir ödeme yöntemi isteyebilir. Cloudflare’e kurmanın iki yolu da bunu gerektirir: komut ve düğme.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>Cloudflare hesabınızda oturum açmanız için tarayıcınız açılır.</li>
+      <li>Kurulum için bir ad seçersiniz (varsayılan <code>orqevio</code>); bu, adresinin bir parçası olur.</li>
+      <li>Yükleyici kurulumu dağıtır, ekler ve yedekler için bucket’larını oluşturur.</li>
+      <li>Size adresi (<code>https://orqevio.&lt;alt-alan-adınız&gt;.workers.dev</code>) ve tek kullanımlık bir <strong>kurulum kodu</strong> gösterir.</li>
+    </ol>
+    <p>Adresi açın ve <a href="#access">ilk oturum açma</a> adımlarını izleyin.</p>
+    <ul>
+      <li><strong>Birden fazla kurulum:</strong> herhangi bir komuta <code>--name &lt;ad&gt;</code> ekleyin.</li>
+      <li><strong>Birden fazla Cloudflare hesabı:</strong> yükleyici hangisinin kullanılacağını sorar; isterseniz <code>--account &lt;id&gt;</code> ile de belirtebilirsiniz.</li>
+      <li><strong>Oturum açmak için tarayıcı açılmazsa</strong> yükleyicinin gösterdiği bağlantıyı açın. O da işe yaramazsa <code>npx wrangler login --browser=false</code> ile ayrıca oturum açıp yükleyiciyi yeniden çalıştırın.</li>
+      <li><strong>Dil:</strong> yükleyici terminalinizin dilini konuşur; <code>--lang &lt;kod&gt;</code> ile başka bir dil seçebilirsiniz.</li>
+      <li><strong>Gizlilik:</strong> yükleyici, siz açmadıysanız Wrangler’ın telemetrisini kapatır ve işi bitince sildiği geçici bir klasörde çalışır.</li>
+    </ul>
+
+    <h2 id="button">Düğmeyle</h2>
+    <p>Kurulumunuzu GitHub veya GitLab üzerinde kendinize ait bir depoda tutmayı tercih ederseniz:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare, GitHub veya GitLab hesabınızda küçük bir depo oluşturur, sizden kendiniz belirlediğiniz kurulum kodunu (<code>SETUP_CODE</code>) ister ve kurulumu dağıtır. Bundan sonra:</p>
+    <ul>
+      <li>O depodaki her değişiklik otomatik olarak dağıtılır.</li>
+      <li>Dependabot, Orqevio’nun yeni sürümlerini bir pull request ile önerir; onu birleştirmek kurulumunuzu günceller.</li>
+      <li>Anahtarınızı kaybederseniz Cloudflare kontrol panelinde <code>SETUP_CODE</code> gizli değerini değiştirin ve oturum açma ekranında “Anahtarınızı mı kaybettiniz?” seçeneğini kullanın.</li>
+    </ul>
+
+    <h2 id="docker">Docker ile sunucunuzda</h2>
+    <p>SQLite veritabanını ve ekleri bir birimde tutan tek bir konteyner (amd64 ve arm64 için). Yapılandırmayı indirin:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p><code>.env</code> dosyasını düzenleyin: <code>APP_URL</code> değerine kurulumunuzun herkese açık adresini (örneğin <code>https://orqevio.alan-adiniz.com</code>) yazın ve isterseniz en az 12 harf veya rakamdan oluşan kendi <code>SETUP_CODE</code> değerinizi belirleyin. Ardından:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>Kurulum 3000 numaralı portu dinler. Onu HTTPS kullanan bir ters vekil sunucunun (Caddy, Nginx veya Traefik) arkasına yerleştirin ve <code>.env</code> dosyasına <code>TRUST_PROXY=true</code> ekleyin.</p>
+    <p><strong>Yedekler:</strong> kurulumunuz her gün biriminin <code>backups</code> klasörüne kendini yedekler; en yeni 7 günlük yedeği, elle alınan en yeni 7 yedeği ve son geri yüklemeden önce alınan yedeği saklar (bkz. <a href="#backups">Yedekler ve dışa aktarma</a>). Yedekleri sunucunun dışında da saklamak için onları ara sıra dışarı kopyalayın:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>Elle yedeklemek için, kurulum çalışırken veritabanının canlı bir yedeğini alın ve <code>uploads</code> klasöründeki eklerle birlikte konteynerin dışına kopyalayın:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>Geri yüklemek için kurulumu durdurun ve <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (yeni sekmede açılır)</span></a> dosyasındaki adımları izleyin. Kurulum durmuşken <code>orqevio-data</code> biriminin tamamını da kopyalayabilirsiniz.</p>
+
+    <h2 id="access">İlk oturum açma</h2>
+    <ol>
+      <li><strong>Kurulumunuzu sahiplenin.</strong> Adresini açın, kurulum kodunu ve adınızı girin. Cloudflare’de kodu yükleyici verir; Docker’da ise <code>.env</code> dosyasındaki <code>SETUP_CODE</code> değeridir ya da bir değer belirlemediyseniz konteyner günlüğündeki koddur (<code>docker compose logs app</code>).</li>
+      <li><strong>Erişim anahtarınızı kaydedin.</strong> Orqevio 160 bitlik rastgele bir anahtar üretir ve yalnızca bir kez gösterir. Parola yöneticinize kaydedin: herhangi bir cihazdan oturum açmak için gereken tek şey budur.</li>
+      <li><strong>Anahtarı kaybederseniz</strong> <code>npx create-orqevio@latest recover</code> (Cloudflare) veya <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) ile yeni bir kod oluşturun ve “Anahtarınızı mı kaybettiniz?” bölümünde kullanın. Kasanız etkilenmez: sunucu ana parolasını hiçbir zaman bilmez.</li>
+    </ol>
+    <p>Kurulumunuz, onu sahiplendiğiniz sırada tarayıcınızın kullandığı dili konuşur: İngilizce, İspanyolca, Fransızca, Portekizce, İtalyanca, Almanca, Felemenkçe, Lehçe, İsveççe, Rusça, Türkçe, Endonezce, Vietnamca, Arapça, Hintçe, Tayca, Japonca, Korece veya Çince (Basitleştirilmiş ya da Geleneksel). Dili istediğiniz zaman <strong>Ayarlar</strong> bölümünden değiştirebilirsiniz.</p>
+    <p class="note"><strong>Verileriniz sizin sorumluluğunuzda.</strong> Orqevio, garanti verilmeksizin olduğu gibi sunulur. Erişim anahtarınızı ve kasanızın kurtarma anahtarını güvende tutun, yedeklerinizi başka bir yerde de saklayın ve kasanızı zaman zaman dışa aktarın.</p>
+
+    <h2 id="app">Telefonunuzda ve bilgisayarınızda uygulama olarak</h2>
+    <p>Kurulumunuz, kendi simgesi ve penceresi olan bir uygulama olarak yüklenebilir. Yine de kurulumunuza erişmesi gerekir ve onunla birlikte güncellenir. Kurulumunuz HTTPS üzerinden sunulmalıdır.</p>
+    <ul>
+      <li><strong>iPhone ve iPad:</strong> kurulumunuzu Safari’de açın, <strong>Share</strong> düğmesine dokunun ve <strong>Add to Home Screen</strong> seçeneğini seçin.</li>
+      <li><strong>Android:</strong> kurulumunuzu Chrome’da açın, ⋮ menüsünü açın ve <strong>Install and create shortcut</strong> → <strong>Install</strong> (veya <strong>Add to Home screen</strong>) seçeneğini seçin.</li>
+      <li><strong>Bilgisayar:</strong> Chrome veya Edge’de adres çubuğundaki yükleme simgesini kullanın; Mac’te Safari’de <strong>File → Add to Dock</strong> yolunu izleyin.</li>
+    </ul>
+    <p>İlk seferinde erişim anahtarınızı yeniden isteyebilir.</p>
+
+    <h2 id="backups">Yedekler ve dışa aktarma</h2>
+    <p>Kurulumunuz; kasa, çöp kutusu, geçmiş ve ekler dahil her gün kendini yedekler ve en yeni 7 günlük yedeği, elle alınan en yeni 7 yedeği ve son geri yüklemeden önce alınan yedeği saklar: Docker’da biriminin <code>backups</code> klasöründe, Cloudflare’de ise hesabınızdaki <code>&lt;ad&gt;-backups</code> adlı R2 bucket’ında. <strong>Ayarlar → Yedekler</strong> bölümünde bunları görür, <strong>Şimdi yedekle</strong> ile bir yedek alır ve erişim anahtarınızı yazdıktan sonra herhangi birini geri yüklersiniz. Geri yüklemeden önce kurulumunuz o anki hâlinin yedeğini alır, böylece geri dönebilirsiniz.</p>
+    <p><strong>Ayarlar → Verilerinizi dışa aktarın</strong> seçeneği, Orqevio olmadan okuyabileceğiniz bir ZIP indirir: her çalışma alanının görevleri JSON, belgeleri Markdown biçiminde ve ekler. Kasanın kendine ait şifreli bir dışa aktarımı vardır.</p>
+    <p>1.2.0 sürümünden önce Cloudflare’e yapılan kurulumlar, yedek bucket’ını bir sonraki güncellemeleriyle alır.</p>
+
+    <h2 id="agents">Ajan bağlama</h2>
+    <p>Kurulumunuzun MCP adresi <code>https://&lt;kurulumunuz&gt;/mcp</code> biçimindedir.</p>
+    <ul>
+      <li><strong>Web, masaüstü ve mobilde Claude:</strong> bu adresle özel bir bağlayıcı ekleyin. Kurulumunuz, çalışma alanını ve neler yapabileceğini seçtiğiniz bir ekranda izninizi ister. Kurulumunuza internetten HTTPS ile erişilebilmelidir; Cloudflare’de zaten erişilebilir.</li>
+      <li><strong>Claude Code, Cursor, VS Code ve diğerleri:</strong> <strong>Ajanlar → Ajan bağla</strong> bölümünde bir belirteç oluşturursunuz ve uygulama size yapıştıracağınız yapılandırmayı verir.</li>
+    </ul>
+    <p class="note agent">Hiçbir ajan kasayı şifreli hâliyle bile okuyamaz. Bir ajanın sildikleri çöp kutusuna gider ve onu yalnızca siz boşaltabilir veya geri getirebilirsiniz.</p>
+
+    <h2 id="update">Güncelleme</h2>
+    <p>Yeni bir sürüm çıktığında kurulumunuz bunu <strong>Ayarlar → Bu kurulum</strong> bölümünde, kurulum yönteminize özel adımla birlikte bildirir. Verileriniz, anahtarınız ve kasanız her zaman korunur.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Kurulum yöntemi</th><th scope="col">Nasıl güncellenir</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Komutla</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>Düğmeyle</td><td>Deponuzdaki Dependabot pull request’ini birleştirin</td></tr>
+          <tr><td>Docker ile</td><td><code>docker compose pull</code> ve <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">Kaldırma</h2>
+    <p><strong>Ayarlar → Orqevio’yu kaldır</strong> her şeyi kalıcı olarak siler: çalışma alanları, belgeler, ekler, kasa ve ajanlarınızın erişimi. Erişim anahtarınızla ve kurulumun adını yazarak onaylarsınız. Ardından kurulum, geriye kalanları nasıl kaldıracağınızı gösterir.</p>
+    <p class="note"><strong>Önce saklamak istediklerinizi alın.</strong> <strong>Ayarlar → Verilerinizi dışa aktarın</strong> bir ZIP indirir; kasanın kendine ait şifreli bir dışa aktarımı vardır.</p>
+    <h3>Komutla kurduysanız</h3>
+    <p>Bilgisayarınızda <code>npx create-orqevio@latest uninstall</code> Ayarlar’a girmeden her şeyi yapar: yedeklerin de silinip silinmeyeceğini sorar, kurulumun adını yazmanızı ister ve bucket’larında hâlâ dosya varsa önce onları boşaltmak için kurulumunuzun adresini sorar. Kurulumunuzun adı <code>orqevio</code> değilse <code>--name &lt;ad&gt;</code> ekleyin.</p>
+    <h3>Düğmeyle kurduysanız</h3>
+    <p>Şu sırayla:</p>
+    <ol>
+      <li>Kurulumunuzda <strong>Ayarlar → Orqevio’yu kaldır</strong>: verilerinizi ve eklerinizi siler, yedekleri saklama veya silme seçeneği sunar. Ardından geriye kalanları, Worker’ının ve bucket’larının adlarıyla gösterir.</li>
+      <li>Cloudflare’de Worker’ı silin: <strong>Workers &amp; Pages → Worker’ınız → Settings → Delete</strong>.</li>
+      <li>O ekranda adı geçen, ekler ve yedekler için olan iki R2 bucket’ını silin: <strong>R2 → bucket → Settings → Delete Bucket</strong>. Bir bucket’ın önce boş olması gerekir (aynı yerdeki <strong>Empty Bucket</strong>). İleride yeniden kurulum yapıp yedekleri geri yüklemek isteyebilirseniz yedek bucket’ını saklayın.</li>
+      <li>GitHub veya GitLab üzerinde, düğmenin oluşturduğu depoyu silin.</li>
+      <li>Cloudflare’de <strong>My Profile → API Tokens</strong>: başka bir şey kullanmıyorsa derleme belirtecini silin.</li>
+    </ol>
+    <h3>Docker ile</h3>
+    <ol>
+      <li>Yedekleri saklamak için önce onları kurulum yaptığınız klasörün dışına kopyalayın: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. <code>BACKUP_DIR</code> değerini değiştirdiyseniz onun yerine o klasörü kopyalayın. Bu klasör, konteynere bağladığınız bir sunucu klasörüyse kopyalanacak bir şey yoktur: yedekler orada kalır.</li>
+      <li><code>docker compose down -v</code> konteynerleri ve birimi içindeki her şeyle birlikte siler.</li>
+      <li>İndirdiğiniz <code>docker-compose.yml</code> ve <code>.env</code> dosyalarını silin.</li>
+    </ol>
+
+    <h2 id="costs">Maliyet</h2>
+    <p>Orqevio ücretsizdir. Docker kullanırsanız sunucunuzun ücretini ödersiniz. Cloudflare’de ücretsiz plan kişisel kullanım için yeterlidir:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Kaynak</th><th scope="col">Ücretsiz plan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>İstekler</td><td>Günde 100.000</td></tr>
+          <tr><td>CPU</td><td>İstek başına 10 ms; normal kullanım 1–5 ms düzeyinde kalır</td></tr>
+          <tr><td>Veritabanı</td><td>Kurulum başına 1 GB</td></tr>
+          <tr><td>Ekler (R2)</td><td>10 GB ve ayda 1 milyon yazma işlemi</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Sınırlar Kasım 2026 itibarıyladır. Güncel değerleri Cloudflare belgelerinden kontrol edin.</p>
+  </div>

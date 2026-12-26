@@ -1,0 +1,222 @@
+{
+  "title": "История «{{name}}»",
+  "intro_one": "Все изменения за последний {{count}} день с указанием, кто их внёс.",
+  "intro_few": "Все изменения за последние {{count}} дня с указанием, кто их внёс.",
+  "intro_many": "Все изменения за последние {{count}} дней с указанием, кто их внёс.",
+  "intro_other": "Все изменения за последние {{count}} дня с указанием, кто их внёс.",
+  "empty_one": "За последний {{count}} день изменений не было.",
+  "empty_few": "За последние {{count}} дня изменений не было.",
+  "empty_many": "За последние {{count}} дней изменений не было.",
+  "empty_other": "За последние {{count}} дня изменений не было.",
+  "list": "Изменения",
+  "entry": "{{name}}, {{when}}",
+  "older": "Показать более ранние изменения",
+  "showChanges": "Показать, что изменилось",
+  "hideChanges": "Скрыть изменения",
+  "lines": "Добавлено строк: {{added}}. Удалено строк: {{removed}}.",
+  "loadFailed": "Не удалось загрузить изменения. Попробуйте ещё раз.",
+  "diff": "Изменения по строкам",
+  "added": "Добавлено: ",
+  "removed": "Удалено: ",
+  "unchanged_one": "{{count}} строка без изменений",
+  "unchanged_few": "{{count}} строки без изменений",
+  "unchanged_many": "{{count}} строк без изменений",
+  "unchanged_other": "{{count}} строки без изменений",
+  "noLineChanges": "Ни одна строка не изменилась.",
+  "movedTo": "Прежнего места больше нет, поэтому перемещено сюда: {{place}}",
+  "quoted": "«{{name}}»",
+  "unnamedLabel": "(без названия)",
+  "kinds": {
+    "page": {
+      "created": "<actor>{{actor}}</actor>: создана эта страница",
+      "title": "<actor>{{actor}}</actor>: название изменено с «{{before}}» на «{{after}}»",
+      "iconSet": "<actor>{{actor}}</actor>: значок изменён на {{icon}}",
+      "iconRemoved": "<actor>{{actor}}</actor>: значок убран",
+      "content": "<actor>{{actor}}</actor>: изменено содержимое",
+      "movedInto": "<actor>{{actor}}</actor>: перемещение внутрь «{{to}}»",
+      "movedTop": "<actor>{{actor}}</actor>: перемещение в корень проекта",
+      "movedToProject": "<actor>{{actor}}</actor>: перемещение в проект «{{project}}»",
+      "movedIntoProject": "<actor>{{actor}}</actor>: перемещение внутрь «{{to}}» в проекте «{{project}}»",
+      "deleted": "<actor>{{actor}}</actor>: перемещение в корзину",
+      "restored": "<actor>{{actor}}</actor>: возвращение из корзины"
+    },
+    "card": {
+      "created": "<actor>{{actor}}</actor>: эта карточка создана в колонке «{{column}}»",
+      "title": "<actor>{{actor}}</actor>: название изменено с «{{before}}» на «{{after}}»",
+      "description": "<actor>{{actor}}</actor>: изменено описание",
+      "dueSet": "<actor>{{actor}}</actor>: назначен срок {{date}}",
+      "dueRemoved": "<actor>{{actor}}</actor>: срок убран",
+      "labelsAdded_one": "<actor>{{actor}}</actor>: добавлена метка {{added}}",
+      "labelsAdded_few": "<actor>{{actor}}</actor>: добавлены метки {{added}}",
+      "labelsAdded_many": "<actor>{{actor}}</actor>: добавлены метки {{added}}",
+      "labelsAdded_other": "<actor>{{actor}}</actor>: добавлены метки {{added}}",
+      "labelsRemoved_one": "<actor>{{actor}}</actor>: убрана метка {{removed}}",
+      "labelsRemoved_few": "<actor>{{actor}}</actor>: убраны метки {{removed}}",
+      "labelsRemoved_many": "<actor>{{actor}}</actor>: убраны метки {{removed}}",
+      "labelsRemoved_other": "<actor>{{actor}}</actor>: убраны метки {{removed}}",
+      "labelsChanged": "<actor>{{actor}}</actor>: добавлено {{added}}, убрано {{removed}}",
+      "moved": "<actor>{{actor}}</actor>: перемещение из «{{from}}» в «{{to}}»",
+      "archived": "<actor>{{actor}}</actor>: отправка в архив",
+      "unarchived": "<actor>{{actor}}</actor>: возвращение из архива",
+      "completed": "<actor>{{actor}}</actor>: отметка о выполнении поставлена",
+      "uncompleted": "<actor>{{actor}}</actor>: отметка о выполнении снята",
+      "deleted": "<actor>{{actor}}</actor>: перемещение в корзину",
+      "restored": "<actor>{{actor}}</actor>: возвращение из корзины",
+      "linked": "<actor>{{actor}}</actor>: добавлена связь со страницей «{{page}}»",
+      "unlinked": "<actor>{{actor}}</actor>: убрана связь со страницей «{{page}}»",
+      "movedWithoutLabels_one": "<actor>{{actor}}</actor>: перемещение из «{{from}}» в «{{to}}»; снята метка {{removed}}, принадлежавшая другой доске",
+      "movedWithoutLabels_few": "<actor>{{actor}}</actor>: перемещение из «{{from}}» в «{{to}}»; сняты метки {{removed}}, принадлежавшие другой доске",
+      "movedWithoutLabels_many": "<actor>{{actor}}</actor>: перемещение из «{{from}}» в «{{to}}»; сняты метки {{removed}}, принадлежавшие другой доске",
+      "movedWithoutLabels_other": "<actor>{{actor}}</actor>: перемещение из «{{from}}» в «{{to}}»; сняты метки {{removed}}, принадлежавшие другой доске"
+    },
+    "checklist": {
+      "created": "<actor>{{actor}}</actor>: добавлен чек-лист «{{title}}»",
+      "title": "<actor>{{actor}}</actor>: чек-лист «{{before}}» переименован в «{{after}}»",
+      "moved": "<actor>{{actor}}</actor>: чек-лист «{{title}}» перемещён с позиции {{from}} на {{to}}",
+      "deleted": "<actor>{{actor}}</actor>: чек-лист «{{title}}» перемещён в корзину",
+      "restored": "<actor>{{actor}}</actor>: чек-лист «{{title}}» возвращён"
+    },
+    "item": {
+      "created": "<actor>{{actor}}</actor>: в «{{checklist}}» добавлен пункт «{{text}}»",
+      "text": "<actor>{{actor}}</actor>: пункт «{{before}}» изменён на «{{after}}»",
+      "done": "<actor>{{actor}}</actor>: отмечен пункт «{{text}}»",
+      "undone": "<actor>{{actor}}</actor>: снята отметка с пункта «{{text}}»",
+      "moved": "<actor>{{actor}}</actor>: пункт «{{text}}» перемещён с позиции {{from}} на {{to}}",
+      "deleted": "<actor>{{actor}}</actor>: пункт «{{text}}» перемещён в корзину",
+      "restored": "<actor>{{actor}}</actor>: пункт «{{text}}» возвращён"
+    },
+    "comment": {
+      "created": "<actor>{{actor}}</actor>: комментарий «{{text}}»",
+      "body": "<actor>{{actor}}</actor>: комментарий изменён, теперь «{{text}}»",
+      "deleted": "<actor>{{actor}}</actor>: комментарий «{{text}}» перемещён в корзину",
+      "restored": "<actor>{{actor}}</actor>: комментарий «{{text}}» возвращён"
+    },
+    "attachment": {
+      "created": "<actor>{{actor}}</actor>: прикреплён файл «{{name}}»",
+      "deleted": "<actor>{{actor}}</actor>: файл «{{name}}» перемещён в корзину",
+      "restored": "<actor>{{actor}}</actor>: файл «{{name}}» возвращён",
+      "moved": "<actor>{{actor}}</actor>: файл «{{name}}» перемещён из «{{from}}» в «{{to}}»",
+      "name": "<actor>{{actor}}</actor>: файл «{{before}}» переименован в «{{after}}»"
+    }
+  },
+  "actions": {
+    "undo": "Отменить",
+    "undoSince": "Отменить всё, начиная отсюда (автор: {{name}})",
+    "restore": "Восстановить эту версию"
+  },
+  "note": {
+    "undoOf": "отмена более раннего изменения",
+    "restoredFrom": "восстановление более ранней версии"
+  },
+  "undo": {
+    "done_one": "Отмена выполнена",
+    "done_few": "Отменены {{count}} изменения",
+    "done_many": "Отменено {{count}} изменений",
+    "done_other": "Отменено {{count}} изменения",
+    "nothing": "Всё уже было как раньше.",
+    "skipped_one": "Пропущено {{count}} изменение, затронутое позже.",
+    "skipped_few": "Пропущены {{count}} изменения, затронутые позже.",
+    "skipped_many": "Пропущено {{count}} изменений, затронутых позже.",
+    "skipped_other": "Пропущено {{count}} изменения, затронутого позже.",
+    "failed_one": "Не удалось отменить {{count}} изменение.",
+    "failed_few": "Не удалось отменить {{count}} изменения.",
+    "failed_many": "Не удалось отменить {{count}} изменений.",
+    "failed_other": "Не удалось отменить {{count}} изменения.",
+    "versionRestored": "Версия восстановлена",
+    "impossible": {
+      "gone": "«{{title}}» больше не существует.",
+      "place_gone": "Места, где находился элемент «{{title}}», больше нет.",
+      "place_in_trash": "Место, где находился элемент «{{title}}», в корзине.",
+      "trash_gone": "Элемент «{{title}}» навсегда удалён из корзины.",
+      "refused": "Не удалось отменить изменение: «{{title}}»."
+    },
+    "one": {
+      "title": "После этого кто-то внёс изменения",
+      "body": "После этого изменения есть ещё правка (автор: {{name}}). Если отменить сейчас, она пропадёт.",
+      "bodyUnknown": "После этого изменения было ещё что-то изменено. Если отменить сейчас, более поздние изменения пропадут.",
+      "current": "Сейчас: «{{value}}»",
+      "confirm": "Всё равно отменить"
+    },
+    "bulk": {
+      "title_one": "Отменить {{count}} изменение (автор: {{name}})?",
+      "title_few": "Отменить {{count}} изменения (автор: {{name}})?",
+      "title_many": "Отменить {{count}} изменений (автор: {{name}})?",
+      "title_other": "Отменить {{count}} изменения (автор: {{name}})?",
+      "body": "Всё вернётся к тому состоянию, в котором было до изменения, начиная с самых новых. Отмена тоже записывается в историю.",
+      "nothing": "Отменять больше нечего",
+      "conflicts_one": "Позже изменено кем-то другим: {{count}}",
+      "conflicts_few": "Позже изменено кем-то другим: {{count}}",
+      "conflicts_many": "Позже изменено кем-то другим: {{count}}",
+      "conflicts_other": "Позже изменено кем-то другим: {{count}}",
+      "conflictsList": "Изменено позже",
+      "conflict": "«{{title}}»: позже изменено (автор: {{name}})",
+      "conflictUnknown": "«{{title}}»: позже изменено",
+      "impossible_one": "Нельзя отменить: {{count}}",
+      "impossible_few": "Нельзя отменить: {{count}}",
+      "impossible_many": "Нельзя отменить: {{count}}",
+      "impossible_other": "Нельзя отменить: {{count}}",
+      "skip_one": "Отменить {{count}}, остальное пропустить",
+      "skip_few": "Отменить {{count}}, остальное пропустить",
+      "skip_many": "Отменить {{count}}, остальное пропустить",
+      "skip_other": "Отменить {{count}}, остальное пропустить",
+      "force": "Всё равно отменить всё",
+      "confirm_one": "Отменить {{count}} изменение",
+      "confirm_few": "Отменить {{count}} изменения",
+      "confirm_many": "Отменить {{count}} изменений",
+      "confirm_other": "Отменить {{count}} изменения",
+      "nothingInBatch": "В этой порции отменять больше нечего",
+      "next_one": "Показать то, что было раньше",
+      "next_few": "Показать {{count}} более ранних изменения",
+      "next_many": "Показать {{count}} более ранних изменений",
+      "next_other": "Показать {{count}} более ранних изменения",
+      "undoneBefore_one": "{{count}} изменение уже отменено; это следующая порция.",
+      "undoneBefore_few": "{{count}} изменения уже отменены; это следующая порция.",
+      "undoneBefore_many": "{{count}} изменений уже отменено; это следующая порция.",
+      "undoneBefore_other": "{{count}} изменения уже отменено; это следующая порция.",
+      "remaining_one": "За один раз отменяется до 500 изменений. Остаётся ещё {{count}} более раннее, включая выбранное вами: оно появится, когда будет готова эта порция.",
+      "remaining_few": "За один раз отменяется до 500 изменений. Остаётся ещё {{count}} более ранних, включая выбранное вами: они появятся, когда будет готова эта порция.",
+      "remaining_many": "За один раз отменяется до 500 изменений. Остаётся ещё {{count}} более ранних, включая выбранное вами: они появятся, когда будет готова эта порция.",
+      "remaining_other": "За один раз отменяется до 500 изменений. Остаётся ещё {{count}} более ранних, включая выбранное вами: они появятся, когда будет готова эта порция."
+    },
+    "left": {
+      "title": "Здесь не отменяется",
+      "body": "У проектов, досок, колонок и меток нет истории: изменения в них (автор: {{name}}) остаются как есть.",
+      "item": {
+        "project": "Проект «{{title}}»: {{actions}}",
+        "board": "Доска «{{title}}»: {{actions}}",
+        "column": "Колонка «{{title}}»: {{actions}}",
+        "label": "Метка «{{title}}»: {{actions}}"
+      },
+      "actions": {
+        "project": {
+          "created": "создан",
+          "updated": "изменён",
+          "moved": "перемещён",
+          "deleted": "удалён"
+        },
+        "board": {
+          "created": "создана",
+          "updated": "изменена",
+          "moved": "перемещена",
+          "deleted": "удалена"
+        },
+        "column": {
+          "created": "создана",
+          "updated": "изменена",
+          "moved": "перемещена",
+          "deleted": "удалена"
+        },
+        "label": {
+          "created": "создана",
+          "updated": "изменена",
+          "moved": "перемещена",
+          "deleted": "удалена"
+        }
+      },
+      "more_one": "И ещё {{count}}.",
+      "more_few": "И ещё {{count}}.",
+      "more_many": "И ещё {{count}}.",
+      "more_other": "И ещё {{count}}."
+    }
+  }
+}

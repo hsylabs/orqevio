@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">คู่มือการติดตั้ง</span>
+      <h1>ติดตั้งอินสแตนซ์ของคุณ</h1>
+      <p class="lead">เลือกว่าจะให้อินสแตนซ์อยู่ที่ไหน: ในบัญชี Cloudflare ของคุณ ด้วยคำสั่งหรือปุ่ม หรือบนเซิร์ฟเวอร์ของคุณด้วย Docker ทั้งสามแบบ อินสแตนซ์เป็นของคุณและทำงานเหมือนกัน</p>
+      <nav class="toc" aria-label="ในหน้านี้">
+        <a href="#command">ด้วยคำสั่ง</a>
+        <a href="#button">ด้วยปุ่ม</a>
+        <a href="#docker">ด้วย Docker</a>
+        <a href="#access">เข้าสู่ระบบครั้งแรก</a>
+        <a href="#app">ใช้เป็นแอป</a>
+        <a href="#backups">ข้อมูลสำรองและการส่งออก</a>
+        <a href="#agents">เชื่อมต่อเอเจนต์</a>
+        <a href="#update">อัปเดต</a>
+        <a href="#uninstall">ถอนการติดตั้ง</a>
+        <a href="#costs">ค่าใช้จ่าย</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">ด้วยคำสั่ง <span class="badge">แนะนำ</span></h2>
+    <p>อินสแตนซ์ของคุณจะถูกติดตั้งในบัญชี Cloudflare ของคุณเอง ประกอบด้วย Worker ที่มีเว็บแอป API และ MCP ฐานข้อมูล SQLite และบักเก็ต R2 สำหรับไฟล์แนบและข้อมูลสำรอง</p>
+    <p><strong>สิ่งที่ต้องมี</strong> บัญชี Cloudflare (แพ็กเกจฟรีก็เพียงพอ) และ Node.js 22.12 ขึ้นไป</p>
+    <p class="note"><strong>ก่อนเริ่ม ให้เปิดใช้ R2</strong> ในแดชบอร์ด Cloudflare ที่ <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a> ปริมาณการใช้งานที่รวมมาให้นั้นฟรี (พื้นที่เก็บข้อมูล 10 GB ต่อเดือน) แม้ Cloudflare อาจขอให้เพิ่มวิธีการชำระเงิน การติดตั้งบน Cloudflare ทั้งสองแบบต้องใช้ R2: ทั้งแบบคำสั่งและแบบปุ่ม</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>เบราว์เซอร์จะเปิดขึ้นให้คุณเข้าสู่ระบบ Cloudflare</li>
+      <li>คุณเลือกชื่อให้อินสแตนซ์ (ค่าเริ่มต้นคือ <code>orqevio</code>) ซึ่งจะเป็นส่วนหนึ่งของที่อยู่</li>
+      <li>ตัวติดตั้งจะดีพลอยอินสแตนซ์และสร้างบักเก็ตสำหรับไฟล์แนบและข้อมูลสำรอง</li>
+      <li>ตัวติดตั้งจะแสดงที่อยู่ (<code>https://orqevio.&lt;your-subdomain&gt;.workers.dev</code>) และ<strong>รหัสตั้งค่า</strong>ที่ใช้ได้ครั้งเดียว</li>
+    </ol>
+    <p>เปิดที่อยู่นั้น แล้วทำตามขั้นตอน<a href="#access">เข้าสู่ระบบครั้งแรก</a></p>
+    <ul>
+      <li><strong>หลายอินสแตนซ์:</strong> เติม <code>--name &lt;name&gt;</code> ในคำสั่งใดก็ได้</li>
+      <li><strong>หลายบัญชี Cloudflare:</strong> ตัวติดตั้งจะถามว่าจะใช้บัญชีใด หรือระบุด้วย <code>--account &lt;id&gt;</code></li>
+      <li><strong>หากเบราว์เซอร์ไม่เปิด</strong>ให้เข้าสู่ระบบ ให้เปิดลิงก์ที่ตัวติดตั้งแสดง หากยังไม่ได้ ให้เข้าสู่ระบบแยกต่างหากด้วย <code>npx wrangler login --browser=false</code> แล้วรันตัวติดตั้งอีกครั้ง</li>
+      <li><strong>ภาษา:</strong> ตัวติดตั้งใช้ภาษาเดียวกับเทอร์มินัลของคุณ เลือกภาษาอื่นได้ด้วย <code>--lang &lt;code&gt;</code></li>
+      <li><strong>ความเป็นส่วนตัว:</strong> ตัวติดตั้งจะปิดเทเลเมทรีของ Wrangler เว้นแต่คุณเปิดไว้เอง และทำงานในโฟลเดอร์ชั่วคราวซึ่งจะถูกลบเมื่อเสร็จ</li>
+    </ul>
+
+    <h2 id="button">ด้วยปุ่ม</h2>
+    <p>หากต้องการเก็บอินสแตนซ์ไว้ในรีโพสิทอรีของคุณเองบน GitHub หรือ GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare จะสร้างรีโพสิทอรีขนาดเล็กในบัญชี GitHub หรือ GitLab ของคุณ ถามรหัสตั้งค่า (<code>SETUP_CODE</code>) ซึ่งคุณเป็นผู้กำหนด แล้วดีพลอยอินสแตนซ์ หลังจากนั้น:</p>
+    <ul>
+      <li>ทุกการเปลี่ยนแปลงในรีโพสิทอรีนั้นจะถูกดีพลอยอัตโนมัติ</li>
+      <li>Dependabot จะเสนอ Orqevio เวอร์ชันใหม่เป็น pull request เมื่อ merge แล้ว อินสแตนซ์จะอัปเดต</li>
+      <li>หากทำคีย์หาย ให้เปลี่ยน secret <code>SETUP_CODE</code> ในแดชบอร์ด Cloudflare แล้วใช้ “ทำคีย์หายใช่ไหม” ในหน้าเข้าสู่ระบบ</li>
+    </ul>
+
+    <h2 id="docker">ด้วย Docker บนเซิร์ฟเวอร์ของคุณ</h2>
+    <p>คอนเทนเนอร์เดียว (สำหรับ amd64 และ arm64) โดยเก็บฐานข้อมูล SQLite และไฟล์แนบไว้ในวอลุ่ม ดาวน์โหลดไฟล์การกำหนดค่า:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>แก้ไข <code>.env</code>: ตั้ง <code>APP_URL</code> เป็นที่อยู่สาธารณะของอินสแตนซ์ (เช่น <code>https://orqevio.your-domain.com</code>) และหากต้องการ ให้ตั้ง <code>SETUP_CODE</code> ของคุณเองที่มีตัวอักษรหรือตัวเลขอย่างน้อย 12 ตัว จากนั้น:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>อินสแตนซ์จะรับการเชื่อมต่อที่พอร์ต 3000 ให้วางไว้หลังรีเวิร์สพร็อกซีที่มี HTTPS (Caddy, Nginx หรือ Traefik) แล้วเพิ่ม <code>TRUST_PROXY=true</code> ใน <code>.env</code></p>
+    <p><strong>ข้อมูลสำรอง:</strong> อินสแตนซ์สำรองข้อมูลของตัวเองทุกวันลงในโฟลเดอร์ <code>backups</code> ของวอลุ่ม และเก็บข้อมูลสำรองรายวันล่าสุด 7 ชุด ชุดที่สร้างเองล่าสุด 7 ชุด และชุดที่สร้างก่อนการกู้คืนครั้งล่าสุด (ดู<a href="#backups">ข้อมูลสำรองและการส่งออก</a>) หากต้องการเก็บไว้นอกเซิร์ฟเวอร์ด้วย ให้คัดลอกออกมาเป็นระยะ:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>หากต้องการสำรองข้อมูลด้วยตัวเองขณะอินสแตนซ์ทำงานอยู่ ให้สร้างข้อมูลสำรองของฐานข้อมูลแบบไม่ต้องหยุดระบบ แล้วคัดลอกออกจากคอนเทนเนอร์ พร้อมไฟล์แนบในโฟลเดอร์ <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>หากต้องการกู้คืน ให้หยุดอินสแตนซ์แล้วทำตามขั้นตอนใน <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (เปิดในแท็บใหม่)</span></a> หรือจะคัดลอกวอลุ่ม <code>orqevio-data</code> ทั้งหมดขณะหยุดอินสแตนซ์ก็ได้</p>
+
+    <h2 id="access">เข้าสู่ระบบครั้งแรก</h2>
+    <ol>
+      <li><strong>รับเป็นเจ้าของอินสแตนซ์</strong> เปิดที่อยู่ของอินสแตนซ์ แล้วป้อนรหัสตั้งค่าและชื่อของคุณ บน Cloudflare ตัวติดตั้งจะให้รหัสแก่คุณ สำหรับ Docker คือ <code>SETUP_CODE</code> ใน <code>.env</code> หรือหากไม่ได้ตั้งไว้ คือรหัสในล็อกของคอนเทนเนอร์ (<code>docker compose logs app</code>)</li>
+      <li><strong>บันทึกคีย์การเข้าถึง</strong> Orqevio สร้างคีย์สุ่มขนาด 160 บิตและแสดงเพียงครั้งเดียว บันทึกไว้ในโปรแกรมจัดการรหัสผ่าน: ใช้คีย์นี้อย่างเดียวก็เข้าสู่ระบบจากอุปกรณ์ใดก็ได้</li>
+      <li><strong>หากทำคีย์หาย</strong> ให้สร้างรหัสใหม่ด้วย <code>npx create-orqevio@latest recover</code> (Cloudflare) หรือ <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) แล้วใช้ใน “ทำคีย์หายใช่ไหม” ตู้นิรภัยไม่ได้รับผลกระทบ: เซิร์ฟเวอร์ไม่เคยรู้รหัสผ่านหลักของตู้นิรภัย</li>
+    </ol>
+    <p>อินสแตนซ์จะใช้ภาษาเดียวกับเบราว์เซอร์ของคุณในตอนที่คุณรับเป็นเจ้าของ ได้แก่ ภาษาอังกฤษ สเปน ฝรั่งเศส โปรตุเกส อิตาลี เยอรมัน ดัตช์ โปแลนด์ สวีเดน รัสเซีย ตุรกี อินโดนีเซีย เวียดนาม อาหรับ ฮินดี ไทย ญี่ปุ่น เกาหลี หรือจีน (ตัวย่อหรือตัวเต็ม) คุณเปลี่ยนได้ทุกเมื่อใน<strong>การตั้งค่า</strong></p>
+    <p class="note"><strong>ข้อมูลของคุณ ความรับผิดชอบของคุณ</strong> Orqevio ให้ใช้ตามสภาพ โดยไม่มีการรับประกัน เก็บคีย์การเข้าถึงและคีย์กู้คืนของตู้นิรภัยไว้ให้ปลอดภัย เก็บข้อมูลสำรองไว้ที่อื่นด้วย และส่งออกตู้นิรภัยเป็นระยะ</p>
+
+    <h2 id="app">ใช้เป็นแอปบนโทรศัพท์และคอมพิวเตอร์</h2>
+    <p>ติดตั้งอินสแตนซ์เป็นแอปได้ โดยมีไอคอนและหน้าต่างของตัวเอง แอปยังต้องเชื่อมต่อกับอินสแตนซ์ของคุณ และอัปเดตไปพร้อมกัน อินสแตนซ์ต้องให้บริการผ่าน HTTPS</p>
+    <ul>
+      <li><strong>iPhone และ iPad:</strong> เปิดอินสแตนซ์ใน Safari แตะ <strong>Share</strong> แล้วเลือก <strong>Add to Home Screen</strong></li>
+      <li><strong>Android:</strong> เปิดอินสแตนซ์ใน Chrome เปิดเมนู ⋮ แล้วเลือก <strong>Install and create shortcut</strong> → <strong>Install</strong> (หรือ <strong>Add to Home screen</strong>)</li>
+      <li><strong>คอมพิวเตอร์:</strong> ใน Chrome หรือ Edge ใช้ไอคอนติดตั้งในแถบที่อยู่ ใน Safari บน Mac ใช้ <strong>File → Add to Dock</strong></li>
+    </ul>
+    <p>ในครั้งแรก แอปอาจถามคีย์การเข้าถึงอีกครั้ง</p>
+
+    <h2 id="backups">ข้อมูลสำรองและการส่งออก</h2>
+    <p>อินสแตนซ์สำรองข้อมูลของตัวเองทุกวัน รวมตู้นิรภัย ถังขยะ ประวัติ และไฟล์แนบ และเก็บข้อมูลสำรองรายวันล่าสุด 7 ชุด ชุดที่สร้างเองล่าสุด 7 ชุด และชุดที่สร้างก่อนการกู้คืนครั้งล่าสุด: สำหรับ Docker เก็บในโฟลเดอร์ <code>backups</code> ของวอลุ่ม บน Cloudflare เก็บในบักเก็ต R2 <code>&lt;name&gt;-backups</code> ของบัญชีคุณ ที่ <strong>การตั้งค่า → ข้อมูลสำรอง</strong> คุณดูรายการข้อมูลสำรอง สร้างเพิ่มด้วย <strong>สำรองข้อมูลตอนนี้</strong> และกู้คืนชุดใดก็ได้หลังจากป้อนคีย์การเข้าถึง ก่อนกู้คืน อินสแตนซ์จะสำรองข้อมูลตามสภาพปัจจุบันไว้ก่อน เพื่อให้คุณย้อนกลับได้</p>
+    <p><strong>การตั้งค่า → ส่งออกข้อมูลของคุณ</strong> ดาวน์โหลดไฟล์ ZIP ที่เปิดอ่านได้โดยไม่ต้องใช้ Orqevio: งานของแต่ละพื้นที่ทำงานในรูปแบบ JSON เอกสารในรูปแบบ Markdown และไฟล์แนบ ส่วนตู้นิรภัยมีการส่งออกแบบเข้ารหัสของตัวเอง</p>
+    <p>อินสแตนซ์ที่ติดตั้งบน Cloudflare ก่อนเวอร์ชัน 1.2.0 จะได้บักเก็ตข้อมูลสำรองเมื่ออัปเดตครั้งถัดไป</p>
+
+    <h2 id="agents">เชื่อมต่อเอเจนต์</h2>
+    <p>ที่อยู่ MCP ของอินสแตนซ์คือ <code>https://&lt;your-copy&gt;/mcp</code></p>
+    <ul>
+      <li><strong>Claude บนเว็บ เดสก์ท็อป และมือถือ:</strong> เพิ่มคอนเนกเตอร์ที่กำหนดเองด้วยที่อยู่นั้น อินสแตนซ์จะขออนุญาตจากคุณบนหน้าจอที่ให้คุณเลือกพื้นที่ทำงานและสิ่งที่ Claude ทำได้ อินสแตนซ์ต้องเข้าถึงได้ผ่าน HTTPS จากอินเทอร์เน็ต ซึ่งบน Cloudflare เป็นเช่นนั้นอยู่แล้ว</li>
+      <li><strong>Claude Code, Cursor, VS Code และอื่น ๆ:</strong> ที่ <strong>เอเจนต์ → เชื่อมต่อเอเจนต์</strong> คุณสร้างโทเค็น แล้วแอปจะให้การกำหนดค่าสำหรับนำไปวาง</li>
+    </ul>
+    <p class="note agent">ไม่มีเอเจนต์ใดอ่านตู้นิรภัยได้ แม้แต่ข้อมูลที่เข้ารหัส สิ่งที่เอเจนต์ลบจะไปอยู่ในถังขยะ และมีเพียงคุณที่ล้างถังขยะหรือนำกลับมาได้</p>
+
+    <h2 id="update">อัปเดต</h2>
+    <p>เมื่อมีเวอร์ชันใหม่ อินสแตนซ์จะแจ้งที่ <strong>การตั้งค่า → อินสแตนซ์นี้</strong> พร้อมขั้นตอนที่ตรงกับการติดตั้งของคุณ ข้อมูล คีย์ และตู้นิรภัยของคุณยังอยู่ครบเสมอ</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">การติดตั้ง</th><th scope="col">วิธีอัปเดต</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ด้วยคำสั่ง</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>ด้วยปุ่ม</td><td>Merge pull request ของ Dependabot ในรีโพสิทอรีของคุณ</td></tr>
+          <tr><td>ด้วย Docker</td><td><code>docker compose pull</code> และ <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">ถอนการติดตั้ง</h2>
+    <p><strong>การตั้งค่า → ถอนการติดตั้ง Orqevio</strong> จะลบทุกอย่างถาวร: พื้นที่ทำงาน เอกสาร ไฟล์แนบ ตู้นิรภัย และสิทธิ์การเข้าถึงของเอเจนต์ คุณยืนยันด้วยคีย์การเข้าถึงและพิมพ์ชื่ออินสแตนซ์ จากนั้นอินสแตนซ์จะแสดงวิธีลบส่วนที่เหลือ</p>
+    <p class="note"><strong>ก่อนอื่น เก็บสิ่งที่คุณต้องการไว้</strong> <strong>การตั้งค่า → ส่งออกข้อมูลของคุณ</strong> ดาวน์โหลดไฟล์ ZIP ส่วนตู้นิรภัยมีการส่งออกแบบเข้ารหัสของตัวเอง</p>
+    <h3>ติดตั้งด้วยคำสั่ง</h3>
+    <p>จากคอมพิวเตอร์ของคุณ <code>npx create-orqevio@latest uninstall</code> ทำให้ทั้งหมดโดยไม่ต้องเข้าไปที่การตั้งค่า: ระบบจะถามว่าจะลบข้อมูลสำรองด้วยหรือไม่ ให้คุณพิมพ์ชื่ออินสแตนซ์ และหากบักเก็ตยังมีไฟล์อยู่ จะถามที่อยู่ของอินสแตนซ์เพื่อล้างบักเก็ตก่อน หากอินสแตนซ์ไม่ได้ชื่อ <code>orqevio</code> ให้เติม <code>--name &lt;name&gt;</code></p>
+    <h3>ติดตั้งด้วยปุ่ม</h3>
+    <p>ทำตามลำดับนี้:</p>
+    <ol>
+      <li>ในอินสแตนซ์ของคุณ ไปที่ <strong>การตั้งค่า → ถอนการติดตั้ง Orqevio</strong>: ระบบจะลบข้อมูลและไฟล์แนบ และให้คุณเลือกว่าจะเก็บหรือลบข้อมูลสำรอง จากนั้นจะแสดงสิ่งที่เหลืออยู่ พร้อมชื่อ Worker และบักเก็ต</li>
+      <li>ใน Cloudflare ลบ Worker: <strong>Workers &amp; Pages → Worker ของคุณ → Settings → Delete</strong></li>
+      <li>ลบบักเก็ต R2 สองรายการตามชื่อที่หน้าจอนั้นแสดง สำหรับไฟล์แนบและข้อมูลสำรอง: <strong>R2 → บักเก็ต → Settings → Delete Bucket</strong> บักเก็ตต้องว่างเปล่าก่อน (<strong>Empty Bucket</strong> ในที่เดียวกัน) เก็บบักเก็ตข้อมูลสำรองไว้ หากคุณอาจติดตั้งอินสแตนซ์ใหม่และกู้คืนข้อมูล</li>
+      <li>ใน GitHub หรือ GitLab ลบรีโพสิทอรีที่ปุ่มสร้างไว้</li>
+      <li>ใน Cloudflare ไปที่ <strong>My Profile → API Tokens</strong>: ลบ build token ของอินสแตนซ์ หากไม่มีอย่างอื่นใช้อยู่</li>
+    </ol>
+    <h3>ติดตั้งด้วย Docker</h3>
+    <ol>
+      <li>หากต้องการเก็บข้อมูลสำรอง ให้คัดลอกออกไปไว้นอกโฟลเดอร์ที่คุณติดตั้งก่อน: <code>docker compose cp app:/data/backups ../orqevio-backups</code> หากเปลี่ยน <code>BACKUP_DIR</code> ให้คัดลอกโฟลเดอร์นั้นแทน หากเป็นโฟลเดอร์บนเซิร์ฟเวอร์ที่คุณเมานต์เข้าคอนเทนเนอร์ ไม่ต้องคัดลอก เพราะข้อมูลสำรองยังอยู่ที่นั่น</li>
+      <li><code>docker compose down -v</code> ลบคอนเทนเนอร์และวอลุ่ม พร้อมทุกอย่างในนั้น</li>
+      <li>ลบไฟล์ที่คุณดาวน์โหลดไว้ คือ <code>docker-compose.yml</code> และ <code>.env</code></li>
+    </ol>
+
+    <h2 id="costs">ค่าใช้จ่าย</h2>
+    <p>Orqevio ไม่มีค่าใช้จ่าย สำหรับ Docker คุณจ่ายค่าเซิร์ฟเวอร์ของคุณ บน Cloudflare แพ็กเกจฟรีเพียงพอสำหรับการใช้งานส่วนตัว:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">ทรัพยากร</th><th scope="col">แพ็กเกจฟรี</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>คำขอ</td><td>100,000 ครั้งต่อวัน</td></tr>
+          <tr><td>CPU</td><td>10 ms ต่อคำขอ การใช้งานปกติอยู่ที่ 1–5 ms</td></tr>
+          <tr><td>ฐานข้อมูล</td><td>1 GB ต่ออินสแตนซ์</td></tr>
+          <tr><td>ไฟล์แนบ (R2)</td><td>10 GB และการเขียน 1 ล้านครั้งต่อเดือน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ขีดจำกัด ณ เดือนพฤศจิกายน ค.ศ. 2026 ตรวจสอบค่าปัจจุบันได้ในเอกสารของ Cloudflare</p>
+  </div>

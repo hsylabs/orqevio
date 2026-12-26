@@ -1,0 +1,24 @@
+{
+  "edit": "Düzenle",
+  "delete": "Projeyi sil",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_one": "{{count}} pano",
+  "boardCount_other": "{{count}} pano",
+  "pageCount_one": "{{count}} sayfa",
+  "pageCount_other": "{{count}} sayfa",
+  "boards": {
+    "title": "Panolar",
+    "new": "Yeni pano",
+    "openCards_one": "{{count}} açık kart",
+    "openCards_other": "{{count}} açık kart",
+    "empty": "Bu projenin görevlerini düzenlemek için bir Kanban panosu oluşturun."
+  },
+  "docs": {
+    "title": "Belgeler",
+    "new": "Yeni sayfa",
+    "subpages_one": "{{count}} alt sayfa",
+    "subpages_other": "{{count}} alt sayfa",
+    "empty": "Bu projeyi belgelemek için bir sayfa yazın: teknik şartlar, kararlar veya toplantı notları gibi."
+  },
+  "recent": "Son düzenlenenler"
+}

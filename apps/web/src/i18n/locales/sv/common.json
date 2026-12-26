@@ -1,0 +1,71 @@
+{
+  "language": "Språk",
+  "skipToContent": "Hoppa till innehållet",
+  "loading": "Läser in",
+  "actions": {
+    "cancel": "Avbryt",
+    "confirm": "Bekräfta",
+    "save": "Spara",
+    "close": "Stäng",
+    "copy": "Kopiera",
+    "view": "Visa",
+    "backHome": "Tillbaka till Hem"
+  },
+  "dialog": {
+    "fallbackTitle": "Dialogruta",
+    "details": "Detaljer"
+  },
+  "copyFailed": "Det gick inte att kopiera till urklipp",
+  "clipboard": {
+    "stillThere": "Det du kopierade från valvet kan fortfarande finnas i urklipp.",
+    "clear": "Rensa urklipp",
+    "cleared": "Urklipp har rensats",
+    "clearFailed": "Det gick inte att rensa urklipp"
+  },
+  "crash": {
+    "title": "Något gick fel",
+    "body": "Den här skärmen kunde inte visas. Läs in sidan igen för att fortsätta: det som redan har sparats finns kvar.",
+    "reload": "Läs in igen",
+    "details": "Felinformation"
+  },
+  "notFound": {
+    "title": "Här finns inget",
+    "body": "Sidan finns inte, eller så har du inte åtkomst till den."
+  },
+  "gone": {
+    "card": "Det här kortet finns inte längre",
+    "page": "Den här sidan finns inte längre",
+    "cardBody": "Det har raderats permanent, eller så finns det i en arbetsyta som du inte har åtkomst till.",
+    "pageBody": "Den har raderats permanent, eller så finns den i en arbetsyta som du inte har åtkomst till."
+  },
+  "time": {
+    "justNow": "nyss"
+  },
+  "due": {
+    "today": "Idag",
+    "tomorrow": "Imorgon",
+    "yesterday": "Igår"
+  },
+  "greeting": {
+    "night": "God kväll",
+    "morning": "God morgon",
+    "afternoon": "God eftermiddag",
+    "evening": "God kväll"
+  },
+  "color": "Färg",
+  "colors": {
+    "tomato": "Persimon",
+    "amber": "Bärnsten",
+    "lime": "Lime",
+    "jade": "Jade",
+    "teal": "Turkos",
+    "cobalt": "Kobolt",
+    "iris": "Iris",
+    "rose": "Rosa",
+    "slate": "Skiffer",
+    "custom": "Egen färg",
+    "customValue": "Egen färg ({{value}})"
+  },
+  "untitled": "Utan titel",
+  "quoted": "”{{text}}”"
+}
