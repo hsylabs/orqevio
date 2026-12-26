@@ -108,6 +108,8 @@ test('an undo stays on screen when a reading asked before it answers late', asyn
   await expect(projects).toHaveText([/Casa$/, /Trabajo$/])
   save()
   await expect.poll(order).toEqual(['Casa: Obras, Compras', 'Trabajo: '])
+  // A request still on its way through here would otherwise fail the next test.
+  await page.unrouteAll({ behavior: 'wait' })
 })
 
 test('with the keyboard, a project below the other however much it holds open, and a page into another and out of it; said to a screen reader', async ({ page }) => {

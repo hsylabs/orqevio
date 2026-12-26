@@ -141,9 +141,15 @@ export function Checklists({ card }: { card: CardDetailDTO }) {
       queryClient.invalidateQueries({ queryKey: keys.board(card.boardId) }),
     ])
 
-  /** Optimistically changes the checklists inside the cached card detail. */
-  const patchLocally = (fn: (lists: ChecklistDTO[]) => ChecklistDTO[]) =>
+  /**
+   * Optimistically changes the checklists inside the cached card detail. A reading of the card
+   * already on its way holds them as they were, and would show that again: it is called off, which
+   * keeps what was just written.
+   */
+  const patchLocally = (fn: (lists: ChecklistDTO[]) => ChecklistDTO[]) => {
     queryClient.setQueryData<CardDetailDTO>(keys.card(card.id), (prev) => (prev ? { ...prev, checklists: fn(prev.checklists) } : prev))
+    void queryClient.cancelQueries({ queryKey: keys.card(card.id) })
+  }
 
   /** Optimistically patches one item inside the cached card detail. */
   const patchItemLocally = (itemId: string, fn: (i: Item) => Item | null) =>

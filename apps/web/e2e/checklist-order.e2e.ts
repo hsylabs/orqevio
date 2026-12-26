@@ -25,7 +25,7 @@ async function setUp(page: Page) {
     ((await (await page.request.get(`/api/cards/${card.id}`)).json()) as { checklists: Array<{ title: string; items: Array<{ text: string }> }> }).checklists.map(
       (l) => `${l.title}: ${l.items.map((i) => i.text).join(', ')}`,
     )
-  return { url: `/w/${workspace.id}/b/${board.id}?card=${card.id}`, order }
+  return { url: `/w/${workspace.id}/b/${board.id}?card=${card.id}`, cardId: card.id, order }
 }
 
 test('items and checklists put in order with the mouse and the keyboard, said in the history and undone', async ({ page, context, baseURL }, testInfo) => {
@@ -81,6 +81,7 @@ test('items and checklists put in order with the mouse and the keyboard, said in
   await page.keyboard.press('Space')
   await said('El punto «Cajas» se ha soltado. Posición 3 de 3.')
   await expect.poll(order).toEqual(['Antes: Mantas, Cinta, Cajas', 'Después: Llaves'])
+  await expect(items).toHaveText(['Mantas', 'Cinta', 'Cajas'])
 
   // Escape while dragging cancels the move, and the sheet stays open.
   await sheet.getByRole('button', { name: 'Mover «Cinta»' }).focus()
@@ -110,6 +111,55 @@ test('items and checklists put in order with the mouse and the keyboard, said in
   await expect(first).toBeVisible()
   await first.getByRole('button', { name: 'Deshacer', exact: true }).click()
   await expect.poll(order).toEqual(['Después: Llaves', 'Antes: Cinta, Cajas, Mantas'])
+})
+
+test('a move stays on screen when a reading of the card asked before it answers late', async ({ page }) => {
+  const { url, cardId, order } = await setUp(page)
+  await page.goto(url)
+  const sheet = page.getByRole('dialog', { name: 'Embalar' })
+  const items = sheet.getByRole('region', { name: 'Antes' }).getByRole('listitem')
+  await expect(items).toHaveText(['Cajas', 'Cinta', 'Mantas'])
+  // From here on the card's readings bring what there was when asked, once released; and the move
+  // is saved only after that.
+  let release = () => {}
+  let save = () => {}
+  const released = new Promise<void>((resolve) => (release = resolve))
+  const saved = new Promise<void>((resolve) => (save = resolve))
+  let held = 0
+  await page.route(`**/api/cards/${cardId}`, async (route) => {
+    const response = await route.fetch()
+    held++
+    await released
+    // The app may have called it off meanwhile.
+    await route.fulfill({ response }).catch(() => {})
+  })
+  await page.route('**/api/checklist-items/*', async (route) => {
+    await saved
+    await route.continue()
+  })
+  // A comment written elsewhere: the card is read again.
+  await page.request.post(`/api/cards/${cardId}/comments`, { data: { body: 'Falta celo' } })
+  await expect.poll(() => held).toBeGreaterThan(0)
+
+  const said = (text: string, timeout?: number) => expect(sheet.getByRole('status').filter({ hasText: text })).toBeAttached({ timeout })
+  await sheet.getByRole('button', { name: 'Mover «Mantas»' }).focus()
+  await page.keyboard.press('Space')
+  await said('El punto «Mantas»: posición 3 de 3.')
+  for (const position of [2, 1])
+    await expect(async () => {
+      await page.keyboard.press('ArrowUp')
+      await said(`El punto «Mantas»: posición ${position} de 3.`, 500)
+    }).toPass()
+  await page.keyboard.press('Space')
+  await expect(items).toHaveText(['Mantas', 'Cajas', 'Cinta'])
+  release()
+  // Long enough for a late answer to be drawn.
+  await page.waitForTimeout(500)
+  await expect(items).toHaveText(['Mantas', 'Cajas', 'Cinta'])
+  save()
+  await expect.poll(order).toEqual(['Antes: Mantas, Cajas, Cinta', 'Después: Llaves'])
+  // A request still on its way through here would otherwise fail the next test.
+  await page.unrouteAll({ behavior: 'wait' })
 })
 
 test.describe('on a phone', () => {
