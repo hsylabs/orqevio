@@ -84,11 +84,18 @@ test('an undo stays on screen when a reading asked before it answers late', asyn
   let save = () => {}
   const released = new Promise<void>((resolve) => (release = resolve))
   const saved = new Promise<void>((resolve) => (save = resolve))
+  let undone = false
   let held = 0
   let saves = 0
   await page.route('**/api/**', async (route) => {
     if (route.request().method() === 'PATCH' && ++saves === 2) await saved
     if (!route.request().url().endsWith('/overview')) return route.continue()
+    // Asked after the undo and before it is saved (a live update arriving late, say), a reading
+    // brings the order the server still holds: it is answered once the undo is saved.
+    if (undone) {
+      await saved
+      return route.continue().catch(() => {})
+    }
     const response = await route.fetch()
     held++
     await released
@@ -100,6 +107,7 @@ test('an undo stays on screen when a reading asked before it answers late', asyn
   await drag(page, row(page, 'Trabajo'), row(page, 'Casa'))
   await expect(page.getByRole('button', { name: 'Deshacer' })).toBeVisible()
   await expect.poll(() => held).toBeGreaterThan(0)
+  undone = true
   await page.getByRole('button', { name: 'Deshacer' }).click()
   await expect(projects).toHaveText([/Casa$/, /Trabajo$/])
   release()
@@ -108,8 +116,9 @@ test('an undo stays on screen when a reading asked before it answers late', asyn
   await expect(projects).toHaveText([/Casa$/, /Trabajo$/])
   save()
   await expect.poll(order).toEqual(['Casa: Obras, Compras', 'Trabajo: '])
-  // A request still on its way through here would otherwise fail the next test.
-  await page.unrouteAll({ behavior: 'wait' })
+  // A request still on its way through here would otherwise fail the next test. It isn't waited
+  // for: one the app called off may never be answered (Firefox).
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
 test('with the keyboard, a project below the other however much it holds open, and a page into another and out of it; said to a screen reader', async ({ page }) => {

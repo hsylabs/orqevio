@@ -125,8 +125,15 @@ test('a move stays on screen when a reading of the card asked before it answers 
   let save = () => {}
   const released = new Promise<void>((resolve) => (release = resolve))
   const saved = new Promise<void>((resolve) => (save = resolve))
+  let moved = false
   let held = 0
   await page.route(`**/api/cards/${cardId}`, async (route) => {
+    // Asked after the move and before it is saved (a live update arriving late, say), a reading
+    // brings the order the server still holds: it is answered once the move is saved.
+    if (moved) {
+      await saved
+      return route.continue().catch(() => {})
+    }
     const response = await route.fetch()
     held++
     await released
@@ -150,6 +157,7 @@ test('a move stays on screen when a reading of the card asked before it answers 
       await page.keyboard.press('ArrowUp')
       await said(`El punto «Mantas»: posición ${position} de 3.`, 500)
     }).toPass()
+  moved = true
   await page.keyboard.press('Space')
   await expect(items).toHaveText(['Mantas', 'Cajas', 'Cinta'])
   release()
@@ -158,8 +166,9 @@ test('a move stays on screen when a reading of the card asked before it answers 
   await expect(items).toHaveText(['Mantas', 'Cajas', 'Cinta'])
   save()
   await expect.poll(order).toEqual(['Antes: Mantas, Cajas, Cinta', 'Después: Llaves'])
-  // A request still on its way through here would otherwise fail the next test.
-  await page.unrouteAll({ behavior: 'wait' })
+  // A request still on its way through here would otherwise fail the next test. It isn't waited
+  // for: one the app called off may never be answered (Firefox).
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
 test.describe('on a phone', () => {
