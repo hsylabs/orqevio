@@ -2,6 +2,7 @@ import type { Editor } from '@tiptap/core'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuContent, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuRoot, MenuTrigger } from '../../../components/ui/Menu'
+import { isRtl } from '../../../lib/direction'
 import { chooseTotal, totalButton, totalsStorage } from './table-totals'
 import type { TotalMode } from './totals'
 
@@ -94,7 +95,7 @@ export function TableTotalsMenu({ editor }: { editor: Editor }) {
             <MenuTrigger asChild>
               <span aria-hidden="true" aria-label={t('editor.table.totals.menu', { column: shown.name })} className="pointer-events-none absolute inset-0" />
             </MenuTrigger>
-            <MenuContent align={shown.column.align === 'right' ? 'end' : 'start'} className="orq-totals-menu" onCloseAutoFocus={closeFocus}>
+            <MenuContent align={(shown.column.align === 'right') !== isRtl() ? 'end' : 'start'} className="orq-totals-menu" onCloseAutoFocus={closeFocus}>
               <MenuLabel>{t('editor.table.totals.menu', { column: shown.name })}</MenuLabel>
               <MenuRadioGroup
                 value={shown.mode}

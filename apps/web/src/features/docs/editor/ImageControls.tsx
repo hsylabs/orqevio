@@ -4,7 +4,7 @@ import { useEditorState } from '@tiptap/react'
 import { Captions, ImageUpscale } from 'lucide-react'
 import { type ComponentProps, type KeyboardEvent, useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { readingSign } from '../../../lib/direction'
+import { reading, readingSign } from '../../../lib/direction'
 import { cn } from '../../../lib/cn'
 import { isConverting } from '../../../lib/ime'
 import { setImageCaption, setImageWidth } from './image'
@@ -182,7 +182,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
         // A click keeps the cursor in the editor, on a phone the keyboard too; not in the caption's field.
         onMouseDown={(e) => e.target !== field.current && e.preventDefault()}
         className="animate-pop pointer-events-auto absolute flex max-w-[calc(100%-8px)] flex-wrap items-center gap-0.5 rounded-[12px] border border-line bg-surface p-1 shadow-lg"
-        style={{ top: top - base.top, left: Math.max(0, box.left - base.left) }}
+        style={{ top: top - base.top, insetInlineStart: Math.max(0, reading(box).left - reading(base).left) }}
       >
         {WIDTHS.map((share) => {
           const label = percent.format(share / 100)

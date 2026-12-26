@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../../../lib/cn'
+import { isRtl } from '../../../lib/direction'
 import { SlashPreview, hasSlashPreview } from './SlashPreview'
 import { type SuggestionStore, useSuggestionState } from './suggestion-store'
 
@@ -24,7 +25,9 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
     const menu = ref.current.getBoundingClientRect()
     const below = state.rect.bottom + 6
     const top = below + menu.height > window.innerHeight - 8 ? Math.max(8, state.rect.top - menu.height - 6) : below
-    const left = Math.min(Math.max(8, state.rect.left - 4), window.innerWidth - menu.width - 8)
+    // It opens the way the text goes from the cursor.
+    const from = isRtl() ? state.rect.right + 4 - menu.width : state.rect.left - 4
+    const left = Math.min(Math.max(8, from), window.innerWidth - menu.width - 8)
     setPos({ top, left })
   }, [state.open, state.rect, state.items.length])
 
@@ -36,8 +39,9 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
   const active = state.open && state.kind === 'slash' ? state.items[state.index] : undefined
   const previewed = active && hasSlashPreview(active.preview) ? active : undefined
 
-  // Beside the menu, level with the option marked: on its right, or on its left where there is no room
-  // on the right, and not at all where there is room on neither side (a phone).
+  // Beside the menu, level with the option marked: on the side the text goes to (right, or left from
+  // right to left), or on the other where there is no room there, and not at all where there is room on
+  // neither side (a phone).
   const placePreview = () => {
     const option = list.current?.querySelector<HTMLElement>('[data-active="true"]')
     if (!ref.current || !option || !previewRef.current || !pos) return setPreviewPos(null)
@@ -46,8 +50,10 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
     const top = Math.min(Math.max(8, option.getBoundingClientRect().top - 6), window.innerHeight - height - 8)
     const right = menu.right + GAP
     const left = menu.left - GAP - PREVIEW_WIDTH
-    if (right + PREVIEW_WIDTH <= window.innerWidth - 8) setPreviewPos({ top, left: right })
-    else if (left >= 8) setPreviewPos({ top, left })
+    const fitsRight = right + PREVIEW_WIDTH <= window.innerWidth - 8
+    const fitsLeft = left >= 8
+    if (fitsRight && !(isRtl() && fitsLeft)) setPreviewPos({ top, left: right })
+    else if (fitsLeft) setPreviewPos({ top, left })
     else setPreviewPos(null)
   }
   // Placed again whenever what it follows moves.

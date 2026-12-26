@@ -7,7 +7,7 @@ import { type ComponentProps, type KeyboardEvent, type ReactNode, useEffect, use
 import { useTranslation } from 'react-i18next'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../../components/ui/Menu'
 import { cn } from '../../../lib/cn'
-import { isRtl, readingSign } from '../../../lib/direction'
+import { isRtl, reading, readingSign, readingViewStart, readingX } from '../../../lib/direction'
 import { isConverting } from '../../../lib/ime'
 import {
   type Align,
@@ -143,7 +143,8 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
     // Just above the table whose handles are showing, up to the bar, or left of it where that room is
     // the editor's (in a list): the cell they are for. They stay while the pointer goes to a handle,
     // or a little past it; they don't come from there.
-    const beside = (x: number, y: number) => {
+    const beside = (clientX: number, y: number) => {
+      const x = readingX(clientX)
       const h = hoverRef.current
       let table: Node | null = null
       try {
@@ -153,12 +154,12 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
       }
       if (table instanceof HTMLElement && !(table instanceof HTMLTableElement)) table = table.querySelector('table')
       if (!(table instanceof HTMLTableElement)) return null
-      const rect = table.getBoundingClientRect()
-      const view = (table.closest('.tableWrapper') ?? table).getBoundingClientRect()
+      const rect = reading(table.getBoundingClientRect())
+      const view = reading((table.closest('.tableWrapper') ?? table).getBoundingClientRect())
       const left = Math.max(rect.left, view.left)
       const right = Math.min(rect.right, view.right)
       const within = (cell: Element, along: 'x' | 'y') => {
-        const box = cell.getBoundingClientRect()
+        const box = reading(cell.getBoundingClientRect())
         return along === 'x' ? x >= box.left && x < box.right : y >= box.top && y < box.bottom
       }
       if (x >= left && x < right && y >= rect.top - OUT - GAP && y < rect.top) return [...(table.rows[0]?.cells ?? [])].find((c) => within(c, 'x')) ?? null
@@ -219,7 +220,9 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
 
   /** Where the table is on screen, as the controls are placed: the part of it in view when it scrolls sideways. */
   function measure(pos: number) {
-    const base = root.current?.getBoundingClientRect()
+    const around = root.current?.getBoundingClientRect()
+    // Measured along the line (reading): `left` is where the table's lines start.
+    const base = around && reading(around)
     let wrapper: Node | null = null
     try {
       wrapper = editor.view.nodeDOM(pos)
@@ -228,8 +231,8 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
     }
     const table = wrapper instanceof HTMLTableElement ? wrapper : wrapper instanceof HTMLElement ? wrapper.querySelector('table') : null
     if (!base || !(wrapper instanceof HTMLElement) || !table) return null
-    const box = wrapper.getBoundingClientRect()
-    const rect = table.getBoundingClientRect()
+    const box = reading(wrapper.getBoundingClientRect())
+    const rect = reading(table.getBoundingClientRect())
     return { base, table, top: rect.top, bottom: rect.bottom, left: Math.max(rect.left, box.left), right: Math.min(rect.right, box.right) }
   }
 
@@ -400,7 +403,7 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
         // A click keeps the cursor in the editor, on a phone the keyboard too. Not in the open menu.
         onMouseDown={(e) => e.currentTarget.contains(e.target as Node) && e.preventDefault()}
         className={cn('animate-pop absolute flex items-center gap-0.5 rounded-[12px] border border-line bg-surface p-1 shadow-lg', live)}
-        style={{ top: y - g.base.top, left: g.left - g.base.left }}
+        style={{ top: y - g.base.top, insetInlineStart: g.left - g.base.left }}
       >
         <Tool label={t('editor.table.rowAbove')} disabled={!canInsertRow(s, s.top)} onClick={() => insertRow(editor, s.pos, s.top, s.left)}>
           <BetweenHorizontalStart />
@@ -471,7 +474,7 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
     const cell = cellDom(h.pos, 0, h.col)
     if (!info || !g || !row || !cell) return null
     const r = row.getBoundingClientRect()
-    const c = cell.getBoundingClientRect()
+    const c = reading(cell.getBoundingClientRect())
     const columnInView = c.right > g.left && c.left < g.right
     // A main click selects what the menu acts on; another button opens no menu.
     const take = (line: { row: number } | { col: number }) => (event: { button: number; ctrlKey: boolean }) => {
@@ -495,7 +498,7 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
               aria-label={t('editor.table.rowMenu')}
               title={t('editor.table.rowMenu')}
               className={cn(handle, 'items-center justify-end', live)}
-              style={{ width: OUT + IN, height: ALONG, left: g.left - g.base.left - OUT, top: r.top - g.base.top + r.height / 2 - ALONG / 2 }}
+              style={{ width: OUT + IN, height: ALONG, insetInlineStart: g.left - g.base.left - OUT, top: r.top - g.base.top + r.height / 2 - ALONG / 2 }}
               onPointerDown={take({ row: h.row })}
               {...hold}
             >
@@ -535,7 +538,7 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
                 style={{
                   width: ALONG,
                   height: OUT + IN,
-                  left: Math.min(Math.max(c.left + c.width / 2, g.left + ALONG / 2), g.right - ALONG / 2) - g.base.left - ALONG / 2,
+                  insetInlineStart: Math.min(Math.max(c.left + c.width / 2, g.left + ALONG / 2), g.right - ALONG / 2) - g.base.left - ALONG / 2,
                   top: g.top - g.base.top - OUT,
                 }}
                 onPointerDown={take({ col: h.col })}
@@ -594,7 +597,9 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
     // The one on the right as wide as the room the page leaves it, where the table fills the page's
     // width (a phone): more would make the page scroll sideways.
     const s = scroller.current
-    const edge = s ? s.getBoundingClientRect().left + s.clientLeft + s.clientWidth : document.documentElement.clientWidth
+    const view = s?.getBoundingClientRect()
+    // Where what is in view ends, along the line.
+    const edge = view ? (isRtl() ? -(view.left + s!.clientLeft) : view.left + s!.clientLeft + s!.clientWidth) : readingViewStart() + document.documentElement.clientWidth
     const side = Math.max(16, Math.min(PLUS, edge - g.right - PLUS_GAP))
     return (
       <>
@@ -604,7 +609,7 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
           aria-label={t('editor.table.addRow')}
           title={t('editor.table.addRow')}
           className={cn(button, live)}
-          style={{ left: g.left - g.base.left, top: g.bottom - g.base.top + PLUS_GAP, width: g.right - g.left, height: PLUS }}
+          style={{ insetInlineStart: g.left - g.base.left, top: g.bottom - g.base.top + PLUS_GAP, width: g.right - g.left, height: PLUS }}
           onClick={() => insertRow(editor, pos, info.rows, 0)}
           {...hold}
         >
@@ -616,7 +621,7 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
           aria-label={t('editor.table.addColumn')}
           title={t('editor.table.addColumn')}
           className={cn(button, live)}
-          style={{ left: g.right - g.base.left + PLUS_GAP, top: g.top - g.base.top, width: side, height: g.bottom - g.top }}
+          style={{ insetInlineStart: g.right - g.base.left + PLUS_GAP, top: g.top - g.base.top, width: side, height: g.bottom - g.top }}
           onClick={() => insertColumn(editor, pos, info.columns, 0)}
           {...hold}
         >

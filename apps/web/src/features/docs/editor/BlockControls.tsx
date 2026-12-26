@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { isMac } from '../../../components/ui/Kbd'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '../../../components/ui/Menu'
 import { cn } from '../../../lib/cn'
+import { reading, readingViewStart, readingX } from '../../../lib/direction'
 import { CalloutTypeItems } from './CalloutControls'
 import { codeStorage, copyCode } from './code-block'
 import { changeOf, followBlock } from './own-step'
@@ -128,7 +129,7 @@ export function BlockControls({ editor }: { editor: Editor }) {
       // On the way up to a table's handle above its corner, over the line above the table.
       if (towardCorner(event)) return stay()
       const block = itemAt(event) ?? blockAtHeight(event)
-      lastOnTable.current = block && editor.state.doc.nodeAt(block.pos)?.type.name === 'table' ? { x: event.clientX, y: event.clientY } : null
+      lastOnTable.current = block && editor.state.doc.nodeAt(block.pos)?.type.name === 'table' ? { x: readingX(event.clientX), y: event.clientY } : null
       if (!block) return leave()
       stay()
       if (menuRef.current === null) setHover(block.pos)
@@ -214,7 +215,7 @@ export function BlockControls({ editor }: { editor: Editor }) {
    * room for that (not in a narrow window).
    */
   function atCorner(box: DOMRect) {
-    const clipLeft = Math.max(0, clip.current?.getBoundingClientRect().left ?? 0)
+    const clipLeft = Math.max(readingViewStart(), clip.current ? reading(clip.current.getBoundingClientRect()).left : readingViewStart())
     return !touch && box.left - size - GAP - (ROW_HANDLE_REACH + TABLE_GAP - GAP) < clipLeft
   }
 
@@ -235,8 +236,9 @@ export function BlockControls({ editor }: { editor: Editor }) {
       return false
     }
     if (!(dom instanceof HTMLElement)) return false
-    const box = dom.getBoundingClientRect()
-    const { clientX: x, clientY: y } = event
+    const box = reading(dom.getBoundingClientRect())
+    const x = readingX(event.clientX)
+    const y = event.clientY
     if (y >= box.top || !atCorner(box)) return false
     // The handle and the «+» above it, a little wider.
     const left = box.left - size - GAP - TOWARD
@@ -368,8 +370,9 @@ export function BlockControls({ editor }: { editor: Editor }) {
       return null
     }
     if (!node || !(dom instanceof HTMLElement) || !root.current) return null
-    const base = root.current.getBoundingClientRect()
-    const box = dom.getBoundingClientRect()
+    // Measured along the line (reading), so that the handle goes where the block's lines start.
+    const base = reading(root.current.getBoundingClientRect())
+    const box = reading(dom.getBoundingClientRect())
     // Level with the block's first line of text, or its top for a table, a rule or HTML.
     let line = { top: box.top, bottom: box.top + Math.min(box.height, 28) }
     if (!node.isAtom && node.type.name !== 'table') {
@@ -383,7 +386,7 @@ export function BlockControls({ editor }: { editor: Editor }) {
         }
       }
     }
-    const clipLeft = Math.max(0, clip.current?.getBoundingClientRect().left ?? 0)
+    const clipLeft = Math.max(readingViewStart(), clip.current ? reading(clip.current.getBoundingClientRect()).left : readingViewStart())
     // A bullet or a number sits left of its item's box; a task's checkbox is inside it.
     let left = box.left - (node.type.name === 'listItem' ? MARKER : 0) - size - GAP - base.left
     let top = (line.top + line.bottom) / 2 - size / 2 - base.top
@@ -397,7 +400,7 @@ export function BlockControls({ editor }: { editor: Editor }) {
     const callout = node.type.name === 'callout' ? pos : menu === pos && inner !== null && editor.state.doc.nodeAt(inner)?.type.name === 'callout' ? inner : null
 
     return (
-      <div className={cn('absolute', live)} style={{ top, left, width: size, height: size }} onPointerEnter={stay} onPointerLeave={leave}>
+      <div className={cn('absolute', live)} style={{ top, insetInlineStart: left, width: size, height: size }} onPointerEnter={stay} onPointerLeave={leave}>
         <button
           type="button"
           tabIndex={-1}
@@ -406,7 +409,7 @@ export function BlockControls({ editor }: { editor: Editor }) {
           className="absolute grid place-items-center rounded-[6px] text-ink-4 transition-colors hover:bg-hover hover:text-ink-2 [&_svg]:size-4"
           // Left of the handle, or where there is no room on its left (a card, a phone, a narrow
           // window) under it; above it at a table's corner, as the table is under it.
-          style={side ? { left: -size - PLUS_GAP, top: 0, width: size, height: size } : { left: 0, top: (corner ? -1 : 1) * (size + PLUS_GAP), width: size, height: size }}
+          style={side ? { insetInlineStart: -size - PLUS_GAP, top: 0, width: size, height: size } : { insetInlineStart: 0, top: (corner ? -1 : 1) * (size + PLUS_GAP), width: size, height: size }}
           // The cursor and the focus stay in the editor, and on a phone its keyboard stays open. Without
           // its press, Safari sends no click: a finger inserts as it lifts.
           onPointerDown={(e) => {

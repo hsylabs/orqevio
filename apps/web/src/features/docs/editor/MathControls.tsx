@@ -3,6 +3,7 @@ import { NodeSelection, type Transaction } from '@tiptap/pm/state'
 import { useEditorState } from '@tiptap/react'
 import { type FocusEvent, type KeyboardEvent, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { reading } from '../../../lib/direction'
 import { isConverting } from '../../../lib/ime'
 import { type Line, lineAt, placeIn } from './lines'
 import { drawMath, insertMath, mathError, mathStorage, placeAfter, setMath } from './math'
@@ -186,7 +187,8 @@ export function MathControls({ editor }: { editor: Editor }) {
     // Under the formula, or above it where there's no room under it on the screen.
     const below = at.bottom + GAP + height <= window.innerHeight || at.top - GAP - height < 0
     const top = below ? at.bottom - base.top + GAP : at.top - base.top - GAP - height
-    const left = Math.max(0, Math.min(at.left - base.left, base.width - width))
+    // From where the formula starts, the way the text goes.
+    const left = Math.max(0, Math.min(reading(at).left - reading(base).left, base.width - width))
 
     /** Saves it (or, empty, takes it away) and goes back to the editor, unless the focus is going elsewhere. */
     function save(back = true) {
@@ -238,7 +240,7 @@ export function MathControls({ editor }: { editor: Editor }) {
         // A click keeps the focus in the field.
         onMouseDown={(e) => e.target !== field.current && e.preventDefault()}
         className="animate-pop pointer-events-auto absolute flex flex-col gap-2 rounded-[12px] border border-line bg-surface p-2 shadow-lg"
-        style={{ top, left, width }}
+        style={{ top, insetInlineStart: left, width }}
       >
         <textarea
           ref={field}
