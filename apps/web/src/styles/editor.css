@@ -1318,12 +1318,6 @@ details.orq-toggle:not([open]):dir(rtl) > summary::before {
   }
 }
 
-/* Each heading and paragraph reads the way its own text does, whatever the app's language: Arabic in
-   an app in English, English in an app in Arabic. Lists keep the app's side, with their markers. */
-.orq-prose p:not(li p),
-.orq-prose :is(h1, h2, h3, h4, h5, h6) {
-  unicode-bidi: plaintext;
-}
 /* Code, formulas and diagrams are written from left to right in every language. */
 .orq-prose :is(pre, code),
 .orq-code,

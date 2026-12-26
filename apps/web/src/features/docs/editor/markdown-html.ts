@@ -1,6 +1,8 @@
 import { Editor } from '@tiptap/core'
 import { DOMSerializer } from '@tiptap/pm/model'
 import i18next, { t } from 'i18next'
+import { isRtl } from '../../../lib/direction'
+import { setDirections } from './auto-direction'
 import { CALLOUT_ICONS, calloutName, calloutType } from './callout'
 import { languageClass, languageName } from './code-block'
 import { cssSize } from './image'
@@ -28,6 +30,8 @@ function render(markdown: string) {
   const page = document.implementation.createHTMLDocument('')
   const root = page.createElement('div')
   root.append(DOMSerializer.fromSchema(reader.schema).serializeFragment(doc.content, { document: page }))
+  // Before the titles and bars written around the text, which are in the app's language.
+  setDirections(root, isRtl() ? 'rtl' : 'ltr')
   for (const link of root.querySelectorAll('a[href=""]')) link.removeAttribute('href')
   // The definitions of links to references show nothing, as on GitHub: their links show where they go.
   for (const source of root.querySelectorAll('pre[data-raw-markdown]')) if (onlyDefinitions(source.textContent ?? '')) source.remove()

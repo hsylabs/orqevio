@@ -453,6 +453,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
               rows={1}
               maxLength={300}
               aria-label={t('card.title')}
+              dir={title ? 'auto' : undefined}
               onFocus={phrasedTitle.onFocus}
               onPointerDown={phrasedTitle.onPointerDown}
               onClick={phrasedTitle.onClick}

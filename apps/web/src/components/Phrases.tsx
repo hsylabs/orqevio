@@ -182,7 +182,7 @@ export function usePhrasedField(text: string, className: string) {
       if (at !== null && el.selectionStart === el.selectionEnd) el.setSelectionRange(at, at)
     },
     overlay: phrased ? (
-      <div ref={drawn} aria-hidden="true" className={cn('pointer-events-none orq-phrases whitespace-pre-wrap [grid-area:1/1]', className, editing !== null && 'invisible')}>
+      <div ref={drawn} dir="auto" aria-hidden="true" className={cn('pointer-events-none orq-phrases whitespace-pre-wrap [grid-area:1/1]', className, editing !== null && 'invisible')}>
         {pieces(editing ?? text, phrases)}
       </div>
     ) : null,

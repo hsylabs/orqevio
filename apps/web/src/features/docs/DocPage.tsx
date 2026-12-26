@@ -543,6 +543,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                 maxLength={200}
                 placeholder={t('untitled', { ns: 'common' })}
                 aria-label={t('page.titleLabel')}
+                dir={title ? 'auto' : undefined}
                 onFocus={() => {
                   titleFocused.current = true
                   phrasedTitle.onFocus()

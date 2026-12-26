@@ -356,6 +356,7 @@ export function EditableText({ value, onSave, className, label }: { value: strin
     return (
       <input
         autoFocus
+        dir="auto"
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onBlur={commit}
@@ -375,6 +376,7 @@ export function EditableText({ value, onSave, className, label }: { value: strin
   return (
     <button
       type="button"
+      dir="auto"
       onClick={() => {
         setDraft(value)
         setEditing(true)

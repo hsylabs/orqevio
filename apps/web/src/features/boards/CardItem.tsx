@@ -6,6 +6,7 @@ import { type MouseEvent, type SyntheticEvent, memo, useCallback, useId } from '
 import { useTranslation } from 'react-i18next'
 import { Phrases } from '../../components/Phrases'
 import { currentLocale } from '../../i18n'
+import { intlLocale } from '../../lib/intl-locale'
 import { cn } from '../../lib/cn'
 import { dueLabel, dueState } from '../../lib/format'
 import { useAgentHighlight } from '../../lib/realtime'
@@ -26,7 +27,7 @@ export function DueChip({ dueAt, completed = false, className }: { dueAt: string
         state === 'later' && 'text-ink-3',
         className,
       )}
-      title={new Date(dueAt).toLocaleDateString(currentLocale(), { dateStyle: 'full', timeZone: 'UTC' })}
+      title={new Date(dueAt).toLocaleDateString(intlLocale(currentLocale()), { dateStyle: 'full', timeZone: 'UTC' })}
     >
       <Calendar className="size-3" />
       {dueLabel(dueAt)}
@@ -139,7 +140,7 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
         ) : (
           card.completed && <CompletedMark completed className="mt-px me-1.5" />
         )}
-        <p className={cn('min-w-0 flex-1 text-[13.5px] leading-snug font-[520] [overflow-wrap:anywhere]', card.completed ? 'text-ink-3' : 'text-ink')}>
+        <p dir="auto" className={cn('min-w-0 flex-1 text-[13.5px] leading-snug font-[520] [overflow-wrap:anywhere]', card.completed ? 'text-ink-3' : 'text-ink')}>
           <Phrases text={card.title} />
           {card.completed && !onToggle && <span className="sr-only"> · {t('card.a11y.completed')}</span>}
         </p>
