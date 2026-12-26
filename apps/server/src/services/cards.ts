@@ -205,8 +205,8 @@ export class CardService {
       pages: [...linked.values()],
       attachmentList: files.map(toAttachmentDTO),
       commentCount: summary!.comments,
-      // Not even the titles of pages the actor can't read, nor names from projects it is not let into.
-      activity: history.map((entry) => ({ ...entry, meta: readableMeta(actor, entry.action, entry.meta) })),
+      // Not even the titles of pages the actor can't read; no details for an agent limited to some projects.
+      activity: history.map((entry) => ({ ...entry, meta: readableMeta(actor, entry.meta) })),
     }
   }
 

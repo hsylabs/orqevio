@@ -404,7 +404,7 @@ export class OAuthService {
       expiresAt: new Date(now + CODE_TTL_MS),
       replacePrevious: data.replace === true,
       projectIds,
-      createProjects: data.createProjects ?? null,
+      createProjects: data.createProjects ?? (data.projectIds ? false : null),
     })
     return reply({ code })
   }

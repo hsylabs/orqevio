@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ProjectGlyph } from '../../components/ProjectGlyph'
 import { Checkbox } from '../../components/ui/Checkbox'
@@ -21,6 +22,8 @@ export function ProjectAccess({ workspaceId, value, onChange, writes }: { worksp
   const projects = overview.data?.projects ?? []
   const chosen = value.projectIds
   const picked = new Set(chosen)
+  // Whether it created projects while it reached them all: going back to all doesn't turn that on by itself.
+  const createdWithAll = useRef(chosen ? undefined : value.createProjects)
 
   function toggle(id: string, on: boolean) {
     onChange({ ...value, projectIds: on ? [...(chosen ?? []), id] : (chosen ?? []).filter((other) => other !== id) })
@@ -39,7 +42,10 @@ export function ProjectAccess({ workspaceId, value, onChange, writes }: { worksp
           value={chosen ? 'some' : 'all'}
           // Choosing some starts with none of them, and without creating others: nothing is given by default.
           onChange={(next) => {
-            if ((next === 'some') !== Boolean(chosen)) onChange(next === 'some' ? { projectIds: [], createProjects: false } : ALL_PROJECTS)
+            if ((next === 'some') === Boolean(chosen)) return
+            if (next === 'all') return onChange({ projectIds: null, createProjects: createdWithAll.current ?? value.createProjects })
+            createdWithAll.current = value.createProjects
+            onChange({ projectIds: [], createProjects: false })
           }}
           options={[
             { value: 'all', label: t('access.projects.all') },

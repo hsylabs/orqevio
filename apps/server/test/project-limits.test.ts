@@ -64,7 +64,7 @@ describe('an access limited to some projects', () => {
     const mine = await project('Propio')
     const other = await project('Ajeno')
     const { token, dto } = await access({ projectIds: [mine.id] })
-    expect(dto).toMatchObject({ projectIds: [mine.id], projects: [{ id: mine.id, name: 'Propio' }], createProjects: true })
+    expect(dto).toMatchObject({ projectIds: [mine.id], projects: [{ id: mine.id, name: 'Propio' }], createProjects: false })
     const mcp = await connect(token)
     const api = new Client(h, token)
 
@@ -164,7 +164,6 @@ describe('an access limited to some projects', () => {
     expect(card.linkedPages).toBe(0)
     expect(JSON.stringify(card)).not.toContain('Página Fuera')
     expect((await api.get(`/api/pages/${mine.page}`)).body.cards).toEqual([])
-    expect(JSON.stringify((await api.get(`/api/cards/${mine.card}/history`)).body)).not.toContain('Página Fuera')
 
     // It can't take away a link to a page it doesn't reach either.
     expect((await api.del(`/api/cards/${mine.card}/pages/${other.page}`)).status).toBe(404)
@@ -181,17 +180,21 @@ describe('an access limited to some projects', () => {
     await made(`/api/boards/${other.board}/labels`, { name: 'x', color: 'tomato' })
     await owner.patch(`/api/cards/${moved.id}`, { labelIds: [other.label] })
     expect((await owner.post(`/api/cards/${moved.id}/move`, { columnId: mine.column, index: 0 })).status).toBe(200)
-    type Entry = { kind?: string; action?: string; meta: Record<string, unknown> }
-    const history = (await api.get(`/api/cards/${moved.id}/history`)).body as Entry[]
-    expect(history.find((e) => e.kind === 'card.moved')!.meta).toEqual({})
-    const activity = (await api.get(`/api/cards/${moved.id}`)).body.activity as Entry[]
-    expect(activity.find((e) => e.action === 'card.moved')!.meta).toEqual({})
+    const card2 = (await api.get(`/api/cards/${moved.id}`)).body
+    for (const gone of ['Tablero Fuera', 'Etiqueta Fuera']) expect(JSON.stringify(card2)).not.toContain(gone)
+    expect((card2.activity as Array<{ meta: object }>).map((e) => e.meta)).toEqual(card2.activity.map(() => ({})))
+    // Its history, with what it was elsewhere, is not for this access at all.
+    for (const url of [`/api/cards/${moved.id}/history`, `/api/pages/${mine.page}/history`]) {
+      expect((await api.get(url)).body.error.code).toBe('history_limited')
+    }
+    const entry = ((await owner.get(`/api/cards/${moved.id}/history`)).body as Array<{ id: string }>)[0]!
+    expect((await api.get(`/api/history/${entry.id}`)).status).toBe(403)
     expect(JSON.stringify((await owner.get(`/api/cards/${moved.id}/history`)).body)).toContain('Tablero Fuera')
   })
 
   it('reaches the projects it creates, only if it may create them', async () => {
     const mine = await project('Base')
-    const maker = await access({ projectIds: [mine.id] })
+    const maker = await access({ projectIds: [mine.id], createProjects: true })
     const mcp = await connect(maker.token)
     const created = (await mcp.call('create_project', { name: 'Hecho por el agente' })).data.project_id as string
     expect((await mcp.call('list_projects')).data.projects.map((p: { id: string }) => p.id).sort()).toEqual([mine.id, created].sort())
@@ -204,6 +207,9 @@ describe('an access limited to some projects', () => {
     expect(fixed.dto.createProjects).toBe(false)
     const limited = await connect(fixed.token)
     expect(await limited.tools()).not.toContain('create_project')
+    // Through the API too, a limited access creates none unless it was said.
+    const untold = await owner.post('/api/tokens', { name: 'x', workspaceId, scopes: ['tasks:write'], expiresInDays: 30, projectIds: [mine.id] })
+    expect(untold.body.createProjects).toBe(false)
     expect((await new Client(h, fixed.token).post(`/api/workspaces/${workspaceId}/projects`, { name: 'No' })).status).toBe(403)
     await limited.client.close()
   })

@@ -13,7 +13,7 @@ import { usePrompt } from '../../components/ui/prompt'
 import { del, errorMessage, patch } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { relativeTime, shortDate } from '../../lib/format'
-import { keys, queryClient } from '../../lib/queries'
+import { keys, queryClient, useOverview } from '../../lib/queries'
 import { destination } from '../oauth/destination'
 import { ProjectAccess, type ProjectLimits } from './ProjectAccess'
 
@@ -110,15 +110,20 @@ function ProjectsRow({ token, editable }: { token: TokenDTO; editable?: boolean 
 
 function ProjectsDialog({ token, onClose }: { token: TokenDTO; onClose: () => void }) {
   const { t } = useTranslation(['agents', 'common'])
-  const [limits, setLimits] = useState<ProjectLimits>({ projectIds: token.projects && token.projects.map((project) => project.id), createProjects: token.createProjects })
+  const overview = useOverview(token.workspaceId)
+  const known = new Set(overview.data?.projects.map((project) => project.id))
+  const [chosen, setLimits] = useState<ProjectLimits | null>(null)
+  const limits = chosen ?? { projectIds: token.projectIds && token.projectIds.filter((id) => known.has(id)), createProjects: token.createProjects }
   const [busy, setBusy] = useState(false)
   const writes = token.scopes.includes('tasks:write') || token.scopes.includes('docs:write')
   async function save() {
     setBusy(true)
     try {
-      // Chosen but in the trash: they stay chosen, so restoring one gives it back.
-      const unseen = (token.projectIds ?? []).filter((id) => !token.projects?.some((project) => project.id === id))
-      await patch(`/tokens/${token.id}`, { projectIds: limits.projectIds && [...limits.projectIds, ...unseen], createProjects: limits.createProjects })
+      // Projects in the trash are not listed here. Left as they were, the access keeps them, and
+      // restoring one gives it back; chosen anew, it reaches what is ticked and nothing else.
+      const before = token.projectIds?.filter((id) => known.has(id))
+      const untouched = before && limits.projectIds && before.length === limits.projectIds.length && before.every((id) => limits.projectIds!.includes(id))
+      await patch(`/tokens/${token.id}`, { ...(!untouched && { projectIds: limits.projectIds }), createProjects: limits.createProjects })
       await queryClient.invalidateQueries({ queryKey: keys.tokens })
       toast.success(t('token.projects.saved'))
       onClose()
@@ -138,7 +143,7 @@ function ProjectsDialog({ token, onClose }: { token: TokenDTO; onClose: () => vo
           <Button variant="ghost" onClick={onClose}>
             {t('common:actions.cancel')}
           </Button>
-          <Button variant="primary" loading={busy} disabled={limits.projectIds?.length === 0} onClick={() => void save()}>
+          <Button variant="primary" loading={busy} disabled={!overview.data || limits.projectIds?.length === 0} onClick={() => void save()}>
             {t('common:actions.save')}
           </Button>
         </>

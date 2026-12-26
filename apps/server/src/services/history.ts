@@ -15,7 +15,7 @@ import { inList } from '../db/in-list'
 import { type Actor, hasScope } from '../auth/actor'
 import type { DbOrTx } from '../db/client'
 import { cards, history, pages } from '../db/schema'
-import { notFound } from '../lib/errors'
+import { forbidden, notFound } from '../lib/errors'
 import type { Access } from './access'
 import type { Deps } from './deps'
 
@@ -82,45 +82,36 @@ export function toHistoryEntryDTO(row: Row, withBodies: boolean): HistoryEntryDT
   }
 }
 
-/**
- * The details of an activity entry without what names things in projects an agent is not let
- * into (a linked page, where something was moved from), and without page titles for a token that
- * can't read documents.
- */
-export function readableMeta<M extends Record<string, unknown>>(actor: Actor, action: string, meta: M): M {
-  const hidden = new Set<string>()
-  if (!hasScope(actor, 'docs:read')) hidden.add('page')
-  if (actor.kind === 'agent' && actor.projects) for (const key of namesElsewhere(action, meta)) hidden.add(key)
-  return hidden.size === 0 ? meta : (Object.fromEntries(Object.entries(meta).filter(([key]) => !hidden.has(key))) as M)
-}
+/** Whether an agent is limited to some projects: what happened elsewhere to what it sees is not its to read. */
+const isLimited = (actor: Actor) => actor.kind === 'agent' && actor.projects !== null
 
-/** The details that may name something of another project than the entry's own. */
-function namesElsewhere(action: string, meta: Record<string, unknown>) {
-  const names = ['page', 'fromProject', 'toProject']
-  // From another board ("Board › Column") or project, or a file from one card or page to another.
-  const across = 'fromProject' in meta || action === 'attachment.moved' || (action === 'card.moved' && [meta.from, meta.to].some((v) => typeof v === 'string' && v.includes(' › ')))
-  // Labels lost in a move belonged to the board it left.
-  return across ? [...names, 'from', 'to', 'labels', 'labelIds'] : names
+/**
+ * The details of an activity entry without page titles for a token that can't read documents, and
+ * with none at all for one limited to some projects: they may name things of the others.
+ */
+export function readableMeta<M extends Record<string, unknown>>(actor: Actor, meta: M): M {
+  if (isLimited(actor)) return {} as M
+  if (hasScope(actor, 'docs:read') || !('page' in meta)) return meta
+  return Object.fromEntries(Object.entries(meta).filter(([key]) => key !== 'page')) as M
 }
 
 /**
  * An entry without the titles of what the actor can't read: the page a card links to, and the
  * card or page a file moved from or to. A token for tasks only sees no page titles, and one for
- * docs only no card titles; one limited to some projects sees no names from the others.
+ * docs only no card titles.
  */
 export function readableEntry(actor: Actor, entry: HistoryEntryDTO): HistoryEntryDTO {
   const docs = hasScope(actor, 'docs:read')
   const tasks = hasScope(actor, 'tasks:read')
-  const limited = actor.kind === 'agent' && actor.projects !== null
-  if (docs && tasks && !limited) return entry
-  const hidden: string[] = limited ? namesElsewhere(entry.kind, entry.meta) : []
+  if (docs && tasks) return entry
+  const hidden: string[] = []
   if ((entry.kind === 'card.linked' || entry.kind === 'card.unlinked') && !docs) hidden.push('page')
   if (entry.kind === 'attachment.moved') {
     const unreadable = (place: HistoryValue) => ((place as AttachmentPlace | null)?.pageId ? !docs : !tasks)
     if (unreadable(entry.before)) hidden.push('from')
     if (unreadable(entry.after)) hidden.push('to')
   }
-  if (!hidden.some((key) => key in entry.meta)) return entry
+  if (hidden.length === 0) return entry
   return { ...entry, meta: Object.fromEntries(Object.entries(entry.meta).filter(([key]) => !hidden.includes(key))) }
 }
 
@@ -217,6 +208,7 @@ export class HistoryService {
    */
   async list(actor: Actor, entityType: 'page' | 'card', entityId: string, opts: { before?: Date; beforeId?: string; limit?: number } = {}) {
     await this.entity(actor, entityType, entityId)
+    this.refuseLimited(actor)
     const rows = await this.deps.db
       .select(LIST_COLUMNS)
       .from(history)
@@ -224,6 +216,14 @@ export class HistoryService {
       .orderBy(desc(history.updatedAt), desc(sql`rowid`))
       .limit(Math.min(opts.limit ?? 50, 100))
     return rows.map((row) => readableEntry(actor, toHistoryEntryDTO(row, false)))
+  }
+
+  /**
+   * A card or a page keeps its history when it moves, with what it was and held before: an agent
+   * limited to some projects reads none of it.
+   */
+  private refuseLimited(actor: Actor) {
+    if (isLimited(actor)) throw forbidden('An agent access limited to some projects can’t read the history of cards and pages.', 'history_limited')
   }
 
   /**
@@ -245,6 +245,7 @@ export class HistoryService {
     const [row] = await this.deps.db.select().from(history).where(eq(history.id, entryId))
     if (!row) throw notFound('History entry')
     await this.entity(actor, row.entityType, row.entityId)
+    this.refuseLimited(actor)
     return readableEntry(actor, toHistoryEntryDTO(row, true))
   }
 

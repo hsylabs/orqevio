@@ -103,7 +103,8 @@ export class TokenService {
         prefix: token.slice(0, 12),
         scopes,
         projectIds,
-        createProjects: data.createProjects ?? null,
+        // Limited to some projects, it creates none unless said.
+        createProjects: data.createProjects ?? (data.projectIds ? false : null),
         expiresAt: data.expiresInDays ? new Date(Date.now() + data.expiresInDays * 86_400_000) : null,
       })
       .returning()
