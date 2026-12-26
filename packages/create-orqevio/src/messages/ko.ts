@@ -24,7 +24,7 @@ Cloudflare 계정이 필요해요(무료 요금제로 충분해요). 처음에�
   no: /^(n|ㅜ|ㄴ|아니)/i,
   yesNo: '[Y/n]',
   // y, 예, 네, 응, ㅇ, and «ㅛ»: the y key while typing in Korean.
-  yes: /^(y|ㅛ|ㅇ|예|네|넵|넹|응)/i,
+  yes: /^(y|yes|ㅛ|ㅇ+|예|네|넵|넹|응+)[.!~]?$/i,
   noYes: '[y/N]',
   extraArgument: (arg) => `예상하지 못한 인수예요: ‘${arg}’`,
   unknownOption: (option) => `알 수 없는 옵션이에요: ‘${option}’`,

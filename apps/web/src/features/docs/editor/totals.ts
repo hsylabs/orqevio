@@ -33,7 +33,7 @@ export function decimalSignOf(locale: string): DecimalSign {
  * The units a number can carry after it, as written in any of the app's languages. Only these: a
  * word after a number is more often a month («3 dic») or the time of day («9 am»), which don't add up.
  */
-const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB'
+const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB|zł|원|円|元'
 
 /**
  * A number as written in a cell: a sign, a currency before it or after it («$5», «12 €») or a unit

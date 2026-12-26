@@ -25,6 +25,29 @@ describe('a date written in a cell', () => {
     }
   })
 
+  it('is read with a time, a year mark or a short weekday as Korean, Chinese, Polish and Italian write them', () => {
+    for (const said of [
+      '2026년 3월 5일 오후 3:30',
+      '2026년 3월 5일 목요일 오전 9:00',
+      '2026. 3. 5. 오후 3:30',
+      '26. 3. 5.',
+      '26. 3. 5. 오후 3:30',
+      '2026年3月5日 下午3:30',
+      '2026年3月5日下午3:30',
+      '2026年3月5日 星期四 下午3:30',
+      '3月5日周四',
+      '5 marca 2026 r.',
+      '5.03.2026 r.',
+      '5 marca 2026 r. o 15:30',
+      '5 marca 2026 o 15:30',
+      '5 marzo 2026 alle ore 15:30',
+    ]) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+    // Month first, as Chinese orders it.
+    expect(dayOf('3/5周四', 'mdy', 2026)).toEqual(march(5))
+  })
+
   it('is not read from what is not one', () => {
     for (const said of ['', '3', '3,5', '3.5', '3-5', '31/2/2026', '2026', 'marzo', '12 €', '+34 600 123 456', 'Capítulo 3', 'v1.2.3', '5 sillas']) expect(dayOf(said, 'dmy', 2026), said).toBeNull()
   })

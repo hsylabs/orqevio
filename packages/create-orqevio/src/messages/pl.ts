@@ -20,7 +20,8 @@ Potrzebujesz konta Cloudflare (darmowy plan wystarczy). Za pierwszym razem otwor
 przeglądarka, w której się zalogujesz.`,
   no: /^n/i,
   yesNo: '[T/n]',
-  yes: /^[ty]/i,
+  // Deleting backups needs a clear yes: «trzymaj» (keep them) must not count as one.
+  yes: /^(t|tak|y|yes)[.!]?$/i,
   noYes: '[t/N]',
   extraArgument: (arg) => `Nieoczekiwany argument „${arg}”.`,
   unknownOption: (option) => `Nieznana opcja „${option}”.`,
