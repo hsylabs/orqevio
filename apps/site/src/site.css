@@ -131,11 +131,11 @@ code {
 
 .skip {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
 }
 
 .skip:focus {
-  left: 16px;
+  inset-inline-start: 16px;
   top: 16px;
   z-index: 10;
   background: var(--surface);
@@ -425,7 +425,7 @@ code {
 
 .card ul {
   margin: 12px 0 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
 }
 
 .card .tag {
@@ -461,14 +461,14 @@ code {
 
 .checks li {
   position: relative;
-  padding-left: 30px;
+  padding-inline-start: 30px;
   color: var(--ink-2);
 }
 
 .checks li::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.35em;
   width: 18px;
   height: 18px;
@@ -562,7 +562,7 @@ code {
 
 .prose ul,
 .prose ol {
-  padding-left: 22px;
+  padding-inline-start: 22px;
   margin: 14px 0;
 }
 
@@ -612,7 +612,7 @@ code {
 .badge {
   display: inline-block;
   vertical-align: middle;
-  margin-left: 10px;
+  margin-inline-start: 10px;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
@@ -638,7 +638,7 @@ table {
 
 th,
 td {
-  text-align: left;
+  text-align: start;
   padding: 11px 16px;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
@@ -752,4 +752,17 @@ td {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Commands and code are written from left to right in every language. */
+[dir='rtl'] :is(pre, code, kbd) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir='rtl'] pre {
+  text-align: left;
+}
+/* Instrument Sans lacks some Vietnamese letters: the system's font writes whole words instead. */
+:root:lang(vi) {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
 }

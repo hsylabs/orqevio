@@ -5,8 +5,10 @@ describe('locales', () => {
   it('matches browser language tags to the closest available language', () => {
     expect(matchLocale(['es-ES', 'en'], LOCALES)).toBe('es')
     expect(matchLocale(['pt-BR'], LOCALES)).toBe('pt')
-    expect(matchLocale(['sv-SE', 'ja-JP'], LOCALES)).toBe('ja')
-    expect(matchLocale(['sv'], LOCALES)).toBeNull()
+    expect(matchLocale(['da-DK', 'ja-JP'], LOCALES)).toBe('ja')
+    expect(matchLocale(['da'], LOCALES)).toBeNull()
+    expect(matchLocale(['ar-EG'], LOCALES)).toBe('ar')
+    expect(matchLocale(['in-ID'], LOCALES)).toBe('id')
     expect(matchLocale(['fr-CA'], ['en', 'es'])).toBeNull()
   })
 

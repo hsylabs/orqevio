@@ -15,10 +15,12 @@ const require = createRequire(import.meta.url)
 
 export const ORIGIN = 'https://orqevio.com'
 /** The languages of Orqevio, in the order of the language list; a language is built once its texts exist. */
-export const LANGUAGES = ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'ja', 'ko', 'zh-Hans', 'zh-Hant'].filter((lang) => existsSync(path.join(src, 'i18n', `${lang}.json`)))
+export const LANGUAGES = ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'sv', 'ru', 'tr', 'id', 'vi', 'ar', 'hi', 'th', 'ja', 'ko', 'zh-Hans', 'zh-Hant'].filter((lang) => existsSync(path.join(src, 'i18n', `${lang}.json`)))
+/** Languages written from right to left. */
+const RIGHT_TO_LEFT = ['ar']
 /** Portuguese is written for Brazil. */
 const TAGS = { pt: 'pt-BR' }
-const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', pl: 'pl_PL', ja: 'ja_JP', ko: 'ko_KR', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' }
+const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', pl: 'pl_PL', sv: 'sv_SE', ru: 'ru_RU', tr: 'tr_TR', id: 'id_ID', vi: 'vi_VN', ar: 'ar_AR', hi: 'hi_IN', th: 'th_TH', ja: 'ja_JP', ko: 'ko_KR', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' }
 /** Each page and where it goes, relative to the language's root. */
 export const PAGES = { home: '', install: 'install/', privacy: 'privacy/', 404: '404.html' }
 
@@ -103,6 +105,7 @@ export function build() {
           // The texts of the layout are plain text; the pages are HTML already.
           ...escapeAll(texts),
           htmlLang: tag(lang),
+          dir: RIGHT_TO_LEFT.includes(lang) ? 'rtl' : 'ltr',
           base: base(lang),
           title: escape(meta.title),
           description: escape(meta.description),
