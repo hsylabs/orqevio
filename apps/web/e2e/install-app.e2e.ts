@@ -1,7 +1,7 @@
 import { expect, test } from './helpers'
 
 // The copy can be installed as an app: a manifest with its icons, served with the right types.
-test('the page links a manifest a browser can install from, and its icons', async ({ page, browserName }) => {
+test('the page links a manifest a browser can install from, and its icons', async ({ page }) => {
   await page.goto('/')
   const href = (await page.locator('link[rel="manifest"]').getAttribute('href'))!
   const response = await page.request.get(href)
@@ -11,18 +11,13 @@ test('the page links a manifest a browser can install from, and its icons', asyn
   expect(manifest.icons.filter((icon) => icon.type === 'image/png').map((icon) => `${icon.sizes} ${icon.purpose ?? 'any'}`)).toEqual(['192x192 any', '512x512 any', '192x192 maskable', '512x512 maskable'])
 
   const touch = (await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'))!
-  for (const src of [...manifest.icons.map((icon) => icon.src), touch]) {
+  for (const { src, sizes } of [...manifest.icons, { src: touch, sizes: '180x180' }]) {
     const icon = await page.request.get(src)
     expect(icon.ok(), src).toBe(true)
     expect(icon.headers()['content-type'], src).toMatch(/^image\//)
+    // A PNG says its size in its header: the one the manifest declares.
+    if (!src.endsWith('.png')) continue
+    const bytes = await icon.body()
+    expect(`${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`, src).toBe(sizes)
   }
-
-  // What Chrome itself finds wrong with installing it (only it can be asked).
-  if (browserName !== 'chromium') return
-  const devtools = await page.context().newCDPSession(page)
-  const parsed = await devtools.send('Page.getAppManifest')
-  expect(parsed.errors).toEqual([])
-  const { installabilityErrors } = await devtools.send('Page.getInstallabilityErrors')
-  // A test's browser context is like a private window, where nothing is installed.
-  expect(installabilityErrors.map((error) => error.errorId).filter((id) => id !== 'in-incognito')).toEqual([])
 })

@@ -321,10 +321,10 @@ You can also set a new `SETUP_CODE`, restart the copy and use **Lost your key?**
 
 ### As an app
 
-Your copy can be installed as an app on a phone, a tablet or a computer, with its own icon and window. It still needs to reach your copy, and it is updated with it.
+Your copy can be installed as an app on a phone, a tablet or a computer, with its own icon and window. It still needs to reach your copy, and it is updated with it. Your copy must be served over HTTPS.
 
 - **iPhone and iPad:** open your copy in Safari, tap **Share** and choose **Add to Home Screen**.
-- **Android:** open your copy in Chrome, open the ⋮ menu and choose **Add to Home screen** → **Install**.
+- **Android:** open your copy in Chrome, open the ⋮ menu and choose **Install and create shortcut** → **Install** (or **Add to Home screen**).
 - **Computer:** in Chrome or Edge, use the install icon in the address bar; in Safari on a Mac, **File → Add to Dock**.
 
 The first time, it may ask for your access key again.

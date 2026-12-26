@@ -321,10 +321,10 @@ También puedes definir un `SETUP_CODE` nuevo, reiniciar la copia y usar **«¿H
 
 ### Como app
 
-Tu copia se puede instalar como app en un móvil, una tableta o un ordenador, con su icono y su propia ventana. Sigue necesitando conexión con tu copia y se actualiza con ella.
+Tu copia se puede instalar como app en un móvil, una tableta o un ordenador, con su icono y su propia ventana. Sigue necesitando conexión con tu copia y se actualiza con ella. Tu copia tiene que servirse por HTTPS.
 
 - **iPhone y iPad:** abre tu copia en Safari, pulsa **Compartir** y elige **Añadir a pantalla de inicio**.
-- **Android:** abre tu copia en Chrome, abre el menú ⋮ y elige **Añadir a pantalla de inicio** → **Instalar**.
+- **Android:** abre tu copia en Chrome, abre el menú ⋮ y elige **Instalar y crear acceso directo** → **Instalar** (o **Añadir a pantalla de inicio**).
 - **Ordenador:** en Chrome o Edge, usa el icono de instalar de la barra de direcciones; en Safari para Mac, **Archivo → Añadir al Dock**.
 
 La primera vez puede pedirte la clave de acceso otra vez.
