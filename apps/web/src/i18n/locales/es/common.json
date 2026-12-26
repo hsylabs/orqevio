@@ -22,6 +22,12 @@
     "cleared": "Portapapeles vaciado",
     "clearFailed": "No se ha podido vaciar el portapapeles"
   },
+  "crash": {
+    "title": "Algo ha fallado",
+    "body": "Esta pantalla no se ha podido mostrar. Recarga la página para seguir: lo que ya estaba guardado no se pierde.",
+    "reload": "Recargar",
+    "details": "Detalle del error"
+  },
   "notFound": {
     "title": "Aquí no hay nada",
     "body": "La página no existe o no tienes acceso a ella."
