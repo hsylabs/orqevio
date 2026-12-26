@@ -106,6 +106,8 @@ test('the hours of a register add up under their column, with the calculation ch
   await expect(add).toBeVisible()
   await add.click()
   await expect(editor.locator('tbody tr')).toHaveCount(4)
+  // The editor takes the focus with the next frame: keys reach it from then on.
+  await expect(editor).toBeFocused()
   await page.keyboard.press('ControlOrMeta+z')
   await expect(editor.locator('tbody tr')).toHaveCount(3)
 
