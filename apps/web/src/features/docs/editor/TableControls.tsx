@@ -2,24 +2,7 @@ import type { Editor } from '@tiptap/core'
 import { type SelectionBookmark, TextSelection, type Transaction } from '@tiptap/pm/state'
 import { TableMap } from '@tiptap/pm/tables'
 import { useEditorState } from '@tiptap/react'
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  BetweenHorizontalEnd,
-  BetweenHorizontalStart,
-  BetweenVerticalEnd,
-  BetweenVerticalStart,
-  Ellipsis,
-  GripHorizontal,
-  GripVertical,
-  Plus,
-  TextAlignCenter,
-  TextAlignEnd,
-  TextAlignStart,
-  Trash2,
-} from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BetweenHorizontalEnd, BetweenHorizontalStart, BetweenVerticalEnd, BetweenVerticalStart, Ellipsis, GripHorizontal, GripVertical, ListFilter, Plus, TextAlignCenter, TextAlignEnd, TextAlignStart, Trash2 } from 'lucide-react'
 import { type ComponentProps, type KeyboardEvent, type ReactNode, useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../../components/ui/Menu'
@@ -71,7 +54,7 @@ const PLUS_GAP = 2
  * - a handle on the row and the column under the pointer, with their menu;
  * - a «+» below and to the right, to add a row or a column at the end.
  */
-export function TableControls({ editor }: { editor: Editor }) {
+export function TableControls({ editor, onView }: { editor: Editor; onView: (pos: number) => void }) {
   const { t } = useTranslation('docs')
   const root = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLDivElement>(null)
@@ -100,6 +83,8 @@ export function TableControls({ editor }: { editor: Editor }) {
   const byKeyboard = useRef(false)
   const [, redraw] = useReducer((n: number) => n + 1, 0)
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined)
+  /** The table's view was asked for: its dialog takes the focus as the menu closes. */
+  const viewing = useRef(false)
   /** Whether a menu item ran, so the menu leaves the focus in the editor; and the selection to bring back if none did. */
   const acted = useRef(false)
   const before = useRef<SelectionBookmark | null>(null)
@@ -287,6 +272,13 @@ export function TableControls({ editor }: { editor: Editor }) {
     acted.current = false
     before.current = null
     byKeyboard.current = false
+    if (viewing.current) {
+      viewing.current = false
+      setBarClosing(false)
+      setHover(null)
+      event.preventDefault()
+      return
+    }
     if (which === 'bar') {
       setBarClosing(false)
       // The pointer went from the bar into its menu, with no leaving the bar to tell of: the handles go
@@ -351,6 +343,12 @@ export function TableControls({ editor }: { editor: Editor }) {
 
   // Render functions, not components: a component made in here would be a new one on every render,
   // and its open menu would close.
+  /** The table sorted, filtered, by month or on a calendar, without changing it. */
+  function view(pos: number) {
+    viewing.current = true
+    onView(pos)
+  }
+
   function renderBar() {
     const s = spot!
     const g = measure(s.pos)
@@ -433,6 +431,10 @@ export function TableControls({ editor }: { editor: Editor }) {
             </Tool>
           </MenuTrigger>
           <MenuContent align="start" onCloseAutoFocus={(e) => closeFocus(e, 'bar')}>
+            <MenuItem icon={<ListFilter />} onSelect={() => view(s.pos)}>
+              {t('editor.table.view.open')}
+            </MenuItem>
+            <MenuSeparator />
             <MenuItem icon={<ArrowUp />} disabled={rows !== 1 || !canMoveRow(s, s.top, s.top - 1)} onSelect={act(() => moveRow(editor, s.pos, s.top, s.top - 1))}>
               {t('editor.table.moveRowUp')}
             </MenuItem>
@@ -544,6 +546,10 @@ export function TableControls({ editor }: { editor: Editor }) {
               </button>
             </MenuTrigger>
             <MenuContent align="start" onCloseAutoFocus={(e) => closeFocus(e, 'col')}>
+              <MenuItem icon={<ListFilter />} onSelect={() => view(h.pos)}>
+                {t('editor.table.view.open')}
+              </MenuItem>
+              <MenuSeparator />
               <MenuItem icon={<BetweenVerticalStart />} onSelect={act(() => insertColumn(editor, h.pos, h.col, 0))}>
                 {t('editor.table.columnLeft')}
               </MenuItem>

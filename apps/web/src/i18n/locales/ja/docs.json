@@ -321,6 +321,26 @@
         "label": "「{{column}}」の計算：{{shown}}",
         "menu": "「{{column}}」の計算",
         "column": "{{n}}列目"
+      },
+      "view": {
+        "open": "表示・並べ替え・絞り込み",
+        "title": "表を表示",
+        "description": "変わるのは表示だけで、ページはそのままです。",
+        "as": "表示方法",
+        "rows": "行",
+        "months": "月ごと",
+        "calendar": "カレンダー",
+        "search": "行を絞り込む…",
+        "dateColumn": "日付の列",
+        "month": "月",
+        "allMonths": "すべての月",
+        "noDate": "日付なし",
+        "sortBy": "「{{column}}」で並べ替え",
+        "empty": "一致する行はありません。",
+        "previousMonth": "前の月",
+        "nextMonth": "次の月",
+        "shown_other": "{{count}}行中{{shown}}行",
+        "day_other": "{{day}}：{{count}}行"
       }
     },
     "block": {

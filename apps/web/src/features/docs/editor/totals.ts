@@ -134,6 +134,22 @@ function read(body: string, decimal: DecimalSign): { value: number; decimals: nu
   return { value: Number(`${digits}.${fraction || '0'}`), decimals: fraction.length }
 }
 
+/** What a cell holds that is something: a lone dash says there is nothing. */
+export const isFilled = (text: string) => text.trim() !== '' && !NOTHING.test(text.trim())
+
+/** The number each cell of a column holds, or null where it holds none; read as figuresOf reads them. */
+export function valuesOf(texts: readonly string[], language: DecimalSign): Array<number | null> {
+  const cells = texts.map((text) => (isFilled(text) ? written(text) : null))
+  const decimal = decimalSignOfBodies(
+    cells.flatMap((one) => one?.body ?? []),
+    language,
+  )
+  return cells.map((one) => {
+    const number = one && read(one.body, decimal)
+    return number ? one.sign * number.value : null
+  })
+}
+
 /** What a column's cells add up to, read as numbers. */
 export interface ColumnFigures {
   /** Whether every cell that holds something holds a number, all in the same currency or unit. */
@@ -149,15 +165,18 @@ export interface ColumnFigures {
 }
 
 /** The figures of a column, from what its cells say; empty ones, or ones with only a dash, left out. */
-export function figuresOf(texts: readonly string[], language: DecimalSign): ColumnFigures {
-  const filled = texts.map((text) => text.trim()).filter((text) => text !== '' && !NOTHING.test(text))
+export function figuresOf(texts: readonly string[], language: DecimalSign, sign?: DecimalSign): ColumnFigures {
+  const filled = texts.map((text) => text.trim()).filter(isFilled)
   const figures: ColumnFigures = { numeric: filled.length > 0, filled: filled.length, sum: 0, decimals: 0, before: '', after: '' }
   const found = filled.map(written)
   if (found.some((one) => !one)) return { ...figures, numeric: false }
-  const decimal = decimalSignOfBodies(
-    found.map((one) => one!.body),
-    language,
-  )
+  // For some rows of a column, `sign` is the one the whole column is read with.
+  const decimal =
+    sign ??
+    decimalSignOfBodies(
+      found.map((one) => one!.body),
+      language,
+    )
   /** The one currency or unit of the column, wherever its cells write it. */
   let symbol = ''
   for (const one of found as Written[]) {
@@ -211,7 +230,7 @@ export interface ColumnTotal {
 }
 
 /** The text of a cell, its lines and blocks apart, so no two numbers ever run together. */
-const textOf = (cell: PMNode) => cell.textBetween(0, cell.content.size, '\n', '\n')
+export const textOf = (cell: PMNode) => cell.textBetween(0, cell.content.size, '\n', '\n')
 
 /** The columns of a table, with what their cells add up to; the header row, if any, left out. */
 export function columnsOf(table: PMNode, language: DecimalSign): ColumnTotal[] {

@@ -325,6 +325,30 @@
         "label": "Cálculo de «{{column}}»: {{shown}}",
         "menu": "Cálculo de «{{column}}»",
         "column": "columna {{n}}"
+      },
+      "view": {
+        "open": "Ver, ordenar y filtrar",
+        "title": "Ver la tabla",
+        "description": "Solo cambia lo que ves: la página sigue igual.",
+        "as": "Cómo verla",
+        "rows": "Filas",
+        "months": "Por mes",
+        "calendar": "Calendario",
+        "search": "Filtrar filas…",
+        "dateColumn": "Columna de fecha",
+        "month": "Mes",
+        "allMonths": "Todos los meses",
+        "noDate": "Sin fecha",
+        "sortBy": "Ordenar por «{{column}}»",
+        "empty": "Ninguna fila coincide.",
+        "previousMonth": "Mes anterior",
+        "nextMonth": "Mes siguiente",
+        "shown_one": "{{shown}} de {{count}} fila",
+        "shown_many": "{{shown}} de {{count}} filas",
+        "shown_other": "{{shown}} de {{count}} filas",
+        "day_one": "{{day}}: {{count}} fila",
+        "day_many": "{{day}}: {{count}} filas",
+        "day_other": "{{day}}: {{count}} filas"
       }
     },
     "block": {
