@@ -15,7 +15,7 @@ import { inList } from '../db/in-list'
 import { type Actor, hasScope } from '../auth/actor'
 import type { DbOrTx } from '../db/client'
 import { cards, history, pages } from '../db/schema'
-import { notFound } from '../lib/errors'
+import { forbidden, notFound } from '../lib/errors'
 import type { Access } from './access'
 import type { Deps } from './deps'
 
@@ -80,6 +80,20 @@ export function toHistoryEntryDTO(row: Row, withBodies: boolean): HistoryEntryDT
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   }
+}
+
+/** Whether an agent is limited to some projects: what happened elsewhere to what it sees is not its to read. */
+const isLimited = (actor: Actor) => actor.kind === 'agent' && actor.projects !== null
+
+/**
+ * An entry of a card's or a page's recent activity without page titles for a token that can't
+ * read documents. For one limited to some projects, without details and under the name it has
+ * now: what it was called or held before may belong to the others.
+ */
+export function readableActivity<E extends { summary: string; meta: Record<string, unknown> }>(actor: Actor, entry: E, name: string): E {
+  if (isLimited(actor)) return { ...entry, summary: name, meta: {} }
+  if (hasScope(actor, 'docs:read') || !('page' in entry.meta)) return entry
+  return { ...entry, meta: Object.fromEntries(Object.entries(entry.meta).filter(([key]) => key !== 'page')) }
 }
 
 /**
@@ -182,9 +196,11 @@ export class HistoryService {
   private async entity(actor: Actor, entityType: 'page' | 'card', entityId: string) {
     this.access.requireScope(actor, entityType === 'page' ? 'docs:read' : 'tasks:read')
     const table = entityType === 'page' ? pages : cards
+    const what = entityType === 'page' ? 'Page' : 'Card'
     const [row] = await this.deps.db.select({ workspaceId: table.workspaceId }).from(table).where(eq(table.id, entityId))
-    if (!row) throw notFound(entityType === 'page' ? 'Page' : 'Card')
+    if (!row) throw notFound(what)
     await this.access.workspace(actor, row.workspaceId)
+    this.access.requireReach(actor, this.deps.db, entityType === 'page' ? { pageId: entityId } : { cardId: entityId }, what)
   }
 
   /**
@@ -193,6 +209,7 @@ export class HistoryService {
    */
   async list(actor: Actor, entityType: 'page' | 'card', entityId: string, opts: { before?: Date; beforeId?: string; limit?: number } = {}) {
     await this.entity(actor, entityType, entityId)
+    this.refuseLimited(actor)
     const rows = await this.deps.db
       .select(LIST_COLUMNS)
       .from(history)
@@ -200,6 +217,14 @@ export class HistoryService {
       .orderBy(desc(history.updatedAt), desc(sql`rowid`))
       .limit(Math.min(opts.limit ?? 50, 100))
     return rows.map((row) => readableEntry(actor, toHistoryEntryDTO(row, false)))
+  }
+
+  /**
+   * A card or a page keeps its history when it moves, with what it was and held before: an agent
+   * limited to some projects reads none of it.
+   */
+  private refuseLimited(actor: Actor) {
+    if (isLimited(actor)) throw forbidden('An agent access limited to some projects can’t read the history of cards and pages.', 'history_limited')
   }
 
   /**
@@ -221,6 +246,7 @@ export class HistoryService {
     const [row] = await this.deps.db.select().from(history).where(eq(history.id, entryId))
     if (!row) throw notFound('History entry')
     await this.entity(actor, row.entityType, row.entityId)
+    this.refuseLimited(actor)
     return readableEntry(actor, toHistoryEntryDTO(row, true))
   }
 

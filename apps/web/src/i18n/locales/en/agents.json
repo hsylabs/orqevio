@@ -113,7 +113,16 @@
       "on": "{{name}} can now delete and move",
       "off": "{{name}} can no longer delete or move"
     },
-    "expired": "Expired"
+    "expired": "Expired",
+    "projects": {
+      "all": "All projects",
+      "noneLeft": "Its projects are no longer there: it sees nothing.",
+      "change": "Change",
+      "changeOf": "Change the projects of “{{name}}”",
+      "title": "Projects of “{{name}}”",
+      "saved": "Projects updated",
+      "noCreate": "Creates no projects"
+    }
   },
   "access": {
     "levels": {
@@ -141,6 +150,21 @@
       "label": "Can delete and move",
       "hint": "What it deletes goes to the trash, where you can bring it back. Moving includes boards and pages to another project, cards to another board and attachments to another card or page.",
       "needsWrite": "Needs read and write access to an area."
+    },
+    "projects": {
+      "label": "Projects",
+      "group": "Projects it can reach",
+      "all": "All",
+      "some": "Only some",
+      "hintAll": "All of them, including those you create later.",
+      "hintSome": "Only the ticked ones. Those you create later are left out.",
+      "list": "Projects to choose from",
+      "empty": "This workspace has no projects yet.",
+      "pickOne": "Choose at least one project.",
+      "documentation": "Documentation",
+      "create": "Can create projects",
+      "createHintAll": "New documentation too.",
+      "createHintSome": "The ones it creates join its list."
     }
   },
   "kit": {

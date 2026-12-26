@@ -358,7 +358,7 @@ There are two ways to connect a client: with OAuth, with nothing to copy, or wit
 
 ### With OAuth (Claude on the web, desktop and mobile)
 
-Clients that support MCP's OAuth authorization only need the address `https://your-domain/mcp`. In Claude, add a **custom connector** with that address. When you connect, your copy shows a consent screen where you choose the workspace and the permissions, just like when you create a token. The connection shows up in **Agents**, and you can revoke it whenever you like.
+Clients that support MCP's OAuth authorization only need the address `https://your-domain/mcp`. In Claude, add a **custom connector** with that address. When you connect, your copy shows a consent screen where you choose the workspace, the permissions and the projects, just like when you create a token. The connection shows up in **Agents**, and you can revoke it whenever you like.
 
 - **Authorization.** It follows the MCP authorization specification (revision 2026-07-28): OAuth 2.1 with `S256` PKCE, protected resource metadata (RFC 9728), authorization server metadata (RFC 8414), resource indicators (RFC 8707) and the `iss` response parameter (RFC 9207).
 - **Client registration.** Clients identify themselves with a Client ID Metadata Document, an `https` URL that your copy fetches without following redirects. They can also use Dynamic Client Registration (RFC 7591), which stores nothing: the `client_id` carries the client's redirect URIs, signed.
@@ -367,7 +367,7 @@ Clients that support MCP's OAuth authorization only need the address `https://yo
 
 ### With a token
 
-1. In Orqevio, go to **Agents → Connect an agent**, choose the permissions and when the token expires, and copy it.
+1. In Orqevio, go to **Agents → Connect an agent**, choose the permissions, the projects and when the token expires, and copy it.
 2. Paste the configuration the app gives you. Examples:
 
 **Claude Code**
@@ -396,6 +396,8 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 }
 ```
 
+**Which projects.** An access reaches **all** the workspace's projects, those created later included, or **only some** that you choose, like a fine-grained token on GitHub. A limited access finds, reads and changes nothing outside them, over MCP or the REST API, and can't move anything out of them. Whether it **can create projects** is a separate choice; one it creates joins its list. Change either at any time in **Agents**.
+
 **Available tools** (each token sees only the ones it allows):
 
 | Permission | Tools |
@@ -406,7 +408,7 @@ claude mcp add --transport http orqevio https://your-domain/mcp --header "Author
 | Docs · read | `list_pages`, `read_page` |
 | Docs · write | `create_page`, `update_page` (title, icon and content: replace with the required `base_version`, or append to the end), `move_page` (within its project; to another one with **Can delete and move**) |
 | Read and write on both areas | `link_card_to_page` |
-| Write on either area | `create_project` (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
+| Write on either area | `create_project` if it can create projects (a palette color or `#rrggbb`; renaming projects stays in the app), `upload_attachment` (text or base64, up to 5 MB), `rename_attachment` |
 | **Can delete and move**, with write on tasks | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (only the comments written with its own access), `move_card` to another board (the card loses the old board's labels), and `move_board` to another project |
 | **Can delete and move**, with write on docs | `delete_page` |
 | **Can delete and move**, with write on either area | `delete_attachment`, `move_attachment`; `unlink_card_from_page` with read on both areas; `delete_project` with write on both |

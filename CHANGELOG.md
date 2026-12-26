@@ -8,6 +8,14 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ### Added
 - **A table, seen in other ways.** **View, sort and filter**, in a table's menu, opens it in a window where you can sort by any column, search its rows and, when a column holds dates, filter by month, see each month's totals or lay the rows on a calendar. Dates are read as each language of the app writes them (`2026-03-05`, `5/3/2026`, «5 de marzo de 2026»…). Only the view changes: the page keeps the same Markdown table.
+- **Agent access limited by project.** Each token and each OAuth connection now reaches either **all** the projects of its workspace, those created later included, or **only some** of them, chosen when it is created or approved and changed at any time in **Agents**.
+  - A limited access finds, reads and changes nothing outside its projects, over MCP or the REST API: they are left out of lists, search and linked pages and tasks, and their ids answer as not found. It can't move anything into or out of them.
+  - Since a card or a page keeps its history when it moves, a limited access can't read history (REST API), and the recent activity of a card reaches it without details or earlier titles.
+  - **Can create projects** is chosen apart, and is off to begin with when only some projects are chosen. A project it creates joins its list.
+  - If none of its projects is left (moved to the trash, say), the access sees nothing and **Agents** says so; restoring one gives it back.
+  - The REST API takes and returns `projectIds` (`null` for all) and `createProjects` on tokens.
+  - Existing tokens and connections keep reaching everything, and creating projects if they could.
+  - Restoring a backup never widens an access: each keeps what it reaches now, and a backup from before this version revokes the limited ones rather than give them everything again.
 - **A section for general documentation.** A project can be marked as general documentation, when it is created or from its menu and settings: the sidebar then lists it under **Documentation**, above **Projects**. In every other way it is a project like any other, and its boards and pages stay as they were.
   - Each section is ordered on its own by dragging.
   - Agents: `list_projects` says which projects are documentation, and `create_project` takes `documentation`. The REST API has `documentation` on projects, and so does the ZIP export (`tasks.json`).
