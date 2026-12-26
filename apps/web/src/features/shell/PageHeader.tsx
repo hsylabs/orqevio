@@ -44,7 +44,7 @@ export function PageHeader({ crumbs, actions, className }: { crumbs: Crumb[]; ac
                   <MenuContent align="start" className="max-h-[60vh] max-w-[320px] overflow-y-auto">
                     {folded.map((f, k) => (
                       <MenuItem key={k} onSelect={() => f.to && navigate(f.to)}>
-                        <span className="block truncate">{f.label}</span>
+                        <span dir="auto" className="block truncate">{f.label}</span>
                       </MenuItem>
                     ))}
                   </MenuContent>
@@ -57,11 +57,11 @@ export function PageHeader({ crumbs, actions, className }: { crumbs: Crumb[]; ac
           return (
             <span key={i} className={cn('flex min-w-0 items-center gap-1', !last && 'max-sm:hidden')}>
               {c.to && !last ? (
-                <Link to={c.to} className="truncate rounded-[6px] px-1.5 py-1 text-ink-3 hover:bg-hover hover:text-ink">
+                <Link to={c.to} dir="auto" className="truncate rounded-[6px] px-1.5 py-1 text-ink-3 hover:bg-hover hover:text-ink">
                   {c.label}
                 </Link>
               ) : (
-                <span className={cn('truncate px-1.5 py-1', last ? 'font-medium text-ink' : 'text-ink-3')} aria-current={last ? 'page' : undefined}>
+                <span dir="auto" className={cn('truncate px-1.5 py-1', last ? 'font-medium text-ink' : 'text-ink-3')} aria-current={last ? 'page' : undefined}>
                   {c.label}
                 </span>
               )}

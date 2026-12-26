@@ -68,7 +68,7 @@ export function ProjectAccess({ workspaceId, value, onChange, writes }: { worksp
                     <ProjectGlyph color={project.color} className="size-[18px] shrink-0 text-[10.5px]">
                       {monogram(project.name)}
                     </ProjectGlyph>
-                    <span className="min-w-0 flex-1 truncate text-[13px]">{project.name}</span>
+                    <span dir="auto" className="min-w-0 flex-1 truncate text-[13px]">{project.name}</span>
                     {project.documentation && <span className="shrink-0 text-[11px] text-ink-3">{t('access.projects.documentation')}</span>}
                   </label>
                 </li>

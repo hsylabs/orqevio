@@ -204,10 +204,14 @@
     direction: ltr;
     unicode-bidi: isolate;
   }
-  /* A name cut short loses its end, not its beginning: an English title in an Arabic screen
-     is read in its own direction, and stays on the side the others are on. */
-  html[dir='rtl'] .truncate:not(code, :has(bdi)) {
-    unicode-bidi: plaintext;
+  /* A name cut short loses its end, not its beginning: the element that shows it takes its
+     direction from it (dir="auto"), so an English title in an Arabic screen is cut on its right.
+     It stays on the side the others are on. Not by `unicode-bidi: plaintext`, which Safari and
+     Firefox cut on the wrong side. */
+  .truncate[dir='auto'] {
+    text-align: left;
+  }
+  html[dir='rtl'] .truncate[dir='auto'] {
     text-align: right;
   }
   /* Instrument Sans lacks some Vietnamese letters: the system's font writes whole words instead. */

@@ -329,8 +329,8 @@ function Unlocked() {
               >
                 <Monogram item={item} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13.5px] font-medium">{item.title}</span>
-                  <span className="block truncate text-[12px] text-ink-3">{item.type === 'login' ? item.username || host(item.url) || t('types.login') : t('types.note')}</span>
+                  <span dir="auto" className="block truncate text-[13.5px] font-medium">{item.title}</span>
+                  <span dir="auto" className="block truncate text-[12px] text-ink-3">{item.type === 'login' ? item.username || host(item.url) || t('types.login') : t('types.note')}</span>
                 </span>
                 {item.favorite && <Star className="size-3.5 fill-[var(--warn)] text-warn" />}
               </button>

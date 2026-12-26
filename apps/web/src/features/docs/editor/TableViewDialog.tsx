@@ -292,7 +292,7 @@ function Calendar({ date, start, rows, label, detail }: { date: Column; start: s
               {/* On a phone there is no room for names: how many, and the list below on a press. */}
               {found.length > 0 && <span className="mt-auto self-center rounded-full bg-accent px-1.5 text-[11px] font-semibold text-accent-ink sm:hidden">{found.length}</span>}
               {found.slice(0, 2).map((row) => (
-                <span key={row} className="hidden truncate rounded-[5px] bg-accent-soft px-1 text-[11.5px] sm:block">
+                <span key={row} dir="auto" className="hidden truncate rounded-[5px] bg-accent-soft px-1 text-[11.5px] sm:block">
                   {label(row)}
                 </span>
               ))}

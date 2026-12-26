@@ -35,10 +35,14 @@ test('the app in Arabic is mirrored, and each block of a text keeps its own dire
       const range = document.createRange()
       range.setStart(element.firstChild!, 0)
       range.setEnd(element.firstChild!, 1)
-      return { cut: element.scrollWidth > element.clientWidth, inside: range.getBoundingClientRect().left - element.getBoundingClientRect().left }
+      return {
+        cut: element.scrollWidth > element.clientWidth,
+        // What makes every browser cut it on its right, and mark it there.
+        direction: getComputedStyle(element).direction,
+        from: Math.round(range.getBoundingClientRect().left - element.getBoundingClientRect().left),
+      }
     })
-    expect(starts.cut).toBe(true)
-    expect(starts.inside).toBeGreaterThanOrEqual(-1)
+    expect(starts).toEqual({ cut: true, direction: 'ltr', from: 0 })
 
     // A line of several names keeps the app's order, whatever script its first name is in.
     const latin = (await (await page.request.post(`/api/workspaces/${workspaceId}/projects`, { data: { name: 'Website' } })).json()) as { id: string }

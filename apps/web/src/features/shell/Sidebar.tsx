@@ -212,7 +212,7 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
           <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-start transition-colors hover:bg-hover aria-expanded:bg-hover">
             <LogoMark size={28} live={live} />
             <span className="min-w-0 flex-1">
-              <span ref={nameRef} className="block truncate text-[13.5px] leading-tight font-semibold">
+              <span ref={nameRef} dir="auto" className="block truncate text-[13.5px] leading-tight font-semibold">
                 {name}
               </span>
               <span className="block text-[11.5px] leading-tight text-ink-3">Orqevio</span>
@@ -226,7 +226,7 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
         {me.workspaces.map((w) => (
           <MenuItem key={w.id} current={w.id === workspaceId} onSelect={() => navigate(`/w/${w.id}`)} icon={<span className="glyph c-slate size-5 text-[11px]">{monogram(w.name)}</span>}>
             <span className="flex items-center justify-between gap-2">
-              <span className="truncate">{w.name}</span>
+              <span dir="auto" className="truncate">{w.name}</span>
               {w.id === workspaceId && <Check className="size-[14px] text-accent" />}
             </span>
           </MenuItem>
@@ -297,7 +297,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
         <OverflowTooltip label={project.name} text={nameRef} disabled={dragging !== null}>
           <NavLink to={`${base}/p/${project.id}`} {...drag.link} className={cn('flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]', LIFTABLE)}>
             <ProjectGlyph color={project.color} className="size-[18px] text-[10.5px]">{monogram(project.name)}</ProjectGlyph>
-            <span ref={nameRef} data-project-name className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>
+            <span ref={nameRef} data-project-name dir="auto" className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>
               {project.name}
             </span>
           </NavLink>
@@ -438,7 +438,7 @@ function TreeLink({
           </span>
         ) : null}
         {icon}
-        <span ref={labelRef} className="min-w-0 flex-1 truncate">
+        <span ref={labelRef} dir="auto" className="min-w-0 flex-1 truncate">
           {label}
         </span>
         {extra}
@@ -558,7 +558,7 @@ function UserMenu() {
               <Avatar name={me.user.name} size={26} />
               {updateAvailable && <span aria-label={t('user.updateAvailable')} className="absolute -top-0.5 -end-0.5 size-2.5 rounded-full bg-accent ring-2 ring-desk" />}
             </span>
-            <span ref={nameRef} className="min-w-0 flex-1 truncate text-[13px] leading-tight font-medium">
+            <span ref={nameRef} dir="auto" className="min-w-0 flex-1 truncate text-[13px] leading-tight font-medium">
               {me.user.name}
             </span>
           </button>

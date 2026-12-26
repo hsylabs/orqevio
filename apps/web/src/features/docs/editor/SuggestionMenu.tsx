@@ -111,8 +111,8 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
                       {item.icon}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] font-medium text-ink">{item.title}</span>
-                      {item.subtitle && <span className="block truncate text-[12px] text-ink-3">{item.subtitle}</span>}
+                      <span dir="auto" className="block truncate text-[13.5px] font-medium text-ink">{item.title}</span>
+                      {item.subtitle && <span dir="auto" className="block truncate text-[12px] text-ink-3">{item.subtitle}</span>}
                     </span>
                     {/* What typed at the start of a line makes the same: Markdown, as GitHub reads it. */}
                     {item.shortcut && (

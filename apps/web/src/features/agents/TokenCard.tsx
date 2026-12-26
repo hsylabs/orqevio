@@ -171,7 +171,7 @@ export function TokenCard({ token, onRevoke, onShowActivity, inactive, editable 
         <Avatar name={token.name} kind="agent" size={36} />
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-1">
-            <h3 className="truncate text-[14.5px] font-semibold">{token.name}</h3>
+            <h3 dir="auto" className="truncate text-[14.5px] font-semibold">{token.name}</h3>
             {editable && !token.revokedAt && (
               <Button variant="ghost" size="xs" iconOnly icon={<Pencil />} onClick={() => void rename(token)} aria-label={t('rename.action', { name: token.name })} className="text-ink-3" />
             )}

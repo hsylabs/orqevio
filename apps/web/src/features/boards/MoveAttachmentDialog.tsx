@@ -79,8 +79,8 @@ export function MoveAttachmentDialog({ file, from, onClose, onMoved }: { file: A
                     {r.type === 'card' ? <SquareKanban className="size-4" /> : (r.icon ?? <FileText className="size-4" />)}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-medium">{r.title || t('common:untitled')}</span>
-                    <span className="truncate text-[12px] text-ink-3"><Joined parts={whereIs(r)} separator=" › " /></span>
+                    <span dir="auto" className="truncate font-medium">{r.title || t('common:untitled')}</span>
+                    <span dir={whereIs(r).length > 1 ? undefined : 'auto'} className="truncate text-[12px] text-ink-3"><Joined parts={whereIs(r)} separator=" › " /></span>
                   </span>
                 </button>
               ))}

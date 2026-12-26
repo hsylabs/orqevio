@@ -97,7 +97,7 @@ export function MovePageDialog({ open, onOpenChange, page }: { open: boolean; on
                 >
                   {depth > 0 ? <CornerDownRight className="size-3.5 text-ink-4" /> : null}
                   <span className="w-4 text-center text-[13px]">{p.icon ?? <FileText className="size-4 text-ink-3" />}</span>
-                  <span className="truncate">{p.title || t('untitled', { ns: 'common' })}</span>
+                  <span dir="auto" className="truncate">{p.title || t('untitled', { ns: 'common' })}</span>
                 </button>
               ))}
             </div>
