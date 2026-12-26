@@ -1,5 +1,6 @@
 import { LOCALES } from '@orqevio/shared'
 import { describe, expect, it } from 'vitest'
+import { intlLocale } from '../src/lib/intl-locale'
 import { type TableData, columnsIn, dayOf, dayOrderOf, filteredRows, monthsIn, sortedRows } from '../src/features/docs/editor/table-view'
 import { decimalSignOfColumn, figuresOf, totalOf } from '../src/features/docs/editor/totals'
 
@@ -36,6 +37,38 @@ describe('a date written in a cell', () => {
   it('is read with the marks and commas of Arabic, and after a two word day in Vietnamese', () => {
     for (const said of ['05\u200f/03\u200f/2026', 'الخميس، 5 مارس 2026', '5 مارس 2026، 10:30', 'Thứ Năm, 5 tháng 3, 2026']) {
       expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+  })
+
+  it('is read with a time, a year mark or a short weekday as Korean, Chinese, Polish and Italian write them', () => {
+    for (const said of [
+      '2026년 3월 5일 오후 3:30',
+      '2026년 3월 5일 목요일 오전 9:00',
+      '2026. 3. 5. 오후 3:30',
+      '26. 3. 5.',
+      '26. 3. 5. 오후 3:30',
+      '2026年3月5日 下午3:30',
+      '2026年3月5日下午3:30',
+      '2026年3月5日 星期四 下午3:30',
+      '3月5日周四',
+      '5 marca 2026 r.',
+      '5.03.2026 r.',
+      '5 marca 2026 r. o 15:30',
+      '5 marca 2026 o 15:30',
+      '5 marzo 2026 alle ore 15:30',
+    ]) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+    // Month first, as Chinese orders it.
+    expect(dayOf('3/5周四', 'mdy', 2026)).toEqual(march(5))
+  })
+
+  it('is read with a time as the other languages write it', () => {
+    for (const [locale, hour] of ['ar', 'hi', 'id', 'ru', 'sv', 'th', 'tr', 'vi'].flatMap((l) => [[l, 9], [l, 15]] as const)) {
+      for (const [dateStyle, timeStyle] of [['long', 'short'], ['medium', 'short'], ['short', 'short'], ['full', 'short']] as const) {
+        const said = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle, timeStyle }).format(new Date(2026, 2, 5, hour, 30))
+        expect(dayOf(said, 'dmy', 2026, locale === 'th'), `${locale} ${dateStyle}: ${said}`).toEqual(march(5))
+      }
     }
   })
 

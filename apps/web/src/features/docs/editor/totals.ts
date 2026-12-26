@@ -34,7 +34,7 @@ export function decimalSignOf(locale: string): DecimalSign {
  * The units a number can carry after it, as written in any of the app's languages. Only these: a
  * word after a number is more often a month («3 dic») or the time of day («9 am»), which don't add up.
  */
-const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB'
+const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB|zł|원|円|元|kr|TL|руб\\.?|đ|บาท|ر\\.س|د\\.إ|ج\\.م'
 
 /**
  * A number as written in a cell: a sign, a currency before it or after it («$5», «12 €») or a unit
@@ -42,7 +42,7 @@ const UNITS = '%|‰|h|min|s|ms|d|km|m|cm|mm|kg|g|t|l|L|ml|kWh|MWh|GB|MB|kB|TB'
  * the digits with their separators, still to be read.
  */
 const CELL = new RegExp(
-  String.raw`^([-+\u2212])?\s*(\p{Sc})?(\s*)([-+\u2212])?(\d(?:[\d.,'’\u00A0\u202F\u2009 ]*\d)?|[.,]\d+)(\s*)(\p{Sc}|${UNITS})?$`,
+  String.raw`^([-+\u2212])?\s*(\p{Sc}|Rp\.?)?(\s*)([-+\u2212])?(\d(?:[\d.,'’\u00A0\u202F\u2009 ]*\d)?|[.,]\d+)(\s*)(\p{Sc}|${UNITS})?$`,
   'u',
 )
 /** What groups digits by thousands besides a dot or a comma: spaces of any width and apostrophes. */

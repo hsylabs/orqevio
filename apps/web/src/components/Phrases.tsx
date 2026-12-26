@@ -2,16 +2,16 @@ import i18n from 'i18next'
 import { Fragment, type MouseEvent, type PointerEvent, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../lib/cn'
-import { type Parse, cachedPhrases, loadPhrases, nativePhrases, onPhraseParser, phraseParser, rememberPhrases } from '../lib/phrases'
+import { type Parse, type PhrasedLanguage, cachedPhrases, loadPhrases, onPhraseParser, phraseParser, phrasedLanguage, rememberPhrases, toldByBrowser } from '../lib/phrases'
 
 /*
- * Japanese titles broken between their phrases, never inside a word ("ござい|ます"). Chromium tells
- * phrases apart itself (`word-break: auto-phrase`, see `.orq-phrases` in app.css). Elsewhere BudouX
- * does (see lib/phrases.ts): the title is split into its phrases, with a place to break (<wbr>)
- * between them.
+ * Japanese and Chinese titles broken between their phrases, never inside a word ("ござい|ます").
+ * Chromium tells Japanese phrases apart itself (`word-break: auto-phrase`, see `.orq-phrases` in
+ * app.css). Elsewhere, and for Chinese, BudouX does (see lib/phrases.ts): the title is split into its
+ * phrases, with a place to break (<wbr>) between them.
  */
 
-/** Japanese letters: a title with any of them is split into phrases. */
+/** Japanese and Chinese letters: a title with any of them is split into phrases. */
 const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u
 /** Letters and digits of scripts that put spaces between words: BudouX's places to break between two of them fall inside a word or a number ("202|6年"). */
 const SPACED = /[\p{L}\p{N}]/u
@@ -37,26 +37,28 @@ export function splitPhrases(text: string, parse: Parse): string[] {
   return phrases
 }
 
-const phrasesOf = (text: string, parse: Parse) => cachedPhrases(text) ?? rememberPhrases(text, splitPhrases(text, parse))
+/** Kept by language too: each one splits in its own way. */
+const phrasesOf = (language: PhrasedLanguage, text: string, parse: Parse) => cachedPhrases(`${language}\n${text}`) ?? rememberPhrases(`${language}\n${text}`, splitPhrases(text, parse))
 
 /**
  * How a title shows here: `native` when the browser breaks it between phrases itself, its phrases
- * when BudouX has found them, and null when it is not Japanese, or BudouX isn't there yet (it breaks
+ * when BudouX has found them, and null when it is not Japanese or Chinese, or BudouX isn't there yet (it breaks
  * as the browser breaks it until then). With `cache: false` its phrases are not kept once shown
  * (a title from the vault, which must not outlive it).
  */
 function usePhrases(text: string, { cache = true }: { cache?: boolean } = {}): 'native' | string[] | null {
   // Shown again in another language, it is read again.
   useTranslation()
-  const japanese = i18n.resolvedLanguage === 'ja' && CJK.test(text)
-  const parse = useSyncExternalStore(onPhraseParser, phraseParser, phraseParser)
+  const language = CJK.test(text) ? phrasedLanguage(i18n.resolvedLanguage) : null
+  const parser = () => (language ? phraseParser(language) : null)
+  const parse = useSyncExternalStore(onPhraseParser, parser, parser)
   useEffect(() => {
-    if (japanese) loadPhrases()
-  }, [japanese])
-  if (!japanese) return null
-  if (nativePhrases) return 'native'
+    if (language) loadPhrases(language)
+  }, [language])
+  if (!language) return null
+  if (toldByBrowser(language)) return 'native'
   if (!parse) return null
-  return cache ? phrasesOf(text, parse) : splitPhrases(text, parse)
+  return cache ? phrasesOf(language, text, parse) : splitPhrases(text, parse)
 }
 
 /** Part of a text, or nothing for none of it. */
@@ -89,7 +91,7 @@ function pieces(text: string, phrases: string[] | null, italic?: readonly [numbe
 }
 
 /**
- * A title that breaks between its phrases when it is Japanese; any other text as it is. `italic`
+ * A title that breaks between its phrases when it is Japanese or Chinese; any other text as it is. `italic`
  * slants a part of it (from, to), as a name in a sentence (see `withoutMarks`).
  */
 export function Phrases({ text, cache, italic }: { text: string; cache?: boolean; italic?: readonly [number, number] }) {

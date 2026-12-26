@@ -23,7 +23,7 @@ export const zhHant: Messages = {
   no: /^(n|ｎ|否|不|別|取消)/i,
   yesNo: '[Y/n]',
   // Only whole Chinese answers: 「要保留」 must not delete the backups.
-  yes: /^(y|ｙ)|^(是|是的|好|好的|要|對|可以|確定)[。！!]?$/i,
+  yes: /^(y|ｙ|(是的?|要|刪除?|好的?|對|可以|確定|確認)[。！.!]?$)/i,
   noYes: '[y/N]',
   extraArgument: (arg) => `多了無法辨識的引數「${arg}」。`,
   unknownOption: (option) => `不明的選項「${option}」。`,

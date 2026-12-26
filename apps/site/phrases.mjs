@@ -1,13 +1,16 @@
-// Japanese puts no spaces between words, and a browser may break its lines anywhere, even inside a
-// word ("ござい|ます"). Chromium can break them between phrases itself (word-break: auto-phrase);
-// Safari and Firefox can't. So the Japanese pages are built with a place to break (<wbr>) between
-// their phrases, as BudouX finds them (the model Chromium's is based on, and the one the app uses),
-// and site.css lets their lines break only there. Visitors download nothing for it.
-import { Parser, jaModel } from 'budoux'
+// Japanese and Chinese put no spaces between words, and a browser may break their lines anywhere,
+// even inside a word ("ござい|ます"). Chromium can break Japanese ones between phrases itself
+// (word-break: auto-phrase); Safari and Firefox can't, and none does for Chinese. So those pages are
+// built with a place to break (<wbr>) between their phrases, as BudouX finds them (the models
+// Chromium's is based on, and the ones the app uses), and site.css lets their lines break only there.
+// Visitors download nothing for it.
+import { Parser, jaModel, zhHansModel, zhHantModel } from 'budoux'
 
-const parser = new Parser(jaModel)
+const parsers = { ja: new Parser(jaModel), 'zh-Hans': new Parser(zhHansModel), 'zh-Hant': new Parser(zhHantModel) }
+/** The languages whose pages are split into phrases. */
+export const PHRASED = Object.keys(parsers)
 
-/** Japanese letters: a paragraph with any of them is split into phrases. */
+/** Japanese and Chinese letters: a paragraph with any of them is split into phrases. */
 const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u
 /** Letters and digits of scripts that put spaces between words: a place to break between two of them falls inside a word or a number ("202|6年"). */
 const SPACED = /[\p{L}\p{N}]/u
@@ -20,11 +23,11 @@ const graphemes = new Intl.Segmenter('ja', { granularity: 'grapheme' })
  * number written in a spaced script, or a character drawn from several code points. The same rule
  * as splitPhrases in the app (apps/web/src/components/Phrases.tsx).
  */
-export function splitPhrases(text) {
+export function splitPhrases(text, lang = 'ja') {
   const starts = new Set(Array.from(graphemes.segment(text), (g) => g.index))
   const phrases = []
   let offset = 0
-  for (const phrase of parser.parse(text)) {
+  for (const phrase of parsers[lang].parse(text)) {
     const last = phrases.at(-1)
     if (last !== undefined && (!starts.has(offset) || (spaced([...last].at(-1)) && spaced([...phrase][0])))) phrases[phrases.length - 1] = last + phrase
     else phrases.push(phrase)
@@ -33,10 +36,10 @@ export function splitPhrases(text) {
   return phrases
 }
 
-/** What a Japanese line must not start with: closing brackets and punctuation, small kana, the long vowel mark. */
-const NO_LINE_START = /[、。，．,.・：；:;！？!?…‥）)」』】〕〉》〙〗］\]｝}ーゝゞヽヾ々ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ]/u
-/** What a Japanese line must not end with: opening brackets. */
-const NO_LINE_END = /[（(「『【〔〈《〘〖［[｛{]/u
+/** What a line must not start with: closing brackets and punctuation, small kana, the long vowel mark. */
+const NO_LINE_START = /[、。，．,.・：；:;！？!?…‥）)」』】〕〉》〙〗］\]｝}”’ーゝゞヽヾ々ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶ]/u
+/** What a line must not end with: opening brackets and quotes. */
+const NO_LINE_END = /[（(「『【〔〈《〘〖［[｛{“‘]/u
 
 /**
  * A phrase of a single letter, punctuation aside: BudouX finds one when it is short of context or
@@ -51,8 +54,8 @@ const lone = (phrase) => {
 }
 
 /** Where to break `text` between its phrases: offsets into it. */
-export function phraseBreaks(text) {
-  const phrases = splitPhrases(text)
+export function phraseBreaks(text, lang = 'ja') {
+  const phrases = splitPhrases(text, lang)
   const breaks = []
   let offset = 0
   for (let i = 0; i < phrases.length - 1; i++) {
@@ -61,8 +64,9 @@ export function phraseBreaks(text) {
     const after = text[offset]
     // A space is a place to break already.
     if (/\s/.test(before) || /\s/.test(after)) continue
-    if (lone(phrases[i + 1])) continue
-    if (lone(phrases[i]) && (i === 0 || CJK.test([...phrases[i - 1]].at(-1)))) continue
+    // In Japanese only: Chinese has many words of a single character.
+    if (lang === 'ja' && lone(phrases[i + 1])) continue
+    if (lang === 'ja' && lone(phrases[i]) && (i === 0 || CJK.test([...phrases[i - 1]].at(-1)))) continue
     if (NO_LINE_START.test(after) || NO_LINE_END.test(before)) continue
     // A number stays with what it counts ("100|万回").
     if (/\p{N}/u.test(before) && CJK.test(after)) continue
@@ -92,11 +96,11 @@ const decode = (entity) => {
 }
 
 /**
- * The page with a <wbr> between the phrases of each Japanese paragraph. Only that changes: tags,
+ * The page with a <wbr> between the phrases of each Japanese or Chinese paragraph. Only that changes: tags,
  * attributes and whatever is inside a kept element stay byte for byte, and removing every <wbr>
  * gives the page back as it was.
  */
-export function withPhrases(html) {
+export function withPhrases(html, lang = 'ja') {
   // A comment, a tag (with ">" allowed inside its quoted attributes), text, or a "<" that starts
   // none of them: as in HTML, a tag starts with a letter, "/", "!" or "?" right after the "<".
   const tokens = html.match(/<!--[\s\S]*?-->|<(?=[a-zA-Z/!?])(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+|</g) ?? []
@@ -110,7 +114,7 @@ export function withPhrases(html) {
 
   const endParagraph = () => {
     if (CJK.test(text)) {
-      for (const offset of phraseBreaks(text)) {
+      for (const offset of phraseBreaks(text, lang)) {
         const { token, at } = origin[offset]
         breaks.set(token, [...(breaks.get(token) ?? []), at])
       }

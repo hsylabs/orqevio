@@ -126,10 +126,10 @@ describe('the public website', () => {
     }
   })
 
-  it('builds the Japanese pages with a place to break between phrases, and only them', () => {
+  it('builds the Japanese and Chinese pages with a place to break between phrases, and only them', () => {
     for (const { lang, file } of pages) {
       const html = read(file)
-      if (lang !== 'ja') {
+      if (lang !== 'ja' && !lang.startsWith('zh')) {
         expect(html, file).not.toContain('<wbr>')
         continue
       }

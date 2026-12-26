@@ -229,6 +229,10 @@
       word-break: auto-phrase;
     }
   }
+  /* Chromium can't tell Chinese phrases apart: BudouX marks them there too. */
+  .orq-phrases:lang(zh) {
+    word-break: keep-all;
+  }
   ::selection {
     background: color-mix(in oklab, var(--accent) 24%, transparent);
   }

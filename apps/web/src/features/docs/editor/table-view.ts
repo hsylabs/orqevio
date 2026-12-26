@@ -185,11 +185,17 @@ function valid(year: number, month: number, day: number): Day | null {
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? { year, month, day } : null
 }
 
-/** A time after a date: «10:30», «T10:30:00Z», «a las 10:30», «10 h 30», «3:00 pm». */
-const TIME = /(?:[\s,،T]+(?:(?:a las?|at|um|à|às|alle|om)\s+)?)\d{1,2}(?::|\s?h\s?)\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s*(?:Z|UTC|GMT|Uhr|[+-]\d{2}:?\d{2}|[ap]\.?\s?m\.?))?$/i
+/** A time after a date: «10:30», «T10:30:00Z», «a las 10:30», «10 h 30», «3:00 pm», «오후 3:30», «下午3:30». */
+const TIME = /(?:[\s,،T]+(?:(?:a las?|at|um|à|às|alle(?: ore)?|om|o|в|kl\.?|pukul|เวลา|في|को)\s+)?(?:(?:오전|오후|上午|下午|中午|凌晨|晚上)\s*)?|(?:上午|下午|中午|凌晨|晚上)\s*)\d{1,2}(?::|\s?h\s?)\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s*(?:Z|UTC|GMT|Uhr|น\.|ص|م|[+-]\d{2}:?\d{2}|[ap]\.?\s?m\.?))?(?:\s*बजे)?$/i
+/** Indonesian writes the time with a full stop: «pukul 15.30», or after the year and a comma. */
+const DOTTED_TIME = /(?:\s+pukul\s+|(?<=\d{2}),\s*)\d{1,2}\.\d{2}(?:\.\d{2})?$/i
+/** Vietnamese writes the time first: «lúc 15:30 5 tháng 3». */
+const TIME_FIRST = /^(?:lúc\s+)?\d{1,2}:\d{2}(?::\d{2})?\s+(?=\S)/i
 /** Year first, also spaced and closed by a full stop, as Korean writes it: «2026. 3. 5.». */
 const ISO = /^(\d{4})\s?([-/.])\s?(\d{1,2})\s?\2\s?(\d{1,2})\.?$/
 const NUMERIC = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/
+/** Korean's short date, year first, with a full stop after each part: «26. 3. 5.». */
+const KOREAN_SHORT = /^(\d{2})\.\s(\d{1,2})\.\s(\d{1,2})\.$/
 /** A day and a month without a year, only with a slash: «3.5» is a number and «3-5» a range. */
 const NO_YEAR = /^(\d{1,2})\/(\d{1,2})$/
 
@@ -222,6 +228,8 @@ function yearOf(written: string, thisYear: number, buddhist: boolean) {
 function read(said: string, order: DayOrder, thisYear: number, buddhist: boolean): Day | null {
   const iso = ISO.exec(said)
   if (iso) return valid(gregorian(Number(iso[1]), buddhist), Number(iso[3]), Number(iso[4]))
+  const korean = KOREAN_SHORT.exec(said)
+  if (korean) return valid(fullYear(Number(korean[1]), thisYear), Number(korean[2]), Number(korean[3]))
   const full = NUMERIC.exec(said)
   const short = full ? null : NO_YEAR.exec(said)
   if (full || short) {
@@ -252,16 +260,20 @@ function withoutWeekday(said: string) {
   const last = /[\s,،]+([\p{L}\p{M}.-]+)$/u.exec(said)
   if (last && names.has(plain(last[1]!))) return said.slice(0, last.index)
   // Japanese writes it after the date, with nothing between: «2026年3月5日木曜日».
-  const joined = [...names].find((name) => name.length > 2 && said.endsWith(name))
+  // Chinese short names have two characters: «3/5周四».
+  const joined = [...names].sort((a, b) => b.length - a.length).find((name) => (name.length > 2 || /^\p{Script=Han}{2}$/u.test(name)) && said.endsWith(name))
   return joined ? said.slice(0, -joined.length) : said
 }
 
-/** A cell as a date is looked for in it: without the time, and without the marks of direction Arabic writes. */
+/** A cell as a date is looked for in it: without the time, Polish's «r.» (year) after it, or the marks of direction Arabic writes. */
 const dateText = (text: string) =>
   text
     .replace(/[\u061c\u200e\u200f]/g, '')
     .trim()
+    .replace(/(\d{4})\s?r\.?(?=$|[\s,])/u, '$1')
     .replace(TIME, '')
+    .replace(DOTTED_TIME, '')
+    .replace(TIME_FIRST, '')
 
 /** The day a cell says, or null. One without a year is this year's; `buddhist` reads «5/3/2569» as Thai does. */
 export function dayOf(text: string, order: DayOrder, thisYear: number, buddhist = false): Day | null {
