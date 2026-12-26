@@ -25,6 +25,20 @@ describe('a date written in a cell', () => {
     }
   })
 
+  it('is read with the years of the Buddhist era, as Thai writes them', () => {
+    for (const said of ['5 มีนาคม 2569', '5 มี.ค. 2569', 'วันพฤหัสบดีที่ 5 มีนาคม พ.ศ. 2569', '5 มีนาคม พุทธศักราช 2569', '5 มีนาคม 2026', '5/3/2569', '5/3/69', '5/3/26', '2569-03-05']) {
+      expect(dayOf(said, 'dmy', 2026, true), said).toEqual(march(5))
+    }
+    // Elsewhere the year is the one written.
+    expect(dayOf('5/3/2569', 'dmy', 2026)).toEqual({ year: 2569, month: 3, day: 5 })
+  })
+
+  it('is read with the marks and commas of Arabic, and after a two word day in Vietnamese', () => {
+    for (const said of ['05\u200f/03\u200f/2026', 'الخميس، 5 مارس 2026', '5 مارس 2026، 10:30', 'Thứ Năm, 5 tháng 3, 2026']) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+  })
+
   it('is not read from what is not one', () => {
     for (const said of ['', '3', '3,5', '3.5', '3-5', '31/2/2026', '2026', 'marzo', '12 €', '+34 600 123 456', 'Capítulo 3', 'v1.2.3', '5 sillas']) expect(dayOf(said, 'dmy', 2026), said).toBeNull()
   })

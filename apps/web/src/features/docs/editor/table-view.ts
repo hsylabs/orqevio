@@ -95,7 +95,7 @@ export const folded = (text: string) =>
 /** A text as a date is matched: without dots or commas, and «Sept» as the other short names. */
 export const plain = (text: string) =>
   folded(text)
-    .replace(/[.,]/g, ' ')
+    .replace(/[.,،]/g, ' ')
     .replace(/\bsept\b/g, 'sep')
     .replace(/\s+/g, ' ')
     .trim()
@@ -104,7 +104,12 @@ interface Template {
   pattern: RegExp
   /** The month, where the pattern writes it as a name; else it is a group of the pattern. */
   month?: number
+  /** Written with the years of the Buddhist era, as Thai does. */
+  buddhist?: boolean
 }
+
+/** «2569» in Thai is 2026: its calendar counts from the Buddha, 543 years before. */
+const gregorian = (year: number, buddhist: boolean | undefined) => (buddhist && year >= 2400 ? year - 543 : year)
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -147,7 +152,8 @@ function dateTemplates() {
             source += literal ? `\\s*${escape(literal).replace(/ /g, '\\s*')}\\s*` : '\\s*'
           }
         }
-        found.set(`${source}:${named ? month : ''}`, { pattern: new RegExp(`^${source}$`, 'u'), ...(named && { month: month + 1 }) })
+        const buddhist = format.resolvedOptions().calendar === 'buddhist'
+        found.set(`${source}:${named ? month : ''}`, { pattern: new RegExp(`^${source}$`, 'u'), ...(named && { month: month + 1 }), ...(buddhist && { buddhist }) })
       }
     }
   }
@@ -162,7 +168,12 @@ function weekdayNames() {
   for (const locale of LOCALES) {
     for (const weekday of ['long', 'short'] as const) {
       const format = new Intl.DateTimeFormat(locale, { weekday })
-      for (let day = 1; day <= 7; day++) names.add(plain(format.format(new Date(2001, 0, day))))
+      for (let day = 1; day <= 7; day++) {
+        const name = plain(format.format(new Date(2001, 0, day)))
+        names.add(name)
+        // Thai links the day of the week to the date with «ที่»: «วันพฤหัสบดีที่ 5 มีนาคม».
+        if (locale === 'th') names.add(`${name}${plain('ที่')}`)
+      }
     }
   }
   weekdays = names
@@ -175,7 +186,7 @@ function valid(year: number, month: number, day: number): Day | null {
 }
 
 /** A time after a date: «10:30», «T10:30:00Z», «a las 10:30», «10 h 30», «3:00 pm». */
-const TIME = /(?:[\s,T]+(?:(?:a las?|at|um|à|às|alle|om)\s+)?)\d{1,2}(?::|\s?h\s?)\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s*(?:Z|UTC|GMT|Uhr|[+-]\d{2}:?\d{2}|[ap]\.?\s?m\.?))?$/i
+const TIME = /(?:[\s,،T]+(?:(?:a las?|at|um|à|às|alle|om)\s+)?)\d{1,2}(?::|\s?h\s?)\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s*(?:Z|UTC|GMT|Uhr|[+-]\d{2}:?\d{2}|[ap]\.?\s?m\.?))?$/i
 /** Year first, also spaced and closed by a full stop, as Korean writes it: «2026. 3. 5.». */
 const ISO = /^(\d{4})\s?([-/.])\s?(\d{1,2})\s?\2\s?(\d{1,2})\.?$/
 const NUMERIC = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/
@@ -184,12 +195,13 @@ const NO_YEAR = /^(\d{1,2})\/(\d{1,2})$/
 
 function named(text: string, thisYear: number): Day | null {
   // «5-mar-2026» as «5 mar 2026».
-  const spaced = text.replace(/(\d)-(?=\p{L})/gu, '$1 ').replace(/(\p{L}\.?)-(?=\d)/gu, '$1 ')
+  // Thai may name the era before the year.
+  const spaced = text.replace(/(\d)-(?=\p{L})/gu, '$1 ').replace(/(\p{L}\.?)-(?=\d)/gu, '$1 ').replace(/\s(?:พ\.ศ\.|พุทธศักราช)(?=\s*\d)/u, '')
   const said = plain(spaced).replace(/(\d)(?:er|º|°|ª|st|nd|rd|th)(?![\p{L}])/gu, '$1')
-  for (const { pattern, month } of dateTemplates()) {
+  for (const { pattern, month, buddhist } of dateTemplates()) {
     const groups = pattern.exec(said)?.groups
     if (groups) {
-      const day = valid(groups.y ? Number(groups.y) : thisYear, month ?? Number(groups.m), Number(groups.d))
+      const day = valid(groups.y ? gregorian(Number(groups.y), buddhist) : thisYear, month ?? Number(groups.m), Number(groups.d))
       if (day) return day
     }
   }
@@ -199,9 +211,17 @@ function named(text: string, thisYear: number): Day | null {
 /** «26» is this century unless that is more than twenty years ahead: «85» is 1985. */
 const fullYear = (two: number, thisYear: number) => (two > (thisYear % 100) + 20 ? 1900 : 2000) + two
 
-function read(said: string, order: DayOrder, thisYear: number): Day | null {
+/** The year of a numeric date. In Thai «69» is 2569, around this year, while «26» is still 2026. */
+function yearOf(written: string, thisYear: number, buddhist: boolean) {
+  if (written.length !== 2) return gregorian(Number(written), buddhist)
+  const two = Number(written)
+  const inEra = (thisYear + 543) % 100
+  return buddhist && Math.abs(two - inEra) <= 20 ? thisYear - inEra + two : fullYear(two, thisYear)
+}
+
+function read(said: string, order: DayOrder, thisYear: number, buddhist: boolean): Day | null {
   const iso = ISO.exec(said)
-  if (iso) return valid(Number(iso[1]), Number(iso[3]), Number(iso[4]))
+  if (iso) return valid(gregorian(Number(iso[1]), buddhist), Number(iso[3]), Number(iso[4]))
   const full = NUMERIC.exec(said)
   const short = full ? null : NO_YEAR.exec(said)
   if (full || short) {
@@ -209,7 +229,7 @@ function read(said: string, order: DayOrder, thisYear: number): Day | null {
     const written = full?.[4]
     // With dots and a short year, only in full («05.03.26»): «1.2.10» is a version.
     if (full?.[2] === '.' && written!.length === 2 && (first.length !== 2 || second.length !== 2)) return null
-    const year = written === undefined ? thisYear : written.length === 2 ? fullYear(Number(written), thisYear) : Number(written)
+    const year = written === undefined ? thisYear : yearOf(written, thisYear, buddhist)
     const [day, month] = order === 'dmy' ? [first, second] : [second, first]
     return valid(year, Number(month), Number(day))
   }
@@ -221,29 +241,36 @@ function withoutWeekday(said: string) {
   const bracketless = said.replace(/\s*[(（][^)）\d]*[)）]$/u, '')
   if (bracketless !== said) return bracketless
   const names = weekdayNames()
-  for (const gap of said.matchAll(/[\s,]+/g)) {
+  // The longest name at the start: «Thứ Năm», not «Thu», which «Thứ» alone folds to.
+  let rest: string | null = null
+  for (const gap of said.matchAll(/[\s,،]+/g)) {
     const head = plain(said.slice(0, gap.index))
-    if (names.has(head)) return said.slice(gap.index + gap[0].length)
+    if (names.has(head)) rest = said.slice(gap.index + gap[0].length)
     if (head.split(' ').length > 2) break
   }
-  const last = /[\s,]+([\p{L}.-]+)$/u.exec(said)
+  if (rest !== null) return rest
+  const last = /[\s,،]+([\p{L}\p{M}.-]+)$/u.exec(said)
   if (last && names.has(plain(last[1]!))) return said.slice(0, last.index)
   // Japanese writes it after the date, with nothing between: «2026年3月5日木曜日».
   const joined = [...names].find((name) => name.length > 2 && said.endsWith(name))
   return joined ? said.slice(0, -joined.length) : said
 }
 
-/** A cell as a date is looked for in it: without the time. */
-const dateText = (text: string) => text.trim().replace(TIME, '')
+/** A cell as a date is looked for in it: without the time, and without the marks of direction Arabic writes. */
+const dateText = (text: string) =>
+  text
+    .replace(/[\u061c\u200e\u200f]/g, '')
+    .trim()
+    .replace(TIME, '')
 
-/** The day a cell says, or null. One without a year is this year's. */
-export function dayOf(text: string, order: DayOrder, thisYear: number): Day | null {
+/** The day a cell says, or null. One without a year is this year's; `buddhist` reads «5/3/2569» as Thai does. */
+export function dayOf(text: string, order: DayOrder, thisYear: number, buddhist = false): Day | null {
   const said = dateText(text)
   if (!said || said.length > 48 || !/\d/.test(said)) return null
-  const whole = read(said, order, thisYear)
+  const whole = read(said, order, thisYear, buddhist)
   if (whole) return whole
   const bare = withoutWeekday(said)
-  return bare === said ? null : read(bare, order, thisYear)
+  return bare === said ? null : read(bare, order, thisYear, buddhist)
 }
 
 /** Whether a language writes the month before the day: «3/5» is in March for English and Japanese. */
@@ -288,7 +315,7 @@ export function columnsIn(data: TableData, locale: Locale, now = new Date()): Co
     const texts = data.rows.map((row) => row[col]!)
     const filled = texts.filter(isFilled)
     const order = dayOrderOf(filled, locale)
-    const days = texts.map((text) => (isFilled(text) ? dayOf(text, order, now.getFullYear()) : null))
+    const days = texts.map((text) => (isFilled(text) ? dayOf(text, order, now.getFullYear(), locale === 'th') : null))
     if (filled.length > 0 && days.filter(Boolean).length * 3 >= filled.length * 2) {
       return { kind: 'date', days, values: days.map((day) => (day ? Date.UTC(day.year, day.month - 1, day.day) : null)) }
     }
