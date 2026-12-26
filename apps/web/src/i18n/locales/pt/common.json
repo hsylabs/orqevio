@@ -22,6 +22,12 @@
     "cleared": "Área de transferência limpa",
     "clearFailed": "Não foi possível limpar a área de transferência"
   },
+  "crash": {
+    "title": "Algo deu errado",
+    "body": "Não foi possível mostrar esta tela. Recarregue a página para continuar: o que já estava salvo continua salvo.",
+    "reload": "Recarregar",
+    "details": "Detalhes do erro"
+  },
   "notFound": {
     "title": "Não há nada aqui",
     "body": "A página não existe ou você não tem acesso a ela."

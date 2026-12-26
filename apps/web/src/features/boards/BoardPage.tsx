@@ -7,12 +7,14 @@ import {
   type DragOverEvent,
   DragOverlay,
   type DragStartEvent,
+  type DroppableContainer,
   MeasuringStrategy,
   getFirstCollision,
   type KeyboardCoordinateGetter,
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
+  type UniqueIdentifier,
   closestCenter,
   pointerWithin,
   rectIntersection,
@@ -59,6 +61,23 @@ interface Filter {
 const NO_FILTER: Filter = { text: '', labels: [], due: 'all', hideCompleted: false }
 
 type DragMessage = 'picked' | 'over' | 'outside' | 'dropped' | 'droppedOutside' | 'cancelled'
+
+/** The column level with a point across the board: the one it is over, else the nearest. */
+function columnAt(x: number, containers: DroppableContainer[], rects: Parameters<CollisionDetection>[0]['droppableRects']) {
+  let nearest: UniqueIdentifier | null = null
+  let distance = Infinity
+  for (const container of containers) {
+    if (container.data.current?.type !== 'column') continue
+    const rect = rects.get(container.id)
+    if (!rect) continue
+    const away = Math.max(rect.left - x, x - rect.right, 0)
+    if (away < distance) {
+      nearest = container.id
+      distance = away
+    }
+  }
+  return nearest
+}
 
 const announcementsFor = (say: (id: string | number, message: DragMessage) => string | undefined): Announcements => ({
   onDragStart: ({ active }) => say(active.id, 'picked'),
@@ -174,27 +193,34 @@ export function BoardPage() {
     [items],
   )
 
-  // Collision strategy for multiple sortable containers (after dnd-kit's reference example):
-  // prefer cards inside the hovered column and keep the last target while layouts settle,
-  // which avoids oscillation right after a card changes column.
+  // Collision strategy for multiple sortable containers (after dnd-kit's reference example). The
+  // keyboard has no pointer, so the dragged card's own box says where it is, and the last target is
+  // kept while layouts settle.
   const lastOverId = useRef<string | null>(null)
   const recentlyMoved = useRef(false)
   const collision: CollisionDetection = useCallback((args) => {
     if (args.active.data.current?.type === 'column') {
       return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => c.data.current?.type === 'column') })
     }
-    const pointerHits = pointerWithin(args)
-    const hits = pointerHits.length > 0 ? pointerHits : rectIntersection(args)
-    let overId = getFirstCollision(hits, 'id')
-    if (overId != null) {
-      const columnItems = itemsRef.current[String(overId)]
-      if (columnItems && columnItems.length > 0) {
-        const closest = closestCenter({
-          ...args,
-          droppableContainers: args.droppableContainers.filter((c) => c.id !== overId && columnItems.includes(String(c.id))),
-        })[0]
-        if (closest) overId = closest.id
+    const cardsOf = (column: UniqueIdentifier) => {
+      const ids = itemsRef.current[String(column)]
+      return args.droppableContainers.filter((c) => c.id !== column && ids?.includes(String(c.id)))
+    }
+    // A mouse or a finger names the column by where it is across the board, never by how far down:
+    // a card changes the height of the column it enters and of the one it leaves, and a choice that
+    // depends on height can send it straight back, over and over, until React gives up (#185).
+    const pointer = args.pointerCoordinates
+    if (pointer) {
+      const column = columnAt(pointer.x, args.droppableContainers, args.droppableRects)
+      if (column != null) {
+        const cards = cardsOf(column)
+        const over = pointerWithin({ ...args, droppableContainers: cards })[0] ?? closestCenter({ ...args, droppableContainers: cards })[0]
+        return [{ id: over?.id ?? column }]
       }
+    }
+    let overId = getFirstCollision(rectIntersection(args), 'id')
+    if (overId != null) {
+      if (itemsRef.current[String(overId)]) overId = closestCenter({ ...args, droppableContainers: cardsOf(overId) })[0]?.id ?? overId
       lastOverId.current = String(overId)
       return [{ id: overId }]
     }
