@@ -204,6 +204,12 @@
     direction: ltr;
     unicode-bidi: isolate;
   }
+  /* A name cut short loses its end, not its beginning: an English title in an Arabic screen
+     is read in its own direction, and stays on the side the others are on. */
+  html[dir='rtl'] .truncate:not(code, :has(bdi)) {
+    unicode-bidi: plaintext;
+    text-align: right;
+  }
   /* Instrument Sans lacks some Vietnamese letters: the system's font writes whole words instead. */
   html:lang(vi) {
     --font-sans: ui-sans-serif, system-ui, sans-serif;

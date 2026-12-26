@@ -168,6 +168,25 @@ describe('backups', () => {
     expect((await new Client(keep).get('/api/auth/session')).body.uninstalled.backups.kept).toBe(true)
   })
 
+  it('lets the installer delete the backups that uninstalling from Settings kept', async () => {
+    const token = `${Date.now() + 15 * 60 * 1000}.${'a'.repeat(43)}`
+    const h = await copy({ uninstallToken: token })
+    const { client, accessKey } = await signUp(h)
+    expect((await client.post('/api/backups')).status).toBe(201)
+    expect((await client.post('/api/account/uninstall', { accessKey, deleteBackups: false })).status).toBe(200)
+    const visitor = new Client(h)
+    // Only with the installer's token, and only when asked to.
+    expect((await visitor.post('/api/uninstall', { token: 'x'.repeat(58), deleteBackups: true })).status).toBe(403)
+    expect((await visitor.post('/api/uninstall', { token })).status).toBe(410)
+    expect((await h.backups!.list('snapshots/')).length).toBeGreaterThan(0)
+
+    const done = await visitor.post('/api/uninstall', { token, deleteBackups: true })
+    expect(done.body.backups.kept).toBe(false)
+    expect(await h.backups!.list('')).toEqual([])
+    expect((await visitor.get('/api/auth/session')).body.uninstalled.backups.kept).toBe(false)
+    expect((await visitor.get('/api/workspaces')).status).toBe(410)
+  })
+
   it('restores a backup made by an earlier version into a new copy, and brings it up to date', async () => {
     // An earlier version: the same migrations but the last one.
     const old = await mkdtemp(path.join(tmpdir(), 'orqevio-old-migrations-'))

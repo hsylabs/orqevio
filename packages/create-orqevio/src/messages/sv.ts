@@ -99,7 +99,7 @@ din webbläsare så att du kan logga in.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucketen ”${bucket}” innehåller fortfarande bilagor, och Cloudflare raderar bara tomma buckets. Inget raderades.`,
+      `Bucketen ”${bucket}” innehåller fortfarande bilagor, och Cloudflare raderar bara tomma buckets.`,
       `Töm den på något av de här två sätten och kör sedan ${retryCommand} igen:`,
       '  · i din instans: Inställningar → Avinstallera Orqevio, som också raderar resten av instansens data;',
       `  · i Cloudflare-panelen: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ din webbläsare så att du kan logga in.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucketen ”${bucket}” innehåller fortfarande säkerhetskopior, och Cloudflare raderar bara tomma buckets. Inget raderades.`,
+      `Bucketen ”${bucket}” innehåller fortfarande säkerhetskopior, och Cloudflare raderar bara tomma buckets.`,
       `Töm den i Cloudflare-panelen (R2 → ${bucket} → Settings → Empty Bucket) och kör sedan ${retryCommand} igen.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ din webbläsare så att du kan logga in.`,
   badAddress: (address) => `”${address}” är ingen adress: använd den som du öppnar i webbläsaren.`,
   notOrqevio: (origin) => `Ingen instans av Orqevio svarar på ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} är instansen ”${other}”, inte ”${name}”.`,
-  copyUnreachable: (origin, detail) => `Det gick inte att nå din instans på ${origin} (${detail}). Inget raderades.`,
+  copyUnreachable: (origin, detail) => `Det gick inte att nå din instans på ${origin} (${detail}).`,
   authorizingCopy: 'Auktoriserar din instans från ditt Cloudflare-konto och väntar på att den ska svara (några sekunder)…',
-  waitingForCopy: (minutes) => `Din instans har inte fått auktoriseringen ännu: ibland tar det några minuter hos Cloudflare. Väntar fortfarande (upp till ${minutes} minuter); inget har raderats än.`,
-  notThisAccount: (origin, name) => `${origin} är inte instansen ”${name}” i det här Cloudflare-kontot: den tog inte emot auktoriseringen. Inget raderades.`,
+  waitingForCopy: (minutes) => `Din instans har inte fått auktoriseringen ännu: ibland tar det några minuter hos Cloudflare. Väntar fortfarande (upp till ${minutes} minuter).`,
+  notThisAccount: (origin, name) => `${origin} är inte instansen ”${name}” i det här Cloudflare-kontot: den tog inte emot auktoriseringen.`,
   copyTooOld: (updateCommand) => `Din instans har en tidigare version som inte klarar det här. Uppdatera den med ${updateCommand} och kör det här kommandot igen, eller töm bucketen från appen eller Cloudflare-panelen.`,
   copyEmptied: 'Din instans har raderat sina data och bilagor.',
 }

@@ -149,12 +149,19 @@ export class AccountService {
    */
   async uninstallFromInstaller(input: unknown): Promise<UninstalledDTO> {
     const { token, deleteBackups } = parse(installerUninstallInput, input)
+    // An uninstalled copy has one thing left to be asked: to delete the backups it kept.
+    const done = await this.uninstalled()
+    if (done && !(deleteBackups && done.backups?.kept)) throw copyUninstalled()
     const expected = this.deps.env.uninstallToken
     const expiresAt = Number(expected?.split('.')[0])
     if (!expected || !(expiresAt > Date.now()) || !safeEqual(sha256(token), sha256(expected))) {
       throw forbidden('The installer has not authorized this uninstall', 'uninstall_not_authorized')
     }
-    return this.wipe(deleteBackups)
+    if (!done) return this.wipe(deleteBackups)
+    await this.backups?.deleteAll()
+    await this.deps.db.insert(copyState).values({ key: UNINSTALLED_BACKUPS_KEY, value: 'deleted' }).onConflictDoUpdate({ target: copyState.key, set: { value: 'deleted' } })
+    this.uninstalledState = this.uninstalledDetails(done.at, false)
+    return this.uninstalledState
   }
 
   /**

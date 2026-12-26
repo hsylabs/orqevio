@@ -8,7 +8,25 @@ import type { Access } from './access'
 import type { Deps } from './deps'
 
 /** Lowercase, without accents: the same folding the FTS5 tokenizers apply. */
-const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ')
+const unaccented = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ς/g, 'σ')
+
+/**
+ * Polish «ł» and Vietnamese «đ» have no accent to take off, so the indexes keep them, but they are
+ * typed without it: «lodz» for «Łódź». A term is looked for with them too (withStrokes).
+ */
+const STROKED: Record<string, string> = { l: 'ł', d: 'đ' }
+
+/** A text as it is shown to match a term: without accents or those strokes. */
+const fold = (value: string) => unaccented(value).replace(/ł/g, 'l').replace(/đ/g, 'd')
+
+/** `text` and the ways to write it with strokes: every one for a few letters, one or all of them for more. */
+function withStrokes(text: string) {
+  const at = [...text.matchAll(/[ld]/gi)].map((match) => match.index)
+  if (!at.length) return [text]
+  const stroked = (positions: number[]) => positions.reduce((word, i) => word.slice(0, i) + STROKED[word[i]!.toLowerCase()]! + word.slice(i + 1), text)
+  const choices = at.length <= 4 ? at.reduce<number[][]>((sets, i) => [...sets, ...sets.map((set) => [...set, i])], [[]]) : [[], at, ...at.map((i) => [i])]
+  return choices.map(stroked)
+}
 
 /** Each character folded, as `fold` folds it, kept for the characters met again. */
 const foldedChars = new Map<string, string>()
@@ -63,7 +81,8 @@ export function searchTerms(raw: string) {
  *   that Markdown holds.
  *
  * `forms` are the term as typed (NFC) and decomposed (NFD) if that differs: text is indexed as it
- * was written, and some of it comes decomposed (がんばる pasted from a macOS file name).
+ * was written, and some of it comes decomposed (がんばる pasted from a macOS file name). Each also
+ * with «ł» and «đ» for its «l» and «d».
  */
 export interface Term {
   text: string
@@ -78,12 +97,12 @@ export interface Term {
 const trigramLength = (text: string) => [...text.replace(/[\u0300-\u036f]/g, '')].length
 
 const kindOf = (text: string): Term['by'] => {
-  if (!/^[\p{L}\p{M}\p{N}]+$/u.test(text) || /^[0-9a-f]+$/.test(fold(text))) return 'word'
+  if (!/^[\p{L}\p{M}\p{N}]+$/u.test(text) || /^[0-9a-f]+$/.test(unaccented(text))) return 'word'
   return trigramLength(text) >= 3 ? 'trigram' : UNSPACED_SCRIPT.test(text) ? 'text' : 'word'
 }
 
 export function planTerms(terms: string[]): Term[] {
-  return terms.map((text) => ({ text, forms: [...new Set([text, text.normalize('NFD')])], by: kindOf(text) }))
+  return terms.map((text) => ({ text, forms: [...new Set([text, text.normalize('NFD')].flatMap(withStrokes))], by: kindOf(text) }))
 }
 
 /**

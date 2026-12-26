@@ -123,6 +123,21 @@ describe('documents', () => {
     expect((await other.client.get(`/api/workspaces/${other.workspaceId}/search?q=cancion`)).body).toEqual([])
   })
 
+  it('finds Polish «ł» and Vietnamese «đ» typed without their stroke', async () => {
+    const { client, workspaceId } = await signUp(h, 'Znaki')
+    const { projectId, columns } = await seedBoard(client, workspaceId)
+    const search = async (q: string) => (await client.get(`/api/workspaces/${workspaceId}/search?q=${encodeURIComponent(q)}`)).body as Array<{ title: string; excerpt: string }>
+    await client.post(`/api/columns/${columns[0]!.id}/cards`, { title: 'Wyjazd do Łodzi' })
+    await client.post(`/api/projects/${projectId}/pages`, { title: 'Ghi chú', content: `${'x '.repeat(60)}Con đường dài. Zażółć gęślą jaźń.` })
+
+    for (const q of ['lodzi', 'Łodzi', 'ło']) expect((await search(q)).map((r) => r.title), q).toEqual(['Wyjazd do Łodzi'])
+    for (const q of ['duong', 'đường', 'zazolc', 'dai']) expect((await search(q)).map((r) => r.title), q).toEqual(['Ghi chú'])
+    // The excerpt is taken where the word is.
+    expect((await search('duong'))[0]!.excerpt).toContain('đường dài')
+    // And what has none is found as before.
+    expect((await search('wyjazd do')).map((r) => r.title)).toEqual(['Wyjazd do Łodzi'])
+  })
+
   it('finds words inside a run of text, in languages written without spaces and in compounds', async () => {
     const { client, workspaceId } = await signUp(h, 'Idiomas')
     const { projectId, columns } = await seedBoard(client, workspaceId)

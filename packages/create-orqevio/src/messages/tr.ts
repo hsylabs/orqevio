@@ -99,7 +99,7 @@ için tarayıcınız açılır.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `“${bucket}” bucket’ında hâlâ ekler var ve Cloudflare yalnızca boş bucket’ları siler. Hiçbir şey silinmedi.`,
+      `“${bucket}” bucket’ında hâlâ ekler var ve Cloudflare yalnızca boş bucket’ları siler.`,
       `Aşağıdaki iki yoldan biriyle boşaltın, sonra ${retryCommand} komutunu yeniden çalıştırın:`,
       '  · kurulumunuzda: Ayarlar → Orqevio’yu kaldır; bu, kalan verileri de siler;',
       `  · Cloudflare kontrol panelinde: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ için tarayıcınız açılır.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `“${bucket}” bucket’ında hâlâ yedekler var ve Cloudflare yalnızca boş bucket’ları siler. Hiçbir şey silinmedi.`,
+      `“${bucket}” bucket’ında hâlâ yedekler var ve Cloudflare yalnızca boş bucket’ları siler.`,
       `Cloudflare kontrol panelinde boşaltın (R2 → ${bucket} → Settings → Empty Bucket), sonra ${retryCommand} komutunu yeniden çalıştırın.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ için tarayıcınız açılır.`,
   badAddress: (address) => `“${address}” bir adres değil: tarayıcıda açtığınız adresi kullanın.`,
   notOrqevio: (origin) => `${origin} adresinde yanıt veren bir Orqevio kurulumu yok.`,
   otherCopy: (origin, other, name) => `${origin} adresindeki kurulum “${other}”, “${name}” değil.`,
-  copyUnreachable: (origin, detail) => `${origin} adresindeki kurulumunuza ulaşılamadı (${detail}). Hiçbir şey silinmedi.`,
+  copyUnreachable: (origin, detail) => `${origin} adresindeki kurulumunuza ulaşılamadı (${detail}).`,
   authorizingCopy: 'Kurulumunuz Cloudflare hesabınız üzerinden yetkilendiriliyor ve yanıt vermesi bekleniyor (birkaç saniye)…',
-  waitingForCopy: (minutes) => `Kurulumunuz yetkilendirmeyi henüz almadı: Cloudflare’de bu bazen birkaç dakika sürebiliyor. Beklemeye devam ediliyor (en fazla ${minutes} dakika); henüz hiçbir şey silinmedi.`,
-  notThisAccount: (origin, name) => `${origin} adresi bu Cloudflare hesabındaki “${name}” kurulumu değil: yetkilendirmeyi almadı. Hiçbir şey silinmedi.`,
+  waitingForCopy: (minutes) => `Kurulumunuz yetkilendirmeyi henüz almadı: Cloudflare’de bu bazen birkaç dakika sürebiliyor. Beklemeye devam ediliyor (en fazla ${minutes} dakika).`,
+  notThisAccount: (origin, name) => `${origin} adresi bu Cloudflare hesabındaki “${name}” kurulumu değil: yetkilendirmeyi almadı.`,
   copyTooOld: (updateCommand) => `Kurulumunuz bunu yapamayan eski bir sürümde. ${updateCommand} ile güncelleyip bu komutu yeniden çalıştırın ya da bucket’ı uygulamadan veya kontrol panelinden boşaltın.`,
   copyEmptied: 'Kurulumunuz verilerini ve eklerini sildi.',
 }

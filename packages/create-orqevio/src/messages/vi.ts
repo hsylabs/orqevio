@@ -101,7 +101,7 @@ sẽ mở ra để bạn đăng nhập.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” vẫn còn tệp đính kèm, mà Cloudflare chỉ xóa bucket trống. Chưa xóa gì cả.`,
+      `Bucket “${bucket}” vẫn còn tệp đính kèm, mà Cloudflare chỉ xóa bucket trống.`,
       `Làm trống bucket theo một trong hai cách sau, rồi chạy lại ${retryCommand}:`,
       '  · trong bản Orqevio: Cài đặt → Gỡ cài đặt Orqevio, cách này cũng xóa phần dữ liệu còn lại;',
       `  · trong bảng điều khiển Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -132,7 +132,7 @@ sẽ mở ra để bạn đăng nhập.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” vẫn còn bản sao lưu, mà Cloudflare chỉ xóa bucket trống. Chưa xóa gì cả.`,
+      `Bucket “${bucket}” vẫn còn bản sao lưu, mà Cloudflare chỉ xóa bucket trống.`,
       `Hãy làm trống bucket trong bảng điều khiển Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), rồi chạy lại ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -144,10 +144,10 @@ sẽ mở ra để bạn đăng nhập.`,
   badAddress: (address) => `“${address}” không phải là địa chỉ: hãy dùng địa chỉ bạn mở trên trình duyệt.`,
   notOrqevio: (origin) => `Không có bản Orqevio nào phản hồi tại ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} là bản “${other}”, không phải “${name}”.`,
-  copyUnreachable: (origin, detail) => `Không kết nối được đến bản Orqevio của bạn tại ${origin} (${detail}). Chưa xóa gì cả.`,
+  copyUnreachable: (origin, detail) => `Không kết nối được đến bản Orqevio của bạn tại ${origin} (${detail}).`,
   authorizingCopy: 'Đang ủy quyền cho bản Orqevio từ tài khoản Cloudflare của bạn và đợi bản đó phản hồi (vài giây)…',
-  waitingForCopy: (minutes) => `Bản Orqevio của bạn chưa nhận được ủy quyền: đôi khi Cloudflare mất vài phút. Vẫn đang đợi (tối đa ${minutes} phút); hiện chưa xóa gì cả.`,
-  notThisAccount: (origin, name) => `${origin} không phải bản “${name}” của tài khoản Cloudflare này: nó không nhận được ủy quyền. Chưa xóa gì cả.`,
+  waitingForCopy: (minutes) => `Bản Orqevio của bạn chưa nhận được ủy quyền: đôi khi Cloudflare mất vài phút. Vẫn đang đợi (tối đa ${minutes} phút).`,
+  notThisAccount: (origin, name) => `${origin} không phải bản “${name}” của tài khoản Cloudflare này: nó không nhận được ủy quyền.`,
   copyTooOld: (updateCommand) => `Bản Orqevio của bạn thuộc phiên bản cũ nên không làm được việc này. Hãy cập nhật bằng ${updateCommand} rồi chạy lại lệnh này, hoặc làm trống bucket từ ứng dụng hay bảng điều khiển.`,
   copyEmptied: 'Bản Orqevio của bạn đã xóa dữ liệu và tệp đính kèm của nó.',
 }

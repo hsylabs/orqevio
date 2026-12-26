@@ -382,7 +382,8 @@ export class CardService {
     const { columnId, index } = parse(cardMoveInput, input)
     const card = await this.load(actor, cardId, 'tasks:write')
     const [target] = await this.deps.db.select().from(columns).where(eq(columns.id, columnId))
-    if (!target || target.workspaceId !== card.workspaceId) throw badRequest('The column must belong to the same workspace')
+    // A limited access is told the same of a column it can't reach and of one that isn't there.
+    if (!target || target.workspaceId !== card.workspaceId) throw this.access.projectsOf(actor) ? notFound('Column') : badRequest('The column must belong to the same workspace')
     await this.access.board(actor, target.workspaceId, target.boardId, 'Column')
     // Another board is a move between boards: agents need to be allowed to delete and move.
     const otherBoard = target.boardId !== card.boardId
@@ -495,9 +496,11 @@ export class CardService {
     return { id: row.id, cardId, title, position: row.position, items: [] } satisfies ChecklistDTO
   }
 
-  private async loadChecklist(actor: Actor, checklistId: string) {
+  /** `what`: how a limited access that can't reach its card is told it is not there. */
+  private async loadChecklist(actor: Actor, checklistId: string, what = 'Checklist') {
     const [list] = await this.deps.db.select().from(checklists).where(eq(checklists.id, checklistId))
-    if (!list) throw notFound('Checklist')
+    if (!list) throw notFound(what)
+    this.access.requireReach(actor, this.deps.db, { cardId: list.cardId }, what)
     const card = await this.load(actor, list.cardId, 'tasks:write')
     return { list, card }
   }
@@ -589,7 +592,7 @@ export class CardService {
   private async loadItem(actor: Actor, itemId: string) {
     const [item] = await this.deps.db.select().from(checklistItems).where(eq(checklistItems.id, itemId))
     if (!item) throw notFound('Checklist item')
-    const { list, card } = await this.loadChecklist(actor, item.checklistId)
+    const { list, card } = await this.loadChecklist(actor, item.checklistId, 'Checklist item')
     return { item, list, card }
   }
 
@@ -666,7 +669,8 @@ export class CardService {
     this.access.requireScope(actor, 'docs:read')
     const card = await this.load(actor, cardId, 'tasks:read')
     const [page] = await this.deps.db.select({ title: pages.title, projectId: pages.projectId }).from(pages).where(eq(pages.id, pageId))
-    if (page && !this.access.reaches(actor, page.projectId)) throw notFound('Page')
+    // A limited access is told the same of a page out of reach and of one that isn't there.
+    if (this.access.projectsOf(actor) && !(page && this.access.reaches(actor, page.projectId))) throw notFound('Page')
     const trashId = this.deps.db.transaction((tx) => {
       const trashId = this.trash.move(tx, actor, card.workspaceId, { kind: 'link', cardId, pageId })
       if (trashId) this.change(tx, actor, card, { kind: 'card.unlinked', subjectId: pageId, meta: { page: page?.title ?? '', trashId } })

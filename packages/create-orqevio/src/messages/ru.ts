@@ -99,7 +99,7 @@ export const ru: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `В бакете «${bucket}» всё ещё лежат вложения, а Cloudflare удаляет только пустые бакеты. Ничего не удалено.`,
+      `В бакете «${bucket}» всё ещё лежат вложения, а Cloudflare удаляет только пустые бакеты.`,
       `Очистите его одним из двух способов, а затем снова запустите ${retryCommand}:`,
       '  · в своём экземпляре: Настройки → Удаление Orqevio — там удалятся и остальные его данные;',
       `  · в панели Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ export const ru: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `В бакете «${bucket}» всё ещё лежат резервные копии, а Cloudflare удаляет только пустые бакеты. Ничего не удалено.`,
+      `В бакете «${bucket}» всё ещё лежат резервные копии, а Cloudflare удаляет только пустые бакеты.`,
       `Очистите его в панели Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), а затем снова запустите ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ export const ru: Messages = {
   badAddress: (address) => `«${address}» — это не адрес: укажите тот, что открываете в браузере.`,
   notOrqevio: (origin) => `По адресу ${origin} не отвечает ни один экземпляр Orqevio.`,
   otherCopy: (origin, other, name) => `${origin} — это экземпляр «${other}», а не «${name}».`,
-  copyUnreachable: (origin, detail) => `Не удалось связаться с экземпляром по адресу ${origin} (${detail}). Ничего не удалено.`,
+  copyUnreachable: (origin, detail) => `Не удалось связаться с экземпляром по адресу ${origin} (${detail}).`,
   authorizingCopy: 'Авторизуем экземпляр из вашего аккаунта Cloudflare и ждём ответа (несколько секунд)…',
-  waitingForCopy: (minutes) => `Экземпляр ещё не получил авторизацию: иногда Cloudflare требуется несколько минут. Продолжаем ждать (до ${minutes} мин); пока ничего не удалено.`,
-  notThisAccount: (origin, name) => `${origin} — это не экземпляр «${name}» из этого аккаунта Cloudflare: авторизацию он не получил. Ничего не удалено.`,
+  waitingForCopy: (minutes) => `Экземпляр ещё не получил авторизацию: иногда Cloudflare требуется несколько минут. Продолжаем ждать (до ${minutes} мин).`,
+  notThisAccount: (origin, name) => `${origin} — это не экземпляр «${name}» из этого аккаунта Cloudflare: авторизацию он не получил.`,
   copyTooOld: (updateCommand) => `У вашего экземпляра более ранняя версия, которая так не умеет. Обновите его командой ${updateCommand} и запустите эту команду ещё раз или очистите бакет из приложения либо из панели управления.`,
   copyEmptied: 'Экземпляр удалил свои данные и вложения.',
 }

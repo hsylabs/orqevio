@@ -89,6 +89,9 @@ export const folded = (text: string) =>
     // Back together: in Japanese the mark is part of the letter («テ» is not «デ»).
     .normalize('NFC')
     .toLocaleLowerCase('en')
+    // Polish «ł» and Vietnamese «đ», typed without their stroke.
+    .replace(/ł/g, 'l')
+    .replace(/đ/g, 'd')
     .replace(/\s+/g, ' ')
     .trim()
 

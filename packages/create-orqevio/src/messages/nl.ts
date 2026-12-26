@@ -99,7 +99,7 @@ opent je browser, zodat je kunt inloggen.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `De bucket ‘${bucket}’ bevat nog bijlagen, en Cloudflare verwijdert alleen lege buckets. Er is niets verwijderd.`,
+      `De bucket ‘${bucket}’ bevat nog bijlagen, en Cloudflare verwijdert alleen lege buckets.`,
       `Maak hem op een van deze twee manieren leeg en voer daarna ${retryCommand} opnieuw uit:`,
       '  · in je installatie: Instellingen → Orqevio verwijderen, waarmee ook de rest van de gegevens verdwijnt;',
       `  · in het Cloudflare-dashboard: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ opent je browser, zodat je kunt inloggen.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `De bucket ‘${bucket}’ bevat nog back-ups, en Cloudflare verwijdert alleen lege buckets. Er is niets verwijderd.`,
+      `De bucket ‘${bucket}’ bevat nog back-ups, en Cloudflare verwijdert alleen lege buckets.`,
       `Maak hem leeg in het Cloudflare-dashboard (R2 → ${bucket} → Settings → Empty Bucket) en voer daarna ${retryCommand} opnieuw uit.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ opent je browser, zodat je kunt inloggen.`,
   badAddress: (address) => `‘${address}’ is geen adres: gebruik het adres dat je in de browser opent.`,
   notOrqevio: (origin) => `Op ${origin} reageert geen Orqevio-installatie.`,
   otherCopy: (origin, other, name) => `${origin} is de installatie ‘${other}’, niet ‘${name}’.`,
-  copyUnreachable: (origin, detail) => `Je installatie op ${origin} is niet bereikbaar (${detail}). Er is niets verwijderd.`,
+  copyUnreachable: (origin, detail) => `Je installatie op ${origin} is niet bereikbaar (${detail}).`,
   authorizingCopy: 'Je installatie krijgt toestemming via je Cloudflare-account; wachten op antwoord (een paar seconden)…',
-  waitingForCopy: (minutes) => `Je installatie heeft de toestemming nog niet ontvangen: soms duurt het bij Cloudflare een paar minuten. Ik wacht nog even (tot ${minutes} minuten); er is nog niets verwijderd.`,
-  notThisAccount: (origin, name) => `${origin} is niet de installatie ‘${name}’ van dit Cloudflare-account: die heeft de toestemming niet gekregen. Er is niets verwijderd.`,
+  waitingForCopy: (minutes) => `Je installatie heeft de toestemming nog niet ontvangen: soms duurt het bij Cloudflare een paar minuten. Ik wacht nog even (tot ${minutes} minuten).`,
+  notThisAccount: (origin, name) => `${origin} is niet de installatie ‘${name}’ van dit Cloudflare-account: die heeft de toestemming niet gekregen.`,
   copyTooOld: (updateCommand) => `Je installatie heeft een oudere versie die dit nog niet kan. Werk haar bij met ${updateCommand} en voer deze opdracht opnieuw uit, of maak de bucket leeg via de app of het dashboard.`,
   copyEmptied: 'Je installatie heeft haar gegevens en bijlagen verwijderd.',
 }

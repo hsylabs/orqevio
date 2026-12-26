@@ -101,7 +101,7 @@ Anda akan terbuka agar Anda bisa masuk.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” masih berisi lampiran, dan Cloudflare hanya bisa menghapus bucket yang kosong. Tidak ada yang dihapus.`,
+      `Bucket “${bucket}” masih berisi lampiran, dan Cloudflare hanya bisa menghapus bucket yang kosong.`,
       `Kosongkan dengan salah satu dari dua cara ini, lalu jalankan ${retryCommand} lagi:`,
       '  · di instans Anda: Pengaturan → Uninstal Orqevio, yang juga menghapus sisa datanya;',
       `  · di dashboard Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -132,7 +132,7 @@ Anda akan terbuka agar Anda bisa masuk.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” masih berisi cadangan, dan Cloudflare hanya bisa menghapus bucket yang kosong. Tidak ada yang dihapus.`,
+      `Bucket “${bucket}” masih berisi cadangan, dan Cloudflare hanya bisa menghapus bucket yang kosong.`,
       `Kosongkan di dashboard Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), lalu jalankan ${retryCommand} lagi.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -144,10 +144,10 @@ Anda akan terbuka agar Anda bisa masuk.`,
   badAddress: (address) => `“${address}” bukan alamat: gunakan alamat yang Anda buka di browser.`,
   notOrqevio: (origin) => `Tidak ada instans Orqevio yang menjawab di ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} adalah instans “${other}”, bukan “${name}”.`,
-  copyUnreachable: (origin, detail) => `Tidak dapat menghubungi instans Anda di ${origin} (${detail}). Tidak ada yang dihapus.`,
+  copyUnreachable: (origin, detail) => `Tidak dapat menghubungi instans Anda di ${origin} (${detail}).`,
   authorizingCopy: 'Memberi otorisasi kepada instans Anda dari akun Cloudflare Anda dan menunggu jawabannya (beberapa detik)…',
-  waitingForCopy: (minutes) => `Instans Anda belum menerima otorisasi: Cloudflare kadang butuh beberapa menit. Masih menunggu (hingga ${minutes} menit); belum ada yang dihapus.`,
-  notThisAccount: (origin, name) => `${origin} bukan instans “${name}” di akun Cloudflare ini: ia tidak menerima otorisasi. Tidak ada yang dihapus.`,
+  waitingForCopy: (minutes) => `Instans Anda belum menerima otorisasi: Cloudflare kadang butuh beberapa menit. Masih menunggu (hingga ${minutes} menit).`,
+  notThisAccount: (origin, name) => `${origin} bukan instans “${name}” di akun Cloudflare ini: ia tidak menerima otorisasi.`,
   copyTooOld: (updateCommand) => `Instans Anda dari versi lama yang belum bisa melakukan ini. Perbarui dengan ${updateCommand} lalu jalankan perintah ini lagi, atau kosongkan bucket dari aplikasi atau dashboard.`,
   copyEmptied: 'Instans Anda sudah menghapus data dan lampirannya.',
 }

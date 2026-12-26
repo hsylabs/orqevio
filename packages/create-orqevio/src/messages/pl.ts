@@ -100,7 +100,7 @@ przeglądarka, w której się zalogujesz.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `W buckecie „${bucket}” nadal są załączniki, a Cloudflare usuwa tylko puste buckety. Niczego nie usunięto.`,
+      `W buckecie „${bucket}” nadal są załączniki, a Cloudflare usuwa tylko puste buckety.`,
       `Opróżnij go na jeden z dwóch sposobów, a potem uruchom ponownie ${retryCommand}:`,
       '  · w swojej instancji: Ustawienia → Odinstaluj Orqevio, co usuwa też resztę jej danych;',
       `  · w panelu Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -131,7 +131,7 @@ przeglądarka, w której się zalogujesz.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `W buckecie „${bucket}” nadal są kopie zapasowe, a Cloudflare usuwa tylko puste buckety. Niczego nie usunięto.`,
+      `W buckecie „${bucket}” nadal są kopie zapasowe, a Cloudflare usuwa tylko puste buckety.`,
       `Opróżnij go w panelu Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), a potem uruchom ponownie ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -143,10 +143,10 @@ przeglądarka, w której się zalogujesz.`,
   badAddress: (address) => `„${address}” to nie adres: podaj ten, który otwierasz w przeglądarce.`,
   notOrqevio: (origin) => `Pod adresem ${origin} nie odpowiada żadna instancja Orqevio.`,
   otherCopy: (origin, other, name) => `${origin} to instancja „${other}”, a nie „${name}”.`,
-  copyUnreachable: (origin, detail) => `Nie udało się połączyć z instancją pod adresem ${origin} (${detail}). Niczego nie usunięto.`,
+  copyUnreachable: (origin, detail) => `Nie udało się połączyć z instancją pod adresem ${origin} (${detail}).`,
   authorizingCopy: 'Autoryzowanie instancji z Twojego konta Cloudflare i oczekiwanie na odpowiedź (kilka sekund)…',
-  waitingForCopy: (minutes) => `Instancja nie otrzymała jeszcze autoryzacji: Cloudflare potrzebuje czasem kilku minut. Czekam dalej (maks. ${minutes} min); niczego jeszcze nie usunięto.`,
-  notThisAccount: (origin, name) => `${origin} to nie jest instancja „${name}” z tego konta Cloudflare: nie otrzymała autoryzacji. Niczego nie usunięto.`,
+  waitingForCopy: (minutes) => `Instancja nie otrzymała jeszcze autoryzacji: Cloudflare potrzebuje czasem kilku minut. Czekam dalej (maks. ${minutes} min).`,
+  notThisAccount: (origin, name) => `${origin} to nie jest instancja „${name}” z tego konta Cloudflare: nie otrzymała autoryzacji.`,
   copyTooOld: (updateCommand) => `Ta instancja ma wcześniejszą wersję, która tego nie potrafi. Zaktualizuj ją poleceniem ${updateCommand} i uruchom to polecenie ponownie albo opróżnij bucket z aplikacji lub panelu.`,
   copyEmptied: 'Instancja usunęła swoje dane i załączniki.',
 }

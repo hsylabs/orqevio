@@ -101,7 +101,7 @@ export const hi: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `बकेट “${bucket}” में अब भी अटैचमेंट हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है। कुछ भी डिलीट नहीं किया गया।`,
+      `बकेट “${bucket}” में अब भी अटैचमेंट हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है।`,
       `इसे इन दो में से किसी एक तरीके से खाली करें, फिर ${retryCommand} दोबारा चलाएँ:`,
       '  · अपने इंस्टेंस में: सेटिंग → Orqevio अनइंस्टॉल करें, जिससे उसका बाकी डेटा भी डिलीट हो जाता है;',
       `  · Cloudflare डैशबोर्ड में: R2 → ${bucket} → Settings → Empty Bucket।`,
@@ -132,7 +132,7 @@ export const hi: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `बकेट “${bucket}” में अब भी बैकअप हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है। कुछ भी डिलीट नहीं किया गया।`,
+      `बकेट “${bucket}” में अब भी बैकअप हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है।`,
       `इसे Cloudflare डैशबोर्ड में खाली करें (R2 → ${bucket} → Settings → Empty Bucket), फिर ${retryCommand} दोबारा चलाएँ।`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -144,10 +144,10 @@ export const hi: Messages = {
   badAddress: (address) => `“${address}” कोई पता नहीं है: वही पता डालें जो आप ब्राउज़र में खोलते हैं।`,
   notOrqevio: (origin) => `${origin} पर कोई Orqevio इंस्टेंस जवाब नहीं दे रहा है।`,
   otherCopy: (origin, other, name) => `${origin} पर इंस्टेंस “${other}” है, “${name}” नहीं।`,
-  copyUnreachable: (origin, detail) => `${origin} पर आपके इंस्टेंस तक नहीं पहुँचा जा सका (${detail})। कुछ भी डिलीट नहीं किया गया।`,
+  copyUnreachable: (origin, detail) => `${origin} पर आपके इंस्टेंस तक नहीं पहुँचा जा सका (${detail})।`,
   authorizingCopy: 'आपके Cloudflare खाते से इंस्टेंस को अनुमति दी जा रही है और उसके जवाब का इंतज़ार हो रहा है (कुछ सेकंड)…',
-  waitingForCopy: (minutes) => `आपके इंस्टेंस को अभी तक अनुमति नहीं मिली है: Cloudflare को कभी-कभी कुछ मिनट लगते हैं। इंतज़ार जारी है (${minutes} मिनट तक); अभी तक कुछ भी डिलीट नहीं हुआ है।`,
-  notThisAccount: (origin, name) => `${origin} इस Cloudflare खाते का इंस्टेंस “${name}” नहीं है: उसे अनुमति नहीं मिली। कुछ भी डिलीट नहीं किया गया।`,
+  waitingForCopy: (minutes) => `आपके इंस्टेंस को अभी तक अनुमति नहीं मिली है: Cloudflare को कभी-कभी कुछ मिनट लगते हैं। इंतज़ार जारी है (${minutes} मिनट तक)।`,
+  notThisAccount: (origin, name) => `${origin} इस Cloudflare खाते का इंस्टेंस “${name}” नहीं है: उसे अनुमति नहीं मिली।`,
   copyTooOld: (updateCommand) => `आपका इंस्टेंस पुराने वर्शन का है, जो यह काम नहीं कर सकता। इसे ${updateCommand} से अपडेट करें और यह कमांड दोबारा चलाएँ, या ऐप या डैशबोर्ड से बकेट खाली करें।`,
   copyEmptied: 'आपके इंस्टेंस ने अपना डेटा और अटैचमेंट डिलीट कर दिए हैं।',
 }

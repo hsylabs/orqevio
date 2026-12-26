@@ -100,7 +100,7 @@ per farti accedere.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Il bucket «${bucket}» contiene ancora degli allegati, e Cloudflare elimina solo i bucket vuoti. Non è stato eliminato niente.`,
+      `Il bucket «${bucket}» contiene ancora degli allegati, e Cloudflare elimina solo i bucket vuoti.`,
       `Svuotalo in uno di questi due modi, poi esegui di nuovo ${retryCommand}:`,
       '  · nella tua copia: Impostazioni → Disinstallare Orqevio, che elimina anche il resto dei suoi dati;',
       `  · nella dashboard di Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -131,7 +131,7 @@ per farti accedere.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Il bucket «${bucket}» contiene ancora dei backup, e Cloudflare elimina solo i bucket vuoti. Non è stato eliminato niente.`,
+      `Il bucket «${bucket}» contiene ancora dei backup, e Cloudflare elimina solo i bucket vuoti.`,
       `Svuotalo nella dashboard di Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), poi esegui di nuovo ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -143,10 +143,10 @@ per farti accedere.`,
   badAddress: (address) => `«${address}» non è un indirizzo: usa quello che apri nel browser.`,
   notOrqevio: (origin) => `Nessuna copia di Orqevio risponde a ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} è la copia «${other}», non «${name}».`,
-  copyUnreachable: (origin, detail) => `Non riesco a raggiungere la tua copia a ${origin} (${detail}). Non è stato eliminato niente.`,
+  copyUnreachable: (origin, detail) => `Non riesco a raggiungere la tua copia a ${origin} (${detail}).`,
   authorizingCopy: 'Autorizzo la tua copia dal tuo account Cloudflare e aspetto la sua risposta (qualche secondo)…',
-  waitingForCopy: (minutes) => `La tua copia non ha ancora ricevuto l’autorizzazione: a volte Cloudflare impiega qualche minuto. Continuo ad aspettare (fino a ${minutes} minuti); non è stato ancora eliminato niente.`,
-  notThisAccount: (origin, name) => `${origin} non è la copia «${name}» di questo account Cloudflare: non ha ricevuto l’autorizzazione. Non è stato eliminato niente.`,
+  waitingForCopy: (minutes) => `La tua copia non ha ancora ricevuto l’autorizzazione: a volte Cloudflare impiega qualche minuto. Continuo ad aspettare (fino a ${minutes} minuti).`,
+  notThisAccount: (origin, name) => `${origin} non è la copia «${name}» di questo account Cloudflare: non ha ricevuto l’autorizzazione.`,
   copyTooOld: (updateCommand) => `La tua copia è di una versione precedente che non sa farlo. Aggiornala con ${updateCommand} ed esegui di nuovo questo comando, oppure svuota il bucket dall’app o dalla dashboard.`,
   copyEmptied: 'La tua copia ha eliminato i suoi dati e i suoi allegati.',
 }

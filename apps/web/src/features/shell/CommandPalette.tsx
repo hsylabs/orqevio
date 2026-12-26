@@ -6,15 +6,16 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { useReturnFocus } from '../../components/ui/return-focus'
+import { Joined } from '../../components/Joined'
 import { patch } from '../../lib/api'
 import { keepOpenOnOwnEscape } from '../../lib/ime'
 import { useSearch } from '../../lib/queries'
 import { applyTheme } from '../../lib/theme'
 import { lockVault, useVaultLocked } from '../vault/session'
 import { useWorkspace } from './workspace'
+import { fold } from '../vault/fold'
 
 /** Accents and case never matter when searching: "pagina" finds "Página". */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const filter = (value: string, search: string, keywords?: string[]) => defaultFilter(fold(value), fold(search), keywords?.map(fold))
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
@@ -93,7 +94,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                       keywords={[debounced]}
                       icon={r.type === 'card' ? <SquareKanban /> : r.icon ? <span className="text-[14px]">{r.icon}</span> : <FileText />}
                       onSelect={() => go(r.type === 'card' ? `${base}/b/${r.boardId}?card=${r.id}` : `${base}/d/${r.id}`)}
-                      hint={r.type === 'card' ? `${r.archived ? `${t('palette.archived')} · ` : ''}${r.boardName} · ${r.columnName}` : r.projectName}
+                      hint={r.type === 'card' ? <Joined parts={[r.archived ? t('palette.archived') : null, r.boardName, r.columnName]} /> : r.projectName}
                     >
                       <span className="block truncate">{r.title || t('common:untitled')}</span>
                       {r.excerpt && <span className="block truncate text-[12px] text-ink-3">{r.excerpt}</span>}
@@ -191,7 +192,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   )
 }
 
-function Item({ value, icon, children, onSelect, hint, keywords }: { value: string; icon: ReactNode; children: ReactNode; onSelect: () => void; hint?: string; keywords?: string[] }) {
+function Item({ value, icon, children, onSelect, hint, keywords }: { value: string; icon: ReactNode; children: ReactNode; onSelect: () => void; hint?: ReactNode; keywords?: string[] }) {
   return (
     <Command.Item
       value={value}

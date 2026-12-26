@@ -99,7 +99,7 @@ navegador abre para você fazer login.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `O bucket “${bucket}” ainda guarda anexos, e a Cloudflare só apaga buckets vazios. Nada foi apagado.`,
+      `O bucket “${bucket}” ainda guarda anexos, e a Cloudflare só apaga buckets vazios.`,
       `Esvazie-o de uma destas duas formas e execute ${retryCommand} de novo:`,
       '  · na sua cópia: Configurações → Desinstalar o Orqevio, que também apaga o resto dos dados dela;',
       `  · no painel da Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ navegador abre para você fazer login.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `O bucket “${bucket}” ainda guarda backups, e a Cloudflare só apaga buckets vazios. Nada foi apagado.`,
+      `O bucket “${bucket}” ainda guarda backups, e a Cloudflare só apaga buckets vazios.`,
       `Esvazie-o no painel da Cloudflare (R2 → ${bucket} → Settings → Empty Bucket) e execute ${retryCommand} de novo.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>
@@ -142,10 +142,10 @@ navegador abre para você fazer login.`,
   badAddress: (address) => `“${address}” não é um endereço: use o que você abre no navegador.`,
   notOrqevio: (origin) => `Nenhuma cópia do Orqevio responde em ${origin}.`,
   otherCopy: (origin, other, name) => `${origin} é a cópia “${other}”, não “${name}”.`,
-  copyUnreachable: (origin, detail) => `Não foi possível falar com a sua cópia em ${origin} (${detail}). Nada foi apagado.`,
+  copyUnreachable: (origin, detail) => `Não foi possível falar com a sua cópia em ${origin} (${detail}).`,
   authorizingCopy: 'Autorizando a sua cópia pela sua conta da Cloudflare e esperando a resposta dela (alguns segundos)…',
-  waitingForCopy: (minutes) => `Sua cópia ainda não recebeu a autorização: às vezes a Cloudflare leva alguns minutos. Continuo esperando (até ${minutes} minutos); nada foi apagado ainda.`,
-  notThisAccount: (origin, name) => `${origin} não é a cópia “${name}” desta conta da Cloudflare: ela não recebeu a autorização. Nada foi apagado.`,
+  waitingForCopy: (minutes) => `Sua cópia ainda não recebeu a autorização: às vezes a Cloudflare leva alguns minutos. Continuo esperando (até ${minutes} minutos).`,
+  notThisAccount: (origin, name) => `${origin} não é a cópia “${name}” desta conta da Cloudflare: ela não recebeu a autorização.`,
   copyTooOld: (updateCommand) => `Sua cópia é de uma versão anterior que não sabe fazer isso. Atualize-a com ${updateCommand} e execute este comando de novo, ou esvazie o bucket pelo app ou pelo painel.`,
   copyEmptied: 'Sua cópia apagou os dados e os anexos.',
 }
