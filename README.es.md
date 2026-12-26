@@ -358,7 +358,7 @@ Hay dos formas de conectar un cliente: con OAuth, sin copiar nada, o con un toke
 
 ### Con OAuth (Claude en la web, el escritorio y el móvil)
 
-Los clientes que admiten la autorización OAuth de MCP solo necesitan la dirección `https://tu-dominio/mcp`. En Claude, añade un **conector personalizado** con esa dirección. Al conectar, tu copia muestra una pantalla de consentimiento donde eliges el espacio y los permisos, igual que al crear un token. El acceso aparece en **Agentes** y puedes revocarlo cuando quieras.
+Los clientes que admiten la autorización OAuth de MCP solo necesitan la dirección `https://tu-dominio/mcp`. En Claude, añade un **conector personalizado** con esa dirección. Al conectar, tu copia muestra una pantalla de consentimiento donde eliges el espacio, los permisos y los proyectos, igual que al crear un token. El acceso aparece en **Agentes** y puedes revocarlo cuando quieras.
 
 - **Autorización.** Sigue la especificación de autorización de MCP (revisión 2026-07-28): OAuth 2.1 con PKCE `S256`, metadatos del recurso protegido (RFC 9728) y del servidor de autorización (RFC 8414), indicadores de recurso (RFC 8707) y parámetro `iss` en la respuesta (RFC 9207).
 - **Registro de clientes.** Los clientes se identifican con un Client ID Metadata Document, una URL `https` que tu copia lee sin seguir redirecciones. También pueden registrarse con Dynamic Client Registration (RFC 7591), que no guarda nada: el `client_id` lleva firmadas sus direcciones de vuelta.
@@ -367,7 +367,7 @@ Los clientes que admiten la autorización OAuth de MCP solo necesitan la direcci
 
 ### Con un token
 
-1. En Orqevio, ve a **Agentes → Conectar un agente**, elige permisos y caducidad, y copia el token.
+1. En Orqevio, ve a **Agentes → Conectar un agente**, elige permisos, proyectos y caducidad, y copia el token.
 2. Pega la configuración que te ofrece la propia app. Ejemplos:
 
 **Claude Code**
@@ -396,6 +396,8 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 }
 ```
 
+**Qué proyectos.** Un acceso llega a **todos** los proyectos del espacio, también los que se creen después, o **solo a algunos** que elijas, como un token detallado de GitHub. Un acceso limitado no encuentra, lee ni cambia nada fuera de ellos, ni por MCP ni por la API REST, y no puede sacar nada de ellos. Si **puede crear proyectos** se decide aparte; el que cree entra en su lista. Puedes cambiar ambas cosas cuando quieras en **Agentes**.
+
 **Herramientas disponibles** (cada token ve solo las que permite):
 
 | Permiso | Herramientas |
@@ -406,7 +408,7 @@ claude mcp add --transport http orqevio https://tu-dominio/mcp --header "Authori
 | Documentos · lectura | `list_pages`, `read_page` |
 | Documentos · escritura | `create_page`, `update_page` (título, icono y contenido: reemplazar con `base_version`, obligatorio, o añadir al final), `move_page` (dentro de su proyecto; a otro con **Puede borrar y mover**) |
 | Escritura + lectura de ambas áreas | `link_card_to_page` |
-| Escritura en cualquiera de las dos áreas | `create_project` (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB), `rename_attachment` |
+| Escritura en cualquiera de las dos áreas | `create_project` si puede crear proyectos (un color de la paleta o `#rrggbb`; renombrar proyectos sigue en la app), `upload_attachment` (texto o base64, hasta 5 MB), `rename_attachment` |
 | **Puede borrar y mover**, con escritura en tareas | `delete_card`, `delete_board`, `delete_column`, `delete_label`, `delete_checklist`, `delete_checklist_item`, `delete_comment` (solo los comentarios escritos con su propio acceso), `move_card` a otro tablero (la tarjeta pierde las etiquetas del tablero anterior) y `move_board` a otro proyecto |
 | **Puede borrar y mover**, con escritura en documentos | `delete_page` |
 | **Puede borrar y mover**, con escritura en cualquiera de las dos | `delete_attachment`, `move_attachment`; `unlink_card_from_page` con lectura de ambas áreas; `delete_project` con escritura en ambas |

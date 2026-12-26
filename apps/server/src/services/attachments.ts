@@ -152,13 +152,13 @@ export class AttachmentService {
     if (target.pageId) {
       const [page] = await this.deps.db.select().from(pages).where(eq(pages.id, target.pageId))
       if (!page) throw notFound('Page')
-      await this.access.workspace(actor, page.workspaceId)
+      await this.access.project(actor, page.workspaceId, page.projectId, 'Page')
       workspaceId = page.workspaceId
       event = { pageId: page.id, projectId: page.projectId }
     } else if (target.cardId) {
       const [card] = await this.deps.db.select().from(cards).where(eq(cards.id, target.cardId))
       if (!card) throw notFound('Card')
-      await this.access.workspace(actor, card.workspaceId)
+      await this.access.board(actor, card.workspaceId, card.boardId, 'Card')
       workspaceId = card.workspaceId
       event = { cardId: card.id, boardId: card.boardId }
     } else {
@@ -226,6 +226,7 @@ export class AttachmentService {
     if (!row) throw notFound('Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:read' : 'tasks:read')
     await this.access.workspace(actor, row.workspaceId)
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     const range = byteRange(rangeHeader, row.size)
     if (range === 'unsatisfiable') throw new AppError(416, 'range_not_satisfiable', 'The range asked for is outside the file', undefined, { 'Content-Range': `bytes */${row.size}` })
     if (view && !pdfViewable(row, await this.head(row.storageKey))) throw new AppError(415, 'not_viewable', 'Only a PDF of a page or a card is shown in the app')
@@ -248,6 +249,7 @@ export class AttachmentService {
     if (!row) throw notFound('Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
     await this.access.workspace(actor, row.workspaceId)
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     // The file stays until the attachment leaves the trash.
     const trashId = this.deps.db.transaction((tx) => {
       const trashId = this.trash.move(tx, actor, row.workspaceId, { kind: 'attachment', id: attachmentId })
@@ -273,12 +275,14 @@ export class AttachmentService {
     if (!row) throw notFound('Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
     await this.access.workspace(actor, row.workspaceId)
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     const filename = safeFilename(name)
     // Read again where it is written: another rename or move may have come in meanwhile.
     const { renamed, changed } = this.deps.db.transaction((tx) => {
       const now = tx.select().from(attachments).where(eq(attachments.id, attachmentId)).get()
       if (!now) throw notFound('Attachment')
       this.access.requireScope(actor, now.pageId ? 'docs:write' : 'tasks:write')
+      this.access.requireReach(actor, tx, now, 'Attachment')
       if (now.filename === filename) return { renamed: now, changed: false }
       const renamed = tx.update(attachments).set({ filename }).where(eq(attachments.id, attachmentId)).returning().get()!
       this.history.record(tx, actor, now.workspaceId, { ...ownerOf(now), kind: 'attachment.name', subjectId: attachmentId, before: now.filename, after: filename, meta: { name: filename } })
@@ -306,10 +310,12 @@ export class AttachmentService {
     this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
     this.access.requireScope(actor, target.pageId ? 'docs:write' : 'tasks:write')
     await this.access.workspace(actor, row.workspaceId)
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     const to = target.pageId
       ? this.deps.db.select({ id: pages.id, title: pages.title, workspaceId: pages.workspaceId, projectId: pages.projectId }).from(pages).where(eq(pages.id, target.pageId)).get()
       : this.deps.db.select({ id: cards.id, title: cards.title, workspaceId: cards.workspaceId, boardId: cards.boardId }).from(cards).where(eq(cards.id, target.cardId!)).get()
     if (!to || to.workspaceId !== row.workspaceId) throw notFound(target.pageId ? 'Page' : 'Card')
+    this.access.requireReach(actor, this.deps.db, target, target.pageId ? 'Page' : 'Card')
     const before = { cardId: row.cardId, pageId: row.pageId }
     const after = { cardId: target.cardId ?? null, pageId: target.pageId ?? null }
     if (before.cardId === after.cardId && before.pageId === after.pageId) return toAttachmentDTO(row)

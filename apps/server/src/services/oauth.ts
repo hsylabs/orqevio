@@ -357,7 +357,7 @@ export class OAuthService {
     // What this application can already reach, so the screen can offer to replace it when reconnecting.
     const now = new Date()
     const existing = await this.deps.db
-      .select({ workspaceId: apiTokens.workspaceId, createdAt: apiTokens.createdAt, lastUsedAt: apiTokens.lastUsedAt })
+      .select({ workspaceId: apiTokens.workspaceId, createdAt: apiTokens.createdAt, lastUsedAt: apiTokens.lastUsedAt, projectIds: apiTokens.projectIds, createProjects: apiTokens.createProjects })
       .from(apiTokens)
       .where(and(eq(apiTokens.userId, actor.userId), eq(apiTokens.oauthClientId, client.id), isNull(apiTokens.revokedAt), or(isNull(apiTokens.expiresAt), gt(apiTokens.expiresAt, now))))
       .orderBy(desc(apiTokens.lastUsedAt))
@@ -365,7 +365,13 @@ export class OAuthService {
       kind: 'consent',
       client: { id: client.id, name: client.name, publishedBy: client.publishedBy, redirectUri: checked.redirectUri },
       scopes: checked.scopes,
-      existing: existing.map((e) => ({ workspaceId: e.workspaceId, createdAt: e.createdAt.toISOString(), lastUsedAt: e.lastUsedAt?.toISOString() ?? null })),
+      existing: existing.map((e) => ({
+        workspaceId: e.workspaceId,
+        createdAt: e.createdAt.toISOString(),
+        lastUsedAt: e.lastUsedAt?.toISOString() ?? null,
+        projectIds: e.projectIds,
+        createProjects: e.createProjects ?? true,
+      })),
     }
   }
 
@@ -381,6 +387,7 @@ export class OAuthService {
     await this.access.workspace(actor, data.workspaceId)
     const scopes = withReads(data.scopes ?? [])
     if (scopes.length === 0) throw badRequest('Allow at least read access to one area')
+    const projectIds = await this.tokens.projectsOfWorkspace(data.workspaceId, data.projectIds)
     const code = randomToken(32)
     const now = Date.now()
     // Codes are kept a little after they expire, to notice one being replayed.
@@ -396,6 +403,8 @@ export class OAuthService {
       scopes,
       expiresAt: new Date(now + CODE_TTL_MS),
       replacePrevious: data.replace === true,
+      projectIds,
+      createProjects: data.createProjects ?? null,
     })
     return reply({ code })
   }
@@ -455,6 +464,8 @@ export class OAuthService {
           tokenHash: sha256(randomToken(32)),
           prefix: 'OAuth',
           scopes: row.scopes,
+          projectIds: row.projectIds,
+          createProjects: row.createProjects,
           expiresAt: new Date(Date.now() + REFRESH_TTL_MS),
           oauthClientId: row.clientId,
           oauthRedirectUri: row.redirectUri,

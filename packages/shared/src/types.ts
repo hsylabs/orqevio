@@ -494,6 +494,9 @@ export interface OAuthExistingAccessDTO {
   workspaceId: string
   createdAt: string
   lastUsedAt: string | null
+  /** What it reaches, offered again when the application is allowed anew. */
+  projectIds: string[] | null
+  createProjects: boolean
 }
 
 export type OAuthRequestDTO =

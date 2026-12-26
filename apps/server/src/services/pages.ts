@@ -142,7 +142,7 @@ export class PageService {
         })
         .returning()
         .get()
-      if (data.content) this.syncMentions(tx, row)
+      if (data.content) this.syncMentions(tx, actor, row)
       this.history.record(tx, actor, row.workspaceId, { entityType: 'page', entityId: row.id, kind: 'page.created', meta: { title: row.title } })
       // A page made with content starts its history with that version.
       if (data.content) this.history.record(tx, actor, row.workspaceId, { entityType: 'page', entityId: row.id, kind: 'page.content', before: '', after: row.content })
@@ -160,6 +160,7 @@ export class PageService {
   async get(actor: Actor, pageId: string): Promise<PageDTO> {
     const page = await this.load(actor, pageId)
     const db = this.deps.db
+    const reach = this.access.projectsOf(actor)
     const [[project], children, linkRows, files, updatedBy, breadcrumbs] = await Promise.all([
       db.select({ id: projects.id, name: projects.name, color: projects.color }).from(projects).where(eq(projects.id, page.projectId)),
       db.select().from(pages).where(eq(pages.parentId, pageId)).orderBy(asc(pages.position), asc(pages.id)),
@@ -180,7 +181,8 @@ export class PageService {
             .innerJoin(cards, eq(cards.id, cardPageLinks.cardId))
             .innerJoin(boards, eq(boards.id, cards.boardId))
             .innerJoin(columns, eq(columns.id, cards.columnId))
-            .where(eq(cardPageLinks.pageId, pageId))
+            // Cards of projects the agent is not let into are not told.
+            .where(and(eq(cardPageLinks.pageId, pageId), reach ? inList(boards.projectId, reach) : undefined))
             .orderBy(asc(cardPageLinks.createdAt))
         : [],
       db.select().from(attachments).where(eq(attachments.pageId, pageId)).orderBy(asc(attachments.createdAt)),
@@ -287,7 +289,7 @@ export class PageService {
         const latest = tx.select({ version: pages.version }).from(pages).where(eq(pages.id, pageId)).get()
         throw conflict('This page was modified since you loaded it', { currentVersion: latest?.version ?? null })
       }
-      if (data.content !== undefined) this.syncMentions(tx, row)
+      if (data.content !== undefined) this.syncMentions(tx, actor, row)
       const change = (kind: 'page.title' | 'page.icon' | 'page.content', before: string | null, after: string | null) =>
         this.history.record(tx, actor, row.workspaceId, { entityType: 'page', entityId: pageId, kind, before, after })
       if (data.title !== undefined) change('page.title', prev.title, row.title)
@@ -382,15 +384,21 @@ export class PageService {
   }
 
   /** Keeps `mention` links in sync with the card references found in the page body. Runs inside the save transaction. */
-  private syncMentions(db: DbOrTx, page: PageRow) {
+  private syncMentions(db: DbOrTx, actor: Actor, page: PageRow) {
     const { cards: referenced } = extractReferences(page.content)
-    db.delete(cardPageLinks).where(and(eq(cardPageLinks.pageId, page.id), eq(cardPageLinks.source, 'mention'))).run()
+    const mentions = and(eq(cardPageLinks.pageId, page.id), eq(cardPageLinks.source, 'mention'))
+    const reach = this.access.projectsOf(actor)
+    // An agent limited to some projects links no card outside them; a link already there stays.
+    const kept = new Set(reach ? db.select({ cardId: cardPageLinks.cardId }).from(cardPageLinks).where(mentions).all().map((l) => l.cardId) : [])
+    db.delete(cardPageLinks).where(mentions).run()
     if (referenced.length === 0) return
     const valid = db
-      .select({ id: cards.id })
+      .select({ id: cards.id, projectId: boards.projectId })
       .from(cards)
+      .innerJoin(boards, eq(boards.id, cards.boardId))
       .where(and(inList(cards.id, referenced.slice(0, 200)), eq(cards.workspaceId, page.workspaceId)))
       .all()
+      .filter((c) => this.access.reaches(actor, c.projectId) || kept.has(c.id))
     if (valid.length === 0) return
     const links = valid.map((c) => ({ cardId: c.id, pageId: page.id, workspaceId: page.workspaceId, source: 'mention' as const }))
     for (const group of inGroups(cardPageLinks, links)) db.insert(cardPageLinks).values(group).onConflictDoNothing().run()

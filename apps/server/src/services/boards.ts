@@ -115,7 +115,7 @@ export class BoardService {
       name: board.name,
       project: { id: project!.id, name: project!.name, color: project!.color as ProjectColor },
       columns: columnRows.map((c) => ({ ...toColumnDTO(c), archivedCards: archived.get(c.id) ?? 0 })),
-      cards: await this.cards.summarize(cardRows),
+      cards: await this.cards.summarize(cardRows, this.access.projectsOf(actor)),
       labels: labelRows.map(toLabelDTO),
       labelCards: Object.fromEntries(labelCardRows.map((r) => [r.labelId, r.total])),
     }
@@ -139,7 +139,7 @@ export class BoardService {
       .where(and(eq(cards.boardId, boardId), isNotNull(cards.archivedAt), after))
       .orderBy(desc(cards.archivedAt), desc(cards.id))
       .limit(Math.min(Math.max(1, Math.floor(page.limit ?? ARCHIVED_PAGE)), ARCHIVED_PAGE))
-    return this.cards.summarize(rows)
+    return this.cards.summarize(rows, this.access.projectsOf(actor))
   }
 
   /**

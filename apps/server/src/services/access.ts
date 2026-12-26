@@ -2,7 +2,8 @@ import type { Scope } from '@orqevio/shared'
 import { and, eq } from 'drizzle-orm'
 import type { Actor } from '../auth/actor'
 import { hasScope } from '../auth/actor'
-import { boards, workspaceMembers } from '../db/schema'
+import { boards, cards, pages, workspaceMembers } from '../db/schema'
+import type { DbOrTx } from '../db/client'
 import { forbidden, notFound } from '../lib/errors'
 import type { Deps } from './deps'
 
@@ -71,6 +72,15 @@ export class Access {
       if (!board || !actor.projects.has(board.projectId)) throw notFound(what)
     }
     return role
+  }
+
+  /** The project check alone, for what a card or a page holds: usable inside a transaction. */
+  requireReach(actor: Actor, db: DbOrTx, place: { pageId?: string | null; cardId?: string | null }, what: string) {
+    if (actor.kind !== 'agent' || !actor.projects) return
+    const found = place.pageId
+      ? db.select({ projectId: pages.projectId }).from(pages).where(eq(pages.id, place.pageId)).get()
+      : db.select({ projectId: boards.projectId }).from(cards).innerJoin(boards, eq(boards.id, cards.boardId)).where(eq(cards.id, place.cardId!)).get()
+    if (!found || !actor.projects.has(found.projectId)) throw notFound(what)
   }
 
   requireProjectCreation(actor: Actor) {

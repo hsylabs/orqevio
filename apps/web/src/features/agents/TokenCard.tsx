@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
+import { Dialog } from '../../components/ui/Dialog'
 import { useConfirm } from '../../components/ui/confirm'
 import { usePrompt } from '../../components/ui/prompt'
 import { del, errorMessage, patch } from '../../lib/api'
@@ -14,6 +15,7 @@ import { cn } from '../../lib/cn'
 import { relativeTime, shortDate } from '../../lib/format'
 import { keys, queryClient } from '../../lib/queries'
 import { destination } from '../oauth/destination'
+import { ProjectAccess, type ProjectLimits } from './ProjectAccess'
 
 /** Revokes an agent's access after asking, as in Agents. */
 export function useRevokeToken() {
@@ -82,6 +84,71 @@ function OrganizeToggle({ token }: { token: TokenDTO }) {
   )
 }
 
+/** Which projects an access reaches; its person changes it here. */
+function ProjectsRow({ token, editable }: { token: TokenDTO; editable?: boolean }) {
+  const { t } = useTranslation('agents')
+  const [editing, setEditing] = useState(false)
+  const names = token.projects?.map((project) => project.name).join(', ')
+  const nothing = token.projects?.length === 0
+  return (
+    <div className="mt-3 flex items-center justify-between gap-3 rounded-[12px] bg-sunken px-3 py-2">
+      <span className="min-w-0">
+        <span className="block text-[12.5px] font-medium text-ink-2">{t('access.projects.label')}</span>
+        <span className={cn('line-clamp-2 text-[11.5px] break-words', nothing ? 'font-medium text-warn' : 'text-ink-3')} title={names}>
+          {token.projects === null ? t('token.projects.all') : nothing ? t('token.projects.noneLeft') : names}
+        </span>
+      </span>
+      {editable && (
+        <Button variant="ghost" size="xs" onClick={() => setEditing(true)} aria-label={t('token.projects.changeOf', { name: token.name })}>
+          {t('token.projects.change')}
+        </Button>
+      )}
+      {editing && <ProjectsDialog token={token} onClose={() => setEditing(false)} />}
+    </div>
+  )
+}
+
+function ProjectsDialog({ token, onClose }: { token: TokenDTO; onClose: () => void }) {
+  const { t } = useTranslation(['agents', 'common'])
+  const [limits, setLimits] = useState<ProjectLimits>({ projectIds: token.projects && token.projects.map((project) => project.id), createProjects: token.createProjects })
+  const [busy, setBusy] = useState(false)
+  const writes = token.scopes.includes('tasks:write') || token.scopes.includes('docs:write')
+  async function save() {
+    setBusy(true)
+    try {
+      // Chosen but in the trash: they stay chosen, so restoring one gives it back.
+      const unseen = (token.projectIds ?? []).filter((id) => !token.projects?.some((project) => project.id === id))
+      await patch(`/tokens/${token.id}`, { projectIds: limits.projectIds && [...limits.projectIds, ...unseen], createProjects: limits.createProjects })
+      await queryClient.invalidateQueries({ queryKey: keys.tokens })
+      toast.success(t('token.projects.saved'))
+      onClose()
+    } catch (error) {
+      toast.error(errorMessage(error))
+      setBusy(false)
+    }
+  }
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && onClose()}
+      title={t('token.projects.title', { name: token.name })}
+      width="max-w-[520px]"
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>
+            {t('common:actions.cancel')}
+          </Button>
+          <Button variant="primary" loading={busy} disabled={limits.projectIds?.length === 0} onClick={() => void save()}>
+            {t('common:actions.save')}
+          </Button>
+        </>
+      }
+    >
+      <ProjectAccess workspaceId={token.workspaceId} value={limits} onChange={setLimits} writes={writes} />
+    </Dialog>
+  )
+}
+
 /** An agent's access: its name, permissions and dates, with optional actions. */
 export function TokenCard({ token, onRevoke, onShowActivity, inactive, editable }: { token: TokenDTO; onRevoke?: () => void; onShowActivity?: () => void; inactive?: boolean; editable?: boolean }) {
   const { t } = useTranslation('agents')
@@ -123,12 +190,14 @@ export function TokenCard({ token, onRevoke, onShowActivity, inactive, editable 
         <span className="inline-flex h-6 items-center gap-1 rounded-full bg-sunken px-2 text-[11.5px] text-ink-3">
           <LockKeyhole className="size-3" /> {t('token.vaultNever')}
         </span>
+        {writes && !token.createProjects && <span className="inline-flex h-6 items-center rounded-full bg-sunken px-2 text-[11.5px] text-ink-3">{t('token.projects.noCreate')}</span>}
         {idle !== null && (
           <span className="inline-flex h-6 items-center gap-1 rounded-full bg-sunken px-2 text-[11.5px] font-medium text-warn">
             <Clock className="size-3" /> {t('token.idle', { days: idle })}
           </span>
         )}
       </div>
+      {!inactive && !token.revokedAt && (editable || token.projects !== null) && <ProjectsRow token={token} editable={editable} />}
       {editable && writes && !token.revokedAt && <OrganizeToggle token={token} />}
       <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3 text-[11.5px]">
         <div>

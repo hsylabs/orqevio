@@ -113,7 +113,16 @@
       "on": "{{name}} darf jetzt löschen und verschieben",
       "off": "{{name}} darf nicht mehr löschen oder verschieben"
     },
-    "expired": "Abgelaufen"
+    "expired": "Abgelaufen",
+    "projects": {
+      "all": "Alle Projekte",
+      "noneLeft": "Seine Projekte gibt es nicht mehr: Er sieht nichts.",
+      "change": "Ändern",
+      "changeOf": "Projekte von „{{name}}“ ändern",
+      "title": "Projekte von „{{name}}“",
+      "saved": "Projekte aktualisiert",
+      "noCreate": "Legt keine Projekte an"
+    }
   },
   "access": {
     "levels": {
@@ -141,6 +150,21 @@
       "label": "Darf löschen und verschieben",
       "hint": "Was er löscht, landet im Papierkorb, aus dem du es zurückholen kannst. Verschieben umfasst Boards und Seiten in ein anderes Projekt, Karten auf ein anderes Board und Anhänge zu einer anderen Karte oder Seite.",
       "needsWrite": "Braucht Lese- und Schreibzugriff auf einen Bereich."
+    },
+    "projects": {
+      "label": "Projekte",
+      "group": "Projekte, auf die er zugreift",
+      "all": "Alle",
+      "some": "Nur einige",
+      "hintAll": "Alle, auch die, die du später anlegst.",
+      "hintSome": "Nur die angehakten. Später angelegte gehören nicht dazu.",
+      "list": "Projekte zur Auswahl",
+      "empty": "Dieser Arbeitsbereich hat noch keine Projekte.",
+      "pickOne": "Wähle mindestens ein Projekt.",
+      "documentation": "Dokumentation",
+      "create": "Darf Projekte anlegen",
+      "createHintAll": "Auch neue Dokumentation.",
+      "createHintSome": "Angelegte kommen auf seine Liste."
     }
   },
   "kit": {

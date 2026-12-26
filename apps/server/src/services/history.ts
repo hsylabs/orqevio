@@ -83,22 +83,44 @@ export function toHistoryEntryDTO(row: Row, withBodies: boolean): HistoryEntryDT
 }
 
 /**
+ * The details of an activity entry without what names things in projects an agent is not let
+ * into (a linked page, where something was moved from), and without page titles for a token that
+ * can't read documents.
+ */
+export function readableMeta<M extends Record<string, unknown>>(actor: Actor, action: string, meta: M): M {
+  const hidden = new Set<string>()
+  if (!hasScope(actor, 'docs:read')) hidden.add('page')
+  if (actor.kind === 'agent' && actor.projects) for (const key of namesElsewhere(action, meta)) hidden.add(key)
+  return hidden.size === 0 ? meta : (Object.fromEntries(Object.entries(meta).filter(([key]) => !hidden.has(key))) as M)
+}
+
+/** The details that may name something of another project than the entry's own. */
+function namesElsewhere(action: string, meta: Record<string, unknown>) {
+  const names = ['page', 'fromProject', 'toProject']
+  // From another board ("Board › Column") or project, or a file from one card or page to another.
+  const across = 'fromProject' in meta || action === 'attachment.moved' || (action === 'card.moved' && [meta.from, meta.to].some((v) => typeof v === 'string' && v.includes(' › ')))
+  // Labels lost in a move belonged to the board it left.
+  return across ? [...names, 'from', 'to', 'labels', 'labelIds'] : names
+}
+
+/**
  * An entry without the titles of what the actor can't read: the page a card links to, and the
  * card or page a file moved from or to. A token for tasks only sees no page titles, and one for
- * docs only no card titles.
+ * docs only no card titles; one limited to some projects sees no names from the others.
  */
 export function readableEntry(actor: Actor, entry: HistoryEntryDTO): HistoryEntryDTO {
   const docs = hasScope(actor, 'docs:read')
   const tasks = hasScope(actor, 'tasks:read')
-  if (docs && tasks) return entry
-  const hidden: string[] = []
+  const limited = actor.kind === 'agent' && actor.projects !== null
+  if (docs && tasks && !limited) return entry
+  const hidden: string[] = limited ? namesElsewhere(entry.kind, entry.meta) : []
   if ((entry.kind === 'card.linked' || entry.kind === 'card.unlinked') && !docs) hidden.push('page')
   if (entry.kind === 'attachment.moved') {
     const unreadable = (place: HistoryValue) => ((place as AttachmentPlace | null)?.pageId ? !docs : !tasks)
     if (unreadable(entry.before)) hidden.push('from')
     if (unreadable(entry.after)) hidden.push('to')
   }
-  if (hidden.length === 0) return entry
+  if (!hidden.some((key) => key in entry.meta)) return entry
   return { ...entry, meta: Object.fromEntries(Object.entries(entry.meta).filter(([key]) => !hidden.includes(key))) }
 }
 
@@ -182,9 +204,11 @@ export class HistoryService {
   private async entity(actor: Actor, entityType: 'page' | 'card', entityId: string) {
     this.access.requireScope(actor, entityType === 'page' ? 'docs:read' : 'tasks:read')
     const table = entityType === 'page' ? pages : cards
+    const what = entityType === 'page' ? 'Page' : 'Card'
     const [row] = await this.deps.db.select({ workspaceId: table.workspaceId }).from(table).where(eq(table.id, entityId))
-    if (!row) throw notFound(entityType === 'page' ? 'Page' : 'Card')
+    if (!row) throw notFound(what)
     await this.access.workspace(actor, row.workspaceId)
+    this.access.requireReach(actor, this.deps.db, entityType === 'page' ? { pageId: entityId } : { cardId: entityId }, what)
   }
 
   /**

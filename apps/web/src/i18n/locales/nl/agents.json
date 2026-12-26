@@ -113,7 +113,16 @@
       "on": "{{name}} mag nu verwijderen en verplaatsen",
       "off": "{{name}} mag niet meer verwijderen of verplaatsen"
     },
-    "expired": "Verlopen"
+    "expired": "Verlopen",
+    "projects": {
+      "all": "Alle projecten",
+      "noneLeft": "De projecten zijn er niet meer: het ziet niets.",
+      "change": "Wijzigen",
+      "changeOf": "Projecten van ‘{{name}}’ wijzigen",
+      "title": "Projecten van ‘{{name}}’",
+      "saved": "Projecten bijgewerkt",
+      "noCreate": "Maakt geen projecten"
+    }
   },
   "access": {
     "levels": {
@@ -141,6 +150,21 @@
       "label": "Mag verwijderen en verplaatsen",
       "hint": "Wat hij verwijdert gaat naar de prullenbak, waar je het kunt terugzetten. Verplaatsen omvat borden en pagina’s naar een ander project, kaarten naar een ander bord en bijlagen naar een andere kaart of pagina.",
       "needsWrite": "Vereist lees- en schrijftoegang tot een gebied."
+    },
+    "projects": {
+      "label": "Projecten",
+      "group": "Projecten waar het bij kan",
+      "all": "Alle",
+      "some": "Alleen sommige",
+      "hintAll": "Allemaal, ook die je later aanmaakt.",
+      "hintSome": "Alleen de aangevinkte. Wat je later aanmaakt hoort er niet bij.",
+      "list": "Projecten om uit te kiezen",
+      "empty": "Deze werkruimte heeft nog geen projecten.",
+      "pickOne": "Kies minstens één project.",
+      "documentation": "Documentatie",
+      "create": "Mag projecten aanmaken",
+      "createHintAll": "Ook nieuwe documentatie.",
+      "createHintSome": "Wat het aanmaakt komt op zijn lijst."
     }
   },
   "kit": {

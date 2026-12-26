@@ -115,7 +115,16 @@
       "on": "{{name}} peut maintenant supprimer et déplacer",
       "off": "{{name}} ne peut plus supprimer ni déplacer"
     },
-    "expired": "A expiré le"
+    "expired": "A expiré le",
+    "projects": {
+      "all": "Tous les projets",
+      "noneLeft": "Ses projets n’y sont plus : il ne voit rien.",
+      "change": "Modifier",
+      "changeOf": "Modifier les projets de « {{name}} »",
+      "title": "Projets de « {{name}} »",
+      "saved": "Projets mis à jour",
+      "noCreate": "Ne crée pas de projets"
+    }
   },
   "access": {
     "levels": {
@@ -143,6 +152,21 @@
       "label": "Peut supprimer et déplacer",
       "hint": "Ce qu’il supprime va à la corbeille, d’où vous pouvez le récupérer. Déplacer comprend les tableaux et les pages vers un autre projet, les cartes vers un autre tableau et les pièces jointes vers une autre carte ou page.",
       "needsWrite": "Nécessite la lecture et l’écriture dans un domaine."
+    },
+    "projects": {
+      "label": "Projets",
+      "group": "Projets auxquels il accède",
+      "all": "Tous",
+      "some": "Certains",
+      "hintAll": "Tous, y compris ceux que vous créerez ensuite.",
+      "hintSome": "Seulement les projets cochés. Ceux créés ensuite n’en font pas partie.",
+      "list": "Projets à choisir",
+      "empty": "Cet espace n’a pas encore de projets.",
+      "pickOne": "Cochez au moins un projet.",
+      "documentation": "Documentation",
+      "create": "Peut créer des projets",
+      "createHintAll": "De la documentation aussi.",
+      "createHintSome": "Ceux qu’il crée rejoignent sa liste."
     }
   },
   "kit": {

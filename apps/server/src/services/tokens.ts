@@ -3,7 +3,8 @@ import { SCOPES, tokenCreateInput, tokenUpdateInput } from '@orqevio/shared'
 import { and, desc, eq, gt, isNull, or } from 'drizzle-orm'
 import type { Actor, AgentActor } from '../auth/actor'
 import { randomToken, sha256 } from '../auth/crypto'
-import { apiTokens, workspaceMembers, workspaces } from '../db/schema'
+import { inList } from '../db/in-list'
+import { apiTokens, projects, workspaceMembers, workspaces } from '../db/schema'
 import { badRequest, notFound } from '../lib/errors'
 import { parse } from '../lib/validate'
 import type { Access } from './access'
@@ -20,13 +21,25 @@ export function consistentScopes(requested: Iterable<Scope>): Scope[] {
   return SCOPES.filter((s) => set.has(s))
 }
 
-const toTokenDTO = (t: typeof apiTokens.$inferSelect, workspaceName: string): TokenDTO => ({
+/** Those of an access's projects that are there now, by id. */
+type Names = ReadonlyMap<string, { name: string; position: string }>
+
+const toTokenDTO = (t: typeof apiTokens.$inferSelect, workspaceName: string, names: Names): TokenDTO => ({
   id: t.id,
   name: t.name,
   workspaceId: t.workspaceId,
   workspaceName,
   prefix: t.prefix,
   scopes: t.scopes.filter((s): s is Scope => (SCOPES as readonly string[]).includes(s)),
+  projectIds: t.projectIds,
+  // As in the sidebar; one in the trash is left out, and comes back with it.
+  projects:
+    t.projectIds &&
+    t.projectIds
+      .flatMap((id) => (names.has(id) ? [{ id, ...names.get(id)! }] : []))
+      .sort((a, b) => (a.position < b.position ? -1 : a.position > b.position ? 1 : 0))
+      .map(({ id, name }) => ({ id, name })),
+  createProjects: t.createProjects ?? true,
   createdAt: t.createdAt.toISOString(),
   lastUsedAt: t.lastUsedAt?.toISOString() ?? null,
   expiresAt: t.expiresAt?.toISOString() ?? null,
@@ -42,6 +55,23 @@ export class TokenService {
     private readonly access: Access,
   ) {}
 
+  private async names(rows: Array<typeof apiTokens.$inferSelect>): Promise<Names> {
+    const ids = [...new Set(rows.flatMap((r) => r.projectIds ?? []))]
+    if (ids.length === 0) return new Map()
+    const found = await this.deps.db.select({ id: projects.id, name: projects.name, position: projects.position }).from(projects).where(inList(projects.id, ids))
+    return new Map(found.map(({ id, ...project }) => [id, project]))
+  }
+
+  /** The chosen projects, each once: all of the workspace, or among those the access already had. */
+  async projectsOfWorkspace(workspaceId: string, chosen: string[] | null | undefined, had: string[] | null = null) {
+    if (!chosen) return null
+    const ids = [...new Set(chosen)]
+    const found = await this.deps.db.select({ id: projects.id }).from(projects).where(and(eq(projects.workspaceId, workspaceId), inList(projects.id, ids)))
+    const known = new Set([...found.map((p) => p.id), ...(had ?? [])])
+    if (ids.some((id) => !known.has(id))) throw badRequest('The projects must belong to the workspace')
+    return ids
+  }
+
   async list(actor: Actor): Promise<TokenDTO[]> {
     this.access.requireUser(actor)
     const rows = await this.deps.db
@@ -50,7 +80,8 @@ export class TokenService {
       .innerJoin(workspaces, eq(workspaces.id, apiTokens.workspaceId))
       .where(eq(apiTokens.userId, actor.userId))
       .orderBy(desc(apiTokens.createdAt))
-    return rows.map((r) => toTokenDTO(r.token, r.workspaceName))
+    const names = await this.names(rows.map((r) => r.token))
+    return rows.map((r) => toTokenDTO(r.token, r.workspaceName, names))
   }
 
   async create(actor: Actor, input: unknown): Promise<CreatedTokenDTO> {
@@ -61,6 +92,7 @@ export class TokenService {
     const scopes = consistentScopes(data.scopes)
     // "organize" alone gives nothing to read or write, so nothing to delete or move either.
     if (scopes.length === 0) throw badRequest('Allow at least read access to tasks or docs: "organize" alone gives none')
+    const projectIds = await this.projectsOfWorkspace(data.workspaceId, data.projectIds)
     const [row] = await this.deps.db
       .insert(apiTokens)
       .values({
@@ -70,21 +102,24 @@ export class TokenService {
         tokenHash: sha256(token),
         prefix: token.slice(0, 12),
         scopes,
+        projectIds,
+        createProjects: data.createProjects ?? null,
         expiresAt: data.expiresInDays ? new Date(Date.now() + data.expiresInDays * 86_400_000) : null,
       })
       .returning()
     const [w] = await this.deps.db.select({ name: workspaces.name }).from(workspaces).where(eq(workspaces.id, data.workspaceId))
-    return { ...toTokenDTO(row!, w!.name), token }
+    return { ...toTokenDTO(row!, w!.name, await this.names([row!])), token }
   }
 
   /**
-   * Renames a token or an OAuth connection, or lets it delete and move things, or stops it. Tokens
-   * made before this permission existed don't have it until their owner turns it on. Nothing else
-   * of an access changes once made: for other permissions or another date, a new one is safer.
+   * Renames a token or an OAuth connection, lets it delete and move things or stops it, and says
+   * which projects it reaches and whether it creates them. Tokens made before "delete and move"
+   * existed don't have it until their owner turns it on. Nothing else of an access changes once
+   * made: for other permissions or another date, a new one is safer.
    */
   async update(actor: Actor, tokenId: string, input: unknown): Promise<TokenDTO> {
     this.access.requireUser(actor)
-    const { name, organize } = parse(tokenUpdateInput, input)
+    const { name, organize, projectIds, createProjects } = parse(tokenUpdateInput, input)
     const [current] = await this.deps.db
       .select({ token: apiTokens, workspaceName: workspaces.name })
       .from(apiTokens)
@@ -94,12 +129,18 @@ export class TokenService {
     const known = current.token.scopes.filter((s): s is Scope => (SCOPES as readonly string[]).includes(s))
     if (organize && !known.includes('tasks:write') && !known.includes('docs:write')) throw badRequest('Only a token that can make changes can also delete and move')
     const scopes = organize === undefined ? undefined : consistentScopes(organize ? [...known, 'organize'] : known.filter((s) => s !== 'organize'))
+    const chosen = projectIds === undefined ? undefined : await this.projectsOfWorkspace(current.token.workspaceId, projectIds, current.token.projectIds)
     const [row] = await this.deps.db
       .update(apiTokens)
-      .set({ ...(name !== undefined && { name }), ...(scopes && { scopes }) })
+      .set({
+        ...(name !== undefined && { name }),
+        ...(scopes && { scopes }),
+        ...(chosen !== undefined && { projectIds: chosen }),
+        ...(createProjects !== undefined && { createProjects }),
+      })
       .where(eq(apiTokens.id, tokenId))
       .returning()
-    return toTokenDTO(row!, current.workspaceName)
+    return toTokenDTO(row!, current.workspaceName, await this.names([row!]))
   }
 
   async revoke(actor: Actor, tokenId: string) {
@@ -152,6 +193,8 @@ export class TokenService {
       name: t.name,
       workspaceId: t.workspaceId,
       scopes: new Set(t.scopes.filter((s): s is Scope => (SCOPES as readonly string[]).includes(s) && (!only || only.includes(s)))),
+      projects: t.projectIds && new Set(t.projectIds),
+      createProjects: t.createProjects ?? true,
     }
   }
 }
