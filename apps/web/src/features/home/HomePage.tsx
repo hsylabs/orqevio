@@ -5,6 +5,7 @@ import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ActivityList } from '../../components/ActivityList'
+import { Joined } from '../../components/Joined'
 import { Phrases, withoutMarks } from '../../components/Phrases'
 import { get } from '../../lib/api'
 import { cn } from '../../lib/cn'
@@ -106,7 +107,7 @@ export function HomePage() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13.5px] font-medium">{c.title}</span>
                         <span className="block truncate text-[12px] text-ink-3">
-                          {c.projectName} · {c.boardName} · {c.columnName}
+                          <Joined parts={[c.projectName, c.boardName, c.columnName]} />
                         </span>
                       </span>
                       {c.dueAt && <DueChip dueAt={c.dueAt} />}

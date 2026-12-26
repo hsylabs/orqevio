@@ -144,10 +144,10 @@ export const th: Messages = {
   badAddress: (address) => `“${address}” ไม่ใช่ที่อยู่: ให้ใช้ที่อยู่ที่คุณเปิดในเบราว์เซอร์`,
   notOrqevio: (origin) => `ไม่มีอินสแตนซ์ Orqevio ตอบกลับที่ ${origin}`,
   otherCopy: (origin, other, name) => `${origin} คืออินสแตนซ์ “${other}” ไม่ใช่ “${name}”`,
-  copyUnreachable: (origin, detail) => `เชื่อมต่ออินสแตนซ์ของคุณที่ ${origin} ไม่ได้ (${detail}) ไม่มีอะไรถูกลบ`,
+  copyUnreachable: (origin, detail) => `เชื่อมต่ออินสแตนซ์ของคุณที่ ${origin} ไม่ได้ (${detail})`,
   authorizingCopy: 'กำลังให้สิทธิ์อินสแตนซ์จากบัญชี Cloudflare ของคุณ และรอการตอบกลับ (ไม่กี่วินาที)…',
-  waitingForCopy: (minutes) => `อินสแตนซ์ของคุณยังไม่ได้รับสิทธิ์: บางครั้ง Cloudflare ใช้เวลาหลายนาที กำลังรอต่อ (สูงสุด ${minutes} นาที) ยังไม่มีอะไรถูกลบ`,
-  notThisAccount: (origin, name) => `${origin} ไม่ใช่อินสแตนซ์ “${name}” ของบัญชี Cloudflare นี้: ที่อยู่นี้ไม่ได้รับสิทธิ์ที่ให้ไป ไม่มีอะไรถูกลบ`,
+  waitingForCopy: (minutes) => `อินสแตนซ์ของคุณยังไม่ได้รับสิทธิ์: บางครั้ง Cloudflare ใช้เวลาหลายนาที กำลังรอต่อ (สูงสุด ${minutes} นาที)`,
+  notThisAccount: (origin, name) => `${origin} ไม่ใช่อินสแตนซ์ “${name}” ของบัญชี Cloudflare นี้: ที่อยู่นี้ไม่ได้รับสิทธิ์ที่ให้ไป`,
   copyTooOld: (updateCommand) => `อินสแตนซ์ของคุณเป็นเวอร์ชันเก่าที่ยังทำสิ่งนี้ไม่ได้ อัปเดตด้วย ${updateCommand} แล้วรันคำสั่งนี้อีกครั้ง หรือล้างบักเก็ตจากแอปหรือแดชบอร์ด`,
   copyEmptied: 'อินสแตนซ์ของคุณลบข้อมูลและไฟล์แนบของตัวเองแล้ว',
 }

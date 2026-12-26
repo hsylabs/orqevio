@@ -40,6 +40,18 @@ test('the app in Arabic is mirrored, and each block of a text keeps its own dire
     expect(starts.cut).toBe(true)
     expect(starts.inside).toBeGreaterThanOrEqual(-1)
 
+    // A line of several names keeps the app's order, whatever script its first name is in.
+    const latin = (await (await page.request.post(`/api/workspaces/${workspaceId}/projects`, { data: { name: 'Website' } })).json()) as { id: string }
+    const site = (await (await page.request.post(`/api/projects/${latin.id}/boards`, { data: { name: 'العمل' } })).json()) as { id: string }
+    const lanes = ((await (await page.request.get(`/api/boards/${site.id}`)).json()) as { columns: Array<{ id: string }> }).columns
+    const due = (await (await page.request.post(`/api/columns/${lanes[0]!.id}/cards`, { data: { title: 'Landing page' } })).json()) as { id: string }
+    expect((await page.request.patch(`/api/cards/${due.id}`, { data: { dueAt: new Date(Date.now() + 86_400_000).toISOString() } })).ok()).toBe(true)
+    await page.goto(`/w/${workspaceId}`)
+    const names = page.getByRole('link', { name: /Landing page/ }).locator('bdi')
+    await expect(names).toHaveCount(3)
+    expect((await names.nth(0).boundingBox())!.x).toBeGreaterThan((await names.nth(2).boundingBox())!.x)
+    await page.goto(`/w/${workspaceId}/b/${board.id}`)
+
     // The card opens from the other side.
     await page.getByRole('button', { name: title }).first().click()
     const sheet = page.getByRole('dialog')

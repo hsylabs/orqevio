@@ -177,7 +177,7 @@ describe('backups', () => {
     const visitor = new Client(h)
     // Only with the installer's token, and only when asked to.
     expect((await visitor.post('/api/uninstall', { token: 'x'.repeat(58), deleteBackups: true })).status).toBe(403)
-    expect((await visitor.post('/api/uninstall', { token })).body.backups.kept).toBe(true)
+    expect((await visitor.post('/api/uninstall', { token })).status).toBe(410)
     expect((await h.backups!.list('snapshots/')).length).toBeGreaterThan(0)
 
     const done = await visitor.post('/api/uninstall', { token, deleteBackups: true })

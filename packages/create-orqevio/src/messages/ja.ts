@@ -145,10 +145,10 @@ Cloudflareアカウントが必要です（無料プランで十分です）。�
   badAddress: (address) => `「${address}」はアドレスではありません。ブラウザーで開いているアドレスを使ってください。`,
   notOrqevio: (origin) => `${origin}ではOrqevioが応答しません。`,
   otherCopy: (origin, other, name) => `${origin}は「${other}」で、「${name}」ではありません。`,
-  copyUnreachable: (origin, detail) => `${origin}のOrqevioに接続できませんでした（${detail}）。何も削除していません。`,
+  copyUnreachable: (origin, detail) => `${origin}のOrqevioに接続できませんでした（${detail}）。`,
   authorizingCopy: 'CloudflareアカウントからOrqevioに許可を与え、応答を待っています（数秒かかります）…',
-  waitingForCopy: (minutes) => `Orqevioにまだ許可が届いていません。Cloudflareでは数分かかることがあります。最大${minutes}分まで待ちます。まだ何も削除していません。`,
-  notThisAccount: (origin, name) => `${origin}はこのCloudflareアカウントの「${name}」ではありません（許可が届きませんでした）。何も削除していません。`,
+  waitingForCopy: (minutes) => `Orqevioにまだ許可が届いていません。Cloudflareでは数分かかることがあります。最大${minutes}分まで待ちます。`,
+  notThisAccount: (origin, name) => `${origin}はこのCloudflareアカウントの「${name}」ではありません（許可が届きませんでした）。`,
   copyTooOld: (updateCommand) => `お使いのOrqevioは以前のバージョンのため、この操作に対応していません。${updateCommand}で更新してからもう一度このコマンドを実行するか、アプリまたはダッシュボードでバケットを空にしてください。`,
   copyEmptied: 'Orqevioがデータと添付ファイルを削除しました。',
 }

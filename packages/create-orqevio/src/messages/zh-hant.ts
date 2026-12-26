@@ -145,10 +145,10 @@ export const zhHant: Messages = {
   badAddress: (address) => `「${address}」不是網址：請使用你在瀏覽器中開啟的那個網址。`,
   notOrqevio: (origin) => `${origin} 上沒有 Orqevio 站台回應。`,
   otherCopy: (origin, other, name) => `${origin} 是站台「${other}」，不是「${name}」。`,
-  copyUnreachable: (origin, detail) => `無法連上你位於 ${origin} 的站台（${detail}）。沒有刪除任何內容。`,
+  copyUnreachable: (origin, detail) => `無法連上你位於 ${origin} 的站台（${detail}）。`,
   authorizingCopy: '正在透過你的 Cloudflare 帳號授權站台，並等待它回應（需要幾秒鐘）…',
-  waitingForCopy: (minutes) => `你的站台還沒收到授權：Cloudflare 有時需要幾分鐘。繼續等待中（最多 ${minutes} 分鐘）；目前還沒有刪除任何內容。`,
-  notThisAccount: (origin, name) => `${origin} 不是這個 Cloudflare 帳號的站台「${name}」：它沒有收到授權。沒有刪除任何內容。`,
+  waitingForCopy: (minutes) => `你的站台還沒收到授權：Cloudflare 有時需要幾分鐘。繼續等待中（最多 ${minutes} 分鐘）。`,
+  notThisAccount: (origin, name) => `${origin} 不是這個 Cloudflare 帳號的站台「${name}」：它沒有收到授權。`,
   copyTooOld: (updateCommand) => `你的站台是較舊的版本，無法執行這項操作。請用 ${updateCommand} 更新後重新執行這個指令，或在應用程式或儀表板中清空儲存貯體。`,
   copyEmptied: '你的站台已刪除它的資料和附件。',
 }

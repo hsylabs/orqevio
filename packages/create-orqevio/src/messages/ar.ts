@@ -146,10 +146,10 @@ export const ar: Messages = {
   badAddress: (address) => `«${address}» ليس عنوانًا: استخدم العنوان الذي تفتحه في المتصفح.`,
   notOrqevio: (origin) => `لا يوجد مثيل من Orqevio يستجيب على ${origin}.`,
   otherCopy: (origin, other, name) => `العنوان ${origin} هو للمثيل «${other}»، وليس «${name}».`,
-  copyUnreachable: (origin, detail) => `تعذّر الوصول إلى مثيلك على ${origin} (${detail}). لم يُحذف شيء.`,
+  copyUnreachable: (origin, detail) => `تعذّر الوصول إلى مثيلك على ${origin} (${detail}).`,
   authorizingCopy: 'جارٍ تفويض مثيلك من حسابك على Cloudflare وانتظار استجابته (بضع ثوانٍ)…',
-  waitingForCopy: (minutes) => `لم يتلقَّ مثيلك التفويض بعد: قد يستغرق Cloudflare أحيانًا بضع دقائق. ما زال الانتظار مستمرًا (حتى ${minutes} دقائق)؛ لم يُحذف شيء بعد.`,
-  notThisAccount: (origin, name) => `العنوان ${origin} ليس للمثيل «${name}» في حساب Cloudflare هذا: فهو لم يتلقَّ التفويض. لم يُحذف شيء.`,
+  waitingForCopy: (minutes) => `لم يتلقَّ مثيلك التفويض بعد: قد يستغرق Cloudflare أحيانًا بضع دقائق. ما زال الانتظار مستمرًا (حتى ${minutes} دقائق).`,
+  notThisAccount: (origin, name) => `العنوان ${origin} ليس للمثيل «${name}» في حساب Cloudflare هذا: فهو لم يتلقَّ التفويض.`,
   copyTooOld: (updateCommand) => `مثيلك من إصدار أقدم لا يستطيع فعل ذلك. حدّثه باستخدام ${updateCommand} وشغّل هذا الأمر مجددًا، أو أفرغ الحاوية من التطبيق أو من لوحة التحكم.`,
   copyEmptied: 'حذف مثيلك بياناته ومرفقاته.',
 }

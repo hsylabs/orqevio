@@ -145,10 +145,10 @@ export const zhHans: Messages = {
   badAddress: (address) => `“${address}”不是一个网址：请使用你在浏览器中打开的那个地址。`,
   notOrqevio: (origin) => `${origin} 上没有 Orqevio 实例响应。`,
   otherCopy: (origin, other, name) => `${origin} 是实例“${other}”，而不是“${name}”。`,
-  copyUnreachable: (origin, detail) => `无法连接到 ${origin} 上的实例（${detail}）。未删除任何内容。`,
+  copyUnreachable: (origin, detail) => `无法连接到 ${origin} 上的实例（${detail}）。`,
   authorizingCopy: '正在通过你的 Cloudflare 账户为实例授权，并等待它响应（需要几秒钟）…',
-  waitingForCopy: (minutes) => `你的实例还没有收到授权：Cloudflare 有时需要几分钟。继续等待中（最长 ${minutes} 分钟）；目前尚未删除任何内容。`,
-  notThisAccount: (origin, name) => `${origin} 不是此 Cloudflare 账户中的实例“${name}”：它没有收到授权。未删除任何内容。`,
+  waitingForCopy: (minutes) => `你的实例还没有收到授权：Cloudflare 有时需要几分钟。继续等待中（最长 ${minutes} 分钟）。`,
+  notThisAccount: (origin, name) => `${origin} 不是此 Cloudflare 账户中的实例“${name}”：它没有收到授权。`,
   copyTooOld: (updateCommand) => `你的实例版本较旧，无法执行此操作。请用 ${updateCommand} 更新后重新运行本命令，或在应用或控制台中清空存储桶。`,
   copyEmptied: '你的实例已删除其数据和附件。',
 }

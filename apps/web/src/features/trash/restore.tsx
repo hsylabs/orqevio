@@ -15,6 +15,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
+import { Joined } from '../../components/Joined'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { Dialog } from '../../components/ui/Dialog'
@@ -991,7 +992,7 @@ function CardSearch({ workspaceId, value, onChange }: { workspaceId: string; val
                 className={cn('flex w-full flex-col items-start rounded-[8px] px-2 py-1.5 text-start hover:bg-hover', value === r.id && 'bg-accent-soft')}
               >
                 <span className="truncate font-medium">{r.title || t('common:untitled')}</span>
-                <span className="truncate text-[12px] text-ink-3">{[r.projectName, r.boardName, r.columnName].filter(Boolean).join(' › ')}</span>
+                <span className="truncate text-[12px] text-ink-3"><Joined parts={[r.projectName, r.boardName, r.columnName]} separator=" › " /></span>
               </button>
             </li>
           ))}

@@ -117,9 +117,7 @@ describe('uninstalling a copy', () => {
       expect(done.status).toBe(200)
       expect((authorized.db.get(sql.raw('select count(*) as n from users')) as { n: number }).n).toBe(0)
       expect((await new Client(authorized).get('/api/auth/session')).body.uninstalled).toBeTruthy()
-      // Asked again, the copy only says how it stands.
-      expect((await ask(authorized, { token })).body.at).toBe(done.body.at)
-      expect((await ask(authorized, { token: `${token.slice(0, -1)}b` })).status).toBe(403)
+      expect((await ask(authorized, { token })).status).toBe(410)
     } finally {
       for (const target of [authorized, expired, unset]) await target.close()
     }

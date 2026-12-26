@@ -65,9 +65,10 @@ async function run(argv: string[], answers: string[] | null = null, language: La
  * Stands in for a running copy in a Cloudflare account. It uninstalls only with the token the
  * installer deployed as its Worker secret in that same account (read back from the fake Wrangler's
  * state), and uninstalling empties the fake Wrangler's bucket, as the real copy empties R2.
- * `lagging` answers are refused as if the secret had not reached the copy yet.
+ * `lagging` answers are refused as if the secret had not reached the copy yet; past `allowed` of
+ * them, the copy says there have been too many attempts.
  */
-function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0, keptBackups = false, old = false } = {}) {
+function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0, allowed = Number.POSITIVE_INFINITY, keptBackups = false, old = false } = {}) {
   const requests: Array<{ origin: string; path: string; body: Record<string, unknown> | null }> = []
   const respond = (status: number, data: unknown) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } })
   // `keptBackups`: already uninstalled from Settings, keeping them. `old`: a version that then only answers 410.
@@ -84,7 +85,10 @@ function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0, keptBackups = 
     if (url.pathname === '/api/uninstall') {
       if (uninstalled && old) return respond(410, { error: { code: 'uninstalled' } })
       const secret = deployedSecrets(account, name).ORQEVIO_UNINSTALL_TOKEN
-      if (!secret || body?.token !== secret || refused++ < lagging) return respond(403, { error: { code: 'uninstall_not_authorized' } })
+      if (!secret || body?.token !== secret || refused++ < lagging) {
+        if (refused > allowed) return respond(429, { error: { code: 'rate_limited' } })
+        return respond(403, { error: { code: 'uninstall_not_authorized' } })
+      }
       uninstalled = true
       kept = !body?.deleteBackups
       // Like the copy: the attachments go, and its backups only when asked.
@@ -425,8 +429,18 @@ describe('create-orqevio', () => {
     const result = await run(['uninstall', '--name', 'ana'], ['ana', 'ana.ana.workers.dev'], 'es', { fetch: copy.impl })
     expect(result.code).toBe(0)
     expect(result.out.match(/todavía no ha recibido la autorización/g)).toHaveLength(1)
-    expect(result.out).toContain('Sigo esperando (hasta 1 minutos); no se ha borrado nada todavía')
+    expect(result.out).toContain('Sigo esperando (hasta 1 minutos).')
     expect(copy.calls.filter((c) => c.path === '/api/uninstall')).toHaveLength(7)
+    expect(JSON.parse(readFileSync(state, 'utf8'))).toMatchObject({ exists: false })
+  })
+
+  it('goes on waiting when the copy says there were too many attempts', async () => {
+    setState({ exists: true, bucket: 'full' })
+    const copy = fakeCopy({ lagging: 4, allowed: 2 })
+    const result = await run(['uninstall', '--name', 'ana'], ['ana', 'ana.ana.workers.dev'], 'es', { fetch: copy.impl })
+    expect(result.code).toBe(0)
+    expect(result.err).not.toContain('HTTP 429')
+    expect(copy.calls.filter((c) => c.path === '/api/uninstall')).toHaveLength(5)
     expect(JSON.parse(readFileSync(state, 'utf8'))).toMatchObject({ exists: false })
   })
 

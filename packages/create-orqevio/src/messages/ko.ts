@@ -146,10 +146,10 @@ Cloudflare 계정이 필요해요(무료 요금제로 충분해요). 처음에�
   badAddress: (address) => `‘${address}’ 값은 주소가 아니에요. 브라우저에서 여는 주소를 입력하세요.`,
   notOrqevio: (origin) => `${origin}에서 응답하는 Orqevio 인스턴스가 없어요.`,
   otherCopy: (origin, other, name) => `${origin}에 있는 것은 ‘${other}’ 인스턴스이며, ‘${name}’ 인스턴스가 아니에요.`,
-  copyUnreachable: (origin, detail) => `${origin}의 인스턴스에 연결하지 못했어요(${detail}). 아무것도 삭제하지 않았어요.`,
+  copyUnreachable: (origin, detail) => `${origin}의 인스턴스에 연결하지 못했어요(${detail}).`,
   authorizingCopy: 'Cloudflare 계정에서 인스턴스에 권한을 부여하고 응답을 기다리는 중(몇 초 걸려요)…',
-  waitingForCopy: (minutes) => `인스턴스에 아직 권한이 전달되지 않았어요. Cloudflare에서는 몇 분 걸릴 때도 있어요. 최대 ${minutes}분까지 계속 기다려요. 아직 아무것도 삭제하지 않았어요.`,
-  notThisAccount: (origin, name) => `${origin}에 있는 것은 이 Cloudflare 계정의 ‘${name}’ 인스턴스가 아니에요. 권한이 전달되지 않았어요. 아무것도 삭제하지 않았어요.`,
+  waitingForCopy: (minutes) => `인스턴스에 아직 권한이 전달되지 않았어요. Cloudflare에서는 몇 분 걸릴 때도 있어요. 최대 ${minutes}분까지 계속 기다려요.`,
+  notThisAccount: (origin, name) => `${origin}에 있는 것은 이 Cloudflare 계정의 ‘${name}’ 인스턴스가 아니에요. 권한이 전달되지 않았어요.`,
   copyTooOld: (updateCommand) => `인스턴스가 이전 버전이라 이 작업을 할 수 없어요. ${updateCommand} 명령으로 업데이트한 뒤 이 명령을 다시 실행하거나, 앱 또는 대시보드에서 버킷을 비우세요.`,
   copyEmptied: '인스턴스가 데이터와 첨부 파일을 삭제했어요.',
 }

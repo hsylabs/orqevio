@@ -206,7 +206,7 @@
   }
   /* A name cut short loses its end, not its beginning: an English title in an Arabic screen
      is read in its own direction, and stays on the side the others are on. */
-  html[dir='rtl'] .truncate:not(code) {
+  html[dir='rtl'] .truncate:not(code, :has(bdi)) {
     unicode-bidi: plaintext;
     text-align: right;
   }

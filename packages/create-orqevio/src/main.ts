@@ -527,8 +527,10 @@ async function emptyThroughCopy(name: string, message: string, env: Record<strin
         return true
       }
       const elapsed = Date.now() - started
-      if (result.reason === 'not-authorized' && elapsed < wait.timeoutMs) {
-        const slow = elapsed >= wait.slowAfterMs
+      // The copy allows few attempts an hour: it is waited for all the same, slowly, as the
+      // version that brings it the secret starts counting from zero.
+      if ((result.reason === 'not-authorized' || result.reason === 'throttled') && elapsed < wait.timeoutMs) {
+        const slow = elapsed >= wait.slowAfterMs || result.reason === 'throttled'
         if (slow && !saidWaiting) {
           io.out(m.waitingForCopy(Math.ceil(wait.timeoutMs / 60_000)))
           saidWaiting = true
@@ -538,7 +540,7 @@ async function emptyThroughCopy(name: string, message: string, env: Record<strin
       }
       if (result.reason === 'not-authorized') io.err(m.notThisAccount(origin, name))
       else if (result.reason === 'too-old') io.err(m.copyTooOld(`npx create-orqevio@latest update${nameFlag(name)}`))
-      else if (result.reason === 'unreachable') io.err(m.copyUnreachable(origin, result.detail ?? ''))
+      else if (result.reason === 'unreachable' || result.reason === 'throttled') io.err(m.copyUnreachable(origin, result.detail ?? ''))
       else io.err(result.reason === 'other-copy' ? m.otherCopy(origin, result.detail ?? '', name) : m.notOrqevio(origin))
       if (result.reason === 'other-copy' || result.reason === 'not-orqevio') break
       return false

@@ -5,7 +5,7 @@
 
 export type EmptyResult =
   | { ok: true; already: boolean }
-  | { ok: false; reason: 'not-orqevio' | 'other-copy' | 'not-authorized' | 'too-old' | 'unreachable'; detail?: string }
+  | { ok: false; reason: 'not-orqevio' | 'other-copy' | 'not-authorized' | 'throttled' | 'too-old' | 'unreachable'; detail?: string }
 
 /** The origin of an address the person typed, or null when it is not one. */
 export function copyOrigin(address: string) {
@@ -54,5 +54,6 @@ export async function emptyCopy(origin: string, name: string, token: string, fet
   if (uninstall.res.status === 410) return { ok: true, already: true }
   if (uninstall.res.status === 404) return { ok: false, reason: 'too-old' }
   if (uninstall.res.status === 403) return { ok: false, reason: 'not-authorized' }
+  if (uninstall.res.status === 429) return { ok: false, reason: 'throttled', detail: 'HTTP 429' }
   return { ok: false, reason: 'unreachable', detail: `HTTP ${uninstall.res.status}` }
 }
