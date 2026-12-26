@@ -103,7 +103,13 @@ const WORKSPACE_NAMES: Record<Locale, string> = {
 /** The first workspace of a copy, named after its owner's first name. */
 export function defaultWorkspaceName(locale: Locale, firstName: string) {
   // French elides "de" before a vowel: "Espace d’Anne". Names starting with h vary, so they keep "de".
-  const template = locale === 'fr' && /^[aeiouyàâäæéèêëîïôöœùûü]/i.test(firstName) ? 'Espace d’{name}' : WORKSPACE_NAMES[locale]
+  // Swedish adds no genitive "s" after s, x or z: "Lars arbetsyta".
+  const template =
+    locale === 'fr' && /^[aeiouyàâäæéèêëîïôöœùûü]/i.test(firstName)
+      ? 'Espace d’{name}'
+      : locale === 'sv' && /[sxz]$/i.test(firstName)
+        ? '{name} arbetsyta'
+        : WORKSPACE_NAMES[locale]
   return template.replace('{name}', firstName)
 }
 

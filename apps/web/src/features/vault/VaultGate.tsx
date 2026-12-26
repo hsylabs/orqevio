@@ -272,7 +272,7 @@ function VaultRecover({ userId, onBack }: { userId: string; onBack: () => void }
   return (
     <GateLayout title={t('gate.recover.title')} subtitle={t('gate.recover.subtitle')}>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <Field label={t('gate.recover.recoveryKey')} value={recovery} onChange={(e) => setRecovery(e.target.value)} placeholder={t('gate.recover.recoveryKeyPlaceholder')} autoFocus spellCheck={false} autoComplete="off" className="[&_input]:font-mono [&_input]:uppercase" />
+        <Field label={t('gate.recover.recoveryKey')} value={recovery} onChange={(e) => setRecovery(e.target.value)} placeholder={t('gate.recover.recoveryKeyPlaceholder')} autoFocus spellCheck={false} autoComplete="off" lang="en" className="[&_input]:font-mono [&_input]:uppercase" />
         <PasswordInput label={t('master.new')} value={password} onChange={setPassword} autoComplete="new-password" />
         <StrengthMeter password={password} />
         <PasswordInput label={t('master.repeatNew')} value={confirm} onChange={setConfirm} autoComplete="new-password" error={error} />
