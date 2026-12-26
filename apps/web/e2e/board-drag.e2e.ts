@@ -79,6 +79,7 @@ test('with the completed cards hidden, the same move works and the hidden ones s
     expect((await page.request.patch(`/api/cards/${made.id}`, { data: { completed: true } })).status()).toBe(200)
     done.push(made.id)
   }
+  await expect(page.getByRole('button', { name: 'Terminada 1', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Filtrar' }).click()
   await page.getByRole('switch', { name: 'Ocultar completadas' }).click()
   await page.keyboard.press('Escape')
@@ -107,6 +108,25 @@ test('a card dropped on one of a long column takes its place there', async ({ pa
   await frames(page)
   await drop(page, ids['0-0']!)
   expect((await cardsIn(page, boardId, columns[1]!.id)).indexOf(ids['0-0']!)).toBe(3)
+})
+
+test('with the keyboard, a card crosses a board wider than the screen, column by column', async ({ page }) => {
+  const { boardId, columns, column, ids } = await board(page, [[long(3), long(14)], [long(20), long(2)], [long(9)]])
+  await page.setViewportSize({ width: 700, height: 700 })
+  const card = page.getByRole('button', { name: `Card 0-1 ${long(14)}`, exact: true })
+  await card.focus()
+  await page.keyboard.press('Space')
+  // The keyboard drag listens for the arrows from the next task on, once it has said it started.
+  await expect(page.getByRole('status').filter({ hasText: /Has cogido|columna «/ })).toBeVisible()
+  await frames(page)
+  for (const index of [1, 2]) {
+    await page.keyboard.press('ArrowRight')
+    await expect(column(index).getByRole('button', { name: `Card 0-1 ${long(14)}`, exact: true })).toBeVisible()
+  }
+  const moved = page.waitForResponse((response) => response.url().endsWith(`/cards/${ids['0-1']}/move`))
+  await page.keyboard.press('Space')
+  expect((await moved).status()).toBe(200)
+  expect(await cardsIn(page, boardId, columns[2]!.id)).toContain(ids['0-1'])
 })
 
 test('a screen that fails to load says so, and reloading brings it back', async ({ page, consoleErrors }) => {
