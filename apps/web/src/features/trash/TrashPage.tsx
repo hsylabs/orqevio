@@ -405,7 +405,7 @@ function Row({ info, depth, expandable, covered, actions }: { info: RowInfo; dep
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex min-w-0 items-baseline gap-2">
-          <span className="max-w-[55%] shrink-0 truncate text-[14px] font-semibold max-sm:max-w-full max-sm:shrink">{name}</span>
+          <span dir="auto" className="max-w-[55%] shrink-0 truncate text-[14px] font-semibold max-sm:max-w-full max-sm:shrink">{name}</span>
           <span className="min-w-0 truncate text-[12.5px] text-ink-3 max-sm:hidden">
             {details}
             {(status || soon) && <span className="text-warn"> · {[status, soon].filter(Boolean).join(' · ')}</span>}

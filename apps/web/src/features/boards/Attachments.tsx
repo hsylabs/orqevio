@@ -81,7 +81,7 @@ export function Attachments({ items, target, onChanged }: { items: AttachmentDTO
             </span>
           )}
           <span className="min-w-0 flex-1">
-            <a href={named(a)} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-medium hover:underline">
+            <a href={named(a)} target="_blank" rel="noopener noreferrer" dir="auto" className="block truncate text-[13px] font-medium hover:underline">
               {a.filename}
             </a>
             <span className="text-[11.5px] text-ink-3">{bytes(a.size)}</span>

@@ -94,7 +94,7 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
                 {project.boards.map((board) => (
                   <button key={board.id} type="button" data-board={board.id} className={ROW} onClick={() => pick(board.id)}>
                     <SquareKanban className="size-4 shrink-0 text-ink-3" />
-                    <span className="min-w-0 truncate font-medium">{board.name}</span>
+                    <span dir="auto" className="min-w-0 truncate font-medium">{board.name}</span>
                   </button>
                 ))}
               </section>
@@ -117,7 +117,7 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
               target.data.columns.map((column) => (
                 <button key={column.id} type="button" data-column className={ROW} disabled={moving} onClick={() => void move(target.data.id, column.id)}>
                   <Columns3 className="size-4 shrink-0 text-ink-3" />
-                  <span className="min-w-0 truncate">{column.name}</span>
+                  <span dir="auto" className="min-w-0 truncate">{column.name}</span>
                 </button>
               ))
             )}

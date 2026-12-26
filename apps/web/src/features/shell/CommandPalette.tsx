@@ -96,8 +96,8 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                       onSelect={() => go(r.type === 'card' ? `${base}/b/${r.boardId}?card=${r.id}` : `${base}/d/${r.id}`)}
                       hint={r.type === 'card' ? <Joined parts={[r.archived ? t('palette.archived') : null, r.boardName, r.columnName]} /> : r.projectName}
                     >
-                      <span className="block truncate">{r.title || t('common:untitled')}</span>
-                      {r.excerpt && <span className="block truncate text-[12px] text-ink-3">{r.excerpt}</span>}
+                      <span dir="auto" className="block truncate">{r.title || t('common:untitled')}</span>
+                      {r.excerpt && <span dir="auto" className="block truncate text-[12px] text-ink-3">{r.excerpt}</span>}
                     </Item>
                   ))}
                 </Command.Group>
@@ -204,7 +204,7 @@ function Item({ value, icon, children, onSelect, hint, keywords }: { value: stri
       {/* On a phone the hint goes under the name, not beside it: there is no room for both on one line. */}
       <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-3">
         <span className="min-w-0 flex-1">{children}</span>
-        {hint && <span className="truncate text-[12px] text-ink-3 sm:max-w-[40%] sm:shrink-0">{hint}</span>}
+        {hint && <span dir={typeof hint === 'string' ? 'auto' : undefined} className="truncate text-[12px] text-ink-3 sm:max-w-[40%] sm:shrink-0">{hint}</span>}
       </span>
     </Command.Item>
   )

@@ -66,7 +66,7 @@ export function MoveBoardDialog({ open, onOpenChange, board }: { open: boolean; 
                   {monogram(p.name)}
                 </ProjectGlyph>
               </span>
-              <span className="truncate font-medium">{p.name}</span>
+              <span dir="auto" className="truncate font-medium">{p.name}</span>
             </button>
           ))}
         </div>

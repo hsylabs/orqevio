@@ -134,7 +134,7 @@ function Consent({ params, request, workspaces }: { params: Record<string, strin
           <div className="flex items-center gap-3">
             <Avatar name={client.name} kind="agent" size={36} />
             <div className="min-w-0">
-              <p className="truncate text-[14.5px] font-semibold">{client.name}</p>
+              <p dir="auto" className="truncate text-[14.5px] font-semibold">{client.name}</p>
               <p className="text-[12px] text-ink-3">{t(`consent.returnsTo.${back.kind}`, { name: back.name })}</p>
             </div>
           </div>

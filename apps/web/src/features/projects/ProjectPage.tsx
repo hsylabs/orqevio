@@ -111,7 +111,7 @@ export function ProjectPage() {
                   <li key={p.id} className="group/row flex items-center border-b border-line pe-2 transition-colors last:border-b-0 hover:bg-hover">
                     <Link to={`/w/${workspaceId}/d/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-3 ps-4">
                       <span className="w-5 text-center text-[16px]">{p.icon ?? <FileText className="size-4 text-ink-3" />}</span>
-                      <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{p.title || t('untitled', { ns: 'common' })}</span>
+                      <span dir="auto" className="min-w-0 flex-1 truncate text-[14px] font-medium">{p.title || t('untitled', { ns: 'common' })}</span>
                       {childCount(p.id) > 0 && <span className="text-[12px] text-ink-3">{t('docs.subpages', { count: childCount(p.id) })}</span>}
                     </Link>
                     <PageRowMenu page={p} className="ms-1" />
@@ -133,7 +133,7 @@ export function ProjectPage() {
                   <li key={p.id} className="group/row flex items-center border-b border-line pe-2 transition-colors last:border-b-0 hover:bg-hover">
                     <Link to={`/w/${workspaceId}/d/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-2.5 ps-4">
                       <span className="w-5 text-center text-[15px]">{p.icon ?? <FileText className="size-4 text-ink-3" />}</span>
-                      <span className="min-w-0 flex-1 truncate text-[13.5px]">{p.title || t('untitled', { ns: 'common' })}</span>
+                      <span dir="auto" className="min-w-0 flex-1 truncate text-[13.5px]">{p.title || t('untitled', { ns: 'common' })}</span>
                       <span className="shrink-0 text-[12px] text-ink-3">{relativeTime(p.updatedAt)}</span>
                     </Link>
                     <PageRowMenu page={p} className="ms-1" />

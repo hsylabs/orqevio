@@ -121,7 +121,7 @@ export function LabelChip({ label }: { label: LabelDTO }) {
   const { t } = useTranslation('boards')
   return (
     <span className={cn('label-chip', `c-${label.color}`)}>
-      <span className="truncate">{label.name || t('labels.unnamed')}</span>
+      <span dir="auto" className="truncate">{label.name || t('labels.unnamed')}</span>
     </span>
   )
 }

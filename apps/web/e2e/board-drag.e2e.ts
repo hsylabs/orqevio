@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test'
-import { createProject, expect, openNewWorkspace, test } from './helpers'
+import { OWNER_STATE, behindProxy, createProject, expect, openNewWorkspace, settle, test } from './helpers'
 
 // A card dragged where no column is under the pointer (below a short one, between two) goes to the
 // column the pointer is level with, and stays there. It used to jump back and forth between two
@@ -113,6 +113,8 @@ test('a card dropped on one of a long column takes its place there', async ({ pa
 test('with the keyboard, a card crosses a board wider than the screen, column by column', async ({ page }) => {
   const { boardId, columns, column, ids } = await board(page, [[long(3), long(14)], [long(20), long(2)], [long(9)]])
   await page.setViewportSize({ width: 700, height: 700 })
+  // The window's «resize» can reach the page after a key pressed now, and it cancels a keyboard drag.
+  await frames(page)
   const card = page.getByRole('button', { name: `Card 0-1 ${long(14)}`, exact: true })
   await card.focus()
   await page.keyboard.press('Space')
@@ -129,15 +131,21 @@ test('with the keyboard, a card crosses a board wider than the screen, column by
   expect(await cardsIn(page, boardId, columns[2]!.id)).toContain(ids['0-1'])
 })
 
-test('a screen that fails to load says so, and reloading brings it back', async ({ page, consoleErrors }) => {
-  const { column } = await board(page)
-  // The board's code cannot be fetched, as after an update while the tab was open.
-  await page.route('**/assets/BoardPage-*.js', (route) => route.abort())
-  await page.reload()
-  await expect(page.getByRole('alert').getByRole('heading', { name: 'Algo ha fallado' })).toBeVisible()
-  await page.unroute('**/assets/BoardPage-*.js')
-  await page.getByRole('button', { name: 'Recargar' }).click()
-  await expect(column(0)).toBeVisible()
-  // What the browser and the router report about the failure provoked here.
-  consoleErrors.length = 0
+test('a screen that fails to load says so, and reloading brings it back', async ({ page, browser, baseURL }) => {
+  const { columns } = await board(page)
+  // Another device, with nothing cached: WebKit answers a reload from its cache, asking nobody.
+  const device = await browser.newContext({ ...behindProxy, baseURL, storageState: OWNER_STATE, locale: 'es-ES', timezoneId: 'Europe/Madrid' })
+  try {
+    const fresh = await device.newPage()
+    await settle(fresh, baseURL!)
+    // The board's code cannot be fetched, as after an update while the tab was open.
+    await fresh.route('**/assets/BoardPage-*.js', (route) => route.abort())
+    await fresh.goto(page.url())
+    await expect(fresh.getByRole('alert').getByRole('heading', { name: 'Algo ha fallado' })).toBeVisible()
+    await fresh.unroute('**/assets/BoardPage-*.js')
+    await fresh.getByRole('button', { name: 'Recargar' }).click()
+    await expect(fresh.getByRole('region', { name: `Columna ${columns[0]!.name}` })).toBeVisible()
+  } finally {
+    await device.close()
+  }
 })

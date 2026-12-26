@@ -312,7 +312,7 @@ function RestoreManyDialog({
                   <TrashIcon kind={item.node.kind} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className={cn('truncate text-[13.5px] font-medium', !item.on && 'text-ink-3 line-through decoration-ink-4')}>{name}</p>
+                  <p dir="auto" className={cn('truncate text-[13.5px] font-medium', !item.on && 'text-ink-3 line-through decoration-ink-4')}>{name}</p>
                   <ManySummary item={item} plan={plan} stale={stale} gone={missing.has(item.node.key)} comesWith={cameWith[item.node.key] ? titleOf(cameWith[item.node.key]!) : null} />
                 </div>
                 {item.on && plan && (
@@ -779,7 +779,7 @@ function Tree({ nodes, exclude, onChange }: { nodes: TrashPlanNodeDTO[]; exclude
           <span className="text-ink-3 [&_svg]:size-3.5">
             <TrashIcon kind={n.kind} />
           </span>
-          <span className={cn('min-w-0 flex-1 truncate', !n.included && 'text-ink-3 line-through decoration-ink-4')}>{label}</span>
+          <span dir="auto" className={cn('min-w-0 flex-1 truncate', !n.included && 'text-ink-3 line-through decoration-ink-4')}>{label}</span>
           {n.earlier && <span className="shrink-0 rounded-full bg-sunken px-2 py-0.5 text-[11px] text-ink-3">{t('earlier')}</span>}
         </div>
         {below.length > 0 && expanded && <ul>{below.map((c) => branch(c, depth + 1, parentIncluded && n.included))}</ul>}
@@ -991,8 +991,8 @@ function CardSearch({ workspaceId, value, onChange }: { workspaceId: string; val
                 onClick={() => onChange(value === r.id ? '' : r.id)}
                 className={cn('flex w-full flex-col items-start rounded-[8px] px-2 py-1.5 text-start hover:bg-hover', value === r.id && 'bg-accent-soft')}
               >
-                <span className="truncate font-medium">{r.title || t('common:untitled')}</span>
-                <span className="truncate text-[12px] text-ink-3"><Joined parts={[r.projectName, r.boardName, r.columnName]} separator=" › " /></span>
+                <span dir="auto" className="truncate font-medium">{r.title || t('common:untitled')}</span>
+                <span dir={r.boardName || r.columnName ? undefined : 'auto'} className="truncate text-[12px] text-ink-3"><Joined parts={[r.projectName, r.boardName, r.columnName]} separator=" › " /></span>
               </button>
             </li>
           ))}

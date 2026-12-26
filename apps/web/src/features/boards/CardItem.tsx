@@ -110,7 +110,7 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
           {cardLabels.map((l) =>
             l.name ? (
               <span key={l.id} className={cn('label-chip', `c-${l.color}`)}>
-                <span className="truncate">{l.name}</span>
+                <span dir="auto" className="truncate">{l.name}</span>
               </span>
             ) : (
               <span key={l.id} className={cn('label-bar', `c-${l.color}`)} />
