@@ -319,6 +319,16 @@ You can also set a new `SETUP_CODE`, restart the copy and use **Lost your key?**
 
 `status` (`docker compose exec app node dist/cli.js status`, or `pnpm cli status` without Docker) shows whether the copy has been claimed, and by whom. None of this affects the vault: the server never knows its master password.
 
+### As an app
+
+Your copy can be installed as an app on a phone, a tablet or a computer, with its own icon and window. It still needs to reach your copy, and it is updated with it.
+
+- **iPhone and iPad:** open your copy in Safari, tap **Share** and choose **Add to Home Screen**.
+- **Android:** open your copy in Chrome, open the ⋮ menu and choose **Add to Home screen** → **Install**.
+- **Computer:** in Chrome or Edge, use the install icon in the address bar; in Safari on a Mac, **File → Add to Dock**.
+
+The first time, it may ask for your access key again.
+
 ## Updates
 
 Every release has a version number and release notes (`CHANGELOG.md` and the GitHub releases), and it's published to npm and as a Docker image at the same time. On startup, each copy applies its migrations. Migrations are always backward compatible and are never changed once published; a test makes sure of it.

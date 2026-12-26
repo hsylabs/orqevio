@@ -7,6 +7,7 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **Install it as an app.** Your copy can be installed on a phone, a tablet or a computer, with its own icon and window: on iPhone and iPad from Safari's Share menu (**Add to Home Screen**), on Android and on Chrome or Edge from the browser's menu or address bar, and on a Mac from Safari (**File → Add to Dock**). It still needs to reach your copy, and shows each new version without reinstalling.
 - **Agent access limited by project.** Each token and each OAuth connection now reaches either **all** the projects of its workspace, those created later included, or **only some** of them, chosen when it is created or approved and changed at any time in **Agents**.
   - A limited access finds, reads and changes nothing outside its projects, over MCP or the REST API: they are left out of lists, search and linked pages and tasks, and their ids answer as not found. It can't move anything into or out of them.
   - Since a card or a page keeps its history when it moves, a limited access can't read history (REST API), and the recent activity of a card reaches it without details or earlier titles.
