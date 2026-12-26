@@ -158,8 +158,9 @@ test('a move stays on screen when a reading of the card asked before it answers 
   await expect(items).toHaveText(['Mantas', 'Cajas', 'Cinta'])
   save()
   await expect.poll(order).toEqual(['Antes: Mantas, Cajas, Cinta', 'Después: Llaves'])
-  // A request still on its way through here would otherwise fail the next test.
-  await page.unrouteAll({ behavior: 'wait' })
+  // A request still on its way through here would otherwise fail the next test. It isn't waited
+  // for: one the app called off may never be answered (Firefox).
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
 test.describe('on a phone', () => {
