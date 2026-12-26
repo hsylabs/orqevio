@@ -58,7 +58,7 @@ export function NewProjectDialog({ open, documentation, onOpenChange }: { open: 
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title={documentation ? t('newProject.documentationTitle') : t('newProject.title')} description={t('newProject.description')}>
+    <Dialog open={open} onOpenChange={onOpenChange} title={isDocumentation ? t('newProject.documentationTitle') : t('newProject.title')} description={t('newProject.description')}>
       <form onSubmit={submit} className="flex flex-col gap-5">
         <Field label={t('newProject.name')} value={name} onChange={(e) => setName(e.target.value)} placeholder={isDocumentation ? t('newProject.documentationPlaceholder') : t('newProject.namePlaceholder')} maxLength={80} autoFocus />
         <div className="flex flex-col gap-2">

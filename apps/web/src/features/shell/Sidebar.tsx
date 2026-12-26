@@ -90,20 +90,18 @@ export function Sidebar() {
         </NavItem>
       </div>
 
-      {hasDocumentation ? (
-        <SectionHeader label={t('nav.documentation')} add={t('nav.newDocumentation')} onAdd={openNewDocumentation} className="mt-5" />
-      ) : (
-        <SectionHeader label={t('nav.projects')} add={t('nav.newProject')} onAdd={openNewProject} className="mt-5" />
-      )}
+      {/* With documentation, each list's heading scrolls with it: one left above would seem to head the other. */}
+      {!hasDocumentation && <SectionHeader label={t('nav.projects')} add={t('nav.newProject')} onAdd={openNewProject} className="mt-5" />}
 
-      <div className="-mx-1 mt-1 min-h-0 flex-1 overflow-y-auto px-1 pb-4">
+      <div className={cn('-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-4', hasDocumentation ? 'mt-5' : 'mt-1')}>
         {overview ? (
           overview.projects.length ? (
             <SidebarOrder workspaceId={workspaceId} overview={overview}>
               {hasDocumentation && (
                 <>
+                  <SectionHeader label={t('nav.documentation')} add={t('nav.newDocumentation')} onAdd={openNewDocumentation} className="mb-1" />
                   <ProjectList projects={documentation} />
-                  <SectionHeader label={t('nav.projects')} add={t('nav.newProject')} onAdd={openNewProject} className="mt-4 mb-1 px-0" />
+                  <SectionHeader label={t('nav.projects')} add={t('nav.newProject')} onAdd={openNewProject} className="mt-4 mb-1" />
                 </>
               )}
               <ProjectList projects={projects} />

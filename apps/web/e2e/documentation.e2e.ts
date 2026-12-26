@@ -36,13 +36,22 @@ test('a project is made as general documentation, moved in and out of it, and or
   await nav(page).getByRole('button', { name: 'Acciones de Lanzamiento' }).click()
   await page.getByRole('menuitem', { name: 'Pasar a Documentación' }).click()
   await expect.poll(() => listed(page)).toEqual(['Documentación', 'Lanzamiento', 'Manual', 'Guías', 'Proyectos'])
+  // The focus follows the row into the other list, and each heading scrolls with its own.
+  await expect(nav(page).getByRole('link', { name: /Lanzamiento$/ })).toBeFocused()
+  await expect(nav(page).locator('.overflow-y-auto [data-sidebar-heading]')).toHaveCount(2)
   await expect(nav(page).getByRole('link', { name: 'Tareas' })).toBeVisible()
 
   // Ordered among the documentation, with the keyboard, and kept after reloading.
   const manual = nav(page).getByRole('link', { name: /Manual$/ })
+  const said = (text: string, timeout?: number) => expect(page.getByRole('status').filter({ hasText: text })).toBeAttached({ timeout })
   await manual.focus()
   await page.keyboard.press('Space')
-  await page.keyboard.press('ArrowDown')
+  await said('«Manual»: posición 2 de 3.')
+  // An arrow only moves once the drag listens for it, a moment after it starts.
+  await expect(async () => {
+    await page.keyboard.press('ArrowDown')
+    await said('«Manual»: posición 3 de 3.', 500)
+  }).toPass()
   await page.keyboard.press('Space')
   await expect.poll(() => listed(page)).toEqual(['Documentación', 'Lanzamiento', 'Guías', 'Manual', 'Proyectos'])
   await page.reload()
@@ -54,4 +63,19 @@ test('a project is made as general documentation, moved in and out of it, and or
   await dialog.getByRole('checkbox', { name: 'Documentación general' }).click()
   await dialog.getByRole('button', { name: 'Guardar' }).click()
   await expect.poll(() => listed(page)).toEqual(['Documentación', 'Guías', 'Manual', 'Proyectos', 'Lanzamiento'])
+  await expect(nav(page).getByRole('link', { name: /Lanzamiento$/ })).toBeFocused()
+})
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('the side panel lists documentation apart too', async ({ page }) => {
+    const workspace = (await (await page.request.post('/api/workspaces', { data: { name: 'Documentación móvil' } })).json()) as { id: string }
+    for (const [name, documentation] of [['Lanzamiento', false], ['Manual', true]] as const) {
+      await page.request.post(`/api/workspaces/${workspace.id}/projects`, { data: { name, documentation } })
+    }
+    await page.goto(`/w/${workspace.id}`)
+    await page.getByRole('button', { name: 'Alternar barra lateral' }).click()
+    await expect.poll(() => listed(page)).toEqual(['Documentación', 'Manual', 'Proyectos', 'Lanzamiento'])
+  })
 })
