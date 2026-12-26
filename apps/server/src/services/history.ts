@@ -245,6 +245,7 @@ export class HistoryService {
   async get(actor: Actor, entryId: string) {
     const [row] = await this.deps.db.select().from(history).where(eq(history.id, entryId))
     if (!row) throw notFound('History entry')
+    this.access.requireReach(actor, this.deps.db, row.entityType === 'page' ? { pageId: row.entityId } : { cardId: row.entityId }, 'History entry')
     await this.entity(actor, row.entityType, row.entityId)
     this.refuseLimited(actor)
     return readableEntry(actor, toHistoryEntryDTO(row, true))

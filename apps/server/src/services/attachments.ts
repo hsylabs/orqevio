@@ -191,11 +191,12 @@ export class AttachmentService {
     storageKey: string,
   ) {
     return this.deps.db.transaction((tx) => {
-      // Uploading takes a while: what it goes to may be gone by now.
+      // Uploading takes a while: what it goes to may be gone by now, or moved out of reach.
       const owner = target.pageId
         ? tx.select({ id: pages.id }).from(pages).where(eq(pages.id, target.pageId)).get()
         : tx.select({ id: cards.id }).from(cards).where(eq(cards.id, target.cardId!)).get()
       if (!owner) throw notFound(target.pageId ? 'Page' : 'Card')
+      this.access.requireReach(actor, tx, target, target.pageId ? 'Page' : 'Card')
       const row = tx
         .insert(attachments)
         .values({
@@ -224,9 +225,10 @@ export class AttachmentService {
   async open(actor: Actor, attachmentId: string, rangeHeader?: string, view = false) {
     const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
     if (!row) throw notFound('Attachment')
+    // The project first: a missing scope must not tell a limited access that the file is there.
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:read' : 'tasks:read')
     await this.access.workspace(actor, row.workspaceId)
-    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     const range = byteRange(rangeHeader, row.size)
     if (range === 'unsatisfiable') throw new AppError(416, 'range_not_satisfiable', 'The range asked for is outside the file', undefined, { 'Content-Range': `bytes */${row.size}` })
     if (view && !pdfViewable(row, await this.head(row.storageKey))) throw new AppError(415, 'not_viewable', 'Only a PDF of a page or a card is shown in the app')
@@ -247,9 +249,9 @@ export class AttachmentService {
     this.access.requireScope(actor, 'organize')
     const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
     if (!row) throw notFound('Attachment')
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
     await this.access.workspace(actor, row.workspaceId)
-    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     // The file stays until the attachment leaves the trash.
     const trashId = this.deps.db.transaction((tx) => {
       const trashId = this.trash.move(tx, actor, row.workspaceId, { kind: 'attachment', id: attachmentId })
@@ -273,9 +275,9 @@ export class AttachmentService {
     const { name } = parse(attachmentRenameInput, input)
     const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
     if (!row) throw notFound('Attachment')
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
     await this.access.workspace(actor, row.workspaceId)
-    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     const filename = safeFilename(name)
     // Read again where it is written: another rename or move may have come in meanwhile.
     const { renamed, changed } = this.deps.db.transaction((tx) => {
@@ -307,10 +309,10 @@ export class AttachmentService {
     const target = parse(attachmentMoveInput, input)
     const [row] = await this.deps.db.select().from(attachments).where(eq(attachments.id, attachmentId))
     if (!row) throw notFound('Attachment')
+    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     this.access.requireScope(actor, row.pageId ? 'docs:write' : 'tasks:write')
     this.access.requireScope(actor, target.pageId ? 'docs:write' : 'tasks:write')
     await this.access.workspace(actor, row.workspaceId)
-    this.access.requireReach(actor, this.deps.db, row, 'Attachment')
     const to = target.pageId
       ? this.deps.db.select({ id: pages.id, title: pages.title, workspaceId: pages.workspaceId, projectId: pages.projectId }).from(pages).where(eq(pages.id, target.pageId)).get()
       : this.deps.db.select({ id: cards.id, title: cards.title, workspaceId: cards.workspaceId, boardId: cards.boardId }).from(cards).where(eq(cards.id, target.cardId!)).get()

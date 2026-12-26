@@ -60,6 +60,71 @@ async function project(name: string, workspace = workspaceId) {
 }
 
 describe('an access limited to some projects', () => {
+  it('answers for what is out of reach just as for what is not there', async () => {
+    const mine = await project('Igual')
+    const other = await project('Distinto')
+    const entry = ((await owner.get(`/api/cards/${other.card}/history`)).body as Array<{ id: string }>)[0]!.id
+    const linked = await made(`/api/projects/${other.id}/pages`, { title: 'Enlazada' })
+    expect((await owner.post(`/api/cards/${mine.card}/pages`, { pageId: linked.id })).status).toBe(204)
+    // With every scope, and with only one side of them: a missing scope must not tell either.
+    for (const scopes of [ALL, ['tasks:read', 'tasks:write', 'organize'], ['docs:read', 'docs:write', 'organize']]) {
+      const api = new Client(h, (await access({ projectIds: [mine.id] }, scopes)).token)
+      const cases: Array<[string, (id: string) => string, string, unknown?]> = [
+        ['GET', (id) => `/api/attachments/${id}`, other.file],
+        ['PATCH', (id) => `/api/attachments/${id}`, other.file, { name: 'no.txt' }],
+        ['DELETE', (id) => `/api/attachments/${id}`, other.file],
+        ['POST', (id) => `/api/attachments/${id}/move`, other.file, { cardId: mine.card }],
+        ['PATCH', (id) => `/api/checklists/${id}`, other.checklist, { title: 'No' }],
+        ['DELETE', (id) => `/api/checklists/${id}`, other.checklist],
+        ['POST', (id) => `/api/checklists/${id}/items`, other.checklist, { text: 'No' }],
+        ['PATCH', (id) => `/api/checklist-items/${id}`, other.item, { done: true }],
+        ['DELETE', (id) => `/api/checklist-items/${id}`, other.item],
+        ['PATCH', (id) => `/api/comments/${id}`, other.comment, { body: 'No' }],
+        ['DELETE', (id) => `/api/comments/${id}`, other.comment],
+        ['GET', (id) => `/api/history/${id}`, entry],
+        ['POST', () => `/api/cards/${mine.card}/move`, other.column, { index: 0 }],
+        ['DELETE', (id) => `/api/cards/${mine.card}/pages/${id}`, linked.id],
+      ]
+      for (const [method, url, id, body] of cases) {
+        const ask = async (target: string) => {
+          const res = await api.request(method, url(target), url(target).endsWith(`/cards/${mine.card}/move`) ? { ...(body as object), columnId: target } : body)
+          return { status: res.status, body: res.body }
+        }
+        const missing = '00000000-0000-4000-8000-000000000000'
+        expect([scopes.length, method, url(id), await ask(id)]).toEqual([scopes.length, method, url(id), await ask(missing)])
+      }
+    }
+    // The page out of reach stays linked.
+    expect(((await owner.get(`/api/cards/${mine.card}`)).body as { pages: Array<{ id: string }> }).pages.map((p) => p.id)).toEqual([linked.id])
+  })
+
+  it('keeps no file uploaded to a card that left its reach while it went up', async () => {
+    const mine = await project('Subida')
+    const other = await project('Destino')
+    const api = new Client(h, (await access({ projectIds: [mine.id] })).token)
+    let started!: () => void
+    let resume!: () => void
+    const reached = new Promise<void>((resolve) => (started = resolve))
+    const gate = new Promise<void>((resolve) => (resume = resolve))
+    let chunk = 0
+    const body = new ReadableStream<Uint8Array>({
+      async pull(controller) {
+        if (chunk++ === 0) return controller.enqueue(new TextEncoder().encode('x'.repeat(64)))
+        started()
+        await gate
+        controller.enqueue(new TextEncoder().encode('end'))
+        controller.close()
+      },
+    })
+    const upload = api.request('POST', `/api/cards/${mine.card}/attachments`, body, { 'Content-Type': 'text/plain', 'Content-Length': '67', 'X-File-Name': 'late.txt' })
+    await reached
+    expect((await owner.post(`/api/cards/${mine.card}/move`, { columnId: other.column, index: 0 })).status).toBe(200)
+    resume()
+    expect((await upload).status).toBe(404)
+    const files = ((await owner.get(`/api/cards/${mine.card}`)).body as { attachmentList: Array<{ filename: string }> }).attachmentList
+    expect(files.map((f) => f.filename)).toEqual(['nota.txt'])
+  })
+
   it('lists, finds, reads and changes nothing of the others, through MCP or the API', async () => {
     const mine = await project('Propio')
     const other = await project('Ajeno')

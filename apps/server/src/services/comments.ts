@@ -45,6 +45,7 @@ export class CommentService {
     const [row] = await this.deps.db.select().from(cardComments).where(eq(cardComments.id, commentId))
     if (!row) throw notFound('Comment')
     // Not even that it exists, to whoever can't reach its card.
+    this.access.requireReach(actor, this.deps.db, { cardId: row.cardId }, 'Comment')
     const { card, owner } = await this.card(actor, row.cardId, scope).catch((error: unknown) => {
       throw error instanceof AppError && error.status === 404 ? notFound('Comment') : error
     })
