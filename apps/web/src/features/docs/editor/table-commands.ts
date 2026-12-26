@@ -18,6 +18,7 @@ import {
   selectedRect,
 } from '@tiptap/pm/tables'
 import { type StepProps, ownStep } from './own-step'
+import { rtlAt } from '../../../lib/direction'
 
 /**
  * What the table controls do, on the table at a position and by row and column, so a handle can act
@@ -238,11 +239,15 @@ export function deleteTable(editor: Editor, pos: number) {
   })
 }
 
-/** Aligns columns `left` to `right` (excluded). To the left is how a column is unless it says otherwise. */
+/** How the columns of the table at `pos` are unless they say otherwise: to where its lines start. */
+export const startAlign = (editor: Editor, pos: number): Align => (rtlAt(editor.view.nodeDOM(pos)) ? 'right' : 'left')
+
+/** Aligns columns `left` to `right` (excluded). */
 export function alignColumns(editor: Editor, pos: number, left: number, right: number, align: Align) {
+  const start = startAlign(editor, pos)
   return change(editor, pos, (tr, rect) => {
     const columns = aligns(rect)
-    for (let col = left; col < right; col++) columns[col] = align === 'left' ? null : align
+    for (let col = left; col < right; col++) columns[col] = align === start ? null : align
     tidy(tr, pos, headerRow(rect), columns)
     return true
   })

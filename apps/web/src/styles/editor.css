@@ -798,6 +798,10 @@ details.orq-toggle:not([open]):dir(rtl) > summary::before {
 .orq-prose li > p {
   margin: 0;
 }
+/* Numbers alone, read from left to right in a text that goes the other way, stay on its side. */
+.orq-prose .orq-numbers {
+  text-align: right;
+}
 /* An item written the other way from its list (only those get `dir`) takes its bullet along, and
    needs the room for it on its own side. */
 .orq-prose ul:not([data-type='taskList']) > li[dir='ltr'],

@@ -7,7 +7,7 @@ import { type ComponentProps, type KeyboardEvent, type ReactNode, useEffect, use
 import { useTranslation } from 'react-i18next'
 import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../../../components/ui/Menu'
 import { cn } from '../../../lib/cn'
-import { isRtl, reading, readingSign, readingViewStart, readingX } from '../../../lib/direction'
+import { isRtl, reading, readingSign, readingViewStart, readingX, rtlAt } from '../../../lib/direction'
 import { isConverting } from '../../../lib/ime'
 import {
   type Align,
@@ -26,6 +26,7 @@ import {
   moveRow,
   selectLine,
   spotOf,
+  startAlign,
 } from './table-commands'
 import { changeOf } from './own-step'
 
@@ -358,7 +359,10 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
     const g = measure(s.pos)
     if (!g) return null
     const y = barTop(g, bar.current?.offsetHeight ?? 36, s)
-    const align = s.align ?? 'left'
+    const align = s.align ?? startAlign(editor, s.pos)
+    // Its own direction: a table in a quote may go the other way from the app.
+    const rtl = rtlAt(editor.view.nodeDOM(s.pos))
+    const sign = rtl ? -1 : 1
     const rows = s.bottom - s.top
     const columns = s.right - s.left
     const aligns: Array<[Align, string, ReactNode]> = [
@@ -411,10 +415,10 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
         <Tool label={t('editor.table.rowBelow')} onClick={() => insertRow(editor, s.pos, s.bottom, s.left)}>
           <BetweenHorizontalEnd />
         </Tool>
-        <Tool label={t('editor.table.columnLeft')} onClick={() => insertColumn(editor, s.pos, isRtl() ? s.right : s.left, s.top)}>
+        <Tool label={t('editor.table.columnLeft')} onClick={() => insertColumn(editor, s.pos, rtl ? s.right : s.left, s.top)}>
           <BetweenVerticalStart />
         </Tool>
-        <Tool label={t('editor.table.columnRight')} onClick={() => insertColumn(editor, s.pos, isRtl() ? s.left : s.right, s.top)}>
+        <Tool label={t('editor.table.columnRight')} onClick={() => insertColumn(editor, s.pos, rtl ? s.left : s.right, s.top)}>
           <BetweenVerticalEnd />
         </Tool>
         <span className="mx-0.5 h-5 w-px bg-line" />
@@ -445,10 +449,10 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
             <MenuItem icon={<ArrowDown />} disabled={rows !== 1 || !canMoveRow(s, s.top, s.top + 1)} onSelect={act(() => moveRow(editor, s.pos, s.top, s.top + 1))}>
               {t('editor.table.moveRowDown')}
             </MenuItem>
-            <MenuItem icon={<ArrowLeft />} disabled={columns !== 1 || !canMoveColumn(s, s.left, s.left - readingSign())} onSelect={act(() => moveColumn(editor, s.pos, s.left, s.left - readingSign()))}>
+            <MenuItem icon={<ArrowLeft />} disabled={columns !== 1 || !canMoveColumn(s, s.left, s.left - sign)} onSelect={act(() => moveColumn(editor, s.pos, s.left, s.left - sign))}>
               {t('editor.table.moveColumnLeft')}
             </MenuItem>
-            <MenuItem icon={<ArrowRight />} disabled={columns !== 1 || !canMoveColumn(s, s.left, s.left + readingSign())} onSelect={act(() => moveColumn(editor, s.pos, s.left, s.left + readingSign()))}>
+            <MenuItem icon={<ArrowRight />} disabled={columns !== 1 || !canMoveColumn(s, s.left, s.left + sign)} onSelect={act(() => moveColumn(editor, s.pos, s.left, s.left + sign))}>
               {t('editor.table.moveColumnRight')}
             </MenuItem>
             <MenuSeparator />
@@ -554,16 +558,16 @@ export function TableControls({ editor, onView }: { editor: Editor; onView: (pos
                 {t('editor.table.view.open')}
               </MenuItem>
               <MenuSeparator />
-              <MenuItem icon={<BetweenVerticalStart />} onSelect={act(() => insertColumn(editor, h.pos, isRtl() ? h.col + 1 : h.col, 0))}>
+              <MenuItem icon={<BetweenVerticalStart />} onSelect={act(() => insertColumn(editor, h.pos, rtlAt(editor.view.nodeDOM(h.pos)) ? h.col + 1 : h.col, 0))}>
                 {t('editor.table.columnLeft')}
               </MenuItem>
-              <MenuItem icon={<BetweenVerticalEnd />} onSelect={act(() => insertColumn(editor, h.pos, isRtl() ? h.col : h.col + 1, 0))}>
+              <MenuItem icon={<BetweenVerticalEnd />} onSelect={act(() => insertColumn(editor, h.pos, rtlAt(editor.view.nodeDOM(h.pos)) ? h.col : h.col + 1, 0))}>
                 {t('editor.table.columnRight')}
               </MenuItem>
-              <MenuItem icon={<ArrowLeft />} disabled={!canMoveColumn(info, h.col, h.col - readingSign())} onSelect={act(() => moveColumn(editor, h.pos, h.col, h.col - readingSign()))}>
+              <MenuItem icon={<ArrowLeft />} disabled={!canMoveColumn(info, h.col, h.col - (rtlAt(editor.view.nodeDOM(h.pos)) ? -1 : 1))} onSelect={act(() => moveColumn(editor, h.pos, h.col, h.col - (rtlAt(editor.view.nodeDOM(h.pos)) ? -1 : 1)))}>
                 {t('editor.table.moveColumnLeft')}
               </MenuItem>
-              <MenuItem icon={<ArrowRight />} disabled={!canMoveColumn(info, h.col, h.col + readingSign())} onSelect={act(() => moveColumn(editor, h.pos, h.col, h.col + readingSign()))}>
+              <MenuItem icon={<ArrowRight />} disabled={!canMoveColumn(info, h.col, h.col + (rtlAt(editor.view.nodeDOM(h.pos)) ? -1 : 1))} onSelect={act(() => moveColumn(editor, h.pos, h.col, h.col + (rtlAt(editor.view.nodeDOM(h.pos)) ? -1 : 1)))}>
                 {t('editor.table.moveColumnRight')}
               </MenuItem>
               <MenuSeparator />

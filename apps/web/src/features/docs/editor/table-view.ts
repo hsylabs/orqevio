@@ -148,6 +148,11 @@ function dateTemplates() {
             named = false
           } else {
             const literal = plain(part.value)
+            // Russian's «г.» (year) is left out as often as it is written.
+            if (literal === 'г') {
+              source += '(?:\\s*г)?'
+              continue
+            }
             // The spaces around it are part of the literal: kept as optional ones.
             source += literal ? `\\s*${escape(literal).replace(/ /g, '\\s*')}\\s*` : '\\s*'
           }
@@ -244,6 +249,9 @@ function read(said: string, order: DayOrder, thisYear: number, buddhist: boolean
   return named(said, thisYear)
 }
 
+/** Short names of days that after a number are read as units: «10/12 min», «5/10 pt», «3/5 seg». */
+const UNIT_WORDS = new Set(['min', 'pt', 'seg'])
+
 /** A date without the day of the week written before or after it: «jueves, 5 de marzo», «3/5(木)». */
 function withoutWeekday(said: string) {
   const bracketless = said.replace(/\s*[(（][^)）\d]*[)）]$/u, '')
@@ -258,19 +266,22 @@ function withoutWeekday(said: string) {
   }
   if (rest !== null) return rest
   const last = /[\s,،]+([\p{L}\p{M}.-]+)$/u.exec(said)
-  if (last && names.has(plain(last[1]!))) return said.slice(0, last.index)
+  if (last && names.has(plain(last[1]!)) && !UNIT_WORDS.has(plain(last[1]!))) return said.slice(0, last.index)
   // Japanese writes it after the date, with nothing between: «2026年3月5日木曜日».
   // Chinese short names have two characters: «3/5周四».
   const joined = [...names].sort((a, b) => b.length - a.length).find((name) => (name.length > 2 || /^\p{Script=Han}{2}$/u.test(name)) && said.endsWith(name))
   return joined ? said.slice(0, -joined.length) : said
 }
 
-/** A cell as a date is looked for in it: without the time, Polish's «r.» (year) after it, or the marks of direction Arabic writes. */
+/** A cell as a date is looked for in it: without the time, the word for «year» some languages add, or the marks of direction Arabic writes. */
 const dateText = (text: string) =>
   text
     .replace(/[\u061c\u200e\u200f]/g, '')
     .trim()
-    .replace(/(\d{4})\s?r\.?(?=$|[\s,])/u, '$1')
+    .replace(/(\d{4})(?:\s?r\.?|\s?года|\s?م)(?=$|[\s,،])/u, '$1')
+    // «ngày 5 tháng 3 năm 2026», «den 5 mars 2026».
+    .replace(/^(?:ngày|den)\s+(?=\d)/iu, '')
+    .replace(/(tháng\s+\d{1,2})\s+năm\s+(?=\d{4})/iu, '$1, ')
     .replace(TIME, '')
     .replace(DOTTED_TIME, '')
     .replace(TIME_FIRST, '')

@@ -85,12 +85,14 @@ describe('the public website', () => {
     }
   })
 
-  it('serves its own fonts, Latin subsets only', () => {
+  it('serves its own fonts, Latin and Vietnamese subsets only', () => {
     const css = read('fonts.css')
     const files = readdirSync(path.join(dist, 'fonts'))
     expect(files.length).toBeGreaterThanOrEqual(6)
     for (const file of files) expect(css).toContain(`url(/fonts/${file})`)
-    expect(files.every((file) => /-latin(-ext)?-/.test(file))).toBe(true)
+    expect(files.every((file) => /-(?:latin(?:-ext)?|vietnamese)-/.test(file))).toBe(true)
+    // The headings are written in Fraunces in Vietnamese too.
+    expect(files).toContain('fraunces-vietnamese-soft-normal.woff2')
     expect(read('index.html')).toContain('href="/fonts/fraunces-latin-soft-normal.woff2"')
   })
 

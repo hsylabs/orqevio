@@ -42,6 +42,7 @@ function PasswordInput({ label, value, onChange, autoFocus, autoComplete, error,
     <Field
       label={label}
       type={show ? 'text' : 'password'}
+      dir="ltr"
       value={value}
       onChange={(e) => onChange(e.target.value)}
       autoFocus={autoFocus}

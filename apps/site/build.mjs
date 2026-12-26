@@ -132,7 +132,7 @@ export function build() {
     const file = require.resolve(source)
     for (const face of readFileSync(file, 'utf8').match(/@font-face\s*{[^}]*}/g) ?? []) {
       const url = /url\(\.\/files\/([^)]+\.woff2)\)/.exec(face)?.[1]
-      if (!url || !/-latin(-ext)?-/.test(url)) continue
+      if (!url || !/-(?:latin(?:-ext)?|vietnamese)-/.test(url)) continue
       cpSync(path.join(path.dirname(file), 'files', url), path.join(dist, 'fonts', url))
       faces.push(face.replace(/url\(\.\/files\/[^)]+\.woff2\)/, `url(/fonts/${url})`).replace(/font-display:\s*\w+/, 'font-display: swap'))
     }

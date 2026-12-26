@@ -129,7 +129,9 @@ function read(body: string, decimal: DecimalSign): { value: number; decimals: nu
   const [whole = '', fraction = ''] = parts
   if (parts.length === 2 && !/^\d+$/.test(fraction)) return null
   const groups = whole.split(new RegExp(`[${other === '.' ? '\\.' : ','}'’\\u00A0\\u202F\\u2009 ]`))
-  if (groups.length > 1 && (!/^\d{1,3}$/.test(groups[0]!) || groups.slice(1).some((group) => !/^\d{3}$/.test(group)))) return null
+  // Indian numbers group by twos before the last three: «1,25,000».
+  const lakhs = other === ',' && /^\d{1,2}(?:,\d{2})+,\d{3}$/.test(whole)
+  if (!lakhs && groups.length > 1 && (!/^\d{1,3}$/.test(groups[0]!) || groups.slice(1).some((group) => !/^\d{3}$/.test(group)))) return null
   const digits = groups.join('') || '0'
   if (!/^\d+$/.test(digits)) return null
   return { value: Number(`${digits}.${fraction || '0'}`), decimals: fraction.length }

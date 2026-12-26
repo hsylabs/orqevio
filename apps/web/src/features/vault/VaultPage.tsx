@@ -330,7 +330,7 @@ function Unlocked() {
                 <Monogram item={item} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium">{item.title}</span>
-                  <span className="block truncate text-[12px] text-ink-3">{item.type === 'login' ? item.username || host(item.url) || t('types.login') : t('types.note')}</span>
+                  <span className="block truncate text-[12px] text-ink-3"><bdi>{item.type === 'login' ? item.username || host(item.url) || t('types.login') : t('types.note')}</bdi></span>
                 </span>
                 {item.favorite && <Star className="size-3.5 fill-[var(--warn)] text-warn" />}
               </button>
@@ -442,7 +442,7 @@ function ItemDetail({ item, onEdit, onDelete, onToggleFavorite, onBack }: { item
         {item.type === 'login' && (
           <>
             <DetailField label={t('detail.username')} actions={item.username ? <CopyButton value={item.username} label={t('detail.copyUsername')} message={t('detail.usernameCopied')} /> : null}>
-              {item.username || <span className="text-ink-4">—</span>}
+              {item.username ? <bdi>{item.username}</bdi> : <span className="text-ink-4">—</span>}
             </DetailField>
             <DetailField
               label={t('detail.password')}
@@ -481,7 +481,7 @@ function ItemDetail({ item, onEdit, onDelete, onToggleFavorite, onBack }: { item
           label={item.type === 'note' ? t('detail.content') : t('detail.notes')}
           actions={item.notes ? <CopyButton value={item.notes} label={t('detail.copyNotes')} clearAfterMs={CLIPBOARD_MS} message={t('detail.notesCopied')} /> : null}
         >
-          {item.notes ? <p className="whitespace-pre-wrap">{item.notes}</p> : <span className="text-ink-4">—</span>}
+          {item.notes ? <p className="whitespace-pre-wrap [unicode-bidi:plaintext]">{item.notes}</p> : <span className="text-ink-4">—</span>}
         </DetailField>
       </div>
       <p className="mt-4 flex items-center gap-1.5 text-[12px] text-ink-3">
@@ -585,7 +585,7 @@ function ItemEditor({ initial, onSave, onCancel }: { initial: VaultItem; onSave:
       />
       {item.type === 'login' && (
         <>
-          <Field label={t('editor.username')} value={item.username} onChange={(e) => set('username', e.target.value)} autoComplete="off" spellCheck={false} maxLength={ITEM_LIMITS.username} />
+          <Field label={t('editor.username')} dir="auto" value={item.username} onChange={(e) => set('username', e.target.value)} autoComplete="off" spellCheck={false} maxLength={ITEM_LIMITS.username} />
           <Field
             label={t('editor.password')}
             dir="ltr"
@@ -651,7 +651,7 @@ function ItemEditor({ initial, onSave, onCancel }: { initial: VaultItem; onSave:
       )}
       <label className="flex flex-col gap-1.5">
         <span className="text-[12.5px] font-medium text-ink-2">{item.type === 'note' ? t('editor.content') : t('editor.notes')}</span>
-        <textarea value={item.notes} onChange={(e) => set('notes', e.target.value)} rows={item.type === 'note' ? 10 : 4} maxLength={ITEM_LIMITS.notes} className="field h-auto resize-y py-2 leading-relaxed" />
+        <textarea value={item.notes} onChange={(e) => set('notes', e.target.value)} rows={item.type === 'note' ? 10 : 4} maxLength={ITEM_LIMITS.notes} className="field h-auto resize-y py-2 leading-relaxed [unicode-bidi:plaintext]" />
       </label>
       <div className="flex justify-end gap-2 pt-2">
         <Button variant="ghost" onClick={onCancel}>

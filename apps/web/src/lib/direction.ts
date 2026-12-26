@@ -1,6 +1,9 @@
 /** Whether the page is laid out from right to left (Arabic). The language sets it, in i18n. */
 export const isRtl = () => document.documentElement.dir === 'rtl'
 
+/** The same for what an element holds, which may go the other way from the app: a table in an Arabic quote. */
+export const rtlAt = (element: unknown) => (element instanceof Element && element.isConnected ? getComputedStyle(element).direction === 'rtl' : isRtl())
+
 /** 1 from left to right, -1 from right to left: turns a distance on screen into one along the line. */
 export const readingSign = () => (isRtl() ? -1 : 1)
 

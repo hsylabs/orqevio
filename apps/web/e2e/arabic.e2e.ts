@@ -1,4 +1,6 @@
-import { expect, openNewWorkspace, test } from './helpers'
+import { readFile } from 'node:fs/promises'
+import type { Page } from '@playwright/test'
+import { ACCESS_KEY_FILE, expect, openNewWorkspace, test } from './helpers'
 
 const PAGE = ['فقرة باللغة العربية.', '', 'An English paragraph.', '', '- بند أول', '- second item', '', '> اقتباس قصير'].join('\n')
 
@@ -61,5 +63,99 @@ test('the app in Arabic is mirrored, and each block of a text keeps its own dire
     await page.screenshot({ path: testInfo.outputPath('documento-en-castellano.png'), animations: 'disabled' })
   } finally {
     await page.request.patch('/api/account', { data: { locale: 'es' } })
+  }
+})
+
+/** A frame or two, as dnd-kit measures and reacts between one move and the next. */
+const frames = (page: Page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+
+test('in Arabic, a dragged card takes the board along to the columns further left', async ({ page }) => {
+  const workspaceId = await openNewWorkspace(page, `سحب ${Date.now()}`)
+  await page.request.patch('/api/account', { data: { locale: 'ar' } })
+  try {
+    const project = (await (await page.request.post(`/api/workspaces/${workspaceId}/projects`, { data: { name: 'مشروع' } })).json()) as { id: string }
+    const boardId = ((await (await page.request.post(`/api/projects/${project.id}/boards`, { data: { name: 'العمل' } })).json()) as { id: string }).id
+    for (const name of ['رابع', 'خامس']) expect((await page.request.post(`/api/boards/${boardId}/columns`, { data: { name } })).status()).toBe(201)
+    const read = async () => (await (await page.request.get(`/api/boards/${boardId}`)).json()) as { columns: Array<{ id: string; name: string }>; cards: Array<{ id: string; columnId: string }> }
+    const { columns } = await read()
+    const last = columns.at(-1)!
+    const titles = ['بطاقة بالفأرة', 'بطاقة بلوحة المفاتيح']
+    const ids: string[] = []
+    for (const title of titles) ids.push(((await (await page.request.post(`/api/columns/${columns[0]!.id}/cards`, { data: { title } })).json()) as { id: string }).id)
+
+    await page.setViewportSize({ width: 900, height: 700 })
+    await page.goto(`/w/${workspaceId}/b/${boardId}`)
+    const column = (index: number) => page.getByRole('region', { name: new RegExp(columns[index]!.name) })
+    const scroller = column(0).locator('xpath=..')
+    const scrolled = () => scroller.evaluate((element) => element.scrollLeft)
+    const hidden = () => scroller.evaluate((element) => element.scrollWidth - element.clientWidth)
+    const cardsOfLast = async () => (await read()).cards.filter((card) => card.columnId === last.id).map((card) => card.id)
+
+    // With the mouse: held by the left edge, the board scrolls to its end.
+    const box = (await page.getByRole('button', { name: titles[0]!, exact: true }).boundingBox())!
+    await page.mouse.move(box.x + box.width - 60, box.y + 20)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width - 80, box.y + 20, { steps: 2 })
+    const area = (await scroller.boundingBox())!
+    await page.mouse.move(area.x + 12, box.y + 60, { steps: 12 })
+    await expect.poll(async () => (await scrolled()) + (await hidden())).toBeLessThan(2)
+    const end = (await column(columns.length - 1).boundingBox())!
+    await page.mouse.move(end.x + end.width / 2, end.y + 60, { steps: 6 })
+    await frames(page)
+    await page.mouse.up()
+    await expect.poll(cardsOfLast).toContain(ids[0])
+
+    // With the keyboard: the left arrow goes to the next column, which comes into view.
+    await scroller.evaluate((element) => element.scrollTo({ left: 0 }))
+    await page.getByRole('button', { name: titles[1]!, exact: true }).focus()
+    await page.keyboard.press('Space')
+    await expect(page.getByRole('status').filter({ hasText: titles[1]! })).toBeVisible()
+    await frames(page)
+    for (let index = 1; index < columns.length; index++) {
+      await page.keyboard.press('ArrowLeft')
+      await expect(column(index).getByRole('button', { name: titles[1]!, exact: true })).toBeVisible()
+      await frames(page)
+    }
+    await expect.poll(async () => column(columns.length - 1).evaluate((element) => element.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
+    await page.keyboard.press('Space')
+    await expect.poll(cardsOfLast).toContain(ids[1])
+  } finally {
+    await page.request.patch('/api/account', { data: { locale: 'es' } })
+  }
+})
+
+test('in Arabic, what is typed in the vault keeps its order', async ({ page }) => {
+  test.setTimeout(90_000)
+  // From no vault, and leaving none behind: there is one for the owner.
+  const accessKey = (await readFile(ACCESS_KEY_FILE, 'utf8')).trim()
+  const reset = async () => expect((await page.request.post('/api/vault/reset', { data: { accessKey } })).status()).toBe(204)
+  await reset()
+  const workspaceId = await openNewWorkspace(page, 'خزنة E2E')
+  await page.request.patch('/api/account', { data: { locale: 'ar' } })
+  try {
+    await page.goto(`/w/${workspaceId}/vault`)
+    const password = page.getByLabel('كلمة المرور الرئيسية', { exact: true })
+    await expect(password).toHaveAttribute('dir', 'ltr')
+    await password.fill('123 456 789 000')
+    await page.getByLabel('أعد إدخال كلمة المرور الرئيسية').fill('123 456 789 000')
+    await page.getByRole('button', { name: 'إنشاء الخزنة' }).click()
+    await expect(page.locator('p.select-all')).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator('p.select-all')).toHaveCSS('direction', 'ltr')
+    await page.getByLabel('حفظته في مكان آمن خارج Orqevio.').check()
+    await page.getByRole('button', { name: 'فتح خزنتي' }).click()
+
+    await page.getByRole('button', { name: 'حساب دخول جديد' }).click()
+    await page.getByLabel('الاسم').fill('البنك')
+    const username = page.getByLabel('اسم المستخدم أو البريد الإلكتروني')
+    await username.fill('+34 600 123 456')
+    await expect(username).toHaveCSS('direction', 'ltr')
+    await page.getByLabel('الملاحظات').fill('10 - 20\nملاحظة')
+    await page.getByRole('button', { name: 'تشفير وحفظ' }).click()
+    await expect(page.getByRole('heading', { name: 'البنك' })).toBeVisible()
+    await expect(page.getByText('+34 600 123 456').first()).toBeVisible()
+    await expect(page.getByText('10 - 20')).toHaveCSS('unicode-bidi', 'plaintext')
+  } finally {
+    await page.request.patch('/api/account', { data: { locale: 'es' } })
+    await reset()
   }
 })

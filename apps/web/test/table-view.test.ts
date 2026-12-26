@@ -72,6 +72,14 @@ describe('a date written in a cell', () => {
     }
   })
 
+  it('is read with the words some languages add to a date', () => {
+    for (const said of ['5 марта 2026', '5 мар 2026', '5 марта 2026 года', '5 марта 2026, 15:30', '5 марта 2026 г.', '5 tháng 3 năm 2026', 'ngày 5 tháng 3 năm 2026', 'Ngày 05/03/2026', 'den 5 mars 2026', '5 مارس 2026م']) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+    // A short day name that is also a unit is left as it is: minutes, points, seconds.
+    for (const said of ['10/12 min', '5/10 pt', '3/5 seg']) expect(dayOf(said, 'dmy', 2026), said).toBeNull()
+  })
+
   it('is not read from what is not one', () => {
     for (const said of ['', '3', '3,5', '3.5', '3-5', '31/2/2026', '2026', 'marzo', '12 €', '+34 600 123 456', 'Capítulo 3', 'v1.2.3', '5 sillas']) expect(dayOf(said, 'dmy', 2026), said).toBeNull()
   })
@@ -171,5 +179,14 @@ describe('a table looked at in other ways', () => {
       { month: '2026-03', rows: [0, 3] },
       { month: '', rows: [2] },
     ])
+  })
+})
+
+describe('numbers grouped as Indians write them', () => {
+  it('add up, and no other grouping is taken for them', () => {
+    const column = ['1,00,000', '2,50,000', '99,999']
+    const sign = decimalSignOfColumn(column, '.')
+    expect(totalOf(figuresOf(column, sign, sign), 'sum', 'hi')).toBe('4,49,999')
+    expect(figuresOf(['1,00,00', '2'], '.', '.').numeric).toBe(false)
   })
 })
