@@ -54,7 +54,10 @@ describe('catalogs', () => {
         for (const [key, text] of Object.entries(catalog)) {
           expect(text.trim(), `${where}: ${key} is empty`).not.toBe('')
           const english = reference[key] ?? reference[`${base(key)}_other`]!
-          expect(variables(text), `${where}: variables of ${key}`).toEqual(variables(english))
+          // Where «one» is also 21 or 31 (Russian), it may name the count that English leaves out of its «one».
+          const allowed = [variables(english)]
+          if (key.endsWith('_one') && new Intl.PluralRules(locale).select(21) === 'one') allowed.push(variables(reference[`${base(key)}_other`] ?? english))
+          expect(allowed, `${where}: variables of ${key}`).toContainEqual(variables(text))
           expect(tags(text), `${where}: tags of ${key}`).toEqual(tags(english))
         }
       }

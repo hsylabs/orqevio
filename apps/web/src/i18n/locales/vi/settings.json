@@ -1,0 +1,151 @@
+{
+  "title": "Cài đặt",
+  "profile": {
+    "title": "Hồ sơ",
+    "description": "Tên của bạn hiện trong hoạt động của không gian làm việc.",
+    "name": "Tên",
+    "saved": "Đã cập nhật hồ sơ"
+  },
+  "appearance": {
+    "title": "Giao diện",
+    "description": "Được lưu trong bản Orqevio của bạn và áp dụng trên mọi thiết bị.",
+    "theme": "Chủ đề",
+    "themes": {
+      "system": "Hệ thống",
+      "light": "Sáng",
+      "dark": "Tối"
+    }
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "description": "Ứng dụng dùng ngôn ngữ này trên mọi thiết bị của bạn, và bảng mới sẽ có các cột mặc định bằng ngôn ngữ này."
+  },
+  "accessKey": {
+    "title": "Khóa truy cập",
+    "description": "Đây là khóa bạn dùng để đăng nhập vào bản Orqevio này. Tạo khóa mới sẽ đăng xuất các phiên khác của bạn. Mật khẩu chính của kho bảo mật không bị ảnh hưởng.",
+    "current": "Khóa hiện tại",
+    "generate": "Tạo khóa mới",
+    "newTitle": "Khóa truy cập mới của bạn",
+    "newDescription": "Khóa cũ không còn dùng được, và các phiên khác của bạn đã bị đăng xuất. Khóa chỉ hiển thị một lần.",
+    "done": "Xong",
+    "updated": "Đã cập nhật khóa truy cập"
+  },
+  "workspace": {
+    "title": "Không gian làm việc",
+    "description": "Token của agent và các dự án thuộc về một không gian làm việc cụ thể.",
+    "name": "Tên không gian làm việc",
+    "saved": "Đã cập nhật không gian làm việc",
+    "delete": "Xóa không gian làm việc",
+    "deleteTitle": "Xóa không gian làm việc “{{name}}”?",
+    "deleteDescription": "Các dự án, bảng, tài liệu, tệp đính kèm, thùng rác và token của nó sẽ bị xóa. Không thể hoàn tác.",
+    "deleted": "Đã xóa không gian làm việc"
+  },
+  "copy": {
+    "title": "Bản Orqevio này",
+    "description": "Phiên bản Orqevio bạn đang chạy. Bản Orqevio của bạn kiểm tra phiên bản mới tối đa 12 giờ một lần."
+  },
+  "version": {
+    "upToDate": "Bạn đang dùng phiên bản mới nhất.",
+    "available": "Đã có phiên bản mới: {{version}}",
+    "how": {
+      "cli": "Chạy lệnh này trên máy tính của bạn:",
+      "button": "Gộp pull request của Dependabot trong kho mã của bản Orqevio, nó sẽ tự triển khai. Nếu không thấy pull request nào, hãy nâng phiên bản create-orqevio trong package.json.",
+      "docker": "Trong thư mục của bản Orqevio:",
+      "source": "Trong kho mã, sau đó khởi động lại máy chủ:"
+    },
+    "copy": "Sao chép lệnh",
+    "copied": "Đã sao chép lệnh",
+    "kept": "Dữ liệu, khóa truy cập và kho bảo mật của bạn được giữ nguyên.",
+    "releaseNotes": "Xem có gì mới"
+  },
+  "backups": {
+    "title": "Bản sao lưu",
+    "description": "Mỗi ngày, bản Orqevio này tự sao lưu: mọi thứ đúng như hiện trạng, gồm cả kho bảo mật đã mã hóa, thùng rác, lịch sử và tệp đính kèm. Các bản sao lưu được giữ tách khỏi dữ liệu.",
+    "whereFolder": "Chúng nằm trong thư mục <code>{{name}}</code> của máy chủ. Để lưu trên ổ đĩa hoặc volume khác, hãy đặt BACKUP_DIR.",
+    "whereBucket": "Chúng nằm trong bucket R2 <code>{{name}}</code> thuộc tài khoản Cloudflare của bạn, tách khỏi tệp đính kèm.",
+    "off": "Bản Orqevio này không tạo bản sao lưu (BACKUPS=off).",
+    "now": "Sao lưu ngay",
+    "made": "Đã tạo bản sao lưu",
+    "none": "Chưa có bản sao lưu nào: bản đầu tiên sẽ được tạo trong vòng một giờ.",
+    "list": "Các bản sao lưu đang giữ",
+    "kind": {
+      "daily": "Tự động",
+      "manual": "Do bạn tạo",
+      "before-restore": "Tạo trước khi khôi phục"
+    },
+    "contents": "Thẻ: {{cards}} · Tài liệu: {{pages}} · Tệp đính kèm: {{files}}",
+    "missingFiles_other": "Không chép được {{count}} tệp đính kèm vào bản sao lưu này.",
+    "newer": "Được tạo bằng Orqevio {{version}}: hãy cập nhật bản Orqevio này để khôi phục.",
+    "restore": "Khôi phục…",
+    "keep_other": "Giữ lại {{count}} bản sao lưu hằng ngày gần nhất, {{count}} bản gần nhất do bạn tạo, và bản tạo trước lần khôi phục gần nhất.",
+    "restoreTitle": "Khôi phục bản sao lưu này?",
+    "restoreDescription": "Bản Orqevio này sẽ trở lại đúng như ngày {{date}}.",
+    "restoreLoses": "Mọi thứ đều quay lại: không gian làm việc, tài liệu, thẻ, kho bảo mật, agent, thùng rác và lịch sử. Những thay đổi sau thời điểm đó sẽ mất.",
+    "restoreSafety": "Trước tiên, một bản sao lưu của trạng thái hiện tại được tạo và cất riêng để bạn có thể quay lại.",
+    "restoreSessions": "Mọi phiên đều kết thúc. Bạn vẫn đăng nhập ở đây, và khóa truy cập là khóa bạn đang dùng.",
+    "restoreAgents": "Các agent bạn đã thu hồi quyền truy cập sau thời điểm đó sẽ không được cấp lại quyền.",
+    "accessKey": "Khóa truy cập",
+    "typeName": "Nhập “{{name}}” để xác nhận",
+    "restoreConfirm": "Khôi phục",
+    "problem": {
+      "title": "Không thể tạo bản sao lưu ở đó",
+      "access": "Orqevio (người dùng <code>{{user}}</code> của máy chủ) không đọc hoặc ghi được <code>{{path}}</code>. Hãy trả lại quyền thư mục sao lưu cho Orqevio: nếu thư mục được mount từ máy chủ, chạy <code>sudo chown -R {{user}}</code> trên thư mục đó; nếu nằm trong volume (những gì <code>docker compose cp</code> chép vào sẽ thuộc về root), chạy <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code>.",
+      "readonly": "<code>{{path}}</code> chỉ cho phép đọc.",
+      "full": "Ổ đĩa chứa <code>{{path}}</code> đã đầy.",
+      "other": "Không dùng được <code>{{path}}</code>: {{detail}}"
+    },
+    "damaged": {
+      "title_other": "{{count}} tệp đính kèm của bản sao lưu này bị hỏng hoặc đã mất:",
+      "list": "Tệp đính kèm bị hỏng",
+      "reason": {
+        "missing": "đã mất",
+        "size": "bị cắt cụt",
+        "changed": "đã bị thay đổi"
+      },
+      "body": "Bản Orqevio này vẫn giữ nguyên. Nếu bạn khôi phục mà không có các tệp này, thẻ và tài liệu của chúng vẫn trở lại, nhưng tệp thì không.",
+      "confirm": "Khôi phục không kèm các tệp này"
+    }
+  },
+  "export": {
+    "title": "Xuất dữ liệu của bạn",
+    "description": "Tệp ZIP để đọc dữ liệu của bạn hoặc mang đi nơi khác: công việc của từng không gian làm việc ở dạng JSON, tài liệu ở dạng Markdown và các tệp đính kèm. Không gồm kho bảo mật (kho có chức năng xuất mã hóa riêng), lịch sử hay thùng rác.",
+    "action": "Tải tệp ZIP"
+  },
+  "erase": {
+    "title": "Xóa sạch bản Orqevio này",
+    "description": "Xóa vĩnh viễn các không gian làm việc, kho bảo mật và token của bạn. Bản Orqevio sẽ yêu cầu nhập lại mã thiết lập.",
+    "action": "Xóa toàn bộ dữ liệu của tôi",
+    "confirmDescription": "Không thể hoàn tác. Nhập khóa truy cập để xác nhận.",
+    "accessKey": "Khóa truy cập",
+    "confirm": "Xóa vĩnh viễn",
+    "done": "Đã xóa dữ liệu"
+  },
+  "uninstall": {
+    "title": "Gỡ cài đặt Orqevio",
+    "description": "Xóa vĩnh viễn mọi thứ, kể cả tệp đính kèm, và khiến bản Orqevio này không còn dùng được. Sau đó sẽ hướng dẫn cách gỡ chính bản Orqevio khỏi tài khoản Cloudflare hoặc máy chủ của bạn.",
+    "action": "Gỡ cài đặt Orqevio…",
+    "confirmDescription": "Không thể hoàn tác. Bạn sẽ mất:",
+    "loses": {
+      "data": "Các không gian làm việc, dự án, bảng và tài liệu của bạn.",
+      "files": "Mọi tệp đính kèm.",
+      "vault": "Kho bảo mật. Để giữ lại, hãy xuất bản mã hóa từ kho trước.",
+      "agents": "Quyền truy cập của các agent và mọi phiên."
+    },
+    "afterwards": "Đây là bước 1 trong 2. Ở bước 2, bạn sẽ được hướng dẫn gỡ chính bản Orqevio khỏi tài khoản Cloudflare hoặc máy chủ của mình.",
+    "oneCommand": "Bạn đã cài bằng lệnh? Từ máy tính của bạn, <code>{{command}}</code> làm cả hai bước cùng lúc.",
+    "accessKey": "Khóa truy cập",
+    "typeName": "Nhập “{{name}}” để xác nhận",
+    "confirm": "Gỡ cài đặt vĩnh viễn",
+    "backups": {
+      "legend": "Các bản sao lưu",
+      "keep": {
+        "label": "Giữ lại",
+        "hint": "Một bản Orqevio cài lại với cùng tên, hoặc cùng thư mục sao lưu, có thể khôi phục chúng. Hãy tự xóa khi không còn cần."
+      },
+      "delete": {
+        "label": "Xóa luôn",
+        "hint": "Sau đó không thể lấy lại bất cứ thứ gì của bản Orqevio này."
+      }
+    }
+  }
+}

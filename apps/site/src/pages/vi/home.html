@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Không gian làm việc của bạn, trong bản của riêng bạn</span>
+        <h1>Sắp xếp.<br />Ghi chép.<br /><em>Bảo vệ.</em></h1>
+        <p class="lead">Công việc, tài liệu và một kho bảo mật mã hóa đầu cuối, trong một bản nằm trong tài khoản Cloudflare hoặc trên máy chủ của bạn. Các AI agent của bạn làm việc trong đó qua MCP, với quyền do bạn chọn.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">Cài bản của bạn</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">Xem mã nguồn</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">Một lệnh và vài phút: bạn đăng nhập Cloudflare, chọn tên và nhận địa chỉ cho bản của mình. Gói miễn phí của Cloudflare là đủ cho nhu cầu cá nhân.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Bốn mảnh ghép cùng hoạt động</h2>
+      <p class="lead">Những gì bạn cần để điều hành dự án, gom vào một nơi, thay đổi hiện ra ngay tức thì.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · Công việc</span>
+          <h3>Bảng luôn chuyển động</h3>
+          <p>Dự án với bảng Kanban, nhãn, ngày đến hạn, danh sách kiểm tra, tệp đính kèm và bình luận, của bạn lẫn của agent. Kéo bằng chuột hoặc bàn phím, chuyển thẻ giữa các bảng và bảng giữa các dự án, rồi lưu trữ những gì không còn cần.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · Tài liệu</span>
+          <h3>Kiến thức được liên kết</h3>
+          <p>Trang Markdown lồng nhau với trình soạn thảo theo khối: bảng biểu, mã, khung chú thích, khối thu gọn, công thức, sơ đồ, emoji, hình ảnh, video và âm thanh, mỗi khối đều có tay nắm kéo và nút “+”. Liên kết công việc từ tài liệu và tìm kiếm mọi thứ mà không cần bận tâm đến dấu hay chữ hoa. Tải một trang xuống dạng Markdown, in ra hoặc lưu thành PDF.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · Kho bảo mật</span>
+          <h3>Mật khẩu chỉ bạn đọc được</h3>
+          <p>Thông tin đăng nhập và ghi chú được mã hóa trong trình duyệt trước khi rời khỏi đó, kèm trình tạo mật khẩu, mã xác minh hai bước và tự động khóa. Nhập từ trình duyệt hoặc Bitwarden.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · Agent</span>
+          <h3>Agent của bạn, với quyền rõ ràng</h3>
+          <p>Một máy chủ MCP để Claude và các trợ lý khác đọc tài liệu, tạo công việc và sắp xếp lại bảng. Bạn thấy trực tiếp việc chúng làm, và kho bảo mật luôn nằm ngoài tầm với của chúng.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">Mỗi người một bản. Dữ liệu của bạn, ở nhà bạn.</h2>
+      <p class="lead">Orqevio không phải dịch vụ đám mây của người khác: ai cũng tự cài bản của mình, và orqevio.com không giữ dữ liệu của bất kỳ ai.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>Bản của bạn nằm ở đâu</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>Trong tài khoản Cloudflare của bạn</strong><span>Một Worker, một cơ sở dữ liệu SQLite và các bucket cho tệp đính kèm và bản sao lưu.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>Hoặc trên máy chủ của bạn, bằng Docker</strong><span>Một container và một tệp SQLite duy nhất.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>Agent của bạn kết nối vào đó</strong><span>Qua MCP, bằng OAuth hoặc một token cho mỗi không gian làm việc.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Không tài khoản, không mật khẩu</h3>
+          <p>Không đăng ký, không email. Bạn nhận bản của mình một lần bằng mã thiết lập và đăng nhập bằng một khóa ngẫu nhiên 160 bit chỉ mình bạn có. Nếu làm mất, bạn tạo khóa mới từ tài khoản Cloudflare hoặc máy chủ của mình.</p>
+          <ul>
+            <li>Cập nhật chỉ cần một lệnh, hoặc gộp một pull request.</li>
+            <li>Bản của bạn báo cho bạn khi có phiên bản mới.</li>
+            <li>Dữ liệu, khóa và kho bảo mật của bạn luôn được giữ nguyên.</li>
+            <li>Nó tự sao lưu mỗi ngày, và xuất mọi thứ thành tệp ZIP đọc được ở bất cứ đâu.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">Bảo mật không chữ nhỏ</h2>
+      <ul class="checks">
+        <li><strong>Kho bảo mật không tiết lộ tri thức (zero-knowledge).</strong> Argon2id và AES-256-GCM ngay trong trình duyệt: máy chủ chỉ lưu dữ liệu đã mã hóa, kể cả tiêu đề.</li>
+        <li><strong>Agent có giới hạn.</strong> Mỗi kết nối thuộc về một không gian làm việc và có quyền theo từng khu vực. Những gì agent xóa sẽ vào thùng rác, và chỉ bạn mới dọn sạch được.</li>
+        <li><strong>Mọi thứ đều được ghi lại.</strong> Mỗi thay đổi cho biết ai thực hiện, người hay agent, và bạn có thể thu hồi quyền truy cập ngay lập tức. Mọi thay đổi đều hoàn tác được trong 30 ngày, từng cái một hoặc toàn bộ những gì một agent đã làm kể từ một thời điểm, và những thứ đã xóa trở về đúng chỗ.</li>
+        <li><strong>An toàn theo mặc định.</strong> Cookie bảo mật, chống CSRF, chính sách bảo mật nội dung nghiêm ngặt và giới hạn tần suất.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">Công khai mã nguồn, miễn phí sử dụng</h2>
+      <p class="lead">Orqevio được phát hành theo giấy phép <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. Bạn có thể dùng, sửa đổi và tự lưu trữ bản của mình, kể cả trong công việc. Điều duy nhất giấy phép không cho phép là cung cấp nó như một sản phẩm hoặc dịch vụ thương mại cạnh tranh với Orqevio. Mỗi phiên bản chuyển sang Apache 2.0 sau hai năm kể từ khi phát hành.</p>
+      <p>Orqevio được cung cấp nguyên trạng, không kèm bất kỳ bảo đảm nào. Bạn tự chịu trách nhiệm trông nom bản của mình và dữ liệu trong đó: hãy giữ bản sao lưu ở thêm một nơi khác và thỉnh thoảng xuất kho bảo mật.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">Cài bản của bạn</a>
+      </div>
+    </div>
+  </section>

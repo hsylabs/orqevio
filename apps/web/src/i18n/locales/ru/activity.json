@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor>: создана карточка <target>«{{target}}»</target>",
+      "created_self": "<actor>{{actor}}</actor>: создана эта карточка",
+      "updated": "<actor>{{actor}}</actor>: изменена карточка <target>«{{target}}»</target>",
+      "updated_self": "<actor>{{actor}}</actor>: изменена эта карточка",
+      "moved": "<actor>{{actor}}</actor>: перемещена карточка <target>«{{target}}»</target>",
+      "moved_self": "<actor>{{actor}}</actor>: перемещена эта карточка",
+      "reordered": "<actor>{{actor}}</actor>: изменено положение карточки <target>«{{target}}»</target>",
+      "reordered_self": "<actor>{{actor}}</actor>: изменено положение этой карточки",
+      "archived": "<actor>{{actor}}</actor>: отправлена в архив карточка <target>«{{target}}»</target>",
+      "archived_self": "<actor>{{actor}}</actor>: эта карточка отправлена в архив",
+      "restored": "<actor>{{actor}}</actor>: восстановлена карточка <target>«{{target}}»</target>",
+      "restored_self": "<actor>{{actor}}</actor>: восстановлена эта карточка",
+      "completed": "<actor>{{actor}}</actor>: карточка <target>«{{target}}»</target> отмечена выполненной",
+      "completed_self": "<actor>{{actor}}</actor>: эта карточка отмечена выполненной",
+      "uncompleted": "<actor>{{actor}}</actor>: с карточки <target>«{{target}}»</target> снята отметка о выполнении",
+      "uncompleted_self": "<actor>{{actor}}</actor>: с этой карточки снята отметка о выполнении",
+      "deleted": "<actor>{{actor}}</actor>: удалена карточка <target>«{{target}}»</target>",
+      "deleted_self": "<actor>{{actor}}</actor>: удалена эта карточка",
+      "checklist": "<actor>{{actor}}</actor>: обновлён чек-лист в карточке <target>«{{target}}»</target>",
+      "checklist_self": "<actor>{{actor}}</actor>: обновлён чек-лист",
+      "linked": "<actor>{{actor}}</actor>: привязан документ к <target>«{{target}}»</target>",
+      "linked_self": "<actor>{{actor}}</actor>: привязан документ",
+      "unlinked": "<actor>{{actor}}</actor>: отвязан документ от <target>«{{target}}»</target>",
+      "unlinked_self": "<actor>{{actor}}</actor>: отвязан документ",
+      "commented": "<actor>{{actor}}</actor>: комментарий к карточке <target>«{{target}}»</target>",
+      "commented_self": "<actor>{{actor}}</actor>: добавлен комментарий",
+      "comment_edited": "<actor>{{actor}}</actor>: изменён комментарий к <target>«{{target}}»</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor>: изменён комментарий",
+      "comment_deleted": "<actor>{{actor}}</actor>: удалён комментарий к <target>«{{target}}»</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor>: удалён комментарий"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor>: создана колонка <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: переименована колонка <target>«{{target}}»</target>",
+      "moved": "<actor>{{actor}}</actor>: изменено положение колонки <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: удалена колонка <target>«{{target}}»</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor>: создана доска <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: переименована доска <target>«{{target}}»</target>",
+      "moved": "<actor>{{actor}}</actor>: перемещена доска <target>«{{target}}»</target>",
+      "reordered": "<actor>{{actor}}</actor>: изменено положение доски <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: удалена доска <target>«{{target}}»</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor>: создана страница <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: изменена страница <target>«{{target}}»</target>",
+      "moved": "<actor>{{actor}}</actor>: перемещена страница <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: удалена страница <target>«{{target}}»</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor>: создан проект <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: обновлён проект <target>«{{target}}»</target>",
+      "reordered": "<actor>{{actor}}</actor>: изменено положение проекта <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: удалён проект <target>«{{target}}»</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor>: создана метка",
+      "updated": "<actor>{{actor}}</actor>: изменена метка",
+      "deleted": "<actor>{{actor}}</actor>: удалена метка"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor>: восстановлено из корзины: <target>«{{target}}»</target>",
+      "purged": "<actor>{{actor}}</actor>: удалено навсегда: <target>«{{target}}»</target>",
+      "restoredComment": "<actor>{{actor}}</actor>: восстановлен из корзины комментарий к <target>«{{target}}»</target>",
+      "purgedComment": "<actor>{{actor}}</actor>: навсегда удалён комментарий к <target>«{{target}}»</target>"
+    },
+    "other": "<actor>{{actor}}</actor>: внесено изменение"
+  },
+  "detail": {
+    "movedTo": "в «{{to}}»",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "в «{{column}}»",
+    "linkedPage": "«{{page}}»"
+  },
+  "viaMcp": "через MCP",
+  "inTrash": "в корзине"
+}

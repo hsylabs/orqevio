@@ -53,7 +53,7 @@ export function AgentsPage() {
     <ul>
       {MCP_TOOL_GROUPS.map((group) => (
         <li key={group.id} className="border-b border-line px-4 py-2.5 last:border-b-0">
-          <p className="font-mono text-[11.5px] text-ink [overflow-wrap:anywhere]">{group.tools.join(' · ')}</p>
+          <p dir="ltr" className="font-mono text-[11.5px] text-ink [overflow-wrap:anywhere]">{group.tools.join(' · ')}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-3">
             <span className="font-medium text-agent">{t(`tools.scopes.${group.need}`)}</span>· {t(`tools.descriptions.${group.id}`)}
           </p>
@@ -95,7 +95,7 @@ export function AgentsPage() {
             <div>
               <h1 className="font-display text-[34px] leading-tight font-medium tracking-[-0.02em]">{t('intro.title')}</h1>
               <p className="mt-2 max-w-[560px] text-[14px] leading-relaxed text-ink-2">{t('intro.body')}</p>
-              <div className="mt-5 flex max-w-[560px] items-center gap-2 rounded-[12px] border border-line bg-surface py-1.5 pr-1.5 pl-3.5 shadow-sm">
+              <div className="mt-5 flex max-w-[560px] items-center gap-2 rounded-[12px] border border-line bg-surface py-1.5 pe-1.5 ps-3.5 shadow-sm">
                 <span className="text-[11.5px] font-semibold tracking-[0.06em] text-ink-3 uppercase">{t('intro.endpoint')}</span>
                 <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{mcpUrl()}</code>
                 <CopyButton value={mcpUrl()} label={t('intro.copyEndpoint')} message={t('intro.endpointCopied')} />
@@ -126,7 +126,7 @@ export function AgentsPage() {
           <section className="mt-12">
             <h2 className="mb-3 text-[11.5px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{t('tokens.active')}</h2>
             {tokens.data && active.length === 0 ? (
-              <button type="button" onClick={() => setCreateOpen(true)} className="flex w-full items-center gap-4 rounded-[16px] border border-dashed border-line-strong p-6 text-left transition-colors hover:border-agent/50 hover:bg-agent-soft/40">
+              <button type="button" onClick={() => setCreateOpen(true)} className="flex w-full items-center gap-4 rounded-[16px] border border-dashed border-line-strong p-6 text-start transition-colors hover:border-agent/50 hover:bg-agent-soft/40">
                 <span className="grid size-11 place-items-center rounded-[12px] bg-agent-soft text-agent">
                   <Bot className="size-5" />
                 </span>

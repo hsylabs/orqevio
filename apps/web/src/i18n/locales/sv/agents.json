@@ -1,0 +1,199 @@
+{
+  "title": "Agenter",
+  "connect": "Anslut en agent",
+  "intro": {
+    "title": "Dina agenter, med tydliga behörigheter",
+    "body": "Anslut valfri MCP-kompatibel klient för att slå upp dokumentation, skapa uppgifter och organisera om tavlor. Varje token hör till en enda arbetsyta och kan bara göra det du tillåter.",
+    "endpoint": "Endpoint",
+    "copyEndpoint": "Kopiera endpoint",
+    "endpointCopied": "Endpoint har kopierats",
+    "oauth": "I Claude (webb, dator och mobil) lägger du till en anpassad connector med den här endpointen. Ingen token behövs: du får godkänna åtkomsten här. Alla klienter som stöder OAuth fungerar på samma sätt."
+  },
+  "vault": {
+    "title": "Valvet är utom räckhåll för dem",
+    "unreadable": "Ingen token kan läsa valvet, inte ens krypterat: servern avvisar förfrågan innan den rör några data.",
+    "noDeletes": "Det som agenter raderar hamnar i papperskorgen: bara du kan tömma den, och du kan ångra alla ändringar i historiken.",
+    "logged": "Varje åtgärd loggas, och du kan följa den live i appen."
+  },
+  "tokens": {
+    "active": "Aktiva anslutningar",
+    "emptyTitle": "Du har inte anslutit några agenter än",
+    "emptyBody": "Skapa en token och klistra in konfigurationen i Claude Code, Cursor, VS Code eller Claude Desktop.",
+    "inactive_one": "{{count}} återkallad eller utgången",
+    "inactive_other": "{{count}} återkallade eller utgångna",
+    "elsewhere": "Du har även åtkomster i andra arbetsytor:",
+    "elsewhereLink": "{{name}} ({{count}})"
+  },
+  "activity": {
+    "title": "Agentaktivitet",
+    "titleFor": "Aktivitet för ”{{name}}”",
+    "showAll": "Visa allt",
+    "loading": "Läser in…",
+    "empty": "När en agent arbetar i den här arbetsytan ser du det här.",
+    "older": "Visa tidigare aktivitet"
+  },
+  "tools": {
+    "title": "MCP-verktyg",
+    "show_one": "Visa {{count}} verktyg",
+    "show_other": "Visa alla {{count}} verktyg",
+    "hide": "Dölj verktygen",
+    "footnote": "Varje agent ser bara de verktyg som dess behörigheter tillåter.",
+    "scopes": {
+      "read": "Läsa",
+      "write": "Skriva",
+      "tasksRead": "Uppgifter · läsa",
+      "tasksWrite": "Uppgifter · skriva",
+      "docsRead": "Dokument · läsa",
+      "docsWrite": "Dokument · skriva",
+      "organize": "Får radera och flytta"
+    },
+    "descriptions": {
+      "listProjects": "Projekt, tavlor och sidöversikt",
+      "search": "Sök bland kort och sidor",
+      "readAttachments": "Läsa text- och bildbilagor",
+      "readBoards": "Kolumner, kort, kommentarer, checklistor och länkar",
+      "editCards": "Skapa, redigera och flytta kort",
+      "archiveCard": "Arkivera (kan återställas i appen)",
+      "comments": "Kommentera kort och redigera egna kommentarer",
+      "organizeBoards": "Organisera om tavlor",
+      "labels": "Etiketter och checklistor",
+      "readPages": "Sidträd och Markdown-innehåll",
+      "writePages": "Skapa och uppdatera, med versionskontroll",
+      "movePage": "Flytta sidor inom sitt projekt",
+      "uploadAttachment": "Bifoga filer till kort och sidor och byta namn på dem",
+      "linkCard": "Länka uppgifter och dokument",
+      "createProject": "Skapa projekt",
+      "deleteTasks": "Radera kort, tavlor, kolumner, etiketter, checklistor och egna kommentarer (till papperskorgen)",
+      "deleteDocs": "Radera sidor, projekt och bilagor (till papperskorgen)",
+      "moveElsewhere": "Flytta tavlor och sidor till ett annat projekt, flytta bilagor och koppla bort kort från sidor"
+    }
+  },
+  "revoke": {
+    "action": "Återkalla",
+    "title": "Återkalla ”{{name}}”?",
+    "description": "Agenten förlorar åtkomsten direkt. Dess tidigare aktivitet sparas.",
+    "confirm": "Återkalla åtkomsten",
+    "done": "Åtkomsten har återkallats"
+  },
+  "rename": {
+    "action": "Byt namn på ”{{name}}”",
+    "title": "Byt namn på åtkomsten",
+    "done": "Åtkomsten har bytt namn"
+  },
+  "token": {
+    "oauth": {
+      "plain": "Ansluten med OAuth · återgår till {{name}}",
+      "computer": "Ansluten med OAuth · återgår till {{name}} på den här datorn",
+      "app": "Ansluten med OAuth · återgår till appen ”{{name}}” på den här datorn"
+    },
+    "access": {
+      "tasks": {
+        "none": "Uppgifter: Ingen åtkomst",
+        "read": "Uppgifter: Läsa",
+        "write": "Uppgifter: Läsa och skriva"
+      },
+      "docs": {
+        "none": "Dokument: Ingen åtkomst",
+        "read": "Dokument: Läsa",
+        "write": "Dokument: Läsa och skriva"
+      }
+    },
+    "vaultNever": "Valv: aldrig",
+    "lastUsed": "Senast använd",
+    "created": "Skapad",
+    "revoked": "Återkallad",
+    "expires": "Går ut",
+    "expiresUnused": "Går ut om den inte används",
+    "never": "Aldrig",
+    "idle": "Inte använd på {{days}} dagar",
+    "showActivity": "Visa dess aktivitet",
+    "organize": {
+      "pill": "Radera och flytta",
+      "hint": "Till papperskorgen; du avgör om det ska tillbaka.",
+      "on": "{{name}} får nu radera och flytta",
+      "off": "{{name}} får inte längre radera eller flytta"
+    },
+    "expired": "Utgången",
+    "projects": {
+      "all": "Alla projekt",
+      "noneLeft": "Dess projekt finns inte längre: den ser ingenting.",
+      "change": "Ändra",
+      "changeOf": "Ändra projekten för ”{{name}}”",
+      "title": "Projekt för ”{{name}}”",
+      "saved": "Projekten har uppdaterats",
+      "noCreate": "Skapar inga projekt"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "Ingen åtkomst",
+      "read": "Läsa",
+      "write": "Läsa och skriva"
+    },
+    "tasks": {
+      "label": "Uppgifter",
+      "hint": "Tavlor, kolumner, kort och checklistor",
+      "group": "Åtkomst till uppgifter"
+    },
+    "docs": {
+      "label": "Dokument",
+      "hint": "Sidor och deras Markdown-innehåll",
+      "group": "Åtkomst till dokument"
+    },
+    "vault": {
+      "label": "Valv",
+      "hint": "Aldrig åtkomligt för agenter",
+      "blocked": "Spärrat"
+    },
+    "atLeastOne": "Ge läsåtkomst till minst ett område.",
+    "organize": {
+      "label": "Får radera och flytta",
+      "hint": "Det den raderar hamnar i papperskorgen, där du kan hämta tillbaka det. Flytt omfattar även tavlor och sidor till ett annat projekt, kort till en annan tavla och bilagor till ett annat kort eller en annan sida.",
+      "needsWrite": "Kräver läs- och skrivåtkomst till ett område."
+    },
+    "projects": {
+      "label": "Projekt",
+      "group": "Projekt som den kan nå",
+      "all": "Alla",
+      "some": "Bara vissa",
+      "hintAll": "Allihop, även de du skapar senare.",
+      "hintSome": "Bara de markerade. De du skapar senare ingår inte.",
+      "list": "Projekt att välja bland",
+      "empty": "Den här arbetsytan har inga projekt än.",
+      "pickOne": "Välj minst ett projekt.",
+      "documentation": "Dokumentation",
+      "create": "Får skapa projekt",
+      "createHintAll": "Även ny dokumentation.",
+      "createHintSome": "De den skapar läggs till i dess lista."
+    }
+  },
+  "kit": {
+    "clients": "MCP-klient",
+    "terminal": "Terminal",
+    "copy": "Kopiera konfigurationen",
+    "copied": "Konfigurationen har kopierats",
+    "desktopNote": "Claude Desktop använder bryggan mcp-remote (Node.js) för att skicka autentiseringshuvudet.",
+    "httpNote": "Streamable HTTP-transport med Bearer-autentisering. Starta om klienten om den inte hittar servern."
+  },
+  "create": {
+    "description": "Skapa en token för ”{{workspace}}”. Den kan bara nå den här arbetsytan, och bara det du tillåter här.",
+    "descriptionFallback": "Skapa en token för den här arbetsytan. Den kan bara nå den här arbetsytan, och bara det du tillåter här.",
+    "name": "Agentens namn",
+    "namePlaceholder": "t.ex. Claude Code, Cursor, Supportassistent",
+    "expiry": "Giltighetstid",
+    "expiries": {
+      "30": "30 dagar",
+      "90": "90 dagar",
+      "365": "1 år",
+      "never": "Går aldrig ut"
+    },
+    "submit": "Skapa token"
+  },
+  "created": {
+    "title": "”{{name}}” är klar",
+    "description": "Kopiera token nu. Av säkerhetsskäl sparar vi bara dess fingeravtryck, så du kan inte visa den igen.",
+    "copy": "Kopiera token",
+    "copied": "Token har kopierats",
+    "done": "Klar"
+  }
+}

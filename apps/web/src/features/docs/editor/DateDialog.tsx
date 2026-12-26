@@ -1,10 +1,9 @@
 import { addDays } from 'date-fns'
-import { DayPicker } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
+import { Calendar } from '../../../components/Calendar'
 import { Dialog } from '../../../components/ui/Dialog'
 import { currentLocale } from '../../../i18n'
-import { DATE_LOCALES } from '../../../lib/date-locales'
-import '../../../styles/daypicker.css'
+import { intlLocale } from '../../../lib/intl-locale'
 
 /**
  * A date written as text, for the «/» menu's «Date»: the Markdown keeps it as it is, and anyone (or
@@ -12,11 +11,11 @@ import '../../../styles/daypicker.css'
  */
 
 /** A day as the app's language writes it in full: «28 de noviembre de 2026», «November 28, 2026». */
-export const dateText = (date: Date, locale: string = currentLocale()) => new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(date)
+export const dateText = (date: Date, locale: string = currentLocale()) => new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: 'long' }).format(date)
 
 /** «Today», «Tomorrow», «Yesterday», as the language says them. */
 export function dayName(offset: number, locale: string = currentLocale()) {
-  const name = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(offset, 'day')
+  const name = new Intl.RelativeTimeFormat(intlLocale(locale), { numeric: 'auto' }).format(offset, 'day')
   return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
 }
 
@@ -45,16 +44,12 @@ export function DateDialog({ open, onPick, onClose }: { open: boolean; onPick: (
           )
         })}
       </div>
-      <DayPicker
+      <Calendar
         mode="single"
         required
         selected={today}
         // Any day pressed, today included: a selection that stays as it is is still a choice.
         onDayClick={(day) => onPick(day)}
-        locale={DATE_LOCALES[locale]}
-        weekStartsOn={1}
-        className="orq-daypicker"
-        showOutsideDays
       />
     </Dialog>
   )

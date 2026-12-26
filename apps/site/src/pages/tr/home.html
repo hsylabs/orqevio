@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Size ait bir kurulumda çalışma alanınız</span>
+        <h1>Düzenle.<br />Belgele.<br /><em>Koru.</em></h1>
+        <p class="lead">Cloudflare hesabınızda veya sunucunuzda yaşayan bir kurulumda görevler, dokümantasyon ve uçtan uca şifreli bir kasa. Yapay zekâ ajanlarınız, seçtiğiniz izinlerle MCP üzerinden orada çalışır.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">Kurulumunuzu yapın</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">Kodu görüntüle</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">Tek bir komut ve birkaç dakika: Cloudflare hesabınızda oturum açar, bir ad seçer ve kurulumunuzun adresini alırsınız. Kişisel kullanım için Cloudflare’in ücretsiz planı yeterlidir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Birlikte çalışan dört parça</h2>
+      <p class="lead">Projelerinizi yürütmek için gerekenler tek yerde, değişiklikler anında görünür.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · Görevler</span>
+          <h3>İşleri akışta tutan panolar</h3>
+          <p>Kanban panoları, etiketler, son tarihler, kontrol listeleri, ekler ve yorumlar içeren projeler; yorumlar hem sizin hem ajanlarınızın. Fareyle veya klavyeyle sürükleyin, kartları panolar arasında ve panoları projeler arasında taşıyın, artık ihtiyaç duymadıklarınızı arşivleyin.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · Dokümantasyon</span>
+          <h3>Birbirine bağlı bilgi</h3>
+          <p>Blok düzenleyicili, iç içe Markdown sayfaları: tablolar, kod, vurgu kutuları, açılır bölümler, denklemler, diyagramlar, emoji, görseller, video ve ses; her blokta bir tutamaç ve bir “+” bulunur. Belgelerinizden görevlere bağlantı verin ve aksan veya büyük/küçük harf derdi olmadan her şeyde arama yapın. Bir sayfayı Markdown olarak indirin, yazdırın veya PDF olarak kaydedin.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · Kasa</span>
+          <h3>Yalnızca sizin okuyabileceğiniz parolalar</h3>
+          <p>Tarayıcınızdan çıkmadan önce orada şifrelenen giriş bilgileri ve notlar; parola üretici, iki adımlı doğrulama kodları ve otomatik kilit ile. Tarayıcınızdan veya Bitwarden’dan içe aktarın.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · Ajanlar</span>
+          <h3>Ajanlarınız, net izinlerle</h3>
+          <p>Claude ve diğer asistanların belgeleri okuyabilmesi, görev oluşturabilmesi ve panoları yeniden düzenleyebilmesi için bir MCP sunucusu. Ne yaptıklarını canlı görürsünüz ve kasa her zaman erişimlerinin dışında kalır.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">Kişi başına bir kurulum. Verileriniz kendi evinizde.</h2>
+      <p class="lead">Orqevio başkasının bulut hizmeti değildir: herkes kendi kurulumunu yapar ve orqevio.com kimsenin verisini tutmaz.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>Kurulumunuz nerede yaşar</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>Cloudflare hesabınızda</strong><span>Bir Worker, bir SQLite veritabanı ve ekler ile yedekler için bucket’lar.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>Ya da Docker ile sunucunuzda</strong><span>Tek bir konteyner ve tek bir SQLite dosyası.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>Ajanlarınız ona bağlanır</strong><span>MCP üzerinden, OAuth veya çalışma alanı başına bir belirteçle.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Hesap yok, parola yok</h3>
+          <p>Kayıt yok, e-posta yok. Kurulumunuzu bir kurulum koduyla yalnızca bir kez sahiplenir ve sadece sizde bulunan 160 bitlik rastgele bir anahtarla oturum açarsınız. Anahtarı kaybederseniz Cloudflare hesabınızdan veya sunucunuzdan yenisini oluşturursunuz.</p>
+          <ul>
+            <li>Güncellemek tek bir komut ya da bir pull request birleştirmek.</li>
+            <li>Yeni bir sürüm çıktığında kurulumunuz size haber verir.</li>
+            <li>Verileriniz, anahtarınız ve kasanız her zaman korunur.</li>
+            <li>Her gün kendini yedekler ve her şeyi her yerde okuyabileceğiniz bir ZIP olarak dışa aktarır.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">İnce yazısız güvenlik</h2>
+      <ul class="checks">
+        <li><strong>Sıfır bilgili kasa.</strong> Tarayıcınızda Argon2id ve AES-256-GCM: sunucu, başlıklar dahil yalnızca şifreli veri saklar.</li>
+        <li><strong>Sınırları olan ajanlar.</strong> Her bağlantı tek bir çalışma alanına aittir ve alan bazında izinleri vardır. Sildikleri çöp kutusuna gider ve onu yalnızca siz boşaltırsınız.</li>
+        <li><strong>Her şey kayıt altında.</strong> Her değişiklik, onu kimin yaptığını (kişi veya ajan) gösterir ve erişimi anında iptal edebilirsiniz. Her değişiklik 30 gün boyunca geri alınabilir; tek tek ya da bir ajanın belirli bir noktadan itibaren yaptığı her şey birden; silinenler de yerine geri döner.</li>
+        <li><strong>Varsayılan olarak güvenli.</strong> Güvenli çerezler, CSRF koruması, sıkı bir içerik güvenliği politikası ve istek sınırları.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">Kaynak kodu açık erişimde, kullanımı ücretsiz</h2>
+      <p class="lead">Orqevio, <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a> lisansıyla yayımlanır. Onu kullanabilir, değiştirebilir ve kurulumunuzu barındırabilirsiniz; iş yerinde de. İzin vermediği tek şey, Orqevio ile rekabet eden ticari bir ürün veya hizmet olarak sunulmasıdır. Her sürüm, yayımlanmasından iki yıl sonra Apache 2.0 lisansına geçer.</p>
+      <p>Orqevio, hiçbir garanti verilmeksizin olduğu gibi sunulur. Kurulumunuza ve verilerine sahip çıkmak size düşer: yedeklerini başka bir yerde de saklayın ve kasanızı zaman zaman dışa aktarın.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">Kurulumunuzu yapın</a>
+      </div>
+    </div>
+  </section>

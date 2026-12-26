@@ -56,7 +56,7 @@ export function HomePage() {
                   setLocalPref('onboarding-dismissed', true)
                 }}
                 aria-label={t('onboarding.dismiss')}
-                className="absolute top-3 right-3 grid size-7 place-items-center rounded-[8px] text-ink-3 hover:bg-hover hover:text-ink"
+                className="absolute top-3 end-3 grid size-7 place-items-center rounded-[8px] text-ink-3 hover:bg-hover hover:text-ink"
               >
                 <X className="size-4" />
               </button>
@@ -69,14 +69,14 @@ export function HomePage() {
                       <span className={cn('grid size-8 shrink-0 place-items-center rounded-[9px] [&_svg]:size-4', s.done ? 'bg-ok/12 text-ok' : 'bg-sunken text-ink-2')}>{s.done ? <Check /> : s.icon}</span>
                       <span className="min-w-0">
                         <span className={cn('block text-[13.5px] font-medium', s.done && 'text-ink-3 line-through decoration-ink-4')}>
-                          <span className="mr-1 font-mono text-[11px] text-ink-3">{i + 1}</span>
+                          <span className="me-1 font-mono text-[11px] text-ink-3">{i + 1}</span>
                           {s.title}
                         </span>
                         <span className="block text-[12px] text-ink-3">{s.body}</span>
                       </span>
                     </>
                   )
-                  const cls = 'flex h-full items-start gap-3 rounded-[12px] border border-line p-3 text-left transition-colors hover:border-line-strong hover:bg-hover'
+                  const cls = 'flex h-full items-start gap-3 rounded-[12px] border border-line p-3 text-start transition-colors hover:border-line-strong hover:bg-hover'
                   return (
                     <li key={s.title}>
                       {s.to ? (
@@ -118,8 +118,8 @@ export function HomePage() {
             <Panel title={t('recent.title')} delay={160} empty={home.data && home.data.recentPages.length === 0 ? t('recent.empty') : null}>
               <ul className="flex flex-col">
                 {home.data?.recentPages.map((p) => (
-                  <li key={p.id} className="group/row flex items-center rounded-[10px] pr-1 transition-colors hover:bg-hover">
-                    <Link to={`${base}/d/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-2 pl-2.5">
+                  <li key={p.id} className="group/row flex items-center rounded-[10px] pe-1 transition-colors hover:bg-hover">
+                    <Link to={`${base}/d/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 py-2 ps-2.5">
                       <span className="w-4 text-center text-[14px]">{p.icon ?? <FileText className="size-4 text-ink-3" />}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[13.5px] font-medium">{p.title || t('untitled', { ns: 'common' })}</span>
@@ -127,7 +127,7 @@ export function HomePage() {
                       </span>
                       <span className="shrink-0 text-[11.5px] text-ink-3">{relativeTime(p.updatedAt)}</span>
                     </Link>
-                    <PageRowMenu page={p} className="ml-1" />
+                    <PageRowMenu page={p} className="ms-1" />
                   </li>
                 ))}
               </ul>

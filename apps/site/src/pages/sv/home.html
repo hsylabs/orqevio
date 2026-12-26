@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Din arbetsyta, i din egen instans</span>
+        <h1>Organisera.<br />Dokumentera.<br /><em>Skydda.</em></h1>
+        <p class="lead">Uppgifter, dokumentation och ett totalsträckskrypterat valv, i en instans som finns i ditt Cloudflare-konto eller på din server. Dina AI-agenter arbetar i den via MCP, med de behörigheter du väljer.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">Installera din instans</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">Visa koden</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">Ett kommando och några minuter: du loggar in på Cloudflare, väljer ett namn och får adressen till din instans. Cloudflares gratisplan räcker för privat bruk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">Fyra delar som samverkar</h2>
+      <p class="lead">Det du behöver för att driva dina projekt, på ett ställe, med ändringar i realtid.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · Uppgifter</span>
+          <h3>Tavlor som håller farten uppe</h3>
+          <p>Projekt med Kanban-tavlor, etiketter, förfallodatum, checklistor, bilagor och kommentarer, både dina och dina agenters. Dra med musen eller tangentbordet, flytta kort mellan tavlor och tavlor mellan projekt och arkivera det du inte längre behöver.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · Dokumentation</span>
+          <h3>Sammanlänkad kunskap</h3>
+          <p>Nästlade Markdown-sidor med en blockredigerare: tabeller, kod, inforutor, fällbara block, ekvationer, diagram, emoji, bilder, video och ljud, med ett handtag och ett ”+” på varje block. Länka uppgifter från dina dokument och sök i allt utan att tänka på accenter eller stora och små bokstäver. Ladda ner en sida som Markdown, skriv ut den eller spara den som PDF.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · Valv</span>
+          <h3>Lösenord som bara du kan läsa</h3>
+          <p>Inloggningar och anteckningar som krypteras i din webbläsare innan de lämnar den, med lösenordsgenerator, koder för tvåstegsverifiering och automatisk låsning. Importera från din webbläsare eller Bitwarden.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · Agenter</span>
+          <h3>Dina agenter, med tydliga behörigheter</h3>
+          <p>En MCP-server så att Claude och andra assistenter kan läsa dokumentation, skapa uppgifter och möblera om på tavlorna. Du ser vad de gör i realtid, och valvet är alltid utom räckhåll för dem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">En instans per person. Dina data, hemma hos dig.</h2>
+      <p class="lead">Orqevio är ingen molntjänst hos någon annan: alla installerar sin egen instans, och orqevio.com sparar ingens data.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>Var din instans finns</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>I ditt Cloudflare-konto</strong><span>En Worker, en SQLite-databas och buckets för bilagor och säkerhetskopior.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>Eller på din server, med Docker</strong><span>En container och en enda SQLite-fil.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>Dina agenter ansluter till den</strong><span>Via MCP, med OAuth eller en token per arbetsyta.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Inga konton, inga lösenord</h3>
+          <p>Ingen registrering, ingen e-post. Du konfigurerar din instans en gång med en installationskod och loggar in med en slumpmässig nyckel på 160 bitar som bara du har. Om du tappar bort den skapar du en ny från ditt Cloudflare-konto eller din server.</p>
+          <ul>
+            <li>Du uppdaterar med ett enda kommando, eller genom att slå ihop en pull request.</li>
+            <li>Din instans säger till när det finns en ny version.</li>
+            <li>Dina data, din nyckel och ditt valv behålls alltid.</li>
+            <li>Den säkerhetskopierar sig själv varje dag och exporterar allt som en ZIP-fil som du kan läsa var som helst.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">Säkerhet utan finstilt</h2>
+      <ul class="checks">
+        <li><strong>Zero-knowledge-valv.</strong> Argon2id och AES-256-GCM i din webbläsare: servern lagrar bara krypterade data, även titlarna.</li>
+        <li><strong>Agenter med gränser.</strong> Varje anslutning hör till en arbetsyta och har behörigheter per område. Det de raderar hamnar i papperskorgen, och bara du kan tömma den.</li>
+        <li><strong>Allt loggas.</strong> Varje ändring visar vem som gjorde den, person eller agent, och du kan återkalla åtkomsten direkt. Alla ändringar kan ångras i 30 dagar, en i taget eller allt som en agent har gjort från en viss punkt, och det som har raderats kommer tillbaka till sin plats.</li>
+        <li><strong>Säkert som standard.</strong> Säkra cookies, CSRF-skydd, en strikt Content Security Policy och begränsning av antalet förfrågningar.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">Tillgänglig källkod, gratis att använda</h2>
+      <p class="lead">Orqevio släpps under licensen <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. Du får använda det, ändra det och driva din instans, även på jobbet. Det enda som inte är tillåtet är att erbjuda det som en kommersiell produkt eller tjänst som konkurrerar med Orqevio. Varje version övergår till Apache 2.0 två år efter att den har släppts.</p>
+      <p>Orqevio tillhandahålls i befintligt skick, utan någon form av garanti. Din instans och dess data är ditt ansvar: förvara säkerhetskopiorna även någon annanstans och exportera valvet då och då.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">Installera din instans</a>
+      </div>
+    </div>
+  </section>

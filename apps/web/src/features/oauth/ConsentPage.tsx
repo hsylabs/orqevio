@@ -68,7 +68,7 @@ function Problem({ message, detail }: { message: string; detail?: string }) {
       <p role="alert" className="rounded-[12px] bg-danger-soft px-3.5 py-3 text-[13.5px] leading-relaxed text-danger">
         {message}
       </p>
-      {detail && <p className="mt-3 font-mono text-[11.5px] break-words text-ink-3">{detail}</p>}
+      {detail && <p dir="auto" className="mt-3 font-mono text-[11.5px] break-words text-ink-3">{detail}</p>}
       <a href="/" className="mt-6 inline-flex text-[13.5px] font-medium text-accent hover:underline">
         {t('problem.home')}
       </a>
@@ -193,7 +193,7 @@ function Consent({ params, request, workspaces }: { params: Record<string, strin
           <Button variant="ghost" loading={busy === 'deny'} disabled={busy !== null} onClick={() => void decide(false)}>
             {t('common:actions.cancel')}
           </Button>
-          <Button variant="agent" icon={<ArrowRight />} loading={busy === 'allow'} disabled={busy !== null || scopes.length === 0 || !workspaceId || limits.projectIds?.length === 0} onClick={() => void decide(true)}>
+          <Button variant="agent" icon={<ArrowRight className="rtl:rotate-180" />} loading={busy === 'allow'} disabled={busy !== null || scopes.length === 0 || !workspaceId || limits.projectIds?.length === 0} onClick={() => void decide(true)}>
             {t('consent.allow')}
           </Button>
         </div>

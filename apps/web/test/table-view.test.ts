@@ -1,5 +1,6 @@
 import { LOCALES } from '@orqevio/shared'
 import { describe, expect, it } from 'vitest'
+import { intlLocale } from '../src/lib/intl-locale'
 import { type TableData, columnsIn, dayOf, dayOrderOf, filteredRows, monthsIn, sortedRows } from '../src/features/docs/editor/table-view'
 import { decimalSignOfColumn, figuresOf, totalOf } from '../src/features/docs/editor/totals'
 
@@ -25,6 +26,20 @@ describe('a date written in a cell', () => {
     }
   })
 
+  it('is read with the years of the Buddhist era, as Thai writes them', () => {
+    for (const said of ['5 มีนาคม 2569', '5 มี.ค. 2569', 'วันพฤหัสบดีที่ 5 มีนาคม พ.ศ. 2569', '5 มีนาคม พุทธศักราช 2569', '5 มีนาคม 2026', '5 มีนาคม ค.ศ. 2026', 'วันพฤหัสบดีที่ 5 มีนาคม ค.ศ. 2026', '5/3/2569', '5/3/69', '5/3/26', '2569-03-05']) {
+      expect(dayOf(said, 'dmy', 2026, true), said).toEqual(march(5))
+    }
+    // Elsewhere the year is the one written.
+    expect(dayOf('5/3/2569', 'dmy', 2026)).toEqual({ year: 2569, month: 3, day: 5 })
+  })
+
+  it('is read with the marks and commas of Arabic, and after a two word day in Vietnamese', () => {
+    for (const said of ['05\u200f/03\u200f/2026', 'الخميس، 5 مارس 2026', '5 مارس 2026، 10:30', 'Thứ Năm, 5 tháng 3, 2026']) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+  })
+
   it('is read with a time, a year mark or a short weekday as Korean, Chinese, Polish and Italian write them', () => {
     for (const said of [
       '2026년 3월 5일 오후 3:30',
@@ -46,6 +61,23 @@ describe('a date written in a cell', () => {
     }
     // Month first, as Chinese orders it.
     expect(dayOf('3/5周四', 'mdy', 2026)).toEqual(march(5))
+  })
+
+  it('is read with a time as the other languages write it', () => {
+    for (const [locale, hour] of ['ar', 'hi', 'id', 'ru', 'sv', 'th', 'tr', 'vi'].flatMap((l) => [[l, 9], [l, 15]] as const)) {
+      for (const [dateStyle, timeStyle] of [['long', 'short'], ['medium', 'short'], ['short', 'short'], ['full', 'short']] as const) {
+        const said = new Intl.DateTimeFormat(intlLocale(locale), { dateStyle, timeStyle }).format(new Date(2026, 2, 5, hour, 30))
+        expect(dayOf(said, 'dmy', 2026, locale === 'th'), `${locale} ${dateStyle}: ${said}`).toEqual(march(5))
+      }
+    }
+  })
+
+  it('is read with the words some languages add to a date', () => {
+    for (const said of ['5 марта 2026', '5 мар 2026', '5 марта 2026 года', '5 марта 2026, 15:30', '5 марта 2026 г.', '5 tháng 3 năm 2026', 'ngày 5 tháng 3 năm 2026', 'Ngày 05/03/2026', 'den 5 mars 2026', '5 مارس 2026م']) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+    // A short day name that is also a unit is left as it is: minutes, points, seconds.
+    for (const said of ['10/12 min', '5/10 pt', '3/5 seg']) expect(dayOf(said, 'dmy', 2026), said).toBeNull()
   })
 
   it('is not read from what is not one', () => {
@@ -147,5 +179,14 @@ describe('a table looked at in other ways', () => {
       { month: '2026-03', rows: [0, 3] },
       { month: '', rows: [2] },
     ])
+  })
+})
+
+describe('numbers grouped as Indians write them', () => {
+  it('add up, and no other grouping is taken for them', () => {
+    const column = ['1,00,000', '2,50,000', '99,999']
+    const sign = decimalSignOfColumn(column, '.')
+    expect(totalOf(figuresOf(column, sign, sign), 'sum', 'hi')).toBe('4,49,999')
+    expect(figuresOf(['1,00,00', '2'], '.', '.').numeric).toBe(false)
   })
 })

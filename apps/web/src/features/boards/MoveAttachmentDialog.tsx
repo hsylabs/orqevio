@@ -9,7 +9,7 @@ import { keys, queryClient, useSearch } from '../../lib/queries'
 import type { UploadTarget } from '../docs/editor/Editor'
 import { useWorkspace } from '../shell/workspace'
 
-const ROW = 'flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover focus-visible:bg-hover disabled:opacity-40'
+const ROW = 'flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13.5px] hover:bg-hover focus-visible:bg-hover disabled:opacity-40'
 
 /** Where a search result is: a card's project, board and column; a page's project. */
 const whereIs = (r: SearchResultDTO) => (r.type === 'card' ? [r.projectName, r.boardName, r.columnName] : [r.projectName]).filter(Boolean).join(' › ')

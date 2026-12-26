@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">مساحة عملك، في مثيلك الخاص</span>
+        <h1>نظِّم.<br />وثِّق.<br /><em>احمِ.</em></h1>
+        <p class="lead">المهام والتوثيق وخزنة مشفّرة من طرف إلى طرف، في مثيل يعمل في حسابك على Cloudflare أو على خادمك. ويعمل فيه وكلاء الذكاء الاصطناعي لديك عبر MCP، بالصلاحيات التي تختارها.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">ثبّت مثيلك</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">عرض الشيفرة</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">أمر واحد وبضع دقائق: تسجّل الدخول إلى Cloudflare، وتختار اسمًا، وتحصل على عنوان مثيلك. وتكفي خطة Cloudflare المجانية للاستخدام الشخصي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">أربع قطع تعمل معًا</h2>
+      <p class="lead">كل ما تحتاج إليه لإدارة مشاريعك، في مكان واحد، مع تغييرات تظهر مباشرةً.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · المهام</span>
+          <h3>لوحات لا تتوقف عن الحركة</h3>
+          <p>مشاريع بلوحات كانبان ووسوم وتواريخ استحقاق وقوائم تحقّق ومرفقات وتعليقات، منك ومن وكلائك. اسحب بالفأرة أو لوحة المفاتيح، وانقل البطاقات بين اللوحات واللوحات بين المشاريع، وأرشف ما لم تعد تحتاج إليه.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · التوثيق</span>
+          <h3>معرفة مترابطة</h3>
+          <p>صفحات Markdown متداخلة بمحرر كتل: جداول وشيفرة وتنويهات وأقسام قابلة للطي ومعادلات ومخططات ورموز تعبيرية وصور وفيديو وصوت، مع مقبض وعلامة «+» على كل كتلة. اربط المهام من مستنداتك، وابحث في كل شيء دون قلق بشأن علامات التشكيل أو حالة الأحرف. نزّل الصفحة بصيغة Markdown، أو اطبعها، أو احفظها بصيغة PDF.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · الخزنة</span>
+          <h3>كلمات مرور لا يقرأها سواك</h3>
+          <p>حسابات دخول وملاحظات تُشفَّر في متصفحك قبل أن تغادره، مع مولّد كلمات مرور ورموز التحقق بخطوتين وقفل تلقائي. استورد من متصفحك أو من Bitwarden.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · الوكلاء</span>
+          <h3>وكلاؤك، بصلاحيات واضحة</h3>
+          <p>خادم MCP ليتمكن Claude وغيره من المساعدين من قراءة التوثيق وإنشاء المهام وإعادة ترتيب اللوحات. ترى ما يفعلونه مباشرةً، وتبقى الخزنة دائمًا خارج متناولهم.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">مثيل لكل شخص. بياناتك في بيتك.</h2>
+      <p class="lead">ليس Orqevio خدمة سحابية لدى طرف آخر: كل شخص يثبّت مثيله الخاص، ولا يحتفظ orqevio.com ببيانات أحد.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>أين يعمل مثيلك</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>في حسابك على Cloudflare</strong><span>Worker وقاعدة بيانات SQLite وحاويات تخزين للمرفقات والنسخ الاحتياطية.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>أو على خادمك، باستخدام Docker</strong><span>حاوية واحدة وملف SQLite واحد.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>يتصل به وكلاؤك</strong><span>عبر MCP، باستخدام OAuth أو رمز مميّز لكل مساحة عمل.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>لا حسابات ولا كلمات مرور</h3>
+          <p>لا تسجيل ولا بريد إلكتروني. تمتلك مثيلك مرة واحدة برمز الإعداد، ثم تسجّل الدخول بمفتاح عشوائي بطول 160 بت لا يملكه غيرك. وإن فقدته، تولّد مفتاحًا جديدًا من حسابك على Cloudflare أو من خادمك.</p>
+          <ul>
+            <li>التحديث بأمر واحد، أو بدمج طلب سحب.</li>
+            <li>يخبرك مثيلك عند صدور إصدار جديد.</li>
+            <li>تبقى بياناتك ومفتاحك وخزنتك محفوظة دائمًا.</li>
+            <li>يأخذ نسخة احتياطية من نفسه كل يوم، ويصدّر كل شيء في ملف ZIP تقرؤه في أي مكان.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">أمان بلا بنود مخفية</h2>
+      <ul class="checks">
+        <li><strong>خزنة بمبدأ المعرفة الصفرية.</strong> تشفير Argon2id وAES-256-GCM في متصفحك: لا يخزّن الخادم إلا بيانات مشفّرة، بما فيها العناوين.</li>
+        <li><strong>وكلاء بحدود.</strong> كل اتصال ينتمي إلى مساحة عمل واحدة وله صلاحيات لكل مجال. وما يحذفه الوكلاء ينتقل إلى سلة المهملات، ولا يفرغها إلا أنت.</li>
+        <li><strong>كل شيء مسجَّل.</strong> يُظهر كل تغيير من أجراه، شخصًا كان أم وكيلًا، ويمكنك إبطال الوصول فورًا. ويمكن التراجع عن أي تغيير خلال 30 يومًا، تغييرًا واحدًا في كل مرة أو كل ما فعله وكيل ابتداءً من نقطة معينة، ويعود ما حُذف إلى مكانه.</li>
+        <li><strong>آمن افتراضيًا.</strong> ملفات تعريف ارتباط آمنة، وحماية من CSRF، وسياسة صارمة لأمان المحتوى، وحدود لمعدل الطلبات.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">المصدر متاح، والاستخدام مجاني</h2>
+      <p class="lead">يصدر Orqevio بموجب ترخيص <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a>. يمكنك استخدامه وتعديله واستضافة مثيلك، وفي العمل أيضًا. الشيء الوحيد الذي لا يسمح به هو تقديمه منتجًا أو خدمة تجارية تنافس Orqevio. ويصبح كل إصدار خاضعًا لترخيص Apache 2.0 بعد عامين من صدوره.</p>
+      <p>يُقدَّم Orqevio كما هو، دون ضمان من أي نوع. والعناية بمثيلك وبياناته مسؤوليتك: احتفظ بنسخه الاحتياطية في مكان آخر أيضًا، وصدّر خزنتك من حين إلى آخر.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">ثبّت مثيلك</a>
+      </div>
+    </div>
+  </section>

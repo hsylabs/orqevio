@@ -155,7 +155,7 @@ function Removed({ trashId, card, onDone }: { trashId: string; card: CardDetailD
         data-autofocus
         // Said with it when it takes the focus: the message above it may not be read when it appears.
         aria-describedby={said}
-        className="ml-auto rounded-[8px] bg-ink px-2.5 py-1 text-[12px] font-medium text-sheet"
+        className="ms-auto rounded-[8px] bg-ink px-2.5 py-1 text-[12px] font-medium text-sheet"
         onClick={async () => {
           try {
             await restoreFromTrash(trashId)
@@ -377,7 +377,7 @@ const CommentItem = memo(function CommentItem({
                   ref={actions}
                   type="button"
                   aria-label={t('sheet.comments.actions', { name: comment.author.name })}
-                  className="ml-auto grid size-6 place-items-center rounded-[6px] text-ink-3 hover:bg-hover hover:text-ink"
+                  className="ms-auto grid size-6 place-items-center rounded-[6px] text-ink-3 hover:bg-hover hover:text-ink"
                 >
                   <Ellipsis className="size-4" />
                 </button>

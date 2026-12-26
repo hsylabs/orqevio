@@ -1,0 +1,20 @@
+{
+  "edit": "Edit",
+  "delete": "Hapus proyek",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_other": "{{count}} papan",
+  "pageCount_other": "{{count}} halaman",
+  "boards": {
+    "title": "Papan",
+    "new": "Papan baru",
+    "openCards_other": "{{count}} kartu terbuka",
+    "empty": "Buat papan Kanban untuk mengatur tugas proyek ini."
+  },
+  "docs": {
+    "title": "Dokumen",
+    "new": "Halaman baru",
+    "subpages_other": "{{count}} subhalaman",
+    "empty": "Tulis halaman untuk mendokumentasikan proyek ini, misalnya spesifikasi, keputusan, atau notulen rapat."
+  },
+  "recent": "Baru diedit"
+}

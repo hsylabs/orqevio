@@ -13,6 +13,7 @@ import { Tooltip } from '../../components/ui/Tooltip'
 import { useConfirm } from '../../components/ui/confirm'
 import { errorMessage } from '../../lib/api'
 import { isConverting } from '../../lib/ime'
+import { isRtl } from '../../lib/direction'
 import { cn } from '../../lib/cn'
 import { bytes, dateTime, formatList, relativeTime } from '../../lib/format'
 import { useTrash, useTrashTree } from '../../lib/queries'
@@ -373,10 +374,10 @@ function Row({ info, depth, expandable, covered, actions }: { info: RowInfo; dep
       if (at < 0) return
       e.preventDefault()
       boxes[at + (e.key === 'ArrowDown' ? 1 : -1)]?.focus()
-    } else if (e.key === 'ArrowRight' && expandable && !expanded) {
+    } else if (e.key === (isRtl() ? 'ArrowLeft' : 'ArrowRight') && expandable && !expanded) {
       e.preventDefault()
       actions.toggle(node.key)
-    } else if (e.key === 'ArrowLeft' && expandable && expanded) {
+    } else if (e.key === (isRtl() ? 'ArrowRight' : 'ArrowLeft') && expandable && expanded) {
       e.preventDefault()
       actions.toggle(node.key)
     }
@@ -390,12 +391,12 @@ function Row({ info, depth, expandable, covered, actions }: { info: RowInfo; dep
       onClick={onClick}
       onKeyDown={onKeyDown}
       className={cn(
-        'group flex min-h-[50px] items-center gap-2 rounded-[10px] py-1.5 pr-2 max-sm:flex-wrap max-sm:py-2',
-        depth === 0 ? 'pl-2.5' : 'hover:bg-hover',
+        'group flex min-h-[50px] items-center gap-2 rounded-[10px] py-1.5 pe-2 max-sm:flex-wrap max-sm:py-2',
+        depth === 0 ? 'ps-2.5' : 'hover:bg-hover',
         picked && depth > 0 && 'bg-accent-soft/60',
         marked && depth > 0 && 'bg-accent-soft ring-2 ring-accent',
       )}
-      style={depth > 0 ? { paddingLeft: 10 + depth * 20 } : undefined}
+      style={depth > 0 ? { paddingInlineStart: 10 + depth * 20 } : undefined}
     >
       <Checkbox checked={picked} disabled={covered} onChange={(on, e) => actions.select(info, on, e.shiftKey)} label={t('select', { name })} size={16} />
       {expandable ? <Expander name={name} expanded={expanded} onToggle={() => actions.toggle(node.key)} /> : <span className="size-7 shrink-0" />}
@@ -435,7 +436,7 @@ function Row({ info, depth, expandable, covered, actions }: { info: RowInfo; dep
         </MenuContent>
       </MenuRoot>
       {/* On a phone, a second line: what it is, and who deleted it and when. */}
-      <div className="flex w-full min-w-0 items-center gap-2 pl-[66px] text-[12px] text-ink-3 sm:hidden">
+      <div className="flex w-full min-w-0 items-center gap-2 ps-[66px] text-[12px] text-ink-3 sm:hidden">
         <span className="min-w-0 flex-1 truncate">
           {details}
           {(status || soon) && <span className="text-warn"> · {[status, soon].filter(Boolean).join(' · ')}</span>}
@@ -487,7 +488,7 @@ function Expander({ name, expanded, onToggle }: { name: string; expanded: boolea
       aria-label={t(expanded ? 'collapse' : 'expand', { name })}
       className="grid size-7 shrink-0 place-items-center rounded-[8px] text-ink-3 hover:bg-hover hover:text-ink"
     >
-      <ChevronRight className={cn('size-4 transition-transform duration-150', expanded && 'rotate-90')} />
+      <ChevronRight className={cn('size-4 transition-transform duration-150', expanded ? 'rotate-90' : 'rtl:rotate-180')} />
     </button>
   )
 }

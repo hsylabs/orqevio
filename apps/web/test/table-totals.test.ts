@@ -59,6 +59,8 @@ describe('numbers as people write them', () => {
   it('the currencies written in letters', () => {
     expect(figuresOf(['12,50 zł', '7 zł'], ',')).toMatchObject({ numeric: true, sum: 19.5, after: ' zł' })
     expect(figuresOf(['5,000원', '300원'], '.')).toMatchObject({ numeric: true, sum: 5300, after: '원' })
+    expect(figuresOf(['Rp 5.000', 'Rp 300'], ',')).toMatchObject({ numeric: true, sum: 5300 })
+    for (const unit of ['kr', 'TL', 'руб.', 'đ', 'บาท', 'ر.س']) expect(figuresOf([`5 ${unit}`, `7 ${unit}`], ','), unit).toMatchObject({ numeric: true, sum: 12, after: ` ${unit}` })
     for (const unit of ['元', '円']) expect(figuresOf([`5${unit}`, `7${unit}`], '.'), unit).toMatchObject({ numeric: true, sum: 12, after: unit })
   })
 

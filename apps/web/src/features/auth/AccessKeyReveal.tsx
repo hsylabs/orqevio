@@ -32,7 +32,7 @@ export function AccessKeyReveal({ accessKey, confirmLabel, onDone, busy, childre
     <div>
       <div className="rounded-[14px] border border-line bg-sunken p-4">
         {/* Wraps only between groups, so no group of four is ever split. */}
-        <p aria-label={t('keyReveal.label')} className="text-center font-mono text-[15.5px] leading-relaxed font-medium tracking-[0.06em] text-balance break-words text-ink select-all">
+        <p dir="ltr" aria-label={t('keyReveal.label')} className="text-center font-mono text-[15.5px] leading-relaxed font-medium tracking-[0.06em] text-balance break-words text-ink select-all">
           {accessKey}
         </p>
       </div>

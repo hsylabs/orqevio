@@ -1,0 +1,39 @@
+{
+  "name": "Tiếng Việt",
+  "skip": "Chuyển đến nội dung",
+  "newTab": "(mở trong tab mới)",
+  "home": "Orqevio, trang chủ",
+  "nav": {
+    "main": "Chính",
+    "footer": "Chân trang",
+    "languages": "Ngôn ngữ",
+    "install": "Cài đặt",
+    "privacy": "Quyền riêng tư",
+    "license": "Giấy phép"
+  },
+  "copy": {
+    "button": "Sao chép",
+    "label": "Sao chép lệnh",
+    "done": "Đã sao chép",
+    "failed": "Không sao chép được"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · Công việc, tài liệu và kho bảo mật trong một bản của riêng bạn",
+      "description": "Orqevio gom công việc, tài liệu và một kho bảo mật mã hóa đầu cuối vào một bản nằm trong tài khoản Cloudflare hoặc trên máy chủ của bạn. Các AI agent của bạn làm việc trong đó qua MCP, với quyền do bạn chọn.",
+      "share": "Công việc, tài liệu và kho bảo mật được mã hóa trong một bản chỉ thuộc về bạn, mở cho các AI agent của bạn qua MCP."
+    },
+    "install": {
+      "title": "Cài đặt Orqevio · Bản của bạn trên Cloudflare hoặc bằng Docker",
+      "description": "Cài bản Orqevio của bạn bằng một lệnh trong tài khoản Cloudflare, bằng nút “Deploy to Cloudflare” hoặc bằng Docker trên máy chủ. Hướng dẫn từng bước, lần đăng nhập đầu tiên và cách cập nhật."
+    },
+    "privacy": {
+      "title": "Quyền riêng tư · Orqevio",
+      "description": "orqevio.com không giữ dữ liệu của bất kỳ ai: không cookie, không công cụ phân tích và không biểu mẫu. Mỗi bản Orqevio thuộc về chủ của nó và nằm trong tài khoản Cloudflare hoặc trên máy chủ của họ."
+    },
+    "404": {
+      "title": "Không tìm thấy trang · Orqevio",
+      "description": "Trang bạn tìm không tồn tại trên orqevio.com. Hãy về trang chủ hoặc xem hướng dẫn cài đặt Orqevio."
+    }
+  }
+}

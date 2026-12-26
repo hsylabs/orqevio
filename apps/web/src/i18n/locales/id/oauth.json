@@ -1,0 +1,38 @@
+{
+  "problems": {
+    "unknown_client": "Orqevio tidak mengenali aplikasi ini, atau deskripsi yang diterbitkannya tidak valid.",
+    "bad_redirect": "Alamat tujuan kembalinya bukan milik aplikasi ini. Demi keamanan Anda, tidak ada yang dikirim ke sana."
+  },
+  "problem": {
+    "title": "Aplikasi ini tidak dapat dihubungkan",
+    "home": "Buka Orqevio"
+  },
+  "leaving": {
+    "title": "Kembali ke aplikasi…",
+    "subtitle": {
+      "plain": "Membawa Anda kembali ke {{name}}.",
+      "computer": "Membawa Anda kembali ke {{name}} di komputer ini.",
+      "app": "Membawa Anda kembali ke aplikasi “{{name}}” di komputer ini."
+    }
+  },
+  "consent": {
+    "title": "Hubungkan {{name}}",
+    "subtitle": "Sebuah aplikasi ingin bekerja di instans Orqevio Anda lewat MCP. Pilih apa yang boleh diaksesnya.",
+    "app": "Aplikasi",
+    "returnsTo": {
+      "plain": "Setelah selesai, Anda akan kembali ke {{name}}",
+      "computer": "Setelah selesai, Anda akan kembali ke {{name}} di komputer ini",
+      "app": "Setelah selesai, Anda akan kembali ke aplikasi “{{name}}” di komputer ini"
+    },
+    "publishedBy": "Deskripsinya diterbitkan oleh {{publisher}}.",
+    "unverified": "Aplikasi ini mendaftarkan dirinya sendiri, jadi namanya tidak diverifikasi. Lanjutkan hanya jika Anda sendiri yang baru saja menghubungkannya.",
+    "local": "Sebuah program di komputer ini akan menerima akses tersebut.",
+    "workspace": "Ruang kerja",
+    "existing": "{{name}} sudah punya akses ke ruang kerja ini (terakhir dipakai {{when}}).",
+    "existingUnused": "{{name}} sudah punya akses ke ruang kerja ini, meski belum memakainya.",
+    "replace": "Ganti akses sebelumnya",
+    "replaceHint": "Akses itu berhenti berfungsi begitu yang ini terhubung. Hapus centangnya jika Anda menghubungkan akun {{name}} lain.",
+    "allow": "Izinkan akses",
+    "revokeLater": "Anda bisa mencabut akses ini kapan saja di halaman Agen."
+  }
+}

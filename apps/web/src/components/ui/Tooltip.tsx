@@ -1,5 +1,6 @@
 import { Tooltip as T } from 'radix-ui'
 import { type ReactNode, type RefObject, useState } from 'react'
+import { isRtl } from '../../lib/direction'
 import { Kbd } from './Kbd'
 
 /** Whether a text that ends in an ellipsis when it doesn't fit (`truncate`) is cut short right now. */
@@ -23,7 +24,7 @@ const fromKeyboard = (el: Element) => {
 export function OverflowTooltip({
   label,
   text,
-  side = 'right',
+  side = isRtl() ? 'left' : 'right',
   disabled = false,
   children,
 }: {

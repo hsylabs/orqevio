@@ -1,0 +1,437 @@
+{
+  "page": {
+    "status": {
+      "saving": "Menyimpan…",
+      "pending": "Ada perubahan belum disimpan",
+      "saved": "Tersimpan",
+      "error": "Tidak tersimpan"
+    },
+    "actions": "Tindakan halaman",
+    "newSubpage": "Subhalaman baru",
+    "move": "Pindahkan ke…",
+    "delete": "Hapus halaman",
+    "titleLabel": "Judul halaman",
+    "editedBy": "Diedit oleh <name>{{name}}</name> · {{time}}",
+    "agentWorking": "{{name}} sedang bekerja di sini",
+    "agentUpdated": "{{name}} memperbarui halaman ini",
+    "linkedTasks": "Tugas tertaut",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> mengubah halaman ini saat Anda sedang mengeditnya. Perubahan terakhir Anda tidak disimpan.",
+      "byOtherSession": "<strong>Sesi lain</strong> mengubah halaman ini saat Anda sedang mengeditnya. Perubahan terakhir Anda tidak disimpan.",
+      "loadTheirs": "Muat versi mereka",
+      "keepMine": "Pakai versi saya"
+    },
+    "content": "Konten halaman",
+    "subpages": "Subhalaman",
+    "attachments": "Lampiran",
+    "history": "Riwayat",
+    "download": "Unduh sebagai Markdown",
+    "print": "Cetak atau simpan sebagai PDF",
+    "downloadUnsaved": "Belum bisa diunduh sebelum perubahan terakhir Anda tersimpan.",
+    "downloadAsk": {
+      "title": "Unduh “{{title}}”",
+      "description": "Halaman ini memiliki subhalaman. Sertakan dalam unduhan?",
+      "only": "Hanya halaman ini",
+      "withSubpages": "Beserta subhalamannya"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> menghapus halaman ini.",
+      "byYou": "Anda menghapus halaman ini di tab atau sesi lain.",
+      "withByName": "<strong>{{name}}</strong> menghapus “{{title}}”, beserta halaman ini.",
+      "withByYou": "Anda menghapus “{{title}}” di tab atau sesi lain, beserta halaman ini.",
+      "unknown": "Halaman ini sudah dihapus.",
+      "inTrash": "Halaman ini ada di Sampah.",
+      "unsaved": "Perubahan terakhir Anda belum tersimpan: akan tersimpan setelah Anda memulihkan halaman ini.",
+      "unsavedLost": "Perubahan terakhir Anda tidak tersimpan dan sudah tidak bisa disimpan: salin dulu sebelum meninggalkan halaman ini.",
+      "restore": "Pulihkan"
+    },
+    "problem": {
+      "tooLong": "Dokumen ini berisi {{length}} karakter, sedangkan batasnya {{max}}. Persingkat agar bisa disimpan: sebelum itu, perubahan Anda tidak disimpan.",
+      "retrying": "Perubahan terakhir Anda tidak dapat disimpan. {{reason}} Akan dicoba lagi secara otomatis.",
+      "refused": "Perubahan terakhir Anda tidak dapat disimpan. {{reason}}",
+      "retry": "Coba lagi"
+    },
+    "leave": {
+      "title": "Keluar tanpa menyimpan?",
+      "body": "Perubahan terakhir Anda di halaman ini belum tersimpan dan akan hilang.",
+      "confirm": "Keluar tanpa menyimpan"
+    },
+    "subpage": {
+      "title": "Halaman baru",
+      "label": "Nama halaman",
+      "placeholder": "mis. Catatan",
+      "confirm": "Buat halaman"
+    }
+  },
+  "editor": {
+    "placeholder": "Tulis, atau tekan “/” untuk menyisipkan…",
+    "lineHint": "Tekan “/” untuk menyisipkan…",
+    "headingPlaceholder": "Judul",
+    "label": "Konten",
+    "uploading": "Mengunggah {{name}}…",
+    "uploaded": "File dilampirkan",
+    "noBlocks": "Tidak ada blok yang cocok",
+    "mentionHint": "Ketik untuk mencari tugas dan halaman",
+    "groups": {
+      "blocks": "Blok",
+      "lists": "Daftar",
+      "insert": "Sisipkan",
+      "tasks": "Tugas",
+      "pages": "Halaman",
+      "suggested": "Saran",
+      "recent": "Terbaru",
+      "emoji": "Emoji"
+    },
+    "slash": {
+      "p": {
+        "title": "Teks",
+        "subtitle": "Paragraf biasa",
+        "keywords": "teks paragraf isi paragraph",
+        "hint": "Teks biasa. Langsung saja menulis."
+      },
+      "h1": {
+        "title": "Judul 1",
+        "subtitle": "Judul besar",
+        "keywords": "judul heading title h1",
+        "hint": "Judul terbesar, untuk bagian utama halaman."
+      },
+      "h2": {
+        "title": "Judul 2",
+        "subtitle": "Judul bagian",
+        "keywords": "judul heading title h2",
+        "hint": "Judul untuk sebuah bagian."
+      },
+      "h3": {
+        "title": "Judul 3",
+        "subtitle": "Subbagian",
+        "keywords": "judul heading title h3",
+        "hint": "Judul untuk sebuah subbagian."
+      },
+      "h4": {
+        "title": "Judul 4",
+        "subtitle": "Judul kecil",
+        "keywords": "judul heading title h4",
+        "hint": "Judul kecil, di dalam subbagian."
+      },
+      "h5": {
+        "title": "Judul 5",
+        "subtitle": "Judul lebih kecil",
+        "keywords": "judul heading title h5",
+        "hint": "Judul yang lebih kecil lagi."
+      },
+      "h6": {
+        "title": "Judul 6",
+        "subtitle": "Judul terkecil",
+        "keywords": "judul heading title h6",
+        "hint": "Judul terkecil."
+      },
+      "ul": {
+        "title": "Daftar",
+        "subtitle": "Daftar berpoin",
+        "keywords": "daftar poin butir list bullet bulleted ul",
+        "hint": "Daftar poin, masing-masing dengan tanda bulat."
+      },
+      "ol": {
+        "title": "Daftar bernomor",
+        "subtitle": "1, 2, 3…",
+        "keywords": "daftar bernomor nomor urut list numbered ordered ol",
+        "hint": "Daftar langkah, dinomori berurutan."
+      },
+      "todo": {
+        "title": "Daftar tugas",
+        "subtitle": "Kotak yang bisa dicentang",
+        "keywords": "tugas daftar periksa centang todo task checklist check",
+        "hint": "Daftar tugas, masing-masing dengan kotak untuk dicentang saat selesai."
+      },
+      "quote": {
+        "title": "Kutipan",
+        "subtitle": "Menonjolkan satu bagian teks",
+        "keywords": "kutipan quote blockquote",
+        "hint": "Memisahkan satu bagian teks sebagai kutipan."
+      },
+      "callout": {
+        "title": "Sorotan",
+        "subtitle": "Kotak sorotan: catatan, tips, peringatan…",
+        "keywords": "sorotan kotak catatan tips penting peringatan perhatian callout alert admonition note tip important warning caution",
+        "hint": "Menarik perhatian ke catatan, tips, atau peringatan, dalam kotak berwarna."
+      },
+      "toggle": {
+        "title": "Bagian lipat",
+        "subtitle": "Judul yang menampilkan atau menyembunyikan isinya",
+        "keywords": "lipat lipatan sembunyikan tampilkan toggle details collapse expand fold hide show accordion",
+        "hint": "Judul yang menyembunyikan isi di bawahnya sampai dibuka."
+      },
+      "toggleH1": {
+        "title": "Judul lipat 1",
+        "subtitle": "Judul besar yang bisa melipat isinya",
+        "keywords": "judul lipat toggle heading h1 details collapse expand fold",
+        "hint": "Judul untuk bagian utama halaman yang menampilkan atau menyembunyikan isi di bawahnya."
+      },
+      "toggleH2": {
+        "title": "Judul lipat 2",
+        "subtitle": "Judul sedang yang bisa melipat isinya",
+        "keywords": "judul lipat toggle heading h2 details collapse expand fold",
+        "hint": "Judul untuk sebuah bagian yang menampilkan atau menyembunyikan isi di bawahnya."
+      },
+      "toggleH3": {
+        "title": "Judul lipat 3",
+        "subtitle": "Judul kecil yang bisa melipat isinya",
+        "keywords": "judul lipat toggle heading h3 details collapse expand fold",
+        "hint": "Judul kecil yang menampilkan atau menyembunyikan isi di bawahnya."
+      },
+      "code": {
+        "title": "Kode",
+        "subtitle": "Blok kode",
+        "keywords": "kode cuplikan code snippet",
+        "hint": "Kode dengan font berlebar tetap, diwarnai sesuai bahasanya."
+      },
+      "mermaid": {
+        "title": "Diagram Mermaid",
+        "subtitle": "Diagram yang digambar dari kodenya",
+        "keywords": "diagram bagan alur urutan grafik mermaid flowchart chart sequence gantt graph",
+        "hint": "Diagram yang ditulis dalam Mermaid, digambar seperti di GitHub: kodenya disimpan dan gambarnya ditampilkan."
+      },
+      "math": {
+        "title": "Persamaan",
+        "subtitle": "Persamaan di barisnya sendiri, dalam LaTeX",
+        "keywords": "persamaan rumus matematika equation formula math maths latex katex tex blok block",
+        "hint": "Menampilkan persamaan di tengah pada barisnya sendiri. Tulis dalam LaTeX."
+      },
+      "inlineMath": {
+        "title": "Persamaan sebaris",
+        "subtitle": "Persamaan di dalam teks, dalam LaTeX",
+        "keywords": "persamaan rumus matematika sebaris teks equation formula math maths latex katex tex inline",
+        "hint": "Persamaan di dalam baris teks, ditulis dalam LaTeX."
+      },
+      "table": {
+        "title": "Tabel",
+        "subtitle": "3 × 3 dengan baris judul",
+        "keywords": "tabel kisi table grid",
+        "hint": "Baris dan kolom, dengan baris judul."
+      },
+      "hr": {
+        "title": "Pembatas",
+        "subtitle": "Garis horizontal",
+        "keywords": "pembatas pemisah garis divider separator hr line rule",
+        "hint": "Garis di antara dua bagian halaman."
+      },
+      "mention": {
+        "title": "Tautkan tugas atau halaman",
+        "subtitle": "Ketik @ lalu cari",
+        "keywords": "sebut tautan tugas halaman mention link task page",
+        "hint": "Tautan ke tugas atau halaman: ketik @ dan namanya."
+      },
+      "emoji": {
+        "title": "Emoji",
+        "subtitle": "Ketik : dan namanya",
+        "keywords": "emoji emotikon ikon wajah emoticon smiley icon face",
+        "hint": "Emoji di dalam teks. Anda juga bisa mengetik : dan namanya, atau kode lengkapnya, seperti :rocket:."
+      },
+      "date": {
+        "title": "Tanggal",
+        "subtitle": "Hari ini atau hari lain, sebagai teks",
+        "keywords": "tanggal hari ini besok kemarin kalender date today tomorrow yesterday day calendar",
+        "hint": "Tanggal yang ditulis sebagai teks, dalam bahasa aplikasi: hari ini, besok, kemarin, atau hari yang Anda pilih."
+      },
+      "page": {
+        "title": "Halaman",
+        "subtitle": "Halaman di dalam halaman ini",
+        "keywords": "halaman subhalaman dokumen anak baru page subpage document child new",
+        "hint": "Membuat halaman di dalam halaman ini dan menautkannya di sini."
+      },
+      "image": {
+        "title": "Gambar",
+        "subtitle": "Unggah PNG, JPG, GIF, WebP, atau AVIF",
+        "keywords": "gambar foto image photo picture",
+        "hint": "Gambar yang diunggah dari perangkat Anda, ditampilkan di halaman."
+      },
+      "video": {
+        "title": "Video",
+        "subtitle": "Unggah MP4, WebM, atau MOV",
+        "keywords": "video film rekaman klip movie recording clip mp4 webm mov",
+        "hint": "Video yang diunggah dari perangkat Anda, diputar di halaman. Markdown menyimpan tautannya."
+      },
+      "audio": {
+        "title": "Audio",
+        "subtitle": "Unggah MP3, M4A, WAV, Ogg, atau FLAC",
+        "keywords": "audio suara musik rekaman sound music recording voice podcast mp3",
+        "hint": "Suara yang diunggah dari perangkat Anda, diputar di halaman. Markdown menyimpan tautannya."
+      },
+      "file": {
+        "title": "File",
+        "subtitle": "Lampirkan file apa pun",
+        "keywords": "file berkas lampiran unggah attachment upload",
+        "hint": "File apa pun, dilampirkan dan ditautkan dari halaman."
+      }
+    },
+    "mention": {
+      "card": "Tugas · {{board}} · {{column}}",
+      "page": "Halaman · {{project}}"
+    },
+    "menu": {
+      "slash": "Sisipkan blok",
+      "mention": "Tautkan tugas atau halaman",
+      "emoji": "Sisipkan emoji",
+      "searching": "Mencari…",
+      "noMatches": "Tidak ada yang cocok",
+      "shortcut": "Pintasan Markdown: {{keys}}",
+      "close": "Tutup menu"
+    },
+    "format": {
+      "linkPlaceholder": "https://… atau /doc/…",
+      "linkLabel": "Alamat tautan",
+      "openLink": "Buka tautan",
+      "editLink": "Edit tautan",
+      "removeLink": "Hapus tautan",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "strike": "Coret",
+      "code": "Kode",
+      "link": "Tautan",
+      "math": "Persamaan"
+    },
+    "table": {
+      "toolbar": "Tabel",
+      "hint": "Tabel. Tekan Alt+F10 untuk mengedit baris dan kolomnya.",
+      "rowAbove": "Sisipkan baris di atas",
+      "rowBelow": "Sisipkan baris di bawah",
+      "columnLeft": "Sisipkan kolom di kiri",
+      "columnRight": "Sisipkan kolom di kanan",
+      "alignLeft": "Ratakan kolom ke kiri",
+      "alignCenter": "Ratakan kolom ke tengah",
+      "alignRight": "Ratakan kolom ke kanan",
+      "more": "Opsi tabel lainnya",
+      "moveRowUp": "Naikkan baris",
+      "moveRowDown": "Turunkan baris",
+      "moveColumnLeft": "Geser kolom ke kiri",
+      "moveColumnRight": "Geser kolom ke kanan",
+      "deleteRows_other": "Hapus {{count}} baris",
+      "deleteColumns_other": "Hapus {{count}} kolom",
+      "deleteTable": "Hapus tabel",
+      "rowMenu": "Opsi baris",
+      "columnMenu": "Opsi kolom",
+      "addRow": "Tambah baris",
+      "addColumn": "Tambah kolom",
+      "totals": {
+        "sum": "Jumlah",
+        "average": "Rata-rata",
+        "count": "Banyaknya",
+        "none": "Tidak ada",
+        "calculate": "Hitung",
+        "label": "Perhitungan untuk “{{column}}”: {{shown}}",
+        "menu": "Perhitungan untuk “{{column}}”",
+        "column": "kolom {{n}}"
+      },
+      "view": {
+        "open": "Lihat, urutkan, dan filter",
+        "title": "Lihat tabel",
+        "description": "Hanya tampilannya yang berubah: halaman tetap apa adanya.",
+        "as": "Lihat sebagai",
+        "rows": "Baris",
+        "months": "Per bulan",
+        "calendar": "Kalender",
+        "search": "Filter baris…",
+        "dateColumn": "Kolom tanggal",
+        "month": "Bulan",
+        "allMonths": "Semua bulan",
+        "noDate": "Tanpa tanggal",
+        "sortBy": "Urutkan menurut “{{column}}”",
+        "empty": "Tidak ada baris yang cocok.",
+        "previousMonth": "Bulan sebelumnya",
+        "nextMonth": "Bulan berikutnya",
+        "shown_other": "{{shown}} dari {{count}} baris",
+        "day_other": "{{day}}: {{count}} baris"
+      }
+    },
+    "block": {
+      "handle": "Opsi blok",
+      "handleHint": "Seret untuk memindahkan. Klik, atau tekan {{key}}, untuk melihat opsinya.",
+      "insertBelow": "Sisipkan di bawah",
+      "insertHint": "Klik untuk menyisipkan blok di bawah.",
+      "turnInto": "Ubah menjadi",
+      "duplicate": "Duplikatkan",
+      "moveUp": "Naikkan",
+      "moveDown": "Turunkan",
+      "language": "Bahasa…",
+      "delete": "Hapus"
+    },
+    "callout": {
+      "note": "Catatan",
+      "tip": "Tips",
+      "important": "Penting",
+      "warning": "Peringatan",
+      "caution": "Perhatian",
+      "typeOf": "Jenis sorotan: {{type}}",
+      "menu": "Jenis sorotan",
+      "remove": "Hapus sorotan"
+    },
+    "toggle": {
+      "expand": "Tampilkan isi",
+      "collapse": "Sembunyikan isi",
+      "title": "Judul bagian lipat"
+    },
+    "image": {
+      "toolbar": "Gambar",
+      "hint": "Gambar. Tekan Alt+F10 untuk mengubah lebar atau keterangannya.",
+      "width": "Lebar: {{size}}",
+      "original": "Ukuran asli",
+      "caption": "Keterangan",
+      "captionPlaceholder": "Tulis keterangan",
+      "resize": "Seret untuk mengubah lebar"
+    },
+    "math": {
+      "field": "Persamaan dalam LaTeX",
+      "placeholder": "Contoh: E = mc^2",
+      "done": "Selesai",
+      "keysInline": "Enter untuk menyimpan · Esc untuk batal",
+      "keysBlock": "Enter untuk menyimpan · Shift+Enter untuk baris baru · Esc untuk batal",
+      "empty": "Persamaan kosong",
+      "error": "Kesalahan pada persamaan",
+      "hint": "Persamaan. Tekan Enter untuk mengeditnya.",
+      "dialog": "Edit persamaan",
+      "preview": "Pratinjau"
+    },
+    "code": {
+      "plain": "Teks biasa",
+      "language": "Bahasa: {{name}}",
+      "copy": "Salin kode",
+      "copied": "Kode disalin",
+      "search": "Cari bahasa…",
+      "picker": "Bahasa blok kode",
+      "noResults": "Tidak ada bahasa yang cocok",
+      "use": "Gunakan “{{name}}”"
+    },
+    "diagram": {
+      "views": "Tampilkan diagram sebagai",
+      "diagram": "Diagram",
+      "code": "Kode",
+      "both": "Keduanya",
+      "empty": "Tulis diagram dalam Mermaid.",
+      "error": "Diagram tidak dapat digambar:",
+      "slow": "Penggambaran diagram terlalu lama."
+    },
+    "media": {
+      "video": "Video: {{name}}",
+      "audio": "Audio: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "Sisipkan tanggal"
+    },
+    "taskCheckbox": "Tugas: {{text}}",
+    "taskCheckboxEmpty": "Tugas kosong"
+  },
+  "icon": {
+    "change": "Ubah ikon",
+    "add": "Tambah ikon",
+    "use": "Gunakan {{icon}}",
+    "remove": "Hapus ikon"
+  },
+  "move": {
+    "title": "Pindahkan halaman",
+    "description": "Pilih tempat untuk menaruhnya, di proyek ini atau proyek lain. Subhalamannya ikut pindah.",
+    "root": "akar proyek",
+    "moved": "Halaman dipindahkan",
+    "movedToProject": "Halaman dipindahkan ke “{{project}}”"
+  }
+}

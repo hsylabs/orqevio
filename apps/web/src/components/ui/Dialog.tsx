@@ -62,7 +62,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
               )}
             </div>
             {!hideClose && (
-              <D.Close className="-mr-2 grid size-8 shrink-0 place-items-center rounded-[9px] text-ink-3 hover:bg-hover hover:text-ink" aria-label={t('actions.close')}>
+              <D.Close className="-me-2 grid size-8 shrink-0 place-items-center rounded-[9px] text-ink-3 hover:bg-hover hover:text-ink" aria-label={t('actions.close')}>
                 <X className="size-4" />
               </D.Close>
             )}

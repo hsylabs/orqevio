@@ -19,6 +19,7 @@ import { type ReactNode, createContext, useContext, useRef, useState, useSyncExt
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { errorMessage, patch, post } from '../../lib/api'
+import { readingSign } from '../../lib/direction'
 import { keys, queryClient } from '../../lib/queries'
 import { localPref, setLocalPref } from '../../lib/theme'
 
@@ -95,7 +96,7 @@ function project(items: Flat[], activeId: string, overId: string, offset: number
   const moved = arrayMove(items, from, to)
   const before = moved[to - 1]
   const after = moved[to + 1]
-  const wanted = items[from]!.depth + Math.round(offset / LEVEL)
+  const wanted = items[from]!.depth + Math.round((offset * readingSign()) / LEVEL)
   const depth = Math.min(Math.max(wanted, after ? after.depth : 0), before ? before.depth + 1 : 0)
   const parentId = (() => {
     if (depth === 0 || !before) return null
@@ -453,5 +454,5 @@ export function levelShift(from: number, to: number) {
   const step = (depth: number) => (depth < 3 ? 18 : depth < 7 ? 6 : 0)
   let x = 0
   for (let d = Math.min(from, to); d < Math.max(from, to); d++) x += step(d)
-  return to >= from ? x : -x
+  return (to >= from ? x : -x) * readingSign()
 }

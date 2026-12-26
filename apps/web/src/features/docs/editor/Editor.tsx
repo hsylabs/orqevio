@@ -14,6 +14,7 @@ import { cn } from '../../../lib/cn'
 import { keys, queryClient } from '../../../lib/queries'
 import { localPref, setLocalPref } from '../../../lib/theme'
 import { currentLocale } from '../../../i18n'
+import { AutoDirection } from './auto-direction'
 import { BlockControls } from './BlockControls'
 import { CalloutControls } from './CalloutControls'
 import { markerFor } from './callout'
@@ -414,6 +415,7 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
     autofocus: false,
     extensions: [
       ...documentExtensions(),
+      AutoDirection,
       // On the empty line with the cursor: a heading's name; the page's or field's own hint when it
       // is all empty; elsewhere how to insert a block, shown only while the editor has the focus
       // (editor.css). It follows the cursor, not the focus: a decoration that changed with the focus

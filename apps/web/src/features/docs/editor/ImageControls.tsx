@@ -4,6 +4,8 @@ import { useEditorState } from '@tiptap/react'
 import { Captions, ImageUpscale } from 'lucide-react'
 import { type ComponentProps, type KeyboardEvent, useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { reading, readingSign } from '../../../lib/direction'
+import { intlLocale } from '../../../lib/intl-locale'
 import { cn } from '../../../lib/cn'
 import { isConverting } from '../../../lib/ime'
 import { setImageCaption, setImageWidth } from './image'
@@ -136,7 +138,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
     const viewTop = Math.max(0, scroller.current?.getBoundingClientRect().top ?? 0) + GAP
     const top = Math.min(Math.max(box.top - height - GAP, viewTop), box.bottom - height)
     const width = (image!.attrs.width as string | null) ?? null
-    const percent = new Intl.NumberFormat(i18n.language, { style: 'percent' })
+    const percent = new Intl.NumberFormat(intlLocale(i18n.language), { style: 'percent' })
 
     /** Back to the editor, its cursor or selection as it was: a cursor next to the image stays a cursor. */
     function back() {
@@ -161,7 +163,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
       }
       const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
       const at = buttons.indexOf(document.activeElement as HTMLButtonElement)
-      const next = ({ ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key]
+      const next = ({ ArrowRight: at + readingSign(), ArrowLeft: at - readingSign(), Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key]
       if (next === undefined) return
       event.preventDefault()
       buttons[(next + buttons.length) % buttons.length]?.focus()
@@ -181,7 +183,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
         // A click keeps the cursor in the editor, on a phone the keyboard too; not in the caption's field.
         onMouseDown={(e) => e.target !== field.current && e.preventDefault()}
         className="animate-pop pointer-events-auto absolute flex max-w-[calc(100%-8px)] flex-wrap items-center gap-0.5 rounded-[12px] border border-line bg-surface p-1 shadow-lg"
-        style={{ top: top - base.top, left: Math.max(0, box.left - base.left) }}
+        style={{ top: top - base.top, insetInlineStart: Math.max(0, reading(box).left - reading(base).left) }}
       >
         {WIDTHS.map((share) => {
           const label = percent.format(share / 100)
@@ -227,7 +229,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
               setCaption(null)
               setImageCaption(editor, writing.pos, writing.text)
             }}
-            className="ml-0.5 h-7 w-[min(260px,60vw)] min-w-0 rounded-[7px] bg-sunken px-2 text-[13px] outline-none placeholder:text-ink-3"
+            className="ms-0.5 h-7 w-[min(260px,60vw)] min-w-0 rounded-[7px] bg-sunken px-2 text-[13px] outline-none placeholder:text-ink-3"
           />
         )}
       </div>

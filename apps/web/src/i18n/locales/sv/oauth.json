@@ -1,0 +1,38 @@
+{
+  "problems": {
+    "unknown_client": "Orqevio känner inte igen den här appen, eller så är beskrivningen som den publicerar inte giltig.",
+    "bad_redirect": "Adressen som appen vill återvända till tillhör inte appen. För din säkerhet skickas ingenting dit."
+  },
+  "problem": {
+    "title": "Den här appen kan inte anslutas",
+    "home": "Gå till Orqevio"
+  },
+  "leaving": {
+    "title": "Återgår till appen…",
+    "subtitle": {
+      "plain": "Skickar dig tillbaka till {{name}}.",
+      "computer": "Skickar dig tillbaka till {{name}} på den här datorn.",
+      "app": "Skickar dig tillbaka till appen ”{{name}}” på den här datorn."
+    }
+  },
+  "consent": {
+    "title": "Anslut {{name}}",
+    "subtitle": "En app vill arbeta i din instans av Orqevio via MCP. Välj vad den får komma åt.",
+    "app": "App",
+    "returnsTo": {
+      "plain": "När du är klar återvänder du till {{name}}",
+      "computer": "När du är klar återvänder du till {{name}} på den här datorn",
+      "app": "När du är klar återvänder du till appen ”{{name}}” på den här datorn"
+    },
+    "publishedBy": "Beskrivningen publiceras av {{publisher}}.",
+    "unverified": "Appen har registrerat sig själv, så dess namn är inte verifierat. Fortsätt bara om du själv precis har anslutit den.",
+    "local": "Ett program på den här datorn kommer att få åtkomsten.",
+    "workspace": "Arbetsyta",
+    "existing": "{{name}} har redan åtkomst till den här arbetsytan (användes senast {{when}}).",
+    "existingUnused": "{{name}} har redan åtkomst till den här arbetsytan, men har inte använt den ännu.",
+    "replace": "Ersätt den tidigare åtkomsten",
+    "replaceHint": "Den slutar fungera så snart den nya är ansluten. Avmarkera om du ansluter ett annat konto hos {{name}}.",
+    "allow": "Tillåt åtkomst",
+    "revokeLater": "Du kan när som helst återkalla åtkomsten under Agenter."
+  }
+}

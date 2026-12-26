@@ -45,7 +45,7 @@ export function Crash() {
         <Button variant="primary" className="mt-6" onClick={() => window.location.reload()}>
           {t('crash.reload')}
         </Button>
-        <details className="mt-6 text-left">
+        <details className="mt-6 text-start">
           <summary className="cursor-pointer text-center text-[12px] text-ink-3">{t('crash.details')}</summary>
           <pre className="mt-3 max-h-60 overflow-auto rounded-[10px] bg-sunken p-3 font-mono text-[11px] whitespace-pre-wrap break-all text-ink-2 select-text">{details}</pre>
         </details>

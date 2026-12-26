@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> สร้างการ์ด <target>“{{target}}”</target>",
+      "created_self": "<actor>{{actor}}</actor> สร้างการ์ดนี้",
+      "updated": "<actor>{{actor}}</actor> แก้ไขการ์ด <target>“{{target}}”</target>",
+      "updated_self": "<actor>{{actor}}</actor> แก้ไขการ์ดนี้",
+      "moved": "<actor>{{actor}}</actor> ย้ายการ์ด <target>“{{target}}”</target>",
+      "moved_self": "<actor>{{actor}}</actor> ย้ายการ์ดนี้",
+      "reordered": "<actor>{{actor}}</actor> จัดลำดับการ์ด <target>“{{target}}”</target> ใหม่",
+      "reordered_self": "<actor>{{actor}}</actor> จัดลำดับการ์ดนี้ใหม่",
+      "archived": "<actor>{{actor}}</actor> เก็บการ์ด <target>“{{target}}”</target> ถาวร",
+      "archived_self": "<actor>{{actor}}</actor> เก็บการ์ดนี้ถาวร",
+      "restored": "<actor>{{actor}}</actor> กู้คืนการ์ด <target>“{{target}}”</target>",
+      "restored_self": "<actor>{{actor}}</actor> กู้คืนการ์ดนี้",
+      "completed": "<actor>{{actor}}</actor> ทำเครื่องหมายว่าการ์ด <target>“{{target}}”</target> เสร็จแล้ว",
+      "completed_self": "<actor>{{actor}}</actor> ทำเครื่องหมายว่าการ์ดนี้เสร็จแล้ว",
+      "uncompleted": "<actor>{{actor}}</actor> ทำเครื่องหมายว่าการ์ด <target>“{{target}}”</target> ยังไม่เสร็จ",
+      "uncompleted_self": "<actor>{{actor}}</actor> ทำเครื่องหมายว่าการ์ดนี้ยังไม่เสร็จ",
+      "deleted": "<actor>{{actor}}</actor> ลบการ์ด <target>“{{target}}”</target>",
+      "deleted_self": "<actor>{{actor}}</actor> ลบการ์ดนี้",
+      "checklist": "<actor>{{actor}}</actor> อัปเดตเช็กลิสต์ของ <target>“{{target}}”</target>",
+      "checklist_self": "<actor>{{actor}}</actor> อัปเดตเช็กลิสต์",
+      "linked": "<actor>{{actor}}</actor> ลิงก์เอกสารกับ <target>“{{target}}”</target>",
+      "linked_self": "<actor>{{actor}}</actor> ลิงก์เอกสาร",
+      "unlinked": "<actor>{{actor}}</actor> ยกเลิกลิงก์เอกสารจาก <target>“{{target}}”</target>",
+      "unlinked_self": "<actor>{{actor}}</actor> ยกเลิกลิงก์เอกสาร",
+      "commented": "<actor>{{actor}}</actor> แสดงความคิดเห็นในการ์ด <target>“{{target}}”</target>",
+      "commented_self": "<actor>{{actor}}</actor> แสดงความคิดเห็น",
+      "comment_edited": "<actor>{{actor}}</actor> แก้ไขความคิดเห็นใน <target>“{{target}}”</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor> แก้ไขความคิดเห็น",
+      "comment_deleted": "<actor>{{actor}}</actor> ลบความคิดเห็นใน <target>“{{target}}”</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor> ลบความคิดเห็น"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> สร้างคอลัมน์ <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> เปลี่ยนชื่อคอลัมน์ <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> จัดลำดับคอลัมน์ <target>“{{target}}”</target> ใหม่",
+      "deleted": "<actor>{{actor}}</actor> ลบคอลัมน์ <target>“{{target}}”</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> สร้างบอร์ด <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> เปลี่ยนชื่อบอร์ด <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> ย้ายบอร์ด <target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> จัดลำดับบอร์ด <target>“{{target}}”</target> ใหม่",
+      "deleted": "<actor>{{actor}}</actor> ลบบอร์ด <target>“{{target}}”</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> สร้างหน้า <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> แก้ไขหน้า <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> ย้ายหน้า <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> ลบหน้า <target>“{{target}}”</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> สร้างโปรเจกต์ <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> อัปเดตโปรเจกต์ <target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> จัดลำดับโปรเจกต์ <target>“{{target}}”</target> ใหม่",
+      "deleted": "<actor>{{actor}}</actor> ลบโปรเจกต์ <target>“{{target}}”</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> สร้างป้ายกำกับ",
+      "updated": "<actor>{{actor}}</actor> แก้ไขป้ายกำกับ",
+      "deleted": "<actor>{{actor}}</actor> ลบป้ายกำกับ"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> กู้คืน <target>“{{target}}”</target> จากถังขยะ",
+      "purged": "<actor>{{actor}}</actor> ลบ <target>“{{target}}”</target> ถาวร",
+      "restoredComment": "<actor>{{actor}}</actor> กู้คืนความคิดเห็นใน <target>“{{target}}”</target> จากถังขยะ",
+      "purgedComment": "<actor>{{actor}}</actor> ลบความคิดเห็นใน <target>“{{target}}”</target> ถาวร"
+    },
+    "other": "<actor>{{actor}}</actor> ทำการเปลี่ยนแปลง"
+  },
+  "detail": {
+    "movedTo": "ไปที่ {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "ใน {{column}}",
+    "linkedPage": "“{{page}}”"
+  },
+  "viaMcp": "ผ่าน MCP",
+  "inTrash": "อยู่ในถังขยะ"
+}

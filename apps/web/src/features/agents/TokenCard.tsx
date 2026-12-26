@@ -179,7 +179,7 @@ export function TokenCard({ token, onRevoke, onShowActivity, inactive, editable 
           {back ? (
             <p className="truncate text-[11.5px] text-ink-3">{t(`token.oauth.${back.kind}`, { name: back.name })}</p>
           ) : (
-            <p className="font-mono text-[11.5px] text-ink-3">{token.prefix}…</p>
+            <p dir="ltr" className="font-mono text-[11.5px] text-ink-3">{token.prefix}…</p>
           )}
         </div>
         {onRevoke && (

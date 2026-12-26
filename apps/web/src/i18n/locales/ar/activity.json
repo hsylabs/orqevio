@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor>: إنشاء البطاقة <target>«{{target}}»</target>",
+      "created_self": "<actor>{{actor}}</actor>: إنشاء هذه البطاقة",
+      "updated": "<actor>{{actor}}</actor>: تعديل البطاقة <target>«{{target}}»</target>",
+      "updated_self": "<actor>{{actor}}</actor>: تعديل هذه البطاقة",
+      "moved": "<actor>{{actor}}</actor>: نقل البطاقة <target>«{{target}}»</target>",
+      "moved_self": "<actor>{{actor}}</actor>: نقل هذه البطاقة",
+      "reordered": "<actor>{{actor}}</actor>: إعادة ترتيب البطاقة <target>«{{target}}»</target>",
+      "reordered_self": "<actor>{{actor}}</actor>: إعادة ترتيب هذه البطاقة",
+      "archived": "<actor>{{actor}}</actor>: أرشفة البطاقة <target>«{{target}}»</target>",
+      "archived_self": "<actor>{{actor}}</actor>: أرشفة هذه البطاقة",
+      "restored": "<actor>{{actor}}</actor>: استعادة البطاقة <target>«{{target}}»</target>",
+      "restored_self": "<actor>{{actor}}</actor>: استعادة هذه البطاقة",
+      "completed": "<actor>{{actor}}</actor>: تعليم البطاقة <target>«{{target}}»</target> كمكتملة",
+      "completed_self": "<actor>{{actor}}</actor>: تعليم هذه البطاقة كمكتملة",
+      "uncompleted": "<actor>{{actor}}</actor>: تعليم البطاقة <target>«{{target}}»</target> كغير مكتملة",
+      "uncompleted_self": "<actor>{{actor}}</actor>: تعليم هذه البطاقة كغير مكتملة",
+      "deleted": "<actor>{{actor}}</actor>: حذف البطاقة <target>«{{target}}»</target>",
+      "deleted_self": "<actor>{{actor}}</actor>: حذف هذه البطاقة",
+      "checklist": "<actor>{{actor}}</actor>: تحديث قائمة التحقّق في <target>«{{target}}»</target>",
+      "checklist_self": "<actor>{{actor}}</actor>: تحديث قائمة التحقّق",
+      "linked": "<actor>{{actor}}</actor>: ربط مستند بالبطاقة <target>«{{target}}»</target>",
+      "linked_self": "<actor>{{actor}}</actor>: ربط مستند",
+      "unlinked": "<actor>{{actor}}</actor>: إلغاء ربط مستند من البطاقة <target>«{{target}}»</target>",
+      "unlinked_self": "<actor>{{actor}}</actor>: إلغاء ربط مستند",
+      "commented": "<actor>{{actor}}</actor>: تعليق على البطاقة <target>«{{target}}»</target>",
+      "commented_self": "<actor>{{actor}}</actor>: إضافة تعليق",
+      "comment_edited": "<actor>{{actor}}</actor>: تعديل تعليق على <target>«{{target}}»</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor>: تعديل تعليق",
+      "comment_deleted": "<actor>{{actor}}</actor>: حذف تعليق على <target>«{{target}}»</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor>: حذف تعليق"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor>: إنشاء العمود <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: إعادة تسمية العمود <target>«{{target}}»</target>",
+      "moved": "<actor>{{actor}}</actor>: إعادة ترتيب العمود <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: حذف العمود <target>«{{target}}»</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor>: إنشاء اللوحة <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: إعادة تسمية اللوحة <target>«{{target}}»</target>",
+      "moved": "<actor>{{actor}}</actor>: نقل اللوحة <target>«{{target}}»</target>",
+      "reordered": "<actor>{{actor}}</actor>: إعادة ترتيب اللوحة <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: حذف اللوحة <target>«{{target}}»</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor>: إنشاء الصفحة <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: تعديل الصفحة <target>«{{target}}»</target>",
+      "moved": "<actor>{{actor}}</actor>: نقل الصفحة <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: حذف الصفحة <target>«{{target}}»</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor>: إنشاء المشروع <target>«{{target}}»</target>",
+      "updated": "<actor>{{actor}}</actor>: تحديث المشروع <target>«{{target}}»</target>",
+      "reordered": "<actor>{{actor}}</actor>: إعادة ترتيب المشروع <target>«{{target}}»</target>",
+      "deleted": "<actor>{{actor}}</actor>: حذف المشروع <target>«{{target}}»</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor>: إنشاء وسم",
+      "updated": "<actor>{{actor}}</actor>: تعديل وسم",
+      "deleted": "<actor>{{actor}}</actor>: حذف وسم"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor>: استعادة <target>«{{target}}»</target> من سلة المهملات",
+      "purged": "<actor>{{actor}}</actor>: حذف <target>«{{target}}»</target> نهائيًا",
+      "restoredComment": "<actor>{{actor}}</actor>: استعادة تعليق على <target>«{{target}}»</target> من سلة المهملات",
+      "purgedComment": "<actor>{{actor}}</actor>: حذف تعليق على <target>«{{target}}»</target> نهائيًا"
+    },
+    "other": "<actor>{{actor}}</actor>: إجراء تغيير"
+  },
+  "detail": {
+    "movedTo": "إلى {{to}}",
+    "movedFromTo": "⁨{{from}}⁩ ← ⁨{{to}}⁩",
+    "createdIn": "في {{column}}",
+    "linkedPage": "«{{page}}»"
+  },
+  "viaMcp": "عبر MCP",
+  "inTrash": "في سلة المهملات"
+}

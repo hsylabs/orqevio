@@ -6,6 +6,7 @@ import { type MouseEvent, type SyntheticEvent, memo, useCallback, useId } from '
 import { useTranslation } from 'react-i18next'
 import { Phrases } from '../../components/Phrases'
 import { currentLocale } from '../../i18n'
+import { intlLocale } from '../../lib/intl-locale'
 import { cn } from '../../lib/cn'
 import { dueLabel, dueState } from '../../lib/format'
 import { useAgentHighlight } from '../../lib/realtime'
@@ -26,7 +27,7 @@ export function DueChip({ dueAt, completed = false, className }: { dueAt: string
         state === 'later' && 'text-ink-3',
         className,
       )}
-      title={new Date(dueAt).toLocaleDateString(currentLocale(), { dateStyle: 'full', timeZone: 'UTC' })}
+      title={new Date(dueAt).toLocaleDateString(intlLocale(currentLocale()), { dateStyle: 'full', timeZone: 'UTC' })}
     >
       <Calendar className="size-3" />
       {dueLabel(dueAt)}
@@ -91,7 +92,7 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
   return (
     <div
       className={cn(
-        'group/card relative rounded-[11px] border border-line bg-surface px-3 pt-2.5 pb-2.5 text-left shadow-sm transition-[box-shadow,border-color,transform] duration-150',
+        'group/card relative rounded-[11px] border border-line bg-surface px-3 pt-2.5 pb-2.5 text-start shadow-sm transition-[box-shadow,border-color,transform] duration-150',
         !overlay && !ghost && 'hover:border-line-strong hover:shadow-md',
         overlay && 'rotate-[-2deg] scale-[1.03] cursor-grabbing border-line-strong shadow-lg',
         ghost && 'opacity-35 [&>*]:invisible',
@@ -99,7 +100,7 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
       )}
     >
       {agent && (
-        <span className="animate-pop absolute -top-2.5 right-2 inline-flex h-5 items-center gap-1 rounded-full bg-agent px-2 text-[10.5px] font-semibold text-agent-ink shadow-md">
+        <span className="animate-pop absolute -top-2.5 end-2 inline-flex h-5 items-center gap-1 rounded-full bg-agent px-2 text-[10.5px] font-semibold text-agent-ink shadow-md">
           <Bot className="size-3" />
           {agent}
         </span>
@@ -131,15 +132,15 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
             className={cn(
               // A finger can't hover to bring it: on a touch screen the card's sheet ticks it, and a tap on it opens the card.
               'card-tick mt-px flex shrink-0 cursor-pointer overflow-hidden transition-[width,margin,opacity] duration-150 pointer-coarse:pointer-events-none',
-              card.completed ? 'mr-1.5 w-4' : 'mr-0 w-0 opacity-0 group-hover/sortable:mr-1.5 group-hover/sortable:w-4 group-hover/sortable:opacity-100',
+              card.completed ? 'me-1.5 w-4' : 'me-0 w-0 opacity-0 group-hover/sortable:me-1.5 group-hover/sortable:w-4 group-hover/sortable:opacity-100',
             )}
           >
             <CompletedMark completed={card.completed} />
           </span>
         ) : (
-          card.completed && <CompletedMark completed className="mt-px mr-1.5" />
+          card.completed && <CompletedMark completed className="mt-px me-1.5" />
         )}
-        <p className={cn('min-w-0 flex-1 text-[13.5px] leading-snug font-[520] [overflow-wrap:anywhere]', card.completed ? 'text-ink-3' : 'text-ink')}>
+        <p dir="auto" className={cn('min-w-0 flex-1 text-[13.5px] leading-snug font-[520] [overflow-wrap:anywhere]', card.completed ? 'text-ink-3' : 'text-ink')}>
           <Phrases text={card.title} />
           {card.completed && !onToggle && <span className="sr-only"> · {t('card.a11y.completed')}</span>}
         </p>
@@ -173,7 +174,7 @@ export const CardView = memo(function CardView({ card, labels, overlay, ghost, o
             </span>
           )}
           {card.createdBy?.kind === 'agent' && (
-            <span className="ml-auto inline-flex items-center gap-1 text-agent" title={t('card.createdByName', { name: card.createdBy.name })}>
+            <span className="ms-auto inline-flex items-center gap-1 text-agent" title={t('card.createdByName', { name: card.createdBy.name })}>
               <Bot className="size-3.5" />
             </span>
           )}

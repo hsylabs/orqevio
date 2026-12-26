@@ -5,6 +5,7 @@ import { NodeSelection } from '@tiptap/pm/state'
 import type { NodeView } from '@tiptap/pm/view'
 import i18next, { t } from 'i18next'
 import { ownStep } from './own-step'
+import { rtlAt } from '../../../lib/direction'
 
 /**
  * Images, with a size and a caption that GitHub reads too:
@@ -244,7 +245,7 @@ class ImageView implements NodeView {
     this.handle.addEventListener(
       'pointermove',
       (e) => {
-        width = Math.max(MIN_WIDTH, Math.min(room, from + e.clientX - start))
+        width = Math.max(MIN_WIDTH, Math.min(room, from + (e.clientX - start) * (rtlAt(this.dom) ? -1 : 1)))
         this.dom.style.width = `${width}px`
       },
       listen,

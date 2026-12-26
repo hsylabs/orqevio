@@ -196,6 +196,18 @@
     line-height: 1.5;
     min-height: 100dvh;
   }
+  html[dir='rtl'] {
+    --sheet-from: -24px;
+  }
+  /* Keys, addresses and commands are written from left to right in every language. */
+  html[dir='rtl'] :is(code, pre, kbd, input[type='password'], input[type='url'], input[type='email']) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  /* Instrument Sans lacks some Vietnamese letters: the system's font writes whole words instead. */
+  html:lang(vi) {
+    --font-sans: ui-sans-serif, system-ui, sans-serif;
+  }
   /* Korean breaks its lines between words, not inside one; a word too long for its line still breaks. */
   html:lang(ko) {
     word-break: keep-all;
@@ -292,7 +304,7 @@
   }
 
   .label-chip {
-    @apply inline-flex h-[20px] max-w-full items-center gap-1.5 rounded-full pr-2 pl-1.5 text-[11.5px] font-medium;
+    @apply inline-flex h-[20px] max-w-full items-center gap-1.5 rounded-full pe-2 ps-1.5 text-[11.5px] font-medium;
     color: color-mix(in oklab, var(--c) var(--chip-tint), var(--ink));
     background: color-mix(in oklab, var(--c) 13%, transparent);
   }
@@ -411,7 +423,8 @@
 @keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    /* From the side the sheet is on. */
+    transform: translateX(var(--sheet-from, 24px));
   }
   to {
     opacity: 1;
@@ -451,4 +464,13 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Arabic, Devanagari and Thai: no spacing that would pull their joined letters apart, and room in
+   headings for the marks above and below. */
+html:is(:lang(ar), :lang(hi), :lang(th)) :not(code, pre, kbd, [dir='ltr']) {
+  letter-spacing: normal;
+}
+html:is(:lang(ar), :lang(hi), :lang(th)) :is(h1, h2) {
+  line-height: 1.35;
 }

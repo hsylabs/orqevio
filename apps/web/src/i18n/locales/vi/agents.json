@@ -1,0 +1,197 @@
+{
+  "title": "Agent",
+  "connect": "Kết nối agent",
+  "intro": {
+    "title": "Agent của bạn, với quyền rõ ràng",
+    "body": "Kết nối bất kỳ ứng dụng nào tương thích MCP để tra cứu tài liệu, tạo công việc và sắp xếp lại bảng. Mỗi token thuộc về một không gian làm việc duy nhất và chỉ làm được những gì bạn cho phép.",
+    "endpoint": "Endpoint",
+    "copyEndpoint": "Sao chép endpoint",
+    "endpointCopied": "Đã sao chép endpoint",
+    "oauth": "Trong Claude (web, máy tính và di động), hãy thêm trình kết nối tùy chỉnh với endpoint này. Không cần token: bạn sẽ được hỏi cấp quyền tại đây. Ứng dụng nào hỗ trợ OAuth cũng làm tương tự."
+  },
+  "vault": {
+    "title": "Kho bảo mật nằm ngoài tầm với của agent",
+    "unreadable": "Không token nào đọc được kho bảo mật, kể cả dạng đã mã hóa: máy chủ từ chối yêu cầu trước khi động đến bất kỳ dữ liệu nào.",
+    "noDeletes": "Những gì agent xóa sẽ vào thùng rác: chỉ bạn mới dọn sạch thùng rác, và bạn có thể hoàn tác mọi thay đổi từ lịch sử.",
+    "logged": "Mọi thao tác đều được ghi lại, và bạn có thể theo dõi trực tiếp trong ứng dụng."
+  },
+  "tokens": {
+    "active": "Kết nối đang hoạt động",
+    "emptyTitle": "Bạn chưa kết nối agent nào",
+    "emptyBody": "Tạo token và dán cấu hình vào Claude Code, Cursor, VS Code hoặc Claude Desktop.",
+    "inactive_other": "{{count}} đã thu hồi hoặc hết hạn",
+    "elsewhere": "Bạn còn có quyền truy cập ở các không gian làm việc khác:",
+    "elsewhereLink": "{{name}} ({{count}})"
+  },
+  "activity": {
+    "title": "Hoạt động của agent",
+    "titleFor": "Hoạt động của “{{name}}”",
+    "showAll": "Hiện tất cả",
+    "loading": "Đang tải…",
+    "empty": "Khi một agent làm việc trong không gian làm việc này, bạn sẽ thấy ở đây.",
+    "older": "Hiện hoạt động cũ hơn"
+  },
+  "tools": {
+    "title": "Công cụ MCP",
+    "show_other": "Hiện tất cả {{count}} công cụ",
+    "hide": "Ẩn công cụ",
+    "footnote": "Mỗi agent chỉ thấy những công cụ mà quyền của nó cho phép.",
+    "scopes": {
+      "read": "Đọc",
+      "write": "Ghi",
+      "tasksRead": "Công việc · đọc",
+      "tasksWrite": "Công việc · ghi",
+      "docsRead": "Tài liệu · đọc",
+      "docsWrite": "Tài liệu · ghi",
+      "organize": "Được xóa và di chuyển"
+    },
+    "descriptions": {
+      "listProjects": "Dự án, bảng và cây trang",
+      "search": "Tìm trong thẻ và trang",
+      "readAttachments": "Đọc tệp đính kèm dạng văn bản và hình ảnh",
+      "readBoards": "Cột, thẻ, bình luận, danh sách kiểm tra và liên kết",
+      "editCards": "Tạo, sửa và di chuyển thẻ",
+      "archiveCard": "Lưu trữ (khôi phục được trong ứng dụng)",
+      "comments": "Bình luận trên thẻ và sửa bình luận của chính nó",
+      "organizeBoards": "Sắp xếp lại bảng",
+      "labels": "Nhãn và danh sách kiểm tra",
+      "readPages": "Cây trang và nội dung Markdown",
+      "writePages": "Tạo và cập nhật, có kiểm soát phiên bản",
+      "movePage": "Di chuyển trang trong cùng dự án",
+      "uploadAttachment": "Đính kèm tệp vào thẻ và trang, và đổi tên tệp",
+      "linkCard": "Liên kết công việc và tài liệu",
+      "createProject": "Tạo dự án",
+      "deleteTasks": "Xóa thẻ, bảng, cột, nhãn, danh sách kiểm tra và bình luận của chính nó (vào thùng rác)",
+      "deleteDocs": "Xóa trang, dự án và tệp đính kèm (vào thùng rác)",
+      "moveElsewhere": "Chuyển bảng và trang sang dự án khác, di chuyển tệp đính kèm và bỏ liên kết thẻ khỏi trang"
+    }
+  },
+  "revoke": {
+    "action": "Thu hồi",
+    "title": "Thu hồi “{{name}}”?",
+    "description": "Agent mất quyền truy cập ngay lập tức. Hoạt động trước đây của nó vẫn được giữ.",
+    "confirm": "Thu hồi quyền",
+    "done": "Đã thu hồi quyền truy cập"
+  },
+  "rename": {
+    "action": "Đổi tên “{{name}}”",
+    "title": "Đổi tên quyền truy cập",
+    "done": "Đã đổi tên quyền truy cập"
+  },
+  "token": {
+    "oauth": {
+      "plain": "Đã kết nối bằng OAuth · quay về {{name}}",
+      "computer": "Đã kết nối bằng OAuth · quay về {{name}} trên máy tính này",
+      "app": "Đã kết nối bằng OAuth · quay về ứng dụng “{{name}}” trên máy tính này"
+    },
+    "access": {
+      "tasks": {
+        "none": "Công việc: Không có quyền",
+        "read": "Công việc: Đọc",
+        "write": "Công việc: Đọc và ghi"
+      },
+      "docs": {
+        "none": "Tài liệu: Không có quyền",
+        "read": "Tài liệu: Đọc",
+        "write": "Tài liệu: Đọc và ghi"
+      }
+    },
+    "vaultNever": "Kho bảo mật: không bao giờ",
+    "lastUsed": "Dùng lần cuối",
+    "created": "Ngày tạo",
+    "revoked": "Đã thu hồi",
+    "expires": "Hết hạn",
+    "expiresUnused": "Hết hạn nếu không dùng",
+    "never": "Không bao giờ",
+    "idle": "Không dùng trong {{days}} ngày",
+    "showActivity": "Xem hoạt động của nó",
+    "organize": {
+      "pill": "Xóa và di chuyển",
+      "hint": "Xóa vào thùng rác; bạn quyết định có lấy lại hay không.",
+      "on": "{{name}} giờ được xóa và di chuyển",
+      "off": "{{name}} không còn được xóa hay di chuyển"
+    },
+    "expired": "Đã hết hạn",
+    "projects": {
+      "all": "Tất cả dự án",
+      "noneLeft": "Các dự án của nó không còn nữa: nó không thấy gì.",
+      "change": "Thay đổi",
+      "changeOf": "Thay đổi dự án của “{{name}}”",
+      "title": "Dự án của “{{name}}”",
+      "saved": "Đã cập nhật dự án",
+      "noCreate": "Không được tạo dự án"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "Không có quyền",
+      "read": "Đọc",
+      "write": "Đọc và ghi"
+    },
+    "tasks": {
+      "label": "Công việc",
+      "hint": "Bảng, cột, thẻ và danh sách kiểm tra",
+      "group": "Quyền truy cập công việc"
+    },
+    "docs": {
+      "label": "Tài liệu",
+      "hint": "Các trang và nội dung Markdown",
+      "group": "Quyền truy cập tài liệu"
+    },
+    "vault": {
+      "label": "Kho bảo mật",
+      "hint": "Agent không bao giờ truy cập được",
+      "blocked": "Bị chặn"
+    },
+    "atLeastOne": "Cấp quyền đọc cho ít nhất một khu vực.",
+    "organize": {
+      "label": "Được xóa và di chuyển",
+      "hint": "Những gì nó xóa sẽ vào thùng rác, bạn có thể lấy lại ở đó. Di chuyển gồm cả chuyển bảng và trang sang dự án khác, thẻ sang bảng khác và tệp đính kèm sang thẻ hoặc trang khác.",
+      "needsWrite": "Cần quyền đọc và ghi ở một khu vực."
+    },
+    "projects": {
+      "label": "Dự án",
+      "group": "Các dự án nó truy cập được",
+      "all": "Tất cả",
+      "some": "Chỉ một số",
+      "hintAll": "Tất cả dự án, kể cả dự án bạn tạo sau này.",
+      "hintSome": "Chỉ các dự án được chọn. Dự án bạn tạo sau này không nằm trong đó.",
+      "list": "Dự án để chọn",
+      "empty": "Không gian làm việc này chưa có dự án nào.",
+      "pickOne": "Chọn ít nhất một dự án.",
+      "documentation": "Tài liệu",
+      "create": "Được tạo dự án",
+      "createHintAll": "Kể cả bộ tài liệu mới.",
+      "createHintSome": "Dự án nó tạo sẽ được thêm vào danh sách của nó."
+    }
+  },
+  "kit": {
+    "clients": "Ứng dụng MCP",
+    "terminal": "Terminal",
+    "copy": "Sao chép cấu hình",
+    "copied": "Đã sao chép cấu hình",
+    "desktopNote": "Claude Desktop dùng cầu nối mcp-remote (Node.js) để gửi tiêu đề xác thực.",
+    "httpNote": "Giao thức truyền Streamable HTTP với xác thực Bearer. Khởi động lại ứng dụng nếu nó không tìm thấy máy chủ."
+  },
+  "create": {
+    "description": "Tạo token cho “{{workspace}}”. Token chỉ truy cập được không gian làm việc này, và chỉ những gì bạn cho phép ở đây.",
+    "descriptionFallback": "Tạo token cho không gian làm việc này. Token chỉ truy cập được không gian làm việc này, và chỉ những gì bạn cho phép ở đây.",
+    "name": "Tên agent",
+    "namePlaceholder": "vd: Claude Code, Cursor, Trợ lý hỗ trợ",
+    "expiry": "Thời hạn",
+    "expiries": {
+      "30": "30 ngày",
+      "90": "90 ngày",
+      "365": "1 năm",
+      "never": "Không hết hạn"
+    },
+    "submit": "Tạo token"
+  },
+  "created": {
+    "title": "“{{name}}” đã sẵn sàng",
+    "description": "Hãy sao chép token ngay. Vì lý do bảo mật, chúng tôi chỉ lưu dấu vân tay của token nên bạn sẽ không xem lại được.",
+    "copy": "Sao chép token",
+    "copied": "Đã sao chép token",
+    "done": "Xong"
+  }
+}

@@ -5,10 +5,11 @@ import { en } from '../src/messages/en'
 describe('installer languages', () => {
   it('follow the terminal, as gettext reads it, then the system, then English', () => {
     expect(detectLanguage({ LANG: 'es_ES.UTF-8' }, 'en-US')).toBe('es')
-    expect(detectLanguage({ LANGUAGE: 'sv_SE:ja_JP', LANG: 'es_ES.UTF-8' }, 'en-US')).toBe('ja')
+    expect(detectLanguage({ LANGUAGE: 'da_DK:ja_JP', LANG: 'es_ES.UTF-8' }, 'en-US')).toBe('ja')
     expect(detectLanguage({ LC_ALL: 'C', LANG: 'pt_BR.UTF-8' }, 'en-US')).toBe('pt')
     expect(detectLanguage({}, 'de-DE')).toBe('de')
-    expect(detectLanguage({ LANG: 'sv_SE.UTF-8' }, 'ar-EG')).toBe('en')
+    expect(detectLanguage({ LANG: 'da_DK.UTF-8' }, 'fi-FI')).toBe('en')
+    expect(detectLanguage({ LANG: 'in_ID.UTF-8' }, 'en-US')).toBe('id')
   })
 
   it('tells the two ways of writing Chinese apart, by script or else by region', () => {

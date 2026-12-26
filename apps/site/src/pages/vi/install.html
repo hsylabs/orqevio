@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Hướng dẫn cài đặt</span>
+      <h1>Cài bản của bạn</h1>
+      <p class="lead">Chọn nơi đặt nó: trong tài khoản Cloudflare của bạn, bằng một lệnh hoặc một nút, hoặc trên máy chủ của bạn bằng Docker. Cả ba cách, bản đó đều là của bạn và hoạt động như nhau.</p>
+      <nav class="toc" aria-label="Trên trang này">
+        <a href="#command">Bằng lệnh</a>
+        <a href="#button">Bằng nút</a>
+        <a href="#docker">Bằng Docker</a>
+        <a href="#access">Đăng nhập lần đầu</a>
+        <a href="#app">Dùng như ứng dụng</a>
+        <a href="#backups">Sao lưu và xuất dữ liệu</a>
+        <a href="#agents">Kết nối agent</a>
+        <a href="#update">Cập nhật</a>
+        <a href="#uninstall">Gỡ cài đặt</a>
+        <a href="#costs">Chi phí</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">Bằng lệnh <span class="badge">Khuyên dùng</span></h2>
+    <p>Bản của bạn được cài vào tài khoản Cloudflare của chính bạn: một Worker chứa ứng dụng web, API và MCP, một cơ sở dữ liệu SQLite và các bucket R2 cho tệp đính kèm và bản sao lưu.</p>
+    <p><strong>Bạn cần</strong> một tài khoản Cloudflare (gói miễn phí là đủ) và Node.js 22.12 trở lên.</p>
+    <p class="note"><strong>Trước khi bắt đầu, hãy bật R2</strong> trong bảng điều khiển Cloudflare, tại <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>. Mức dùng đi kèm là miễn phí (10 GB lưu trữ mỗi tháng), dù Cloudflare có thể yêu cầu phương thức thanh toán. Cả hai cách cài trên Cloudflare đều cần R2: bằng lệnh và bằng nút.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>Trình duyệt mở ra để bạn đăng nhập Cloudflare.</li>
+      <li>Bạn chọn tên cho bản của mình (mặc định là <code>orqevio</code>), tên này trở thành một phần địa chỉ.</li>
+      <li>Trình cài đặt triển khai bản đó và tạo các bucket, cho tệp đính kèm và cho bản sao lưu.</li>
+      <li>Nó hiển thị địa chỉ (<code>https://orqevio.&lt;tên-miền-phụ-của-bạn&gt;.workers.dev</code>) và một <strong>mã thiết lập</strong> dùng một lần.</li>
+    </ol>
+    <p>Mở địa chỉ đó và làm theo phần <a href="#access">đăng nhập lần đầu</a>.</p>
+    <ul>
+      <li><strong>Nhiều bản:</strong> thêm <code>--name &lt;tên&gt;</code> vào bất kỳ lệnh nào.</li>
+      <li><strong>Nhiều tài khoản Cloudflare:</strong> trình cài đặt sẽ hỏi dùng tài khoản nào, hoặc bạn chỉ định bằng <code>--account &lt;id&gt;</code>.</li>
+      <li><strong>Nếu trình duyệt không mở</strong> để đăng nhập, hãy mở liên kết mà trình cài đặt hiển thị. Nếu vẫn không được, đăng nhập riêng bằng <code>npx wrangler login --browser=false</code> rồi chạy lại trình cài đặt.</li>
+      <li><strong>Ngôn ngữ:</strong> trình cài đặt dùng ngôn ngữ của terminal; chọn ngôn ngữ khác bằng <code>--lang &lt;mã&gt;</code>.</li>
+      <li><strong>Quyền riêng tư:</strong> trình cài đặt tắt tính năng đo đạc từ xa của Wrangler, trừ khi bạn tự bật, và làm việc trong một thư mục tạm mà nó xóa khi xong.</li>
+    </ul>
+
+    <h2 id="button">Bằng nút</h2>
+    <p>Nếu bạn muốn giữ bản của mình trong một kho mã riêng trên GitHub hoặc GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare tạo một kho mã nhỏ trong tài khoản GitHub hoặc GitLab của bạn, hỏi bạn mã thiết lập (<code>SETUP_CODE</code>) do bạn tự chọn, rồi triển khai bản đó. Sau đó:</p>
+    <ul>
+      <li>Mọi thay đổi trong kho mã đó đều được triển khai tự động.</li>
+      <li>Dependabot đề xuất các phiên bản Orqevio mới qua pull request; gộp pull request là bản của bạn được cập nhật.</li>
+      <li>Nếu mất khóa, hãy thay đổi secret <code>SETUP_CODE</code> trong bảng điều khiển Cloudflare rồi dùng “Mất khóa?” ở màn hình đăng nhập.</li>
+    </ul>
+
+    <h2 id="docker">Bằng Docker trên máy chủ của bạn</h2>
+    <p>Một container duy nhất (cho amd64 và arm64), với cơ sở dữ liệu SQLite và tệp đính kèm trong một volume. Tải tệp cấu hình:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>Sửa <code>.env</code>: đặt <code>APP_URL</code> thành địa chỉ công khai của bản Orqevio (ví dụ <code>https://orqevio.your-domain.com</code>) và, nếu muốn, một <code>SETUP_CODE</code> của riêng bạn có ít nhất 12 chữ cái hoặc chữ số. Sau đó:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>Bản này lắng nghe ở cổng 3000. Đặt nó sau một reverse proxy có HTTPS (Caddy, Nginx hoặc Traefik) và thêm <code>TRUST_PROXY=true</code> vào <code>.env</code>.</p>
+    <p><strong>Sao lưu:</strong> bản của bạn tự sao lưu mỗi ngày vào thư mục <code>backups</code> trong volume, và giữ 7 bản sao lưu hằng ngày mới nhất, 7 bản tạo thủ công mới nhất và bản tạo trước lần khôi phục gần nhất (xem <a href="#backups">Sao lưu và xuất dữ liệu</a>). Để giữ thêm một bản bên ngoài máy chủ, hãy thỉnh thoảng chép chúng ra:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>Để sao lưu thủ công khi bản Orqevio đang chạy, hãy tạo bản sao lưu trực tiếp của cơ sở dữ liệu và chép nó ra khỏi container, cùng với các tệp đính kèm trong thư mục <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>Để khôi phục, hãy dừng bản Orqevio và làm theo các bước trong <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (mở trong tab mới)</span></a>. Bạn cũng có thể sao chép toàn bộ volume <code>orqevio-data</code> khi bản Orqevio đã dừng.</p>
+
+    <h2 id="access">Đăng nhập lần đầu</h2>
+    <ol>
+      <li><strong>Nhận bản của bạn.</strong> Mở địa chỉ của nó rồi nhập mã thiết lập và tên của bạn. Trên Cloudflare, trình cài đặt đưa mã cho bạn; với Docker, đó là <code>SETUP_CODE</code> trong <code>.env</code> hoặc, nếu bạn không đặt, là mã trong nhật ký container (<code>docker compose logs app</code>).</li>
+      <li><strong>Lưu khóa truy cập.</strong> Orqevio tạo một khóa ngẫu nhiên 160 bit và chỉ hiển thị một lần. Hãy lưu vào trình quản lý mật khẩu: đó là tất cả những gì bạn cần để đăng nhập từ mọi thiết bị.</li>
+      <li><strong>Nếu làm mất,</strong> hãy tạo mã mới bằng <code>npx create-orqevio@latest recover</code> (Cloudflare) hoặc <code>docker compose exec app node dist/cli.js reset-access</code> (Docker), rồi dùng mã đó trong “Mất khóa?”. Kho bảo mật không bị ảnh hưởng: máy chủ không bao giờ biết mật khẩu chính của nó.</li>
+    </ol>
+    <p>Bản của bạn dùng ngôn ngữ mà trình duyệt đang dùng khi bạn nhận nó, trong số các ngôn ngữ: tiếng Anh, Tây Ban Nha, Pháp, Bồ Đào Nha, Ý, Đức, Hà Lan, Ba Lan, Thụy Điển, Nga, Thổ Nhĩ Kỳ, Indonesia, Việt, Ả Rập, Hindi, Thái, Nhật, Hàn hoặc Trung (giản thể hoặc phồn thể). Bạn có thể đổi bất cứ lúc nào trong <strong>Cài đặt</strong>.</p>
+    <p class="note"><strong>Dữ liệu của bạn, trách nhiệm của bạn.</strong> Orqevio được cung cấp nguyên trạng, không kèm bảo đảm. Hãy giữ kỹ khóa truy cập và khóa khôi phục của kho bảo mật, giữ bản sao lưu ở thêm một nơi khác và thỉnh thoảng xuất kho bảo mật.</p>
+
+    <h2 id="app">Dùng như ứng dụng trên điện thoại và máy tính</h2>
+    <p>Bạn có thể cài bản Orqevio như một ứng dụng, có biểu tượng và cửa sổ riêng. Ứng dụng vẫn cần kết nối đến bản đó và được cập nhật cùng nó. Bản của bạn phải được phục vụ qua HTTPS.</p>
+    <ul>
+      <li><strong>iPhone và iPad:</strong> mở bản của bạn trong Safari, chạm <strong>Chia sẻ</strong> rồi chọn <strong>Thêm vào Màn hình chính</strong>.</li>
+      <li><strong>Android:</strong> mở bản của bạn trong Chrome, mở menu ⋮ rồi chọn <strong>Cài đặt và tạo lối tắt</strong> → <strong>Cài đặt</strong> (hoặc tùy chọn thêm vào màn hình chính).</li>
+      <li><strong>Máy tính:</strong> trong Chrome hoặc Edge, dùng biểu tượng cài đặt trên thanh địa chỉ; trong Safari trên máy Mac, chọn <strong>Tệp → Thêm vào Dock</strong>.</li>
+    </ul>
+    <p>Lần đầu tiên, ứng dụng có thể yêu cầu lại khóa truy cập.</p>
+
+    <h2 id="backups">Sao lưu và xuất dữ liệu</h2>
+    <p>Bản của bạn tự sao lưu mỗi ngày, gồm cả kho bảo mật, thùng rác, lịch sử và tệp đính kèm, và giữ 7 bản sao lưu hằng ngày mới nhất, 7 bản tạo thủ công mới nhất và bản tạo trước lần khôi phục gần nhất: với Docker, trong thư mục <code>backups</code> của volume; trên Cloudflare, trong bucket R2 <code>&lt;tên&gt;-backups</code> của tài khoản bạn. Trong <strong>Cài đặt → Bản sao lưu</strong>, bạn xem chúng, tạo một bản bằng <strong>Sao lưu ngay</strong> và khôi phục bất kỳ bản nào sau khi nhập khóa truy cập. Trước khi khôi phục, bản của bạn tự sao lưu trạng thái hiện tại để bạn có thể quay lại.</p>
+    <p><strong>Cài đặt → Xuất dữ liệu của bạn</strong> tải xuống một tệp ZIP đọc được mà không cần Orqevio: công việc của từng không gian làm việc ở dạng JSON, tài liệu ở dạng Markdown và các tệp đính kèm. Kho bảo mật có chức năng xuất mã hóa riêng.</p>
+    <p>Các bản cài trên Cloudflare trước phiên bản 1.2.0 sẽ có bucket sao lưu ở lần cập nhật tiếp theo.</p>
+
+    <h2 id="agents">Kết nối agent</h2>
+    <p>Địa chỉ MCP của bản Orqevio là <code>https://&lt;bản-của-bạn&gt;/mcp</code>.</p>
+    <ul>
+      <li><strong>Claude trên web, máy tính và di động:</strong> thêm một trình kết nối tùy chỉnh với địa chỉ đó. Bản của bạn sẽ xin phép bạn trên một màn hình, nơi bạn chọn không gian làm việc và những gì Claude được làm. Bản của bạn phải truy cập được qua HTTPS từ internet; trên Cloudflare thì đã sẵn.</li>
+      <li><strong>Claude Code, Cursor, VS Code và các công cụ khác:</strong> trong <strong>Agent → Kết nối agent</strong>, bạn tạo token và ứng dụng đưa cho bạn cấu hình để dán.</li>
+    </ul>
+    <p class="note agent">Không agent nào đọc được kho bảo mật, kể cả dạng đã mã hóa. Những gì agent xóa sẽ vào thùng rác, và chỉ bạn mới dọn sạch hoặc lấy lại được.</p>
+
+    <h2 id="update">Cập nhật</h2>
+    <p>Khi có phiên bản mới, bản của bạn báo trong <strong>Cài đặt → Bản Orqevio này</strong>, kèm đúng bước cần làm cho cách cài của bạn. Dữ liệu, khóa và kho bảo mật của bạn luôn được giữ nguyên.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Cách cài đặt</th><th scope="col">Cách cập nhật</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bằng lệnh</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>Bằng nút</td><td>Gộp pull request của Dependabot trong kho mã của bạn</td></tr>
+          <tr><td>Bằng Docker</td><td><code>docker compose pull</code> và <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">Gỡ cài đặt</h2>
+    <p><strong>Cài đặt → Gỡ cài đặt Orqevio</strong> xóa vĩnh viễn mọi thứ: không gian làm việc, tài liệu, tệp đính kèm, kho bảo mật và quyền truy cập của agent. Bạn xác nhận bằng khóa truy cập và nhập tên bản Orqevio. Sau đó bản Orqevio hướng dẫn cách gỡ những gì còn lại.</p>
+    <p class="note"><strong>Trước hết, lấy ra những gì bạn muốn giữ.</strong> <strong>Cài đặt → Xuất dữ liệu của bạn</strong> tải xuống một tệp ZIP; kho bảo mật có chức năng xuất mã hóa riêng.</p>
+    <h3>Đã cài bằng lệnh</h3>
+    <p>Từ máy tính của bạn, <code>npx create-orqevio@latest uninstall</code> làm tất cả, không cần vào Cài đặt: nó hỏi có xóa cả bản sao lưu không, yêu cầu bạn nhập tên bản Orqevio và, nếu các bucket vẫn còn tệp, hỏi địa chỉ bản của bạn để làm trống chúng trước. Thêm <code>--name &lt;tên&gt;</code> nếu bản của bạn không tên là <code>orqevio</code>.</p>
+    <h3>Đã cài bằng nút</h3>
+    <p>Theo thứ tự sau:</p>
+    <ol>
+      <li>Trong bản của bạn, mở <strong>Cài đặt → Gỡ cài đặt Orqevio</strong>: thao tác này xóa dữ liệu và tệp đính kèm, và cho bạn giữ lại hoặc xóa bản sao lưu. Sau đó nó cho biết những gì còn lại, kèm tên Worker và các bucket.</li>
+      <li>Trong Cloudflare, xóa Worker: <strong>Workers &amp; Pages → Worker của bạn → Settings → Delete</strong>.</li>
+      <li>Xóa hai bucket R2 mà màn hình đó nêu tên, cho tệp đính kèm và cho bản sao lưu: <strong>R2 → bucket → Settings → Delete Bucket</strong>. Bucket phải trống trước (<strong>Empty Bucket</strong>, ở cùng chỗ). Giữ lại bucket sao lưu nếu bạn có thể cài lại một bản và khôi phục chúng.</li>
+      <li>Trong GitHub hoặc GitLab, xóa kho mã mà nút đã tạo.</li>
+      <li>Trong Cloudflare, <strong>My Profile → API Tokens</strong>: xóa token build của nó, nếu không còn gì khác dùng đến.</li>
+    </ol>
+    <h3>Với Docker</h3>
+    <ol>
+      <li>Để giữ bản sao lưu, trước tiên hãy chép chúng ra ngoài thư mục bạn đã cài đặt: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Nếu bạn đã đổi <code>BACKUP_DIR</code>, hãy sao chép thư mục đó thay thế. Không cần sao chép gì nếu đó là thư mục trên máy chủ mà bạn đã mount vào container: bản sao lưu vẫn ở đó.</li>
+      <li><code>docker compose down -v</code> xóa các container và volume, cùng mọi thứ bên trong.</li>
+      <li>Xóa các tệp bạn đã tải về, <code>docker-compose.yml</code> và <code>.env</code>.</li>
+    </ol>
+
+    <h2 id="costs">Chi phí</h2>
+    <p>Orqevio không tốn phí. Với Docker, bạn trả tiền cho máy chủ của mình. Trên Cloudflare, gói miễn phí là đủ cho nhu cầu cá nhân:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Tài nguyên</th><th scope="col">Gói miễn phí</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Yêu cầu</td><td>100.000 mỗi ngày</td></tr>
+          <tr><td>CPU</td><td>10 ms mỗi yêu cầu; dùng bình thường ở mức 1–5 ms</td></tr>
+          <tr><td>Cơ sở dữ liệu</td><td>1 GB mỗi bản</td></tr>
+          <tr><td>Tệp đính kèm (R2)</td><td>10 GB và 1 triệu lượt ghi mỗi tháng</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Giới hạn tính đến tháng 11 năm 2026. Xem mức hiện hành trong tài liệu của Cloudflare.</p>
+  </div>

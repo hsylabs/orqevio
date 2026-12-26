@@ -13,7 +13,7 @@ export const zhHans: Messages = {
 选项：
   --name <名称>     实例名称（默认为 ${defaultName}）。它是实例地址的一部分。
   --account <id>    要使用的 Cloudflare 账户（如果你有多个；也可用 CLOUDFLARE_ACCOUNT_ID）
-  --lang <代码>     本安装程序消息的语言：en、es、fr、pt、it、de、nl、pl、ja、ko、zh-Hans 或 zh-Hant
+  --lang <代码>     本安装程序消息的语言：en、es、fr、pt、it、de、nl、pl、sv、ru、tr、id、vi、ar、hi、th、ja、ko、zh-Hans 或 zh-Hant
   -h, --help        显示此帮助
   -v, --version     显示它将安装的 Orqevio 版本
 

@@ -68,7 +68,7 @@ export function CreateTokenDialog({ open, onOpenChange }: { open: boolean; onOpe
   if (created) {
     return (
       <Dialog open={open} onOpenChange={close} title={t('created.title', { name: created.name })} description={t('created.description')} width="max-w-[640px]">
-        <div className="flex items-center gap-2 rounded-[12px] border border-line bg-sunken py-2 pr-2 pl-3.5">
+        <div className="flex items-center gap-2 rounded-[12px] border border-line bg-sunken py-2 pe-2 ps-3.5">
           <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{created.token}</code>
           <CopyButton value={created.token} label={t('created.copy')} message={t('created.copied')} />
         </div>

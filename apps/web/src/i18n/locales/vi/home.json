@@ -1,0 +1,38 @@
+{
+  "title": "Trang chủ",
+  "greeting": "{{greeting}}, <name>{{name}}</name>.",
+  "onboarding": {
+    "title": "Bắt đầu",
+    "dismiss": "Ẩn phần bắt đầu",
+    "progress": "Đã xong {{done}}/{{total}}",
+    "project": {
+      "title": "Tạo một dự án",
+      "body": "Gom bảng và tài liệu lại với nhau."
+    },
+    "page": {
+      "title": "Viết một trang",
+      "body": "Soạn tài liệu bằng Markdown, với “/” và “@”."
+    },
+    "vault": {
+      "title": "Thiết lập kho bảo mật",
+      "body": "Mã hóa đầu cuối."
+    },
+    "agent": {
+      "title": "Kết nối agent",
+      "body": "Claude, Cursor hoặc VS Code, qua MCP."
+    }
+  },
+  "due": {
+    "title": "Sắp đến hạn",
+    "empty": "Không có gì đến hạn trong 7 ngày tới."
+  },
+  "recent": {
+    "title": "Tài liệu gần đây",
+    "empty": "Chưa có tài liệu nào."
+  },
+  "activity": {
+    "title": "Hoạt động",
+    "agents": "Hoạt động của agent",
+    "empty": "Những gì bạn và agent của bạn làm sẽ hiện ở đây."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> đã tạo thẻ <target>“{{target}}”</target>",
+      "created_self": "<actor>{{actor}}</actor> đã tạo thẻ này",
+      "updated": "<actor>{{actor}}</actor> đã sửa thẻ <target>“{{target}}”</target>",
+      "updated_self": "<actor>{{actor}}</actor> đã sửa thẻ này",
+      "moved": "<actor>{{actor}}</actor> đã di chuyển thẻ <target>“{{target}}”</target>",
+      "moved_self": "<actor>{{actor}}</actor> đã di chuyển thẻ này",
+      "reordered": "<actor>{{actor}}</actor> đã đổi thứ tự thẻ <target>“{{target}}”</target>",
+      "reordered_self": "<actor>{{actor}}</actor> đã đổi thứ tự thẻ này",
+      "archived": "<actor>{{actor}}</actor> đã lưu trữ thẻ <target>“{{target}}”</target>",
+      "archived_self": "<actor>{{actor}}</actor> đã lưu trữ thẻ này",
+      "restored": "<actor>{{actor}}</actor> đã khôi phục thẻ <target>“{{target}}”</target>",
+      "restored_self": "<actor>{{actor}}</actor> đã khôi phục thẻ này",
+      "completed": "<actor>{{actor}}</actor> đã đánh dấu thẻ <target>“{{target}}”</target> là hoàn thành",
+      "completed_self": "<actor>{{actor}}</actor> đã đánh dấu thẻ này là hoàn thành",
+      "uncompleted": "<actor>{{actor}}</actor> đã đánh dấu thẻ <target>“{{target}}”</target> là chưa hoàn thành",
+      "uncompleted_self": "<actor>{{actor}}</actor> đã đánh dấu thẻ này là chưa hoàn thành",
+      "deleted": "<actor>{{actor}}</actor> đã xóa thẻ <target>“{{target}}”</target>",
+      "deleted_self": "<actor>{{actor}}</actor> đã xóa thẻ này",
+      "checklist": "<actor>{{actor}}</actor> đã cập nhật danh sách kiểm tra của <target>“{{target}}”</target>",
+      "checklist_self": "<actor>{{actor}}</actor> đã cập nhật danh sách kiểm tra",
+      "linked": "<actor>{{actor}}</actor> đã liên kết một tài liệu với <target>“{{target}}”</target>",
+      "linked_self": "<actor>{{actor}}</actor> đã liên kết một tài liệu",
+      "unlinked": "<actor>{{actor}}</actor> đã bỏ liên kết một tài liệu khỏi <target>“{{target}}”</target>",
+      "unlinked_self": "<actor>{{actor}}</actor> đã bỏ liên kết một tài liệu",
+      "commented": "<actor>{{actor}}</actor> đã bình luận vào thẻ <target>“{{target}}”</target>",
+      "commented_self": "<actor>{{actor}}</actor> đã bình luận",
+      "comment_edited": "<actor>{{actor}}</actor> đã sửa một bình luận ở <target>“{{target}}”</target>",
+      "comment_edited_self": "<actor>{{actor}}</actor> đã sửa một bình luận",
+      "comment_deleted": "<actor>{{actor}}</actor> đã xóa một bình luận ở <target>“{{target}}”</target>",
+      "comment_deleted_self": "<actor>{{actor}}</actor> đã xóa một bình luận"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> đã tạo cột <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> đã đổi tên cột <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> đã đổi thứ tự cột <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> đã xóa cột <target>“{{target}}”</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> đã tạo bảng <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> đã đổi tên bảng <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> đã di chuyển bảng <target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> đã đổi thứ tự bảng <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> đã xóa bảng <target>“{{target}}”</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> đã tạo trang <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> đã sửa trang <target>“{{target}}”</target>",
+      "moved": "<actor>{{actor}}</actor> đã di chuyển trang <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> đã xóa trang <target>“{{target}}”</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> đã tạo dự án <target>“{{target}}”</target>",
+      "updated": "<actor>{{actor}}</actor> đã cập nhật dự án <target>“{{target}}”</target>",
+      "reordered": "<actor>{{actor}}</actor> đã đổi thứ tự dự án <target>“{{target}}”</target>",
+      "deleted": "<actor>{{actor}}</actor> đã xóa dự án <target>“{{target}}”</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> đã tạo một nhãn",
+      "updated": "<actor>{{actor}}</actor> đã sửa một nhãn",
+      "deleted": "<actor>{{actor}}</actor> đã xóa một nhãn"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> đã khôi phục <target>“{{target}}”</target> từ thùng rác",
+      "purged": "<actor>{{actor}}</actor> đã xóa vĩnh viễn <target>“{{target}}”</target>",
+      "restoredComment": "<actor>{{actor}}</actor> đã khôi phục từ thùng rác một bình luận ở <target>“{{target}}”</target>",
+      "purgedComment": "<actor>{{actor}}</actor> đã xóa vĩnh viễn một bình luận ở <target>“{{target}}”</target>"
+    },
+    "other": "<actor>{{actor}}</actor> đã thực hiện một thay đổi"
+  },
+  "detail": {
+    "movedTo": "đến {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "trong {{column}}",
+    "linkedPage": "“{{page}}”"
+  },
+  "viaMcp": "qua MCP",
+  "inTrash": "trong thùng rác"
+}
