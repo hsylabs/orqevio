@@ -53,7 +53,7 @@ export function AgentsPage() {
     <ul>
       {MCP_TOOL_GROUPS.map((group) => (
         <li key={group.id} className="border-b border-line px-4 py-2.5 last:border-b-0">
-          <p className="font-mono text-[11.5px] text-ink [overflow-wrap:anywhere]">{group.tools.join(' · ')}</p>
+          <p dir="ltr" className="font-mono text-[11.5px] text-ink [overflow-wrap:anywhere]">{group.tools.join(' · ')}</p>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-3">
             <span className="font-medium text-agent">{t(`tools.scopes.${group.need}`)}</span>· {t(`tools.descriptions.${group.id}`)}
           </p>

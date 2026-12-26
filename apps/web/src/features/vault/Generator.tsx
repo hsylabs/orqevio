@@ -9,7 +9,7 @@ import { DEFAULT_GENERATOR, type GeneratorOptions, entropyBits, generatePassword
 
 export function PasswordText({ value, className }: { value: string; className?: string }) {
   return (
-    <span className={cn('font-mono break-all', className)}>
+    <span dir="ltr" className={cn('font-mono break-all', className)}>
       {[...value].map((ch, i) => (
         <span key={i} className={/[0-9]/.test(ch) ? 'text-agent' : /[^a-zA-Z0-9]/.test(ch) ? 'text-accent-text' : undefined}>
           {ch}
@@ -87,7 +87,7 @@ export function Generator({ onUse }: { onUse?: (password: string) => void }) {
             className={cn('flex items-center justify-between rounded-[10px] border px-3 py-2 text-start text-[13px] transition-colors', opts[key] ? 'border-ink/20 bg-surface text-ink shadow-sm' : 'border-line text-ink-3')}
           >
             {t(`generator.sets.${key}`)}
-            <span className="font-mono text-[11.5px] text-ink-3">{sample}</span>
+            <span dir="ltr" className="font-mono text-[11.5px] text-ink-3">{sample}</span>
           </button>
         ))}
       </div>

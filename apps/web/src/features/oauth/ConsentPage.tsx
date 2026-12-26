@@ -68,7 +68,7 @@ function Problem({ message, detail }: { message: string; detail?: string }) {
       <p role="alert" className="rounded-[12px] bg-danger-soft px-3.5 py-3 text-[13.5px] leading-relaxed text-danger">
         {message}
       </p>
-      {detail && <p className="mt-3 font-mono text-[11.5px] break-words text-ink-3">{detail}</p>}
+      {detail && <p dir="auto" className="mt-3 font-mono text-[11.5px] break-words text-ink-3">{detail}</p>}
       <a href="/" className="mt-6 inline-flex text-[13.5px] font-medium text-accent hover:underline">
         {t('problem.home')}
       </a>

@@ -200,7 +200,7 @@
     --sheet-from: -24px;
   }
   /* Keys, addresses and commands are written from left to right in every language. */
-  html[dir='rtl'] :is(code, pre, kbd, .font-mono, input[type='password'], input[type='url'], input[type='email']) {
+  html[dir='rtl'] :is(code, pre, kbd, input[type='password'], input[type='url'], input[type='email']) {
     direction: ltr;
     unicode-bidi: isolate;
   }
@@ -464,4 +464,13 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Arabic, Devanagari and Thai: no spacing that would pull their joined letters apart, and room in
+   headings for the marks above and below. */
+html:is(:lang(ar), :lang(hi), :lang(th)) :not(code, pre, kbd, [dir='ltr']) {
+  letter-spacing: normal;
+}
+html:is(:lang(ar), :lang(hi), :lang(th)) :is(h1, h2) {
+  line-height: 1.35;
 }

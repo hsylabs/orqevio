@@ -130,6 +130,7 @@ function SecretField({ field, value, onChange, error, autoComplete, autoFocus, h
       error={error}
       hint={hint}
       autoFocus={autoFocus}
+      dir="ltr"
       className="[&_input]:font-mono"
       trailing={
         <button

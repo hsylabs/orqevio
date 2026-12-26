@@ -257,6 +257,7 @@ export function MathControls({ editor }: { editor: Editor }) {
           // A field the page just closed takes nothing more.
           onChange={(e) => writingRef.current && setWriting({ ...writingRef.current, text: e.target.value })}
           onKeyDown={onKeyDown}
+          dir="ltr"
           className="max-h-48 min-h-8 w-full resize-none rounded-[8px] bg-sunken px-2 py-1.5 font-mono text-[13px] leading-[1.5] text-ink outline-none placeholder:text-ink-3"
         />
         <div aria-label={t('editor.math.preview')} role="img" className="orq-math-preview max-h-40 overflow-auto px-1 text-ink" ref={preview} />

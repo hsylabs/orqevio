@@ -439,7 +439,7 @@ export function BlockControls({ editor }: { editor: Editor }) {
                     {options.map((option) => (
                       <MenuItem
                         key={option}
-                        icon={<span className="w-[15px] text-center font-mono text-[11px] text-ink-3">{TURN_ICONS[option]}</span>}
+                        icon={<span dir="ltr" className="w-[15px] text-center font-mono text-[11px] text-ink-3">{TURN_ICONS[option]}</span>}
                         current={option === current}
                         disabled={option === current}
                         shortcut={MARKDOWN_SHORTCUTS[option]}

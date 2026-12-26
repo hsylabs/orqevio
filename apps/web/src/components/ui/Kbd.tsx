@@ -3,7 +3,7 @@ export const modKey = isMac ? '⌘' : 'Ctrl'
 
 export function Kbd({ keys }: { keys: string[] }) {
   return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+    <span dir="ltr" className="inline-flex items-center gap-0.5" aria-hidden="true">
       {keys.map((k) => (
         <kbd key={k} className="kbd">
           {k === 'mod' ? modKey : k}

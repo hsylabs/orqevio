@@ -22,7 +22,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field({ l
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined}
-          className={cn('field h-10', trailing ? 'pe-10' : undefined)}
+          className={cn('field h-10', trailing ? 'pe-10 rtl:pl-10' : undefined)}
           // Lets a dialog give it the focus when opening from a menu kept it from taking it (see Dialog).
           data-autofocus={rest.autoFocus || undefined}
           {...rest}

@@ -102,6 +102,7 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
                     className={cn('flex w-full items-center gap-3 rounded-[9px] px-2 py-1.5 text-start', i === state.index && 'bg-hover')}
                   >
                     <span
+                      dir="ltr"
                       className={cn(
                         'grid size-8 shrink-0 place-items-center rounded-[8px] border border-line bg-sheet',
                         state.kind === 'emoji' ? 'text-[18px] leading-none' : 'font-mono text-[12px] font-medium text-ink-2',

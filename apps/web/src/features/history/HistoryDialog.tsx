@@ -177,7 +177,7 @@ export function DiffView({ before, after }: { before: string; after: string }) {
             <span aria-hidden="true" className="w-4 shrink-0 select-none text-ink-3">
               {type === 'added' ? '+' : type === 'removed' ? '−' : ' '}
             </span>
-            <span className="min-w-0 whitespace-pre-wrap break-words">{text || ' '}</span>
+            <span dir="auto" className="min-w-0 whitespace-pre-wrap break-words">{text || ' '}</span>
           </>
         )
         const row = 'flex px-3 no-underline'

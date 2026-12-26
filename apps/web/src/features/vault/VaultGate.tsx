@@ -150,7 +150,7 @@ export function VaultSetup({ userId }: { userId: string }) {
     return (
       <GateLayout title={t('gate.recoveryKey.title')} subtitle={t('gate.recoveryKey.subtitle')} icon={<KeyRound className="size-7" />}>
         <div className="rounded-[14px] border border-line bg-sunken p-4">
-          <p className="text-center font-mono text-[15.5px] leading-relaxed font-medium tracking-[0.06em] break-all text-ink select-all">{created.recoveryKey}</p>
+          <p dir="ltr" className="text-center font-mono text-[15.5px] leading-relaxed font-medium tracking-[0.06em] break-all text-ink select-all">{created.recoveryKey}</p>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Button icon={<Copy />} onClick={() => void copyText(created.recoveryKey, { message: t('gate.recoveryKey.copied') })}>
@@ -272,7 +272,7 @@ function VaultRecover({ userId, onBack }: { userId: string; onBack: () => void }
   return (
     <GateLayout title={t('gate.recover.title')} subtitle={t('gate.recover.subtitle')}>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <Field label={t('gate.recover.recoveryKey')} value={recovery} onChange={(e) => setRecovery(e.target.value)} placeholder={t('gate.recover.recoveryKeyPlaceholder')} autoFocus spellCheck={false} autoComplete="off" lang="en" className="[&_input]:font-mono [&_input]:uppercase" />
+        <Field label={t('gate.recover.recoveryKey')} value={recovery} onChange={(e) => setRecovery(e.target.value)} placeholder={t('gate.recover.recoveryKeyPlaceholder')} autoFocus spellCheck={false} autoComplete="off" lang="en" dir="ltr" className="[&_input]:font-mono [&_input]:uppercase" />
         <PasswordInput label={t('master.new')} value={password} onChange={setPassword} autoComplete="new-password" />
         <StrengthMeter password={password} />
         <PasswordInput label={t('master.repeatNew')} value={confirm} onChange={setConfirm} autoComplete="new-password" error={error} />

@@ -767,3 +767,14 @@ td {
 :root:lang(vi) {
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
+/* Arabic, Devanagari and Thai stack marks above and below their letters and have no italic: taller
+   lines, upright, and no spacing that would pull their joined letters apart. */
+:root:is(:lang(ar), :lang(hi), :lang(th)) * {
+  letter-spacing: normal;
+}
+:root:is(:lang(ar), :lang(hi), :lang(th)) .hero h1 {
+  line-height: 1.35;
+}
+:root:is(:lang(ar), :lang(hi), :lang(th)) .hero h1 em {
+  font-style: normal;
+}

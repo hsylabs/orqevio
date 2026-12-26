@@ -63,7 +63,7 @@ export function ConnectKit({ token }: { token: string }) {
       </div>
       <div className="mt-2 overflow-hidden rounded-[12px] border border-line bg-[color-mix(in_oklab,var(--ink)_94%,var(--sheet))] text-[#ece8df] dark:bg-sunken">
         <div className="flex items-center justify-between border-b border-white/10 py-1.5 pe-1.5 ps-3.5 dark:border-line">
-          <span className="font-mono text-[11.5px] opacity-60">{'file' in current ? current.file : t('kit.terminal')}</span>
+          <span dir="auto" className="font-mono text-[11.5px] opacity-60">{'file' in current ? current.file : t('kit.terminal')}</span>
           <CopyButton value={code.replace(/\\\n\s+/g, '')} label={t('kit.copy')} message={t('kit.copied')} className="text-current opacity-70 hover:bg-white/10 hover:text-current dark:hover:bg-hover" />
         </div>
         <pre className="overflow-x-auto p-3.5 font-mono text-[12px] leading-relaxed dark:text-ink">

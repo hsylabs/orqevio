@@ -523,7 +523,7 @@ function TotpField({ value }: { value: string }) {
     >
       {current ? (
         <span className="flex items-center gap-3">
-          <span aria-label={t('totp.current')} className="font-mono text-[18px] tracking-[0.12em] text-ink">
+          <span dir="ltr" aria-label={t('totp.current')} className="font-mono text-[18px] tracking-[0.12em] text-ink">
             {groupCode(current.code)}
           </span>
           <span className={cn('text-[12px] tabular-nums', current.remaining <= 5 ? 'text-warn' : 'text-ink-3')} aria-label={t('totp.changesIn', { count: current.remaining })}>
@@ -588,12 +588,13 @@ function ItemEditor({ initial, onSave, onCancel }: { initial: VaultItem; onSave:
           <Field label={t('editor.username')} value={item.username} onChange={(e) => set('username', e.target.value)} autoComplete="off" spellCheck={false} maxLength={ITEM_LIMITS.username} />
           <Field
             label={t('editor.password')}
+            dir="ltr"
             type={show ? 'text' : 'password'}
             value={item.password}
             onChange={(e) => set('password', e.target.value)}
             autoComplete="new-password"
             spellCheck={false}
-            className="[&_input]:pe-[72px] [&_input]:font-mono"
+            className="[&_input]:pe-[72px] rtl:[&_input]:pl-[72px] [&_input]:font-mono"
             maxLength={ITEM_LIMITS.password}
             trailing={
               <span className="flex items-center gap-0.5 pe-0.5">
@@ -624,6 +625,7 @@ function ItemEditor({ initial, onSave, onCancel }: { initial: VaultItem; onSave:
           />
           <Field
             label={t('editor.website')}
+            dir="ltr"
             value={item.url}
             onChange={(e) => set('url', e.target.value)}
             placeholder={t('editor.websitePlaceholder')}
@@ -634,6 +636,7 @@ function ItemEditor({ initial, onSave, onCancel }: { initial: VaultItem; onSave:
           />
           <Field
             label={t('editor.totp')}
+            dir="ltr"
             value={item.totp}
             onChange={(e) => changeTotp(e.target.value)}
             placeholder={t('editor.totpPlaceholder')}
