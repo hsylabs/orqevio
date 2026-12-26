@@ -219,16 +219,24 @@ export const attachmentMoveInput = z
   .refine((v) => (v.cardId === undefined) !== (v.pageId === undefined), { message: 'Send either cardId or pageId' })
 
 // ── Agent tokens ────────────────────────────────────────────────
+/** The projects an access reaches: null, or left out when it is made, is all of them. */
+const reachableProjects = z.array(id).min(1, 'Choose at least one project').max(1000).nullable()
 export const tokenCreateInput = z.object({
   name: name(60),
   workspaceId: id,
   scopes: z.array(z.enum(SCOPES)).min(1, 'Select at least one permission'),
   expiresInDays: z.union([z.literal(30), z.literal(90), z.literal(365)]).nullable(),
+  projectIds: reachableProjects.optional(),
+  /** Left out, an access that can write can create projects. */
+  createProjects: z.boolean().optional(),
 })
-/** What a person can change in a token or an OAuth connection afterwards: its name, and whether it can delete and move. */
+/**
+ * What a person can change in a token or an OAuth connection afterwards: its name, whether it can
+ * delete and move, which projects it reaches and whether it can create them.
+ */
 export const tokenUpdateInput = z
-  .object({ name: name(60).optional(), organize: z.boolean().optional() })
-  .refine((v) => v.name !== undefined || v.organize !== undefined, { message: 'Send a name or organize' })
+  .object({ name: name(60).optional(), organize: z.boolean().optional(), projectIds: reachableProjects.optional(), createProjects: z.boolean().optional() })
+  .refine((v) => Object.values(v).some((value) => value !== undefined), { message: 'Send a name, organize, projectIds or createProjects' })
 
 // ── Vault (opaque, client-encrypted payloads) ───────────────────
 const b64 = z.string().regex(/^[A-Za-z0-9+/=_-]+$/).max(4096)
@@ -287,6 +295,8 @@ export const oauthDecisionInput = oauthRequestInput.extend({
   scopes: z.array(z.enum(SCOPES)).max(SCOPES.length).optional(),
   /** Revoke this application's earlier access to the workspace once the new one is created. */
   replace: z.boolean().optional(),
+  projectIds: reachableProjects.optional(),
+  createProjects: z.boolean().optional(),
 })
 
 // ── Undo ─────────────────────────────────────────────────────────

@@ -74,7 +74,7 @@ export class CardService {
     this.access.requireScope(actor, scope)
     const [card] = await db.select().from(cards).where(eq(cards.id, cardId))
     if (!card) throw notFound('Card')
-    await this.access.workspace(actor, card.workspaceId)
+    await this.access.board(actor, card.workspaceId, card.boardId, 'Card')
     return card
   }
 
@@ -243,7 +243,7 @@ export class CardService {
     const data = parse(cardCreateInput, input)
     const [column] = await this.deps.db.select().from(columns).where(eq(columns.id, columnId))
     if (!column) throw notFound('Column')
-    await this.access.workspace(actor, column.workspaceId)
+    await this.access.board(actor, column.workspaceId, column.boardId, 'Column')
     const card = this.deps.db.transaction((tx) => {
       const position = positionAt(tx, cards, and(eq(cards.columnId, columnId), isNull(cards.archivedAt)), data.index)
       const row = tx
@@ -379,6 +379,7 @@ export class CardService {
     const card = await this.load(actor, cardId, 'tasks:write')
     const [target] = await this.deps.db.select().from(columns).where(eq(columns.id, columnId))
     if (!target || target.workspaceId !== card.workspaceId) throw badRequest('The column must belong to the same workspace')
+    await this.access.board(actor, target.workspaceId, target.boardId, 'Column')
     // Another board is a move between boards: agents need to be allowed to delete and move.
     const otherBoard = target.boardId !== card.boardId
     if (otherBoard) this.access.requireScope(actor, 'organize')
@@ -632,7 +633,7 @@ export class CardService {
     this.access.requireScope(actor, 'docs:read')
     const card = await this.load(actor, cardId, 'tasks:read')
     const [page] = await this.deps.db.select().from(pages).where(eq(pages.id, pageId))
-    if (!page || page.workspaceId !== card.workspaceId) throw notFound('Page')
+    if (!page || page.workspaceId !== card.workspaceId || !this.access.reaches(actor, page.projectId)) throw notFound('Page')
     const added = this.deps.db.transaction((tx) => {
       const added = tx
         .insert(cardPageLinks)
@@ -660,7 +661,8 @@ export class CardService {
     // As for linking: it takes reading both the card and the page.
     this.access.requireScope(actor, 'docs:read')
     const card = await this.load(actor, cardId, 'tasks:read')
-    const [page] = await this.deps.db.select({ title: pages.title }).from(pages).where(eq(pages.id, pageId))
+    const [page] = await this.deps.db.select({ title: pages.title, projectId: pages.projectId }).from(pages).where(eq(pages.id, pageId))
+    if (page && !this.access.reaches(actor, page.projectId)) throw notFound('Page')
     const trashId = this.deps.db.transaction((tx) => {
       const trashId = this.trash.move(tx, actor, card.workspaceId, { kind: 'link', cardId, pageId })
       if (trashId) this.change(tx, actor, card, { kind: 'card.unlinked', subjectId: pageId, meta: { page: page?.title ?? '', trashId } })

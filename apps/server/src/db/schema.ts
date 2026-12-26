@@ -122,6 +122,10 @@ export const apiTokens = sqliteTable(
      */
     oauthClientId: text('oauth_client_id'),
     oauthRedirectUri: text('oauth_redirect_uri'),
+    /** The only projects the access reaches; null is all of them, those made later included. */
+    projectIds: text('project_ids', { mode: 'json' }).$type<string[]>(),
+    /** Whether it may create projects; null is as before this could be chosen: if it can write. */
+    createProjects: integer('create_projects', { mode: 'boolean' }),
   },
   (t) => [uniqueIndex('api_tokens_hash_idx').on(t.tokenHash), index('api_tokens_user_idx').on(t.userId)],
 )
@@ -150,6 +154,9 @@ export const oauthCodes = sqliteTable(
     tokenId: text('token_id').references(() => apiTokens.id, { onDelete: 'set null' }),
     /** The owner chose to replace this application's earlier access to the workspace when the code is exchanged. */
     replacePrevious: integer('replace_previous', { mode: 'boolean' }).notNull().default(false),
+    /** As on the access the code is exchanged for. */
+    projectIds: text('project_ids', { mode: 'json' }).$type<string[]>(),
+    createProjects: integer('create_projects', { mode: 'boolean' }),
   },
   (t) => [index('oauth_codes_expires_idx').on(t.expiresAt)],
 )

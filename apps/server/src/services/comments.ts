@@ -37,7 +37,7 @@ export class CommentService {
     this.access.requireScope(actor, scope)
     const [card] = await this.deps.db.select().from(cards).where(eq(cards.id, cardId))
     if (!card) throw notFound('Card')
-    const role = await this.access.workspace(actor, card.workspaceId)
+    const role = await this.access.board(actor, card.workspaceId, card.boardId, 'Card')
     return { card, owner: actor.kind === 'user' && role === 'owner' }
   }
 

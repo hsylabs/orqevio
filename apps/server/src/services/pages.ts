@@ -90,7 +90,7 @@ export class PageService {
     this.access.requireScope(actor, scope)
     const [page] = await db.select().from(pages).where(eq(pages.id, pageId))
     if (!page) throw notFound('Page')
-    await this.access.workspace(actor, page.workspaceId)
+    await this.access.project(actor, page.workspaceId, page.projectId, 'Page')
     return page
   }
 
@@ -108,7 +108,7 @@ export class PageService {
   private async project(actor: Actor, projectId: string) {
     const [project] = await this.deps.db.select().from(projects).where(eq(projects.id, projectId))
     if (!project) throw notFound('Project')
-    await this.access.workspace(actor, project.workspaceId)
+    await this.access.project(actor, project.workspaceId, project.id)
     return project
   }
 
@@ -325,6 +325,7 @@ export class PageService {
     let projectNames: { from: string; to: string } | undefined
     if (otherProject) {
       this.access.requireScope(actor, 'organize')
+      if (!this.access.reaches(actor, to)) throw notFound('Project')
       const found = await this.deps.db.select({ id: projects.id, name: projects.name, workspaceId: projects.workspaceId }).from(projects).where(inList(projects.id, [page.projectId, to]))
       const target = found.find((p) => p.id === to)
       if (!target || target.workspaceId !== page.workspaceId) throw badRequest('The project must belong to the same workspace')

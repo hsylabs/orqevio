@@ -417,6 +417,12 @@ export interface TokenDTO {
   workspaceName: string
   prefix: string
   scopes: Scope[]
+  /** The only projects it reaches; null is all of them, those made later included. */
+  projectIds: string[] | null
+  /** Those of `projectIds` that are there now, by name; null is all of them. */
+  projects: Array<{ id: string; name: string }> | null
+  /** Whether it can create projects, if it can write. */
+  createProjects: boolean
   createdAt: string
   lastUsedAt: string | null
   expiresAt: string | null
