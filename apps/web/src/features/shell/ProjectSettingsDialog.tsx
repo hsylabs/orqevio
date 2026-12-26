@@ -9,6 +9,7 @@ import { Dialog } from '../../components/ui/Dialog'
 import { Field } from '../../components/ui/Field'
 import { errorMessage, patch } from '../../lib/api'
 import { keys, queryClient } from '../../lib/queries'
+import { refocusRow } from './row-focus'
 
 export function ProjectSettingsDialog({ project, open, onOpenChange }: { project: ProjectTreeDTO; open: boolean; onOpenChange: (open: boolean) => void }) {
   const { t } = useTranslation(['shell', 'common'])
@@ -31,6 +32,8 @@ export function ProjectSettingsDialog({ project, open, onOpenChange }: { project
     e.preventDefault()
     setBusy(true)
     try {
+      // Saved into the other list, its row and this dialog are drawn anew.
+      if (documentation !== project.documentation) refocusRow(project.id)
       await patch(`/projects/${project.id}`, { name: name.trim(), color, description: description.trim(), documentation })
       await queryClient.invalidateQueries({ queryKey: keys.overview(project.workspaceId) })
       onOpenChange(false)

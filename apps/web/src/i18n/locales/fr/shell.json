@@ -38,8 +38,8 @@
     "newPage": "Nouvelle page",
     "newPageIn": "Nouvelle page dans {{name}}",
     "rename": "Nom et couleur",
-    "toDocumentation": "Déplacer dans Documentation",
-    "toProjects": "Déplacer dans Projets",
+    "toDocumentation": "Déplacer vers la documentation",
+    "toProjects": "Déplacer vers les projets",
     "delete": "Supprimer le projet",
     "empty": "Vide"
   },
