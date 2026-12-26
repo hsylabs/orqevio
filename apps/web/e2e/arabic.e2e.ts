@@ -26,6 +26,20 @@ test('the app in Arabic is mirrored, and each block of a text keeps its own dire
     expect((await column(0).boundingBox())!.x).toBeGreaterThan((await column(1).boundingBox())!.x)
     await page.screenshot({ path: testInfo.outputPath('tablero.png'), animations: 'disabled' })
 
+    // A name cut short in another script keeps its beginning, and loses its end.
+    const long = 'Quarterly roadmap for the whole product organisation'
+    expect((await page.request.post(`/api/workspaces/${workspaceId}/projects`, { data: { name: long } })).status()).toBe(201)
+    const name = page.locator('[data-project-name]', { hasText: long })
+    await expect(name).toBeVisible()
+    const starts = await name.evaluate((element) => {
+      const range = document.createRange()
+      range.setStart(element.firstChild!, 0)
+      range.setEnd(element.firstChild!, 1)
+      return { cut: element.scrollWidth > element.clientWidth, inside: range.getBoundingClientRect().left - element.getBoundingClientRect().left }
+    })
+    expect(starts.cut).toBe(true)
+    expect(starts.inside).toBeGreaterThanOrEqual(-1)
+
     // The card opens from the other side.
     await page.getByRole('button', { name: title }).first().click()
     const sheet = page.getByRole('dialog')
