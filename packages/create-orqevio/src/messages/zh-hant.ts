@@ -13,7 +13,7 @@ export const zhHant: Messages = {
 選項：
   --name <名稱>     站台名稱（預設為 ${defaultName}）。會成為網址的一部分。
   --account <id>    要使用的 Cloudflare 帳號（有多個帳號時；也可用 CLOUDFLARE_ACCOUNT_ID）
-  --lang <代碼>     這些訊息使用的語言：en、es、fr、pt、it、de、nl、pl、ja、ko、zh-Hans 或 zh-Hant
+  --lang <代碼>     這些訊息使用的語言：en、es、fr、pt、it、de、nl、pl、sv、ru、tr、id、vi、ar、hi、th、ja、ko、zh-Hans 或 zh-Hant
   -h, --help        顯示這份說明
   -v, --version     顯示會安裝的 Orqevio 版本
 

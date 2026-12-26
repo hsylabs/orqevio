@@ -29,4 +29,4 @@ Orqevio is **in production** since 1.0.0. Every copy (Cloudflare, Docker or Node
 ## Language
 
 - Code, comments, logs and commit messages are in English.
-- Every text a person reads is written in twelve languages (de, en, es, fr, it, ja, ko, nl, pl, pt, zh-Hans, zh-Hant): the app in `apps/web/src/i18n/locales/`, its default names in `packages/shared/src/locales.ts`, the installer in `packages/create-orqevio/src/messages/` and orqevio.com in `apps/site/src/i18n/`.
+- Every text a person reads is written in twenty languages (ar, de, en, es, fr, hi, id, it, ja, ko, nl, pl, pt, ru, sv, th, tr, vi, zh-Hans, zh-Hant): the app in `apps/web/src/i18n/locales/`, its default names in `packages/shared/src/locales.ts`, the installer in `packages/create-orqevio/src/messages/` and orqevio.com in `apps/site/src/i18n/`.

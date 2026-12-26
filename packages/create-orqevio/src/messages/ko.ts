@@ -14,7 +14,7 @@ export const ko: Messages = {
 옵션:
   --name <이름>     인스턴스 이름(기본값: ${defaultName}). 주소의 일부가 돼요.
   --account <id>    사용할 Cloudflare 계정(여러 개인 경우, CLOUDFLARE_ACCOUNT_ID로도 지정 가능)
-  --lang <코드>     메시지 언어: en, es, fr, pt, it, de, nl, pl, ja, ko, zh-Hans, zh-Hant 중 하나
+  --lang <코드>     메시지 언어: en, es, fr, pt, it, de, nl, pl, sv, ru, tr, id, vi, ar, hi, th, ja, ko, zh-Hans, zh-Hant 중 하나
   -h, --help        이 도움말 표시
   -v, --version     설치되는 Orqevio 버전 표시
 
