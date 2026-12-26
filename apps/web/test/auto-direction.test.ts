@@ -27,9 +27,9 @@ describe('the direction of each block of a text', () => {
 
   it('is set only where a block goes the other way from the app', () => {
     const inEnglish = directions(MIXED, 'ltr')
-    // The Arabic paragraph, the list (its items keep its side; the English one reads its own way), the quote
-    // and the Arabic cells. What is inside them goes their way, with nothing added.
-    expect(inEnglish).toEqual(['paragraph:rtl', 'bulletList:rtl', 'paragraph:ltr', 'blockquote:rtl', 'tableHeader:rtl', 'tableCell:rtl'])
+    // The Arabic paragraph, the list (its English item goes its own way, bullet and all), the quote and
+    // the Arabic cells. What is inside them goes their way, with nothing added.
+    expect(inEnglish).toEqual(['paragraph:rtl', 'bulletList:rtl', 'listItem:ltr', 'blockquote:rtl', 'tableHeader:rtl', 'tableCell:rtl'])
     expect(inEnglish).not.toContain('table:rtl')
     editor!.destroy()
     expect(directions('Only English here.\n\n- one\n- two', 'ltr')).toEqual([])
@@ -39,6 +39,7 @@ describe('the direction of each block of a text', () => {
     const page = new DOMParser().parseFromString(markdownToHtml(MIXED), 'text/html')
     const rtl = [...page.querySelectorAll('[dir="rtl"]')].map((element) => element.tagName)
     expect(rtl).toEqual(expect.arrayContaining(['P', 'UL', 'BLOCKQUOTE', 'TH', 'TD']))
+    expect(page.querySelector('li[dir="ltr"]')!.textContent).toContain('second task')
     expect(page.querySelector('table')!.getAttribute('dir')).toBeNull()
     expect(page.querySelector('pre')!.closest('[dir="rtl"]')).toBeNull()
     expect(page.querySelector('p')!.getAttribute('dir')).toBeNull()

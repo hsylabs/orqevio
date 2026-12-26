@@ -798,6 +798,16 @@ details.orq-toggle:not([open]):dir(rtl) > summary::before {
 .orq-prose li > p {
   margin: 0;
 }
+/* An item written the other way from its list (only those get `dir`) takes its bullet along, and
+   needs the room for it on its own side. */
+.orq-prose ul:not([data-type='taskList']) > li[dir='ltr'],
+.orq-prose ol > li[dir='ltr'] {
+  margin-left: 1.4em;
+}
+.orq-prose ul:not([data-type='taskList']) > li[dir='rtl'],
+.orq-prose ol > li[dir='rtl'] {
+  margin-right: 1.4em;
+}
 .orq-prose li + li {
   margin-top: 0.2em;
 }

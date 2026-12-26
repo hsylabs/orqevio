@@ -15,8 +15,8 @@ export function textDirection(text: string): Direction | null {
   return letter === undefined ? null : RTL_LETTER.test(letter) ? 'rtl' : 'ltr'
 }
 
-/** Blocks that only hold others, and go the way of what holds them: a table keeps its columns in order, a list its bullets on one side. */
-const STRUCTURE = new Set(['table', 'tableRow', 'listItem', 'taskItem'])
+/** Blocks that only hold others, and go the way of what holds them, so that a table keeps its columns in order. */
+const STRUCTURE = new Set(['table', 'tableRow'])
 
 /**
  * `dir` for the blocks written the other way from what surrounds them: an Arabic paragraph, list or
@@ -40,7 +40,7 @@ export function directionsIn(doc: ProseMirrorNode, base: Direction) {
 }
 
 /** The elements that hold the blocks of a text shown as HTML. */
-const BLOCK_TAGS = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'BLOCKQUOTE', 'DIV', 'TD', 'TH', 'DETAILS', 'SUMMARY'])
+const BLOCK_TAGS = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'DIV', 'TD', 'TH', 'DETAILS', 'SUMMARY'])
 
 /** The same as `directionsIn`, for a text written out as HTML and never edited (a comment, a page to print). */
 export function setDirections(parent: Element, inherited: Direction) {
