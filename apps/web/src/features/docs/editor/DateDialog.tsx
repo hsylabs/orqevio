@@ -1,11 +1,8 @@
 import { addDays } from 'date-fns'
-import { DayPicker } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
-import { isRtl } from '../../../lib/direction'
+import { Calendar } from '../../../components/Calendar'
 import { Dialog } from '../../../components/ui/Dialog'
 import { currentLocale } from '../../../i18n'
-import { DATE_LOCALES } from '../../../lib/date-locales'
-import '../../../styles/daypicker.css'
 
 /**
  * A date written as text, for the «/» menu's «Date»: the Markdown keeps it as it is, and anyone (or
@@ -46,17 +43,12 @@ export function DateDialog({ open, onPick, onClose }: { open: boolean; onPick: (
           )
         })}
       </div>
-      <DayPicker
+      <Calendar
         mode="single"
         required
         selected={today}
         // Any day pressed, today included: a selection that stays as it is is still a choice.
         onDayClick={(day) => onPick(day)}
-        dir={isRtl() ? 'rtl' : 'ltr'}
-        locale={DATE_LOCALES[locale]}
-        weekStartsOn={1}
-        className="orq-daypicker"
-        showOutsideDays
       />
     </Dialog>
   )

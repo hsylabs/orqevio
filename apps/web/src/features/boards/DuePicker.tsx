@@ -1,13 +1,9 @@
 import { addDays, nextMonday } from 'date-fns'
 import { type ReactNode, useState } from 'react'
-import { DayPicker } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
-import { isRtl } from '../../lib/direction'
+import { Calendar } from '../../components/Calendar'
 import { Popover } from '../../components/ui/Popover'
-import { currentLocale } from '../../i18n'
-import { DATE_LOCALES } from '../../lib/date-locales'
 import { dueToLocalDate, localDateToDue } from '../../lib/format'
-import '../../styles/daypicker.css'
 
 export function DuePicker({ value, onChange, trigger }: { value: string | null; onChange: (iso: string | null) => void; trigger: ReactNode }) {
   const { t } = useTranslation('boards')
@@ -33,7 +29,7 @@ export function DuePicker({ value, onChange, trigger }: { value: string | null; 
           </button>
         ))}
       </div>
-      <DayPicker mode="single" dir={isRtl() ? 'rtl' : 'ltr'} locale={DATE_LOCALES[currentLocale()]} weekStartsOn={1} selected={selected} defaultMonth={selected} onSelect={(d) => d && pick(d)} className="orq-daypicker" showOutsideDays />
+      <Calendar mode="single" selected={selected} defaultMonth={selected} onSelect={(d) => d && pick(d)} />
       {value && (
         <button type="button" onClick={() => pick(null)} className="mt-1 w-full rounded-[8px] py-1.5 text-[12.5px] font-medium text-danger hover:bg-danger-soft">
           {t('due.remove')}
