@@ -319,6 +319,16 @@ También puedes definir un `SETUP_CODE` nuevo, reiniciar la copia y usar **«¿H
 
 `status` (`docker compose exec app node dist/cli.js status`, o `pnpm cli status` sin Docker) muestra si la copia está reclamada y por quién. Nada de esto afecta a la bóveda: su contraseña maestra nunca la conoce el servidor.
 
+### Como app
+
+Tu copia se puede instalar como app en un móvil, una tableta o un ordenador, con su icono y su propia ventana. Sigue necesitando conexión con tu copia y se actualiza con ella. Tu copia tiene que servirse por HTTPS.
+
+- **iPhone y iPad:** abre tu copia en Safari, pulsa **Compartir** y elige **Añadir a pantalla de inicio**.
+- **Android:** abre tu copia en Chrome, abre el menú ⋮ y elige **Instalar y crear acceso directo** → **Instalar** (o **Añadir a pantalla de inicio**).
+- **Ordenador:** en Chrome o Edge, usa el icono de instalar de la barra de direcciones; en Safari para Mac, **Archivo → Añadir al Dock**.
+
+La primera vez puede pedirte la clave de acceso otra vez.
+
 ## Actualizaciones
 
 Cada versión tiene número y notas (`CHANGELOG.md`, en inglés, y las releases de GitHub), y se publica a la vez en npm y como imagen Docker. Al arrancar, cada copia aplica sus migraciones. Las migraciones siempre son compatibles hacia atrás y nunca se modifican una vez publicadas; un test lo vigila.

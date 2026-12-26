@@ -8,6 +8,7 @@
         <a href="#button">Avec le bouton</a>
         <a href="#docker">Avec Docker</a>
         <a href="#access">Première connexion</a>
+        <a href="#app">En application</a>
         <a href="#backups">Sauvegardes et export</a>
         <a href="#agents">Connecter des agents</a>
         <a href="#update">Mettre à jour</a>
@@ -71,6 +72,15 @@
     </ol>
     <p>Votre copie adopte la langue de votre navigateur au moment où vous en prenez possession : anglais, espagnol, français, portugais, italien, allemand, néerlandais ou japonais. Vous pouvez la changer à tout moment dans <strong>Paramètres</strong>.</p>
     <p class="note"><strong>Vos données, votre responsabilité.</strong> Orqevio est fourni tel quel, sans garantie. Conservez en lieu sûr votre clé d’accès et la clé de récupération de votre coffre-fort, gardez aussi vos sauvegardes ailleurs et exportez régulièrement votre coffre-fort.</p>
+
+    <h2 id="app">En application sur mobile et ordinateur</h2>
+    <p>Votre copie peut s’installer comme une application, avec son icône et sa fenêtre. Elle a toujours besoin de joindre votre copie et se met à jour avec elle. Votre copie doit être servie en HTTPS.</p>
+    <ul>
+      <li><strong>iPhone et iPad :</strong> ouvrez votre copie dans Safari, touchez <strong>Partager</strong> et choisissez <strong>Sur l’écran d’accueil</strong>.</li>
+      <li><strong>Android :</strong> ouvrez votre copie dans Chrome, ouvrez le menu ⋮ et choisissez <strong>Installer et créer un raccourci</strong> → <strong>Installer</strong> (ou <strong>Ajouter à l’écran d’accueil</strong>).</li>
+      <li><strong>Ordinateur :</strong> dans Chrome ou Edge, utilisez l’icône d’installation de la barre d’adresse ; dans Safari sur Mac, <strong>Fichier → Ajouter au Dock</strong>.</li>
+    </ul>
+    <p>La première fois, elle peut redemander votre clé d’accès.</p>
 
     <h2 id="backups">Sauvegardes et export</h2>
     <p>Votre copie se sauvegarde chaque jour, avec le coffre-fort, la corbeille, l’historique et les pièces jointes, et garde les 7 sauvegardes quotidiennes les plus récentes, les 7 plus récentes faites à la main et celle faite avant la dernière restauration : avec Docker, dans le dossier <code>backups</code> de son volume ; sur Cloudflare, dans le bucket R2 <code>&lt;nom&gt;-backups</code> de votre compte. Dans <strong>Paramètres → Sauvegardes</strong>, vous les voyez, en faites une avec <strong>Sauvegarder maintenant</strong> et restaurez celle de votre choix après avoir saisi votre clé d’accès. Avant de restaurer, votre copie se sauvegarde telle qu’elle est, pour que vous puissiez y revenir.</p>

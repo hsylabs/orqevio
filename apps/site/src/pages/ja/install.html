@@ -8,6 +8,7 @@
         <a href="#button">ボタンで</a>
         <a href="#docker">Dockerで</a>
         <a href="#access">初回ログイン</a>
+        <a href="#app">アプリとして</a>
         <a href="#backups">バックアップとエクスポート</a>
         <a href="#agents">エージェントの接続</a>
         <a href="#update">更新</a>
@@ -71,6 +72,15 @@
     </ol>
     <p>Orqevioは、セットアップしたときのブラウザの言語で表示されます。対応言語は英語、スペイン語、フランス語、ポルトガル語、イタリア語、ドイツ語、オランダ語、日本語で、<strong>設定</strong>からいつでも変更できます。</p>
     <p class="note"><strong>データの管理はご自身で。</strong>Orqevioは現状のまま提供され、保証はありません。アクセスキーと保管庫の回復キーを安全に保管し、バックアップは別の場所にも保管し、保管庫も定期的にエクスポートしてください。</p>
+
+    <h2 id="app">スマートフォンやパソコンでアプリとして使う</h2>
+    <p>お使いのコピーは、専用のアイコンとウィンドウを持つアプリとしてインストールできます。利用にはコピーへの接続が必要で、コピーと一緒に更新されます。コピーは HTTPS で公開されている必要があります。</p>
+    <ul>
+      <li><strong>iPhone と iPad：</strong>Safari でコピーを開き、<strong>共有</strong>をタップして<strong>ホーム画面に追加</strong>を選びます。</li>
+      <li><strong>Android：</strong>Chrome でコピーを開き、⋮ メニューから<strong>インストールしてショートカットを作成</strong> → <strong>インストール</strong>（または<strong>ホーム画面に追加</strong>）を選びます。</li>
+      <li><strong>パソコン：</strong>Chrome または Edge ではアドレスバーのインストールアイコンを、Mac の Safari では<strong>ファイル → Dock に追加</strong>を使います。</li>
+    </ul>
+    <p>初回はアクセスキーをもう一度求められることがあります。</p>
 
     <h2 id="backups">バックアップとエクスポート</h2>
     <p>Orqevioは毎日、保管庫・ゴミ箱・履歴・添付ファイルを含めて自動でバックアップを作成し、毎日のバックアップの最新7件、それとは別に手動で作成した最新7件、そして最後の復元の前に作成した1件を保持します。Dockerではボリュームの<code>backups</code>フォルダー、Cloudflareではアカウント内のR2バケット<code>&lt;名前&gt;-backups</code>に保存されます。<strong>設定 → バックアップ</strong>で一覧を確認し、<strong>今すぐバックアップ</strong>で作成でき、アクセスキーを入力すればどれでも復元できます。復元の前に、現在の状態もバックアップされるので、元に戻せます。</p>
