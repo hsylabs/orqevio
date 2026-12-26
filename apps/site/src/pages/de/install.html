@@ -101,19 +101,25 @@
     </div>
 
     <h2 id="uninstall">Deinstallieren</h2>
-    <p><strong>Einstellungen → Orqevio deinstallieren</strong> löscht alles endgültig: Arbeitsbereiche, Dokumente, Anhänge, den Tresor und den Zugang deiner Agenten. Du bestätigst mit deinem Zugangsschlüssel und indem du den Namen der Instanz eingibst. Danach zeigt dir die Instanz, wie du den Rest entfernst:</p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Installation</th><th scope="col">So entfernst du den Rest</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Per Befehl</td><td><code>npx create-orqevio@latest uninstall</code> löscht den Worker und seinen Bucket. Er kann auch alles in einem Schritt erledigen, ohne die Einstellungen: Er fragt nach der Adresse deiner Instanz, um sie vorher zu leeren</td></tr>
-          <tr><td>Per Button</td><td>Den Worker und seinen R2-Bucket im Cloudflare-Dashboard, danach das Repository, das der Button angelegt hat</td></tr>
-          <tr><td>Mit Docker</td><td><code>docker compose down -v</code>, danach den Ordner, in dem du sie installiert hast</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p><strong>Einstellungen → Orqevio deinstallieren</strong> löscht alles endgültig: Arbeitsbereiche, Dokumente, Anhänge, den Tresor und den Zugang deiner Agenten. Du bestätigst mit deinem Zugangsschlüssel und indem du den Namen der Instanz eingibst. Danach zeigt dir die Instanz, wie du den Rest entfernst.</p>
+    <p class="note"><strong>Nimm vorher mit, was du behalten willst.</strong> <strong>Einstellungen → Deine Daten exportieren</strong> lädt ein ZIP herunter; der Tresor hat seinen eigenen verschlüsselten Export.</p>
+    <h3>Per Befehl installiert</h3>
+    <p><code>npx create-orqevio@latest uninstall</code> erledigt auf deinem Computer alles, ohne die Einstellungen: Der Befehl lässt dich den Namen der Instanz eingeben, fragt, ob auch die Sicherungen gelöscht werden sollen, und fragt, falls noch Anhänge da sind, nach der Adresse deiner Instanz, um sie vorher zu leeren. Ergänze <code>--name &lt;Name&gt;</code>, wenn deine Instanz nicht <code>orqevio</code> heißt.</p>
+    <h3>Per Button installiert</h3>
+    <p>In dieser Reihenfolge:</p>
+    <ol>
+      <li>In deiner Instanz, <strong>Einstellungen → Orqevio deinstallieren</strong>: löscht deine Daten und Anhänge und lässt dich die Sicherungen behalten oder löschen.</li>
+      <li>Lösche in Cloudflare den Worker: <strong>Workers &amp; Pages → dein Worker → Settings → Delete</strong>.</li>
+      <li>Lösche seine zwei R2-Buckets, für Anhänge und für Sicherungen (<code>orqevio-uploads</code> und <code>orqevio-backups</code>, falls du sie nicht umbenannt hast): <strong>R2 → Bucket → Settings → Delete Bucket</strong>. Ein Bucket muss vorher leer sein (<strong>Empty Bucket</strong>, an derselben Stelle). Behalte den für Sicherungen, wenn du sie vielleicht in einer anderen Instanz wiederherstellen willst.</li>
+      <li>Lösche in GitHub oder GitLab das Repository, das der Button angelegt hat.</li>
+      <li>Lösche in Cloudflare unter <strong>My Profile → API Tokens</strong> ihr Build-Token, falls nichts anderes es nutzt.</li>
+    </ol>
+    <h3>Mit Docker</h3>
+    <ol>
+      <li>Um die Sicherungen zu behalten, kopiere sie zuerst heraus: <code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li><code>docker compose down -v</code> löscht die Container und das Volume mit allem darin.</li>
+      <li>Lösche den Ordner, in dem du sie installiert hast.</li>
+    </ol>
 
     <h2 id="costs">Kosten</h2>
     <p>Orqevio selbst kostet nichts. Mit Docker zahlst du für deinen Server. Bei Cloudflare reicht der kostenlose Plan für die private Nutzung:</p>

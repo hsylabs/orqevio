@@ -21,6 +21,16 @@ GitLab doesn't have Dependabot: update the `create-orqevio` version in `package.
 
 All sessions are signed out; your data and your vault stay as they are.
 
+## Uninstalling
+
+First, take what you want to keep: **Settings → Export your data** downloads a ZIP, and the vault has its own encrypted export. Then, in this order:
+
+1. In your copy, **Settings → Uninstall Orqevio**: it deletes your data and attachments, and lets you keep or delete the backups.
+2. In the Cloudflare dashboard, delete the Worker: **Workers & Pages → your Worker → Settings → Delete**.
+3. Delete its two R2 buckets, the ones named in `wrangler.jsonc`: **R2 → bucket → Settings → Delete Bucket**. A bucket has to be empty first (**Empty Bucket**, in the same place). Keep the backups one if you may restore them in another copy.
+4. Delete this repository.
+5. In Cloudflare, **My Profile → API Tokens**: delete the build token, if nothing else uses it.
+
 ## What to leave alone
 
 `wrangler.jsonc` only sets the name of the Worker and the name of the bucket: the rest of the configuration comes from the installed package, so updates arrive complete.
