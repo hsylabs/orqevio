@@ -102,7 +102,7 @@ export const zhHans: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `存储桶“${bucket}”中仍有附件，而 Cloudflare 只能删除空的存储桶。未删除任何内容。`,
+      `存储桶“${bucket}”中仍有附件，而 Cloudflare 只能删除空的存储桶。`,
       `请用以下两种方式之一清空它，然后重新运行 ${retryCommand}：`,
       '  · 在你的实例中：设置 → 卸载 Orqevio（同时删除其余数据）；',
       `  · 在 Cloudflare 控制台中：R2 → ${bucket} → Settings → Empty Bucket。`,
@@ -133,7 +133,7 @@ export const zhHans: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `存储桶“${bucket}”中仍有备份，而 Cloudflare 只能删除空的存储桶。未删除任何内容。`,
+      `存储桶“${bucket}”中仍有备份，而 Cloudflare 只能删除空的存储桶。`,
       `请在 Cloudflare 控制台中清空它（R2 → ${bucket} → Settings → Empty Bucket），然后重新运行 ${retryCommand}。`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

@@ -103,7 +103,7 @@ export const ar: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `لا تزال الحاوية «${bucket}» تحوي مرفقات، ولا يحذف Cloudflare إلا الحاويات الفارغة. لم يُحذف شيء.`,
+      `لا تزال الحاوية «${bucket}» تحوي مرفقات، ولا يحذف Cloudflare إلا الحاويات الفارغة.`,
       `أفرغها بإحدى هاتين الطريقتين، ثم شغّل ${retryCommand} من جديد:`,
       '  · في مثيلك: الإعدادات ← إلغاء تثبيت Orqevio، وهو يحذف أيضًا بقية بياناته؛',
       `  · في لوحة تحكم Cloudflare، من المسار: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -134,7 +134,7 @@ export const ar: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `لا تزال الحاوية «${bucket}» تحوي نسخًا احتياطية، ولا يحذف Cloudflare إلا الحاويات الفارغة. لم يُحذف شيء.`,
+      `لا تزال الحاوية «${bucket}» تحوي نسخًا احتياطية، ولا يحذف Cloudflare إلا الحاويات الفارغة.`,
       `أفرغها في لوحة تحكم Cloudflare من المسار: R2 → ${bucket} → Settings → Empty Bucket، ثم شغّل ${retryCommand} من جديد.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

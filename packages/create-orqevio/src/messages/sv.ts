@@ -99,7 +99,7 @@ din webbläsare så att du kan logga in.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucketen ”${bucket}” innehåller fortfarande bilagor, och Cloudflare raderar bara tomma buckets. Inget raderades.`,
+      `Bucketen ”${bucket}” innehåller fortfarande bilagor, och Cloudflare raderar bara tomma buckets.`,
       `Töm den på något av de här två sätten och kör sedan ${retryCommand} igen:`,
       '  · i din instans: Inställningar → Avinstallera Orqevio, som också raderar resten av instansens data;',
       `  · i Cloudflare-panelen: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ din webbläsare så att du kan logga in.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucketen ”${bucket}” innehåller fortfarande säkerhetskopior, och Cloudflare raderar bara tomma buckets. Inget raderades.`,
+      `Bucketen ”${bucket}” innehåller fortfarande säkerhetskopior, och Cloudflare raderar bara tomma buckets.`,
       `Töm den i Cloudflare-panelen (R2 → ${bucket} → Settings → Empty Bucket) och kör sedan ${retryCommand} igen.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

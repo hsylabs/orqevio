@@ -101,7 +101,7 @@ export const hi: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `बकेट “${bucket}” में अब भी अटैचमेंट हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है। कुछ भी डिलीट नहीं किया गया।`,
+      `बकेट “${bucket}” में अब भी अटैचमेंट हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है।`,
       `इसे इन दो में से किसी एक तरीके से खाली करें, फिर ${retryCommand} दोबारा चलाएँ:`,
       '  · अपने इंस्टेंस में: सेटिंग → Orqevio अनइंस्टॉल करें, जिससे उसका बाकी डेटा भी डिलीट हो जाता है;',
       `  · Cloudflare डैशबोर्ड में: R2 → ${bucket} → Settings → Empty Bucket।`,
@@ -132,7 +132,7 @@ export const hi: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `बकेट “${bucket}” में अब भी बैकअप हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है। कुछ भी डिलीट नहीं किया गया।`,
+      `बकेट “${bucket}” में अब भी बैकअप हैं, और Cloudflare सिर्फ़ खाली बकेट डिलीट करता है।`,
       `इसे Cloudflare डैशबोर्ड में खाली करें (R2 → ${bucket} → Settings → Empty Bucket), फिर ${retryCommand} दोबारा चलाएँ।`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

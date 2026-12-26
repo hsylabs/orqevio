@@ -101,7 +101,7 @@ sẽ mở ra để bạn đăng nhập.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” vẫn còn tệp đính kèm, mà Cloudflare chỉ xóa bucket trống. Chưa xóa gì cả.`,
+      `Bucket “${bucket}” vẫn còn tệp đính kèm, mà Cloudflare chỉ xóa bucket trống.`,
       `Làm trống bucket theo một trong hai cách sau, rồi chạy lại ${retryCommand}:`,
       '  · trong bản Orqevio: Cài đặt → Gỡ cài đặt Orqevio, cách này cũng xóa phần dữ liệu còn lại;',
       `  · trong bảng điều khiển Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -132,7 +132,7 @@ sẽ mở ra để bạn đăng nhập.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” vẫn còn bản sao lưu, mà Cloudflare chỉ xóa bucket trống. Chưa xóa gì cả.`,
+      `Bucket “${bucket}” vẫn còn bản sao lưu, mà Cloudflare chỉ xóa bucket trống.`,
       `Hãy làm trống bucket trong bảng điều khiển Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), rồi chạy lại ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

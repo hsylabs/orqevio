@@ -102,7 +102,7 @@ export const zhHant: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `儲存貯體「${bucket}」裡還有附件，而 Cloudflare 只能刪除空的儲存貯體。沒有刪除任何內容。`,
+      `儲存貯體「${bucket}」裡還有附件，而 Cloudflare 只能刪除空的儲存貯體。`,
       `請用下列任一方式清空，再重新執行 ${retryCommand}：`,
       '  · 在你的站台中：設定 → 解除安裝 Orqevio（也會刪除其餘資料）；',
       `  · 在 Cloudflare 儀表板中：R2 → ${bucket} → Settings → Empty Bucket。`,
@@ -133,7 +133,7 @@ export const zhHant: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `儲存貯體「${bucket}」裡還有備份，而 Cloudflare 只能刪除空的儲存貯體。沒有刪除任何內容。`,
+      `儲存貯體「${bucket}」裡還有備份，而 Cloudflare 只能刪除空的儲存貯體。`,
       `請在 Cloudflare 儀表板中清空它（R2 → ${bucket} → Settings → Empty Bucket），再重新執行 ${retryCommand}。`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

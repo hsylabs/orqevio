@@ -340,6 +340,19 @@ describe('create-orqevio', () => {
     expect(JSON.parse(readFileSync(state, 'utf8'))).toMatchObject({ exists: true, bucket: 'full' })
   })
 
+  it('says nothing was deleted only when it is so', async () => {
+    setState({ exists: true, bucket: 'full' })
+    const kept = await run(['uninstall', '--name', 'ana'], ['ana'])
+    expect(kept.err).toContain('No se ha borrado nada.')
+
+    // The empty attachments bucket goes before the full backups one is found out.
+    setState({ exists: false, bucket: 'empty', backups: 'full' })
+    const partly = await run(['uninstall', '--name', 'ana'], ['s', 'ana'])
+    expect(partly.code).toBe(1)
+    expect(partly.err).toContain('todavía guarda copias de seguridad')
+    expect(partly.err).not.toContain('No se ha borrado nada')
+  })
+
   it('has the copy delete its attachments, authorized from the account, then removes everything in one go', async () => {
     setState({ exists: true, bucket: 'full' })
     const copy = fakeCopy()

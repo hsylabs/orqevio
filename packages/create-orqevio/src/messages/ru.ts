@@ -99,7 +99,7 @@ export const ru: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `В бакете «${bucket}» всё ещё лежат вложения, а Cloudflare удаляет только пустые бакеты. Ничего не удалено.`,
+      `В бакете «${bucket}» всё ещё лежат вложения, а Cloudflare удаляет только пустые бакеты.`,
       `Очистите его одним из двух способов, а затем снова запустите ${retryCommand}:`,
       '  · в своём экземпляре: Настройки → Удаление Orqevio — там удалятся и остальные его данные;',
       `  · в панели Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ export const ru: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `В бакете «${bucket}» всё ещё лежат резервные копии, а Cloudflare удаляет только пустые бакеты. Ничего не удалено.`,
+      `В бакете «${bucket}» всё ещё лежат резервные копии, а Cloudflare удаляет только пустые бакеты.`,
       `Очистите его в панели Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), а затем снова запустите ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

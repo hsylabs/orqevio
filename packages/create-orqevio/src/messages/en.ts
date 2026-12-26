@@ -99,7 +99,7 @@ opens so you can sign in.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `The bucket “${bucket}” still holds attachments, and Cloudflare only deletes empty buckets. Nothing was deleted.`,
+      `The bucket “${bucket}” still holds attachments, and Cloudflare only deletes empty buckets.`,
       `Empty it in one of these two ways, then run ${retryCommand} again:`,
       '  · in your copy: Settings → Uninstall Orqevio, which also deletes the rest of its data;',
       `  · in the Cloudflare dashboard: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ opens so you can sign in.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `The bucket “${bucket}” still holds backups, and Cloudflare only deletes empty buckets. Nothing was deleted.`,
+      `The bucket “${bucket}” still holds backups, and Cloudflare only deletes empty buckets.`,
       `Empty it in the Cloudflare dashboard (R2 → ${bucket} → Settings → Empty Bucket), then run ${retryCommand} again.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

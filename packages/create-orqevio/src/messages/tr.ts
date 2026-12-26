@@ -99,7 +99,7 @@ için tarayıcınız açılır.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `“${bucket}” bucket’ında hâlâ ekler var ve Cloudflare yalnızca boş bucket’ları siler. Hiçbir şey silinmedi.`,
+      `“${bucket}” bucket’ında hâlâ ekler var ve Cloudflare yalnızca boş bucket’ları siler.`,
       `Aşağıdaki iki yoldan biriyle boşaltın, sonra ${retryCommand} komutunu yeniden çalıştırın:`,
       '  · kurulumunuzda: Ayarlar → Orqevio’yu kaldır; bu, kalan verileri de siler;',
       `  · Cloudflare kontrol panelinde: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ için tarayıcınız açılır.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `“${bucket}” bucket’ında hâlâ yedekler var ve Cloudflare yalnızca boş bucket’ları siler. Hiçbir şey silinmedi.`,
+      `“${bucket}” bucket’ında hâlâ yedekler var ve Cloudflare yalnızca boş bucket’ları siler.`,
       `Cloudflare kontrol panelinde boşaltın (R2 → ${bucket} → Settings → Empty Bucket), sonra ${retryCommand} komutunu yeniden çalıştırın.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

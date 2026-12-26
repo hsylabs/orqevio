@@ -99,7 +99,7 @@ opent je browser, zodat je kunt inloggen.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `De bucket ‘${bucket}’ bevat nog bijlagen, en Cloudflare verwijdert alleen lege buckets. Er is niets verwijderd.`,
+      `De bucket ‘${bucket}’ bevat nog bijlagen, en Cloudflare verwijdert alleen lege buckets.`,
       `Maak hem op een van deze twee manieren leeg en voer daarna ${retryCommand} opnieuw uit:`,
       '  · in je installatie: Instellingen → Orqevio verwijderen, waarmee ook de rest van de gegevens verdwijnt;',
       `  · in het Cloudflare-dashboard: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ opent je browser, zodat je kunt inloggen.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `De bucket ‘${bucket}’ bevat nog back-ups, en Cloudflare verwijdert alleen lege buckets. Er is niets verwijderd.`,
+      `De bucket ‘${bucket}’ bevat nog back-ups, en Cloudflare verwijdert alleen lege buckets.`,
       `Maak hem leeg in het Cloudflare-dashboard (R2 → ${bucket} → Settings → Empty Bucket) en voer daarna ${retryCommand} opnieuw uit.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

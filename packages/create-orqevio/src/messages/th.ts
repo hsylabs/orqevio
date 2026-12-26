@@ -101,7 +101,7 @@ export const th: Messages = {
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `บักเก็ต “${bucket}” ยังมีไฟล์แนบอยู่ และ Cloudflare ลบได้เฉพาะบักเก็ตที่ว่างเปล่า จึงไม่มีอะไรถูกลบ`,
+      `บักเก็ต “${bucket}” ยังมีไฟล์แนบอยู่ และ Cloudflare ลบได้เฉพาะบักเก็ตที่ว่างเปล่า`,
       `ล้างบักเก็ตด้วยวิธีใดวิธีหนึ่งต่อไปนี้ แล้วรัน ${retryCommand} อีกครั้ง:`,
       '  · ในอินสแตนซ์ของคุณ: การตั้งค่า → ถอนการติดตั้ง Orqevio ซึ่งจะลบข้อมูลที่เหลือของอินสแตนซ์ด้วย',
       `  · ในแดชบอร์ด Cloudflare: R2 → ${bucket} → Settings → Empty Bucket`,
@@ -132,7 +132,7 @@ export const th: Messages = {
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `บักเก็ต “${bucket}” ยังมีข้อมูลสำรองอยู่ และ Cloudflare ลบได้เฉพาะบักเก็ตที่ว่างเปล่า จึงไม่มีอะไรถูกลบ`,
+      `บักเก็ต “${bucket}” ยังมีข้อมูลสำรองอยู่ และ Cloudflare ลบได้เฉพาะบักเก็ตที่ว่างเปล่า`,
       `ล้างบักเก็ตในแดชบอร์ด Cloudflare (R2 → ${bucket} → Settings → Empty Bucket) แล้วรัน ${retryCommand} อีกครั้ง`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

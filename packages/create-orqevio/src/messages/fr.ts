@@ -102,7 +102,7 @@ navigateur s’ouvre pour que vous puissiez vous connecter.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Le bucket « ${bucket} » contient encore des pièces jointes, et Cloudflare ne supprime que les buckets vides. Rien n’a été supprimé.`,
+      `Le bucket « ${bucket} » contient encore des pièces jointes, et Cloudflare ne supprime que les buckets vides.`,
       `Videz-le de l’une de ces deux façons, puis relancez ${retryCommand} :`,
       '  · dans votre copie : Paramètres → Désinstaller Orqevio, qui supprime aussi le reste de ses données ;',
       `  · dans le tableau de bord Cloudflare : R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -133,7 +133,7 @@ navigateur s’ouvre pour que vous puissiez vous connecter.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Le bucket « ${bucket} » contient encore des sauvegardes, et Cloudflare ne supprime que les buckets vides. Rien n’a été supprimé.`,
+      `Le bucket « ${bucket} » contient encore des sauvegardes, et Cloudflare ne supprime que les buckets vides.`,
       `Videz-le dans le tableau de bord Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), puis relancez ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

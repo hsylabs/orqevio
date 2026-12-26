@@ -102,7 +102,7 @@ Cloudflareアカウントが必要です（無料プランで十分です）。�
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `バケット「${bucket}」にはまだ添付ファイルがあり、Cloudflareは空のバケットしか削除できません。何も削除していません。`,
+      `バケット「${bucket}」にはまだ添付ファイルがあり、Cloudflareは空のバケットしか削除できません。`,
       `次のいずれかの方法で空にしてから、もう一度 ${retryCommand} を実行してください：`,
       '  ・Orqevioで：設定 → Orqevioのアンインストール（残りのデータも削除されます）',
       `  ・Cloudflareのダッシュボードで：R2 → ${bucket} → Settings → Empty Bucket`,
@@ -133,7 +133,7 @@ Cloudflareアカウントが必要です（無料プランで十分です）。�
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `バケット「${bucket}」にはまだバックアップがあり、Cloudflareは空のバケットしか削除できません。何も削除していません。`,
+      `バケット「${bucket}」にはまだバックアップがあり、Cloudflareは空のバケットしか削除できません。`,
       `Cloudflareのダッシュボード（R2 → ${bucket} → Settings → Empty Bucket）で空にしてから、もう一度 ${retryCommand} を実行してください。`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

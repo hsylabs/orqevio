@@ -103,7 +103,7 @@ Cloudflare 계정이 필요해요(무료 요금제로 충분해요). 처음에�
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `‘${bucket}’ 버킷에 아직 첨부 파일이 남아 있는데, Cloudflare는 빈 버킷만 삭제해요. 아무것도 삭제하지 않았어요.`,
+      `‘${bucket}’ 버킷에 아직 첨부 파일이 남아 있는데, Cloudflare는 빈 버킷만 삭제해요.`,
       `다음 두 가지 방법 중 하나로 비운 뒤 ${retryCommand} 명령을 다시 실행하세요:`,
       '  · 인스턴스에서: 설정 → Orqevio 제거(나머지 데이터도 함께 삭제돼요)',
       `  · Cloudflare 대시보드에서: R2 → ${bucket} → Settings → Empty Bucket`,
@@ -134,7 +134,7 @@ Cloudflare 계정이 필요해요(무료 요금제로 충분해요). 처음에�
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `‘${bucket}’ 버킷에 아직 백업이 남아 있는데, Cloudflare는 빈 버킷만 삭제해요. 아무것도 삭제하지 않았어요.`,
+      `‘${bucket}’ 버킷에 아직 백업이 남아 있는데, Cloudflare는 빈 버킷만 삭제해요.`,
       `Cloudflare 대시보드(R2 → ${bucket} → Settings → Empty Bucket)에서 비운 뒤 ${retryCommand} 명령을 다시 실행하세요.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

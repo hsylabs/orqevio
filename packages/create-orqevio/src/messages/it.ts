@@ -100,7 +100,7 @@ per farti accedere.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Il bucket «${bucket}» contiene ancora degli allegati, e Cloudflare elimina solo i bucket vuoti. Non è stato eliminato niente.`,
+      `Il bucket «${bucket}» contiene ancora degli allegati, e Cloudflare elimina solo i bucket vuoti.`,
       `Svuotalo in uno di questi due modi, poi esegui di nuovo ${retryCommand}:`,
       '  · nella tua copia: Impostazioni → Disinstallare Orqevio, che elimina anche il resto dei suoi dati;',
       `  · nella dashboard di Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -131,7 +131,7 @@ per farti accedere.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Il bucket «${bucket}» contiene ancora dei backup, e Cloudflare elimina solo i bucket vuoti. Non è stato eliminato niente.`,
+      `Il bucket «${bucket}» contiene ancora dei backup, e Cloudflare elimina solo i bucket vuoti.`,
       `Svuotalo nella dashboard di Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), poi esegui di nuovo ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

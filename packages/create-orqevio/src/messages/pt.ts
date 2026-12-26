@@ -99,7 +99,7 @@ navegador abre para você fazer login.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `O bucket “${bucket}” ainda guarda anexos, e a Cloudflare só apaga buckets vazios. Nada foi apagado.`,
+      `O bucket “${bucket}” ainda guarda anexos, e a Cloudflare só apaga buckets vazios.`,
       `Esvazie-o de uma destas duas formas e execute ${retryCommand} de novo:`,
       '  · na sua cópia: Configurações → Desinstalar o Orqevio, que também apaga o resto dos dados dela;',
       `  · no painel da Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ navegador abre para você fazer login.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `O bucket “${bucket}” ainda guarda backups, e a Cloudflare só apaga buckets vazios. Nada foi apagado.`,
+      `O bucket “${bucket}” ainda guarda backups, e a Cloudflare só apaga buckets vazios.`,
       `Esvazie-o no painel da Cloudflare (R2 → ${bucket} → Settings → Empty Bucket) e execute ${retryCommand} de novo.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

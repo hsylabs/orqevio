@@ -101,7 +101,7 @@ Anda akan terbuka agar Anda bisa masuk.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” masih berisi lampiran, dan Cloudflare hanya bisa menghapus bucket yang kosong. Tidak ada yang dihapus.`,
+      `Bucket “${bucket}” masih berisi lampiran, dan Cloudflare hanya bisa menghapus bucket yang kosong.`,
       `Kosongkan dengan salah satu dari dua cara ini, lalu jalankan ${retryCommand} lagi:`,
       '  · di instans Anda: Pengaturan → Uninstal Orqevio, yang juga menghapus sisa datanya;',
       `  · di dashboard Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -132,7 +132,7 @@ Anda akan terbuka agar Anda bisa masuk.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Bucket “${bucket}” masih berisi cadangan, dan Cloudflare hanya bisa menghapus bucket yang kosong. Tidak ada yang dihapus.`,
+      `Bucket “${bucket}” masih berisi cadangan, dan Cloudflare hanya bisa menghapus bucket yang kosong.`,
       `Kosongkan di dashboard Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), lalu jalankan ${retryCommand} lagi.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

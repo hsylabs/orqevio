@@ -100,7 +100,7 @@ sich dein Browser, damit du dich anmelden kannst.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Der Bucket „${bucket}“ enthält noch Anhänge, und Cloudflare löscht nur leere Buckets. Es wurde nichts gelöscht.`,
+      `Der Bucket „${bucket}“ enthält noch Anhänge, und Cloudflare löscht nur leere Buckets.`,
       `Leere ihn auf eine dieser beiden Arten und führe dann ${retryCommand} noch einmal aus:`,
       '  · in deiner Instanz: Einstellungen → Orqevio deinstallieren, was auch die übrigen Daten löscht;',
       `  · im Cloudflare-Dashboard: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -131,7 +131,7 @@ sich dein Browser, damit du dich anmelden kannst.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `Der Bucket „${bucket}“ enthält noch Sicherungen, und Cloudflare löscht nur leere Buckets. Es wurde nichts gelöscht.`,
+      `Der Bucket „${bucket}“ enthält noch Sicherungen, und Cloudflare löscht nur leere Buckets.`,
       `Leere ihn im Cloudflare-Dashboard (R2 → ${bucket} → Settings → Empty Bucket) und führe dann ${retryCommand} noch einmal aus.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

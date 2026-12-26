@@ -100,7 +100,7 @@ przeglądarka, w której się zalogujesz.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `W buckecie „${bucket}” nadal są załączniki, a Cloudflare usuwa tylko puste buckety. Niczego nie usunięto.`,
+      `W buckecie „${bucket}” nadal są załączniki, a Cloudflare usuwa tylko puste buckety.`,
       `Opróżnij go na jeden z dwóch sposobów, a potem uruchom ponownie ${retryCommand}:`,
       '  · w swojej instancji: Ustawienia → Odinstaluj Orqevio, co usuwa też resztę jej danych;',
       `  · w panelu Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -131,7 +131,7 @@ przeglądarka, w której się zalogujesz.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `W buckecie „${bucket}” nadal są kopie zapasowe, a Cloudflare usuwa tylko puste buckety. Niczego nie usunięto.`,
+      `W buckecie „${bucket}” nadal są kopie zapasowe, a Cloudflare usuwa tylko puste buckety.`,
       `Opróżnij go w panelu Cloudflare (R2 → ${bucket} → Settings → Empty Bucket), a potem uruchom ponownie ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

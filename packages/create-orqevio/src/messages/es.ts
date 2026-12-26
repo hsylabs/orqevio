@@ -99,7 +99,7 @@ navegador para que inicies sesión.`,
   bucketNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `El bucket «${bucket}» todavía guarda adjuntos, y Cloudflare solo borra buckets vacíos. No se ha borrado nada.`,
+      `El bucket «${bucket}» todavía guarda adjuntos, y Cloudflare solo borra buckets vacíos.`,
       `Vacíalo de una de estas dos formas y vuelve a ejecutar ${retryCommand}:`,
       '  · en tu copia: Ajustes → Desinstalar Orqevio, que además borra el resto de sus datos;',
       `  · en el panel de Cloudflare: R2 → ${bucket} → Settings → Empty Bucket.`,
@@ -130,7 +130,7 @@ navegador para que inicies sesión.`,
   backupsNotEmpty: (bucket, retryCommand) =>
     [
       '',
-      `El bucket «${bucket}» todavía guarda copias de seguridad, y Cloudflare solo borra buckets vacíos. No se ha borrado nada.`,
+      `El bucket «${bucket}» todavía guarda copias de seguridad, y Cloudflare solo borra buckets vacíos.`,
       `Vacíalo en el panel de Cloudflare (R2 → ${bucket} → Settings → Empty Bucket) y vuelve a ejecutar ${retryCommand}.`,
     ].join('\n'),
   backupsKept: (bucket, installCommand) =>

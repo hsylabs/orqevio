@@ -431,7 +431,7 @@ async function putSecret(name: string, key: string, value: string, env: Record<s
  * the rest of the data. Cloudflare only deletes an empty bucket, and Wrangler cannot
  * list or empty one: when it still holds attachments, the copy itself deletes them
  * (as Settings → Uninstall does), signed in with the access key the person types.
- * Nothing is deleted until the bucket is gone. The backups bucket goes only if the
+ * The Worker stays until its buckets are gone. The backups bucket goes only if the
  * person says so: kept, a copy installed again with the same name finds its backups.
  */
 async function uninstall(name: string, workerFound: boolean, env: Record<string, string>, io: Io, m: Messages, deps: Deps) {
@@ -455,18 +455,17 @@ async function uninstall(name: string, workerFound: boolean, env: Record<string,
   const results = new Map<string, Awaited<ReturnType<typeof deleteBucket>>>()
   for (const target of targets) results.set(target, await deleteBucket(target, env, io))
   const full = () => targets.filter((target) => results.get(target) === 'not-empty')
+  let emptied = false
   if (full().length && workerFound) {
     const message = full().includes(bucket) ? m.emptyingThroughCopy(bucket) : m.emptyingBackupsThroughCopy(backups)
-    if (await emptyThroughCopy(name, message, env, io, m, deps, deleteBackups)) {
-      for (const target of full()) results.set(target, await deleteBucket(target, env, io))
-    }
+    emptied = await emptyThroughCopy(name, message, env, io, m, deps, deleteBackups)
+    if (emptied) for (const target of full()) results.set(target, await deleteBucket(target, env, io))
   }
-  if (results.get(bucket) === 'not-empty') {
-    io.err(m.bucketNotEmpty(bucket, retryCommand))
-    return 1
-  }
-  if (results.get(backups) === 'not-empty') {
-    io.err(m.backupsNotEmpty(backups, retryCommand))
+  const notEmpty = results.get(bucket) === 'not-empty' ? m.bucketNotEmpty(bucket, retryCommand) : results.get(backups) === 'not-empty' ? m.backupsNotEmpty(backups, retryCommand) : null
+  if (notEmpty) {
+    io.err(notEmpty)
+    // Only said when it is so: the other bucket may be gone already, or the copy empty.
+    if (!emptied && ![...results.values()].includes('deleted')) io.err(m.nothingDeleted)
     return 1
   }
   if ([...results.values()].includes('failed')) {
