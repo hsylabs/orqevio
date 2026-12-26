@@ -19,6 +19,28 @@ async function openPage(page: Page, name: string, content: string) {
   return { editor, read }
 }
 
+test('the focus comes back to its button from a menu opened right after another closed', async ({ page }) => {
+  // Timers with no delay, like the one that gives the focus back as a menu closes, held for a
+  // while as on a busy machine: the first menu's runs with the second one open.
+  await page.addInitScript(() => {
+    const timer = window.setTimeout.bind(window)
+    window.setTimeout = ((callback: TimerHandler, after?: number, ...rest: unknown[]) => timer(callback, after || 500, ...rest)) as typeof window.setTimeout
+  })
+  const { editor } = await openPage(page, 'Totales foco E2E', HOURS)
+  await editor.getByRole('button', { name: 'Cálculo de «Horas»: Suma 3' }).click()
+  await page.getByRole('menu', { name: 'Cálculo de «Horas»' }).getByRole('menuitemradio', { name: 'Media' }).click()
+  await editor.getByRole('button', { name: 'Cálculo de «Nombre»: Calcular' }).focus()
+  await page.keyboard.press('Enter')
+  const menu = page.getByRole('menu', { name: 'Cálculo de «Nombre»' })
+  await expect(menu.getByRole('menuitemradio', { name: 'Sin cálculo' })).toBeFocused()
+  // Longer than the first menu's timer is held.
+  await page.waitForTimeout(800)
+  await page.keyboard.press('ArrowUp')
+  await expect(menu.getByRole('menuitemradio', { name: 'Recuento' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(editor.getByRole('button', { name: 'Cálculo de «Nombre»: Recuento 2' })).toBeFocused()
+})
+
 test('the hours of a register add up under their column, with the calculation chosen; the page saves the table alone', async ({ page }) => {
   const content = `Horas del mes\n\n${HOURS}\n\nFin`
   const { editor, read } = await openPage(page, 'Totales E2E', content)
