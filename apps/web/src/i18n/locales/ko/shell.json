@@ -1,0 +1,182 @@
+{
+  "notifications": "알림",
+  "nav": {
+    "label": "주 메뉴",
+    "search": "검색 또는 바로 이동…",
+    "home": "홈",
+    "vault": "보관함",
+    "agents": "에이전트",
+    "agentLive": "에이전트 작업 중",
+    "projects": "프로젝트",
+    "newProject": "새 프로젝트",
+    "documentation": "문서 모음",
+    "newDocumentation": "새 문서 모음",
+    "firstProject": {
+      "title": "첫 프로젝트 만들기",
+      "body": "보드와 문서를 한곳에 모아요."
+    },
+    "vaultLocked": "잠김",
+    "vaultUnlocked": "잠금 해제됨",
+    "trash": "휴지통",
+    "resize": "사이드바 크기 조절",
+    "resizeHint": "끌어서 너비를 조절해요. 두 번 클릭하면 기본 너비로 돌아가요."
+  },
+  "workspace": {
+    "fallback": "워크스페이스",
+    "heading": "워크스페이스",
+    "new": "새 워크스페이스",
+    "newDescription": "워크스페이스는 개인용과 업무용처럼 서로 다른 맥락을 분리해 줘요. 각 에이전트 토큰은 하나의 워크스페이스에만 속해요.",
+    "name": "이름",
+    "create": "워크스페이스 만들기",
+    "settings": "설정"
+  },
+  "project": {
+    "collapse": "{{name}} 접기",
+    "expand": "{{name}} 펼치기",
+    "actions": "{{name}} 메뉴",
+    "newBoard": "새 보드",
+    "newPage": "새 페이지",
+    "newPageIn": "{{name}}에 새 페이지",
+    "rename": "이름 및 색상",
+    "toDocumentation": "문서 모음으로 이동",
+    "toProjects": "프로젝트로 이동",
+    "delete": "프로젝트 삭제",
+    "empty": "비어 있음"
+  },
+  "tree": {
+    "collapse": "접기",
+    "expand": "펼치기",
+    "newSubpage": "새 하위 페이지"
+  },
+  "user": {
+    "updateAvailable": "Orqevio 새 버전이 있어요",
+    "settings": "설정",
+    "newVersion": "새 버전",
+    "appearance": "모양",
+    "theme": {
+      "system": "시스템",
+      "light": "라이트",
+      "dark": "다크"
+    },
+    "signOut": "로그아웃"
+  },
+  "header": {
+    "hideSidebar": "사이드바 숨기기",
+    "showSidebar": "사이드바 표시",
+    "toggleSidebar": "사이드바 열기/닫기",
+    "breadcrumb": "탐색 경로",
+    "moreCrumbs": "중간 단계 보기"
+  },
+  "newProject": {
+    "title": "새 프로젝트",
+    "description": "프로젝트는 관련된 보드와 문서를 하나로 묶어요.",
+    "name": "이름",
+    "namePlaceholder": "예: 웹사이트 출시",
+    "color": "색상",
+    "withBoard": "보드 만들기",
+    "startWithBoard": "보드로 시작하기",
+    "boardHint": "열: {{columns}}. 언제든지 바꿀 수 있어요.",
+    "boardName": "작업",
+    "create": "프로젝트 만들기",
+    "documentationTitle": "새 일반 문서 모음",
+    "documentation": "일반 문서 모음",
+    "documentationHint": "프로젝트 위의 ‘문서 모음’에 표시돼요.",
+    "documentationPlaceholder": "예: 팀 핸드북"
+  },
+  "projectSettings": {
+    "title": "프로젝트",
+    "name": "이름",
+    "description": "설명",
+    "optional": "선택 사항",
+    "color": "색상",
+    "documentation": "일반 문서 모음",
+    "documentationHint": "프로젝트 위의 ‘문서 모음’에 표시돼요."
+  },
+  "actions": {
+    "newBoard": {
+      "title": "새 보드",
+      "label": "보드 이름",
+      "placeholder": "예: 출시 스프린트",
+      "confirm": "보드 만들기"
+    },
+    "deleteBoard": {
+      "title": "‘{{name}}’ 보드를 삭제할까요?",
+      "body": "열과 카드도 함께 휴지통으로 이동해요.",
+      "confirm": "보드 삭제",
+      "done": "보드를 휴지통으로 옮겼어요"
+    },
+    "deletePage": {
+      "title": "‘{{name}}’ 페이지를 삭제할까요?",
+      "body": "하위 페이지와 첨부 파일도 함께 휴지통으로 이동해요.",
+      "confirm": "페이지 삭제",
+      "done": "페이지를 휴지통으로 옮겼어요"
+    },
+    "deleteProject": {
+      "title": "‘{{name}}’ 프로젝트를 삭제할까요?",
+      "body": "모든 보드, 카드, 페이지, 첨부 파일이 함께 휴지통으로 이동해요.",
+      "confirm": "프로젝트 삭제",
+      "done": "프로젝트를 휴지통으로 옮겼어요"
+    },
+    "renamePage": {
+      "title": "페이지 이름 바꾸기",
+      "label": "페이지 제목"
+    },
+    "renameBoard": {
+      "title": "보드 이름 바꾸기",
+      "label": "이름"
+    }
+  },
+  "palette": {
+    "label": "명령 팔레트",
+    "title": "검색",
+    "description": "프로젝트, 보드, 페이지, 카드를 검색하거나 명령을 실행하세요.",
+    "placeholder": "작업, 문서, 명령 검색…",
+    "searching": "검색 중…",
+    "noResults": "결과가 없어요. 다른 검색어를 입력해 보세요.",
+    "inContent": "본문에서",
+    "navigate": "이동",
+    "structure": "프로젝트, 보드, 페이지",
+    "project": "프로젝트",
+    "actions": "명령",
+    "newProject": "새 프로젝트",
+    "lightTheme": "라이트 테마로 전환",
+    "darkTheme": "다크 테마로 전환",
+    "lockVault": "보관함 잠그기",
+    "hintNavigate": "이동",
+    "hintOpen": "열기",
+    "keywords": {
+      "home": "홈 home",
+      "vault": "보관함 비밀번호 vault passwords",
+      "agents": "에이전트 MCP 토큰 agents tokens",
+      "settings": "설정 계정 settings account",
+      "project": "프로젝트 project",
+      "board": "보드 board",
+      "page": "페이지 page",
+      "newProject": "새 프로젝트 만들기 new project create",
+      "theme": "테마 변경 라이트 다크 모양 theme light dark",
+      "lockVault": "보관함 잠금 lock vault",
+      "trash": "휴지통 삭제 복원 trash bin restore"
+    },
+    "includeArchived": "아카이브 포함",
+    "archived": "아카이브됨"
+  },
+  "row": {
+    "actions": "{{name}} 메뉴",
+    "rename": "이름 바꾸기",
+    "icon": "아이콘 변경",
+    "newSubpage": "새 하위 페이지",
+    "move": "이동…",
+    "deletePage": "페이지 삭제",
+    "deleteBoard": "보드 삭제"
+  },
+  "order": {
+    "at": "‘{{name}}’: {{total}}개 중 {{position}}번째.",
+    "atIn": "‘{{name}}’: ‘{{parent}}’ 안, {{total}}개 중 {{position}}번째.",
+    "atTop": "‘{{name}}’: 최상위, {{total}}개 중 {{position}}번째.",
+    "dropped": "‘{{name}}’ 항목을 놓았어요.",
+    "cancelled": "‘{{name}}’ 이동을 취소했어요.",
+    "moved": "‘{{name}}’ 이동 완료",
+    "undo": "실행 취소",
+    "instructions": "순서를 바꾸려면 스페이스바를 누르세요. 위아래 화살표 키로 이동하고, 좌우 화살표 키로는 페이지를 다른 페이지 안에 넣거나 밖으로 빼요. 놓으려면 스페이스바를 다시 누르세요. Esc 키는 취소, Enter 키는 열기예요."
+  }
+}

@@ -56,6 +56,12 @@ describe('numbers as people write them', () => {
     expect(sum(['2 h', '3 km'])).toBeNull()
   })
 
+  it('the currencies written in letters', () => {
+    expect(figuresOf(['12,50 zł', '7 zł'], ',')).toMatchObject({ numeric: true, sum: 19.5, after: ' zł' })
+    expect(figuresOf(['5,000원', '300원'], '.')).toMatchObject({ numeric: true, sum: 5300, after: '원' })
+    for (const unit of ['元', '円']) expect(figuresOf([`5${unit}`, `7${unit}`], '.'), unit).toMatchObject({ numeric: true, sum: 12, after: unit })
+  })
+
   it('text, dates and times are not numbers', () => {
     for (const text of ['Pera', '05-12-2026', '12.05.2026', '10:30', '1 2', '1,2,3', '2 horas', '']) expect(sum([text]), text).toBeNull()
     expect(sum(['2', 'Pera'])).toBeNull()

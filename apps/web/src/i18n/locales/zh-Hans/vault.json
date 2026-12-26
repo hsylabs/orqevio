@@ -1,0 +1,305 @@
+{
+  "title": "保险库",
+  "back": "← 返回",
+  "reveal": {
+    "show": "显示",
+    "hide": "隐藏"
+  },
+  "types": {
+    "login": "登录信息",
+    "note": "安全笔记"
+  },
+  "untitled": {
+    "login": "无标题",
+    "note": "无标题笔记"
+  },
+  "master": {
+    "label": "主密码",
+    "new": "新主密码",
+    "repeatNew": "再次输入新密码",
+    "newTooShort": "新密码至少需要 12 个字符。",
+    "mismatch": "两次输入的密码不一致。",
+    "wrong": "主密码错误。"
+  },
+  "unsupported": {
+    "insecureTitle": "保险库需要安全连接",
+    "browserTitle": "此浏览器无法使用保险库",
+    "blockers": {
+      "secure_context": "你是通过未加密的连接（http://）打开 Orqevio 的。浏览器只允许在安全连接上使用保险库的加密功能：请用 https:// 打开你的实例（例如放在 Caddy、Nginx 或 Traefik 之后），或在同一台电脑上用 http://localhost 打开。",
+      "webcrypto": "此浏览器不提供 WebCrypto，而保险库要用它来加密你的数据。",
+      "workers": "此浏览器不支持 Web Workers，保险库要靠它在不卡住页面的情况下派生密钥。",
+      "webassembly": "此浏览器不支持 WebAssembly，保险库要靠它通过 Argon2id 派生密钥。"
+    },
+    "updateBrowser": "请使用最新版本的 Chrome、Edge、Firefox 或 Safari。",
+    "restWorks": "你的任务和文档照常可用。"
+  },
+  "toolbar": {
+    "autoLockTimer": "闲置后自动锁定",
+    "generator": "生成器",
+    "options": "保险库选项",
+    "changeMaster": "更改主密码",
+    "import": "导入…",
+    "export": "导出…",
+    "autoLock": "自动锁定",
+    "autoLockMinutes_other": "闲置 {{count}} 分钟后",
+    "autoLockHours_other": "闲置 {{count}} 小时后",
+    "lock": "锁定",
+    "generatorTitle": "密码生成器",
+    "generatorDescription": "由浏览器提供的无偏差密码学随机数。"
+  },
+  "list": {
+    "search": "搜索保险库",
+    "new": "新建",
+    "filter": "筛选",
+    "filters": {
+      "all": "全部",
+      "logins": "登录信息",
+      "notes": "笔记",
+      "favorites": "收藏"
+    },
+    "label": "保险库条目",
+    "noMatches": "没有匹配项。",
+    "empty": "你的保险库是空的。",
+    "footer_other": "{{count}} 个条目 · 仅在此浏览器中解密"
+  },
+  "empty": {
+    "select": "选择一个条目",
+    "first": "保存你的第一条登录信息",
+    "newLogin": "新建登录信息",
+    "body": "所有内容发送到服务器前，都已在你的浏览器中加密。服务器和你的智能体都无法读取。"
+  },
+  "delete": {
+    "title": "删除“{{title}}”？",
+    "description": "它会从保险库中永久删除。",
+    "confirm": "删除"
+  },
+  "detail": {
+    "updatedLogin": "登录信息 · {{time}}更新",
+    "updatedNote": "安全笔记 · {{time}}更新",
+    "favorite": "加入收藏",
+    "unfavorite": "取消收藏",
+    "edit": "编辑",
+    "delete": "删除",
+    "username": "用户名",
+    "copyUsername": "复制用户名",
+    "usernameCopied": "用户名已复制",
+    "password": "密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "copyPassword": "复制密码",
+    "passwordCopied": "密码已复制 · 30 秒后从剪贴板清除，或提醒你清除",
+    "website": "网站",
+    "openWebsite": "打开网站",
+    "copyUrl": "复制网址",
+    "urlCopied": "网址已复制",
+    "content": "内容",
+    "notes": "备注",
+    "copyNotes": "复制备注",
+    "notesCopied": "已复制",
+    "clipboardClears": "复制密码、笔记或验证码后，剪贴板会在 30 秒后清除。如果浏览器不允许（比如你当时在别的标签页），回来后可以一键清除。"
+  },
+  "totp": {
+    "label": "验证码",
+    "copy": "复制验证码",
+    "copied": "验证码已复制 · 30 秒后从剪贴板清除，或提醒你清除",
+    "current": "当前验证码",
+    "changesIn_other": "{{count}} 秒后更换",
+    "problems": {
+      "empty": "请输入密钥或 otpauth:// 链接。",
+      "not_totp": "仅支持基于时间的验证码（TOTP）。",
+      "bad_secret": "密钥只能包含字母 A 到 Z 和数字 2 到 7。",
+      "too_short": "密钥太短。",
+      "bad_parameters": "otpauth:// 链接的参数无效。"
+    },
+    "seconds": "{{count}} 秒"
+  },
+  "editor": {
+    "editTitle": "编辑条目",
+    "changedElsewhere": "此条目在另一个标签页或设备上被修改过。你的更改仍在这里：再次保存即可覆盖另一处的更改。",
+    "newLogin": "新建登录信息",
+    "newNote": "新建安全笔记",
+    "name": "名称",
+    "namePlaceholderLogin": "例如：银行、GitHub、办公室 Wi-Fi",
+    "namePlaceholderNote": "例如：备用验证码",
+    "username": "用户名或邮箱",
+    "password": "密码",
+    "generate": "生成密码",
+    "website": "网站",
+    "websitePlaceholder": "example.com",
+    "totp": "两步验证（TOTP）",
+    "totpPlaceholder": "密钥或 otpauth:// 链接",
+    "totpHint": "开启两步验证时，服务商在二维码旁边显示的密钥。",
+    "content": "内容",
+    "notes": "备注",
+    "save": "加密并保存"
+  },
+  "changeMaster": {
+    "title": "更改主密码",
+    "description": "你的条目不会重新加密：只是用新密码保护保险库密钥。恢复密钥依然有效。",
+    "current": "当前主密码",
+    "submit": "更改",
+    "wrongCurrent": "当前主密码不正确。",
+    "done": "主密码已更新"
+  },
+  "strength": {
+    "emptyHint": "至少使用 12 个字符。由几个词组成的短语好记又难猜。",
+    "tooShort": "太短",
+    "tooShortHint": "至少需要 12 个字符。",
+    "fair": "还可以更强",
+    "fairHint": "再加几个词，或混用更多种类的字符。",
+    "good": "良好",
+    "veryGood": "很好",
+    "rememberHint": "请记住：如果忘记了主密码，只能用恢复密钥打开保险库。",
+    "labelled": "{{label}}。"
+  },
+  "generator": {
+    "regenerate": "重新生成",
+    "copied": "已复制 · 30 秒后从剪贴板清除，或提醒你清除",
+    "entropy": "≈ {{bits}} 位熵",
+    "length": "长度",
+    "sets": {
+      "upper": "大写字母",
+      "lower": "小写字母",
+      "digits": "数字",
+      "symbols": "符号"
+    },
+    "avoidAmbiguous": "排除易混淆字符（I、l、1、O、0）",
+    "use": "使用此密码",
+    "rating": {
+      "weak": "弱",
+      "fair": "一般",
+      "strong": "强",
+      "excellent": "极强"
+    }
+  },
+  "gate": {
+    "guarantees": {
+      "encryption": "在浏览器中进行 AES-256-GCM 加密",
+      "kdf": "使用 Argon2id 派生密钥",
+      "agents": "智能体和 MCP 无权访问"
+    },
+    "decryptFailed_other": "有 {{count}} 个条目无法解密，已跳过。",
+    "setup": {
+      "title": "设置你的保险库",
+      "subtitle": "请设定一个主密码。它只在你的浏览器中用于加密机密信息，绝不会发送到服务器。",
+      "tooShort": "请至少使用 12 个字符。",
+      "failed": "无法在此浏览器中创建保险库。",
+      "repeat": "再次输入主密码",
+      "busy": "正在生成密钥…",
+      "submit": "创建保险库",
+      "ready": "你的保险库已就绪。只有你能打开它。",
+      "elsewhere": "保险库已先在另一个标签页或设备上完成设置，因此这里显示的恢复密钥打不开任何东西。请使用那边显示的恢复密钥及其主密码。"
+    },
+    "recoveryKey": {
+      "title": "保存你的恢复密钥",
+      "subtitle": "如果忘记主密码，这是找回保险库的唯一方法。它只显示这一次。",
+      "copied": "恢复密钥已复制",
+      "download": "下载 .txt",
+      "fileName": "orqevio-recovery-key.txt",
+      "fileText": "Orqevio——保险库恢复密钥\n\n{{recoveryKey}}\n\n请保存在 Orqevio 以外的地方（例如打印出来，或存入另一个密码管理器）。\n凭它可以重置主密码。其他任何人都无法替你找回。\n",
+      "saved": "我已把它保存在 Orqevio 以外的安全地方。",
+      "open": "打开我的保险库"
+    },
+    "unlock": {
+      "title": "保险库已锁定",
+      "subtitle": "请输入主密码，在此浏览器中解密你的登录信息。",
+      "busy": "正在解密…",
+      "submit": "解锁",
+      "forgot": "忘记主密码？"
+    },
+    "recover": {
+      "title": "恢复保险库",
+      "subtitle": "使用创建保险库时保存的恢复密钥，设定新的主密码。",
+      "recoveryKey": "恢复密钥",
+      "recoveryKeyPlaceholder": "XXXX-XXXX-XXXX-…",
+      "submit": "重置并打开",
+      "noKey": "我没有这个密钥",
+      "invalidKey": "恢复密钥无效。",
+      "done": "主密码已重置"
+    },
+    "reset": {
+      "title": "重置保险库",
+      "description": "没有主密码或恢复密钥，任何人都无法解密你的数据，连我们也不行。重置会永久删除所有条目。",
+      "accessKey": "访问密钥",
+      "accessKeyHint": "请用此实例的访问密钥（不是主密码）确认是你本人。",
+      "submit": "删除并重置",
+      "done": "保险库已重置。你可以重新设置它。"
+    }
+  },
+  "import": {
+    "title": "导入到保险库",
+    "description": "文件在此浏览器中读取并加密：服务器只会收到已加密的条目。",
+    "formats": "支持 Chrome、Edge、Firefox 和 Safari 导出的 CSV、Bitwarden 的 CSV 和未加密 JSON，以及 Orqevio 的加密导出文件。",
+    "choose": "选择文件",
+    "fileLabel": "要导入的文件",
+    "tooLarge": "文件太大（超过 {{size}} MB）。",
+    "problems": {
+      "empty": "文件是空的。",
+      "unknown_format": "Orqevio 无法识别此文件。请使用 Chrome、Edge、Firefox 或 Safari 导出的 CSV、Bitwarden 的 CSV 或 JSON，或 Orqevio 的导出文件。",
+      "bitwarden_encrypted": "这是加密的 Bitwarden 导出文件。请重新导出为未加密的“.json”或“.csv”，再在这里导入。",
+      "no_items": "文件中没有登录信息或笔记。",
+      "unclosed_quote": "第 {{line}} 行开启的引号一直没有闭合，因此文件被截断或已损坏。请用电子表格软件打开检查，然后重新保存为 CSV。"
+    },
+    "encrypted_other": "这是一个包含 {{count}} 个条目的 Orqevio 加密导出文件。请输入导出时使用的主密码。",
+    "exportPassword": "导出时的密码",
+    "decrypt": "解密",
+    "wrongPassword": "这不是导出此文件时使用的密码。",
+    "sources": {
+      "chromeOrEdge": "从 Chrome 或 Edge：",
+      "firefox": "从 Firefox：",
+      "safari": "从 Safari：",
+      "bitwardenCsv": "从 Bitwarden（CSV）：",
+      "bitwardenJson": "从 Bitwarden（JSON）：",
+      "csv": "从 CSV 文件：",
+      "orqevio": "从 Orqevio（加密）："
+    },
+    "newLogins_other": "{{count}} 条新登录信息",
+    "newNotes_other": "{{count}} 条新笔记",
+    "nothingNew": "没有可导入的新内容",
+    "duplicates_other": "{{count}} 个条目已在保险库中，将会跳过",
+    "room_other": "{{total}} 个条目中只能放下 {{count}} 个：保险库最多容纳 {{max}} 个条目。将导入前 {{count}} 个。",
+    "full_other": "保险库已满（最多容纳 {{max}} 个条目）：有 {{count}} 个条目未导入。请删除一些腾出空间，然后重新导入此文件：已导入的条目会跳过。",
+    "folders_other": "{{count}} 个条目原本在文件夹中：各自的文件夹名称会写入备注",
+    "reprompt_other": "{{count}} 个条目在 Bitwarden 中需要再次输入主密码才能查看；在这里，解锁保险库后即可查看",
+    "noRoom": "保险库已满：最多容纳 {{max}} 个条目。请删除一些腾出空间。",
+    "extras_other": "{{count}} 个条目带有自定义字段、更多网址或旧密码：这些内容会写入备注",
+    "passkeys_other": "{{count}} 条登录信息带有通行密钥，通行密钥无法导入；其余内容可以导入",
+    "unsupported_other": "{{count}} 个条目的类型不受支持（银行卡、身份信息或 SSH 密钥），不会导入",
+    "tooLong_other": "{{count}} 个条目超出了保险库的单条容量上限，不会导入：{{titles}}",
+    "latin1": "此文件不是 UTF-8 编码，因此按 Windows-1252（Latin-1）读取，这是较旧的电子表格使用的编码。导入前请检查重音字母和特殊字符是否正确。",
+    "unencryptedWarning": "你选择的文件没有加密：完成后请从电脑中删除它。",
+    "chooseAnother": "另选文件",
+    "progress": "正在加密 {{done}}/{{total}}…",
+    "submit_other": "导入 {{count}} 个条目",
+    "failed_other": "有 {{count}} 个条目无法导入。请重新导入此文件：已导入的条目会跳过。",
+    "done_other": "已导入 {{count}} 个条目",
+    "locked": "保险库在导入完成前已锁定。请解锁后重新导入此文件：已导入的内容会跳过。",
+    "untitledNote": "笔记",
+    "untitledLogin": "无标题",
+    "damaged": "此导出文件已损坏，无法读取。",
+    "extra": {
+      "fields": "自定义字段：",
+      "uris": "其他网址：",
+      "history": "旧密码：",
+      "folder": "文件夹："
+    }
+  },
+  "export": {
+    "title": "导出保险库",
+    "description": "将所有条目下载为一个文件，文件在此浏览器中生成。",
+    "kind": "导出类型",
+    "kinds": {
+      "encrypted": "加密",
+      "plain": "未加密"
+    },
+    "encryptedInfo": "只有你当前的主密码能打开它。可用作备份，或把条目迁移到另一个 Orqevio 实例。",
+    "plainInfo": "采用 Bitwarden 的 JSON 格式，大多数密码管理器都能导入。任何拿到文件的人都能读取它。",
+    "understood": "我明白此文件未加密，任何拿到它的人都能读取我的所有密码。",
+    "submitPlain": "导出未加密文件",
+    "submitEncrypted": "导出加密文件",
+    "fileNameEncrypted": "orqevio-vault-encrypted-{{date}}.json",
+    "fileNamePlain": "orqevio-vault-unencrypted-{{date}}.json",
+    "done_other": "已导出 {{count}} 个条目",
+    "tooLarge": "导出文件超过 {{size}} MB：Orqevio 将无法导入它。"
+  }
+}

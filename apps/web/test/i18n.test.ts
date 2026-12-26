@@ -73,6 +73,35 @@ describe('French typography', () => {
   })
 })
 
+describe('Chinese typography', () => {
+  // Full-width punctuation after a Chinese character: a half-width sign leaves no room and looks wrong.
+  it.each(['zh-Hans', 'zh-Hant'])('%s writes its sentences with full-width punctuation', (language) => {
+    for (const ns of namespaces) {
+      for (const [key, text] of Object.entries(flatten(load(language, ns)))) {
+        expect(text, `${language}/${ns}.json: ${key}`).not.toMatch(/\p{Script=Han}(?:[,;!?]|:(?![/\\])|\.(?![\p{L}\p{N}]))/u)
+      }
+    }
+  })
+
+  it('quotes with 「」 in Traditional Chinese and “” in Simplified', () => {
+    for (const ns of namespaces) {
+      for (const [key, text] of Object.entries(flatten(load('zh-Hant', ns)))) expect(text, `zh-Hant/${ns}.json: ${key}`).not.toMatch(/[“”]/)
+      for (const [key, text] of Object.entries(flatten(load('zh-Hans', ns)))) expect(text, `zh-Hans/${ns}.json: ${key}`).not.toMatch(/[「」]/)
+    }
+  })
+})
+
+describe('Polish typography', () => {
+  // „…”: the opening quote sits low.
+  it('opens its quotes low', () => {
+    for (const ns of namespaces) {
+      for (const [key, text] of Object.entries(flatten(load('pl', ns)))) {
+        expect(text, `pl/${ns}.json: ${key}`).not.toMatch(/(?:^|[\s(])["“]/)
+      }
+    }
+  })
+})
+
 /** Words that read the same in every language. */
 const UNTRANSLATED = new Set(['esc', 'Orqevio', 'MCP', 'OAuth', 'Claude', 'GitHub', 'Bitwarden', 'Markdown', 'Ctrl', 'Esc', 'TOTP', 'URL', 'API', 'JSON', 'CSV', 'HSY Labs'])
 /** Attributes and props whose text people read. */

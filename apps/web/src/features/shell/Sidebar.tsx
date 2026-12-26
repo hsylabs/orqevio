@@ -70,8 +70,8 @@ export function Sidebar() {
         onClick={openPalette}
         className="mt-2 flex h-8.5 items-center gap-2 rounded-[9px] border border-line bg-surface/70 px-2.5 text-[13px] text-ink-3 shadow-sm transition-colors hover:border-line-strong hover:text-ink-2"
       >
-        <Search className="size-[15px]" />
-        <span className="flex-1 text-left">{t('nav.search')}</span>
+        <Search className="size-[15px] shrink-0" />
+        <span className="min-w-0 flex-1 truncate text-start">{t('nav.search')}</span>
         <Kbd keys={['mod', 'K']} />
       </button>
 

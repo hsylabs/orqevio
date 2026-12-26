@@ -1,3 +1,4 @@
+import { LOCALES } from '@orqevio/shared'
 import { describe, expect, it } from 'vitest'
 import { type TableData, columnsIn, dayOf, dayOrderOf, filteredRows, monthsIn, sortedRows } from '../src/features/docs/editor/table-view'
 import { decimalSignOfColumn, figuresOf, totalOf } from '../src/features/docs/editor/totals'
@@ -6,7 +7,7 @@ const march = (day: number) => ({ year: 2026, month: 3, day })
 
 describe('a date written in a cell', () => {
   it('is read as each language of the app writes it in full', () => {
-    for (const locale of ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja']) {
+    for (const locale of LOCALES) {
       for (const day of [1, 5, 28]) {
         for (const style of ['long', 'medium', 'full'] as const) {
           const said = new Intl.DateTimeFormat(locale, { dateStyle: style }).format(new Date(2026, 2, day))
@@ -22,6 +23,29 @@ describe('a date written in a cell', () => {
       const day = said.startsWith('1er') ? 1 : 5
       expect(dayOf(said, 'dmy', 2026), said).toEqual(march(day))
     }
+  })
+
+  it('is read with a time, a year mark or a short weekday as Korean, Chinese, Polish and Italian write them', () => {
+    for (const said of [
+      '2026년 3월 5일 오후 3:30',
+      '2026년 3월 5일 목요일 오전 9:00',
+      '2026. 3. 5. 오후 3:30',
+      '26. 3. 5.',
+      '26. 3. 5. 오후 3:30',
+      '2026年3月5日 下午3:30',
+      '2026年3月5日下午3:30',
+      '2026年3月5日 星期四 下午3:30',
+      '3月5日周四',
+      '5 marca 2026 r.',
+      '5.03.2026 r.',
+      '5 marca 2026 r. o 15:30',
+      '5 marca 2026 o 15:30',
+      '5 marzo 2026 alle ore 15:30',
+    ]) {
+      expect(dayOf(said, 'dmy', 2026), said).toEqual(march(5))
+    }
+    // Month first, as Chinese orders it.
+    expect(dayOf('3/5周四', 'mdy', 2026)).toEqual(march(5))
   })
 
   it('is not read from what is not one', () => {

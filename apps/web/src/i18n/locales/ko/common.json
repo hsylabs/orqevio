@@ -1,0 +1,71 @@
+{
+  "language": "언어",
+  "skipToContent": "본문으로 건너뛰기",
+  "loading": "불러오는 중",
+  "actions": {
+    "cancel": "취소",
+    "confirm": "확인",
+    "save": "저장",
+    "close": "닫기",
+    "copy": "복사",
+    "view": "보기",
+    "backHome": "홈으로 돌아가기"
+  },
+  "dialog": {
+    "fallbackTitle": "대화상자",
+    "details": "세부 정보"
+  },
+  "copyFailed": "클립보드에 복사하지 못했어요",
+  "clipboard": {
+    "stillThere": "보관함에서 복사한 내용이 아직 클립보드에 남아 있을 수 있어요.",
+    "clear": "지우기",
+    "cleared": "클립보드를 지웠어요",
+    "clearFailed": "클립보드를 지우지 못했어요"
+  },
+  "crash": {
+    "title": "문제가 발생했어요",
+    "body": "이 화면을 표시하지 못했어요. 계속하려면 페이지를 새로고침하세요. 이미 저장한 내용은 그대로 남아 있어요.",
+    "reload": "새로고침",
+    "details": "오류 세부 정보"
+  },
+  "notFound": {
+    "title": "아무것도 없어요",
+    "body": "페이지가 없거나 액세스 권한이 없어요."
+  },
+  "gone": {
+    "card": "더 이상 없는 카드예요",
+    "page": "더 이상 없는 페이지예요",
+    "cardBody": "영구 삭제되었거나, 액세스 권한이 없는 워크스페이스에 있어요.",
+    "pageBody": "영구 삭제되었거나, 액세스 권한이 없는 워크스페이스에 있어요."
+  },
+  "time": {
+    "justNow": "방금"
+  },
+  "due": {
+    "today": "오늘",
+    "tomorrow": "내일",
+    "yesterday": "어제"
+  },
+  "greeting": {
+    "night": "좋은 밤이에요",
+    "morning": "좋은 아침이에요",
+    "afternoon": "좋은 오후예요",
+    "evening": "좋은 저녁이에요"
+  },
+  "color": "색상",
+  "colors": {
+    "tomato": "토마토",
+    "amber": "앰버",
+    "lime": "라임",
+    "jade": "옥색",
+    "teal": "청록",
+    "cobalt": "코발트",
+    "iris": "아이리스",
+    "rose": "분홍",
+    "slate": "슬레이트",
+    "custom": "사용자 지정 색상",
+    "customValue": "사용자 지정 색상({{value}})"
+  },
+  "untitled": "제목 없음",
+  "quoted": "‘{{text}}’"
+}

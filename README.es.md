@@ -34,7 +34,7 @@ Y **nada de lo que hace un agente es definitivo.** Cualquier cambio se puede des
 - **Tus datos, a salvo y tuyos.** Tu copia hace una copia de seguridad de sí misma cada día, aparte de sus datos, y restauras cualquiera de las 7 últimas diarias, de las 7 últimas que hiciste tú o la hecha antes de tu última restauración, desde **Ajustes**. **Exportar tus datos** te da todo en un ZIP que puedes leer sin Orqevio: tareas en JSON, documentos en Markdown y los adjuntos.
 - **Teclado primero.** `⌘K`/`Ctrl K` abre la paleta para buscar y saltar a cualquier sitio; `⌘\` oculta la barra lateral; el Kanban se puede reorganizar entero con teclado (espacio para coger, flechas, espacio para soltar), con anuncios para lector de pantalla.
 - **Identidad propia.** Papel cálido, tinta y dos señales de color: caqui para ti, ultramar para los agentes. Tipografía editorial (Fraunces) sobre una interfaz sobria (Instrument Sans). Tema claro y oscuro, con los tonos de texto ajustados a contraste WCAG AA.
-- **En tu idioma.** La app y el instalador hablan inglés, español, francés, portugués, italiano, alemán, neerlandés y japonés. Tu copia toma el idioma del navegador al reclamarla y puedes cambiarlo cuando quieras en **Ajustes**.
+- **En tu idioma.** La app y el instalador hablan inglés, español, francés, portugués, italiano, alemán, neerlandés, polaco, japonés, coreano y chino (simplificado y tradicional). Tu copia toma el idioma del navegador al reclamarla y puedes cambiarlo cuando quieras en **Ajustes**.
 
 ## Deshacer y recuperar
 
@@ -214,7 +214,7 @@ Borra tu copia y todo lo que contiene, en un solo paso, después de que escribas
 
 - **Varias copias:** añade `--name <nombre>` a cualquiera de las órdenes.
 - **Varias cuentas de Cloudflare:** el instalador te pregunta cuál usar; también puedes indicarla con `--account <id>` o `CLOUDFLARE_ACCOUNT_ID`.
-- **Idioma:** el instalador habla el idioma de tu terminal; elige otro con `--lang <código>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl` o `ja`).
+- **Idioma:** el instalador habla el idioma de tu terminal; elige otro con `--lang <código>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl`, `pl`, `ja`, `ko`, `zh-Hans` o `zh-Hant`).
 - **Copias de seguridad:** tu copia hace una copia de seguridad de sí misma cada día en su bucket de copias, y conserva las 7 últimas copias diarias, las 7 últimas hechas a mano y la hecha antes de la última restauración. **Ajustes → Copias de seguridad** las muestra, hace una en el momento y restaura cualquiera de ellas; **Ajustes → Exportar tus datos** descarga todo en un ZIP legible. Las copias instaladas antes de la 1.2.0 reciben el bucket con su siguiente actualización y hacen su primera copia antes de una hora. Una copia que vuelvas a instalar con el mismo nombre encuentra las copias de seguridad de la anterior, si las conservaste al desinstalar, y puede restaurarlas desde **Ajustes → Copias de seguridad**.
 - **Tus ajustes se conservan:** las variables que pongas en el panel de Cloudflare (`APP_URL`, `MAX_UPLOAD_MB`) sobreviven a las actualizaciones.
 - **Privacidad:** el instalador desactiva la telemetría anónima de Wrangler, salvo que tú la hayas activado.

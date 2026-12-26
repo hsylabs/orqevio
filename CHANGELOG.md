@@ -7,6 +7,12 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **Four more languages: Chinese (Simplified and Traditional), Korean and Polish.** The app, the installer, the website and the default columns and workspace of a new copy speak them, which makes twelve.
+  - A browser set to one of them now gets Orqevio in it instead of English: at sign-in, and when a copy is claimed. A language already chosen in **Settings** stays as it is.
+  - Chinese follows the browser's script or region: Traditional for Taiwan, Hong Kong and Macau, Simplified otherwise.
+  - Emoji are found by their names in these languages, and tables read dates as they write them (`2026. 3. 5.` in Korean).
+  - Chinese titles break between phrases, never inside a word, as Japanese ones do (the website’s Chinese pages too), and Korean text breaks between words.
+  - The installer takes them in `--lang` (`ko`, `pl`, `zh-Hans`, `zh-Hant`).
 - **How to uninstall, step by step.** The READMEs and the website’s guide say what to take with
   you first, what to delete and in which order: for copies installed with the command, with the
   button or with Docker, backups included. The command an uninstalled Docker copy shows to save its
@@ -27,6 +33,7 @@ To update your copy, see [Updates](README.md#updates) in the README.
   - Existing projects are unchanged.
 
 ### Fixed
+- **Spacing in “Edited by”** in Japanese: the name and what follows it are no longer pushed apart under a document’s title. A long search label in the side panel is shortened instead of wrapping onto a second line.
 - **Moving a card to another column could break the whole screen.** Resting a dragged card where no column is under the pointer, such as just below a short column, could make it jump back and forth between two columns until the app was replaced by «Unexpected Application Error» (React error #185). With a mouse or a finger, the card now goes to the column the pointer is level with, however high or low it is.
 - **A screen that fails to draw or to load now says so in your language**, with a button to reload and the technical details to report, instead of an English error message.
 

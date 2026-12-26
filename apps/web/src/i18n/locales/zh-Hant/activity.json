@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "card": {
+      "created": "<actor>{{actor}}</actor> 建立了卡片<target>「{{target}}」</target>",
+      "created_self": "<actor>{{actor}}</actor> 建立了這張卡片",
+      "updated": "<actor>{{actor}}</actor> 編輯了卡片<target>「{{target}}」</target>",
+      "updated_self": "<actor>{{actor}}</actor> 編輯了這張卡片",
+      "moved": "<actor>{{actor}}</actor> 移動了卡片<target>「{{target}}」</target>",
+      "moved_self": "<actor>{{actor}}</actor> 移動了這張卡片",
+      "reordered": "<actor>{{actor}}</actor> 調整了卡片<target>「{{target}}」</target>的順序",
+      "reordered_self": "<actor>{{actor}}</actor> 調整了這張卡片的順序",
+      "archived": "<actor>{{actor}}</actor> 封存了卡片<target>「{{target}}」</target>",
+      "archived_self": "<actor>{{actor}}</actor> 封存了這張卡片",
+      "restored": "<actor>{{actor}}</actor> 還原了卡片<target>「{{target}}」</target>",
+      "restored_self": "<actor>{{actor}}</actor> 還原了這張卡片",
+      "completed": "<actor>{{actor}}</actor> 將卡片<target>「{{target}}」</target>標示為已完成",
+      "completed_self": "<actor>{{actor}}</actor> 將這張卡片標示為已完成",
+      "uncompleted": "<actor>{{actor}}</actor> 將卡片<target>「{{target}}」</target>標示為未完成",
+      "uncompleted_self": "<actor>{{actor}}</actor> 將這張卡片標示為未完成",
+      "deleted": "<actor>{{actor}}</actor> 刪除了卡片<target>「{{target}}」</target>",
+      "deleted_self": "<actor>{{actor}}</actor> 刪除了這張卡片",
+      "checklist": "<actor>{{actor}}</actor> 更新了<target>「{{target}}」</target>的檢查清單",
+      "checklist_self": "<actor>{{actor}}</actor> 更新了檢查清單",
+      "linked": "<actor>{{actor}}</actor> 將一份文件連結到<target>「{{target}}」</target>",
+      "linked_self": "<actor>{{actor}}</actor> 連結了一份文件",
+      "unlinked": "<actor>{{actor}}</actor> 取消了<target>「{{target}}」</target>與一份文件的連結",
+      "unlinked_self": "<actor>{{actor}}</actor> 取消了一份文件的連結",
+      "commented": "<actor>{{actor}}</actor> 在卡片<target>「{{target}}」</target>留言",
+      "commented_self": "<actor>{{actor}}</actor> 留了言",
+      "comment_edited": "<actor>{{actor}}</actor> 編輯了<target>「{{target}}」</target>上的一則留言",
+      "comment_edited_self": "<actor>{{actor}}</actor> 編輯了一則留言",
+      "comment_deleted": "<actor>{{actor}}</actor> 刪除了<target>「{{target}}」</target>上的一則留言",
+      "comment_deleted_self": "<actor>{{actor}}</actor> 刪除了一則留言"
+    },
+    "column": {
+      "created": "<actor>{{actor}}</actor> 建立了欄位<target>「{{target}}」</target>",
+      "updated": "<actor>{{actor}}</actor> 重新命名了欄位<target>「{{target}}」</target>",
+      "moved": "<actor>{{actor}}</actor> 調整了欄位<target>「{{target}}」</target>的順序",
+      "deleted": "<actor>{{actor}}</actor> 刪除了欄位<target>「{{target}}」</target>"
+    },
+    "board": {
+      "created": "<actor>{{actor}}</actor> 建立了看板<target>「{{target}}」</target>",
+      "updated": "<actor>{{actor}}</actor> 重新命名了看板<target>「{{target}}」</target>",
+      "moved": "<actor>{{actor}}</actor> 移動了看板<target>「{{target}}」</target>",
+      "reordered": "<actor>{{actor}}</actor> 調整了看板<target>「{{target}}」</target>的順序",
+      "deleted": "<actor>{{actor}}</actor> 刪除了看板<target>「{{target}}」</target>"
+    },
+    "page": {
+      "created": "<actor>{{actor}}</actor> 建立了頁面<target>「{{target}}」</target>",
+      "updated": "<actor>{{actor}}</actor> 編輯了頁面<target>「{{target}}」</target>",
+      "moved": "<actor>{{actor}}</actor> 移動了頁面<target>「{{target}}」</target>",
+      "deleted": "<actor>{{actor}}</actor> 刪除了頁面<target>「{{target}}」</target>"
+    },
+    "project": {
+      "created": "<actor>{{actor}}</actor> 建立了專案<target>「{{target}}」</target>",
+      "updated": "<actor>{{actor}}</actor> 更新了專案<target>「{{target}}」</target>",
+      "reordered": "<actor>{{actor}}</actor> 調整了專案<target>「{{target}}」</target>的順序",
+      "deleted": "<actor>{{actor}}</actor> 刪除了專案<target>「{{target}}」</target>"
+    },
+    "label": {
+      "created": "<actor>{{actor}}</actor> 建立了一個標籤",
+      "updated": "<actor>{{actor}}</actor> 編輯了一個標籤",
+      "deleted": "<actor>{{actor}}</actor> 刪除了一個標籤"
+    },
+    "trash": {
+      "restored": "<actor>{{actor}}</actor> 從垃圾桶還原了<target>「{{target}}」</target>",
+      "purged": "<actor>{{actor}}</actor> 永久刪除了<target>「{{target}}」</target>",
+      "restoredComment": "<actor>{{actor}}</actor> 從垃圾桶還原了<target>「{{target}}」</target>上的一則留言",
+      "purgedComment": "<actor>{{actor}}</actor> 永久刪除了<target>「{{target}}」</target>上的一則留言"
+    },
+    "other": "<actor>{{actor}}</actor> 做了一項變更"
+  },
+  "detail": {
+    "movedTo": "移至 {{to}}",
+    "movedFromTo": "{{from}} → {{to}}",
+    "createdIn": "位於 {{column}}",
+    "linkedPage": "「{{page}}」"
+  },
+  "viaMcp": "透過 MCP",
+  "inTrash": "在垃圾桶中"
+}

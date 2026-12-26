@@ -1,0 +1,71 @@
+{
+  "language": "Język",
+  "skipToContent": "Przejdź do treści",
+  "loading": "Wczytywanie",
+  "actions": {
+    "cancel": "Anuluj",
+    "confirm": "Potwierdź",
+    "save": "Zapisz",
+    "close": "Zamknij",
+    "copy": "Kopiuj",
+    "view": "Zobacz",
+    "backHome": "Wróć na start"
+  },
+  "dialog": {
+    "fallbackTitle": "Okno dialogowe",
+    "details": "Szczegóły"
+  },
+  "copyFailed": "Nie udało się skopiować do schowka",
+  "clipboard": {
+    "stillThere": "To, co zostało skopiowane z sejfu, może nadal być w schowku.",
+    "clear": "Wyczyść",
+    "cleared": "Schowek wyczyszczony",
+    "clearFailed": "Nie udało się wyczyścić schowka"
+  },
+  "crash": {
+    "title": "Coś poszło nie tak",
+    "body": "Nie udało się wyświetlić tego ekranu. Odśwież stronę, aby kontynuować: to, co już zapisane, pozostaje zapisane.",
+    "reload": "Odśwież",
+    "details": "Szczegóły błędu"
+  },
+  "notFound": {
+    "title": "Nic tu nie ma",
+    "body": "Ta strona nie istnieje albo nie masz do niej dostępu."
+  },
+  "gone": {
+    "card": "Ta karta już nie istnieje",
+    "page": "Ta strona już nie istnieje",
+    "cardBody": "Została usunięta na zawsze albo znajduje się w przestrzeni roboczej, do której nie masz dostępu.",
+    "pageBody": "Została usunięta na zawsze albo znajduje się w przestrzeni roboczej, do której nie masz dostępu."
+  },
+  "time": {
+    "justNow": "przed chwilą"
+  },
+  "due": {
+    "today": "Dzisiaj",
+    "tomorrow": "Jutro",
+    "yesterday": "Wczoraj"
+  },
+  "greeting": {
+    "night": "Dobry wieczór",
+    "morning": "Dzień dobry",
+    "afternoon": "Dzień dobry",
+    "evening": "Dobry wieczór"
+  },
+  "color": "Kolor",
+  "colors": {
+    "tomato": "Persymona",
+    "amber": "Bursztyn",
+    "lime": "Limonka",
+    "jade": "Jadeit",
+    "teal": "Turkus",
+    "cobalt": "Kobalt",
+    "iris": "Irys",
+    "rose": "Róż",
+    "slate": "Łupek",
+    "custom": "Własny kolor",
+    "customValue": "Własny kolor ({{value}})"
+  },
+  "untitled": "Bez tytułu",
+  "quoted": "„{{text}}”"
+}

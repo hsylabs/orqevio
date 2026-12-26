@@ -12,7 +12,7 @@ Uso:
 Opções:
   --name <nome>     Nome da cópia (${defaultName} por padrão). Ele passa a fazer parte do endereço.
   --account <id>    Conta da Cloudflare a usar, se você tiver várias (ou CLOUDFLARE_ACCOUNT_ID)
-  --lang <código>   Idioma destas mensagens: en, es, fr, pt, it, de, nl ou ja
+  --lang <código>   Idioma destas mensagens: en, es, fr, pt, it, de, nl, pl, ja, ko, zh-Hans ou zh-Hant
   -h, --help        Mostra esta ajuda
   -v, --version     Mostra a versão do Orqevio que será instalada
 

@@ -196,6 +196,11 @@
     line-height: 1.5;
     min-height: 100dvh;
   }
+  /* Korean breaks its lines between words, not inside one; a word too long for its line still breaks. */
+  html:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Japanese has no spaces: headings break between phrases, not inside a word ("ござい|ます"),
      where the browser can tell them apart; the others ignore it. */
   :lang(ja) :is(h1, h2, h3, .orq-title) {
@@ -211,6 +216,10 @@
     .orq-phrases {
       word-break: auto-phrase;
     }
+  }
+  /* Chromium can't tell Chinese phrases apart: BudouX marks them there too. */
+  .orq-phrases:lang(zh) {
+    word-break: keep-all;
   }
   ::selection {
     background: color-mix(in oklab, var(--accent) 24%, transparent);

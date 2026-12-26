@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Przewodnik instalacji</span>
+      <h1>Zainstaluj swoją instancję</h1>
+      <p class="lead">Wybierz, gdzie ma działać: na Twoim koncie Cloudflare, instalowana poleceniem lub przyciskiem, albo na Twoim serwerze w Dockerze. We wszystkich trzech przypadkach instancja jest Twoja i działa tak samo.</p>
+      <nav class="toc" aria-label="Na tej stronie">
+        <a href="#command">Poleceniem</a>
+        <a href="#button">Przyciskiem</a>
+        <a href="#docker">W Dockerze</a>
+        <a href="#access">Pierwsze logowanie</a>
+        <a href="#app">Jako aplikacja</a>
+        <a href="#backups">Kopie zapasowe i eksport</a>
+        <a href="#agents">Podłączanie agentów</a>
+        <a href="#update">Aktualizacja</a>
+        <a href="#uninstall">Odinstalowanie</a>
+        <a href="#costs">Koszty</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">Poleceniem <span class="badge">Zalecane</span></h2>
+    <p>Instancja instaluje się na Twoim własnym koncie Cloudflare: Worker z aplikacją webową, API i MCP, baza danych SQLite oraz buckety R2 na załączniki i kopie zapasowe.</p>
+    <p><strong>Potrzebujesz</strong> konta Cloudflare (darmowy plan wystarczy) i Node.js 22.12 lub nowszego.</p>
+    <p class="note"><strong>Zanim zaczniesz, włącz R2</strong> w panelu Cloudflare, w <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>. Limit w cenie jest darmowy (10 GB miejsca miesięcznie), choć Cloudflare może poprosić o metodę płatności. Wymagają tego oba sposoby instalacji na Cloudflare: polecenie i przycisk.</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>Otwiera się przeglądarka, w której logujesz się do Cloudflare.</li>
+      <li>Wybierasz nazwę instancji (domyślnie <code>orqevio</code>), która staje się częścią jej adresu.</li>
+      <li>Instalator wdraża instancję i tworzy jej buckety na załączniki i na kopie zapasowe.</li>
+      <li>Pokazuje adres (<code>https://orqevio.&lt;twoja-subdomena&gt;.workers.dev</code>) i jednorazowy <strong>kod konfiguracyjny</strong>.</li>
+    </ol>
+    <p>Otwórz ten adres i przejdź przez <a href="#access">pierwsze logowanie</a>.</p>
+    <ul>
+      <li><strong>Kilka instancji:</strong> do dowolnego polecenia dodaj <code>--name &lt;nazwa&gt;</code>.</li>
+      <li><strong>Kilka kont Cloudflare:</strong> instalator zapyta, którego użyć, albo wskaż je przez <code>--account &lt;id&gt;</code>.</li>
+      <li><strong>Jeśli przy logowaniu przeglądarka się nie otwiera,</strong> otwórz link wyświetlony przez instalator. Jeśli i to nie zadziała, zaloguj się osobno poleceniem <code>npx wrangler login --browser=false</code> i uruchom instalator ponownie.</li>
+      <li><strong>Język:</strong> instalator mówi w języku Twojego terminala; inny wybierzesz przez <code>--lang &lt;kod&gt;</code>.</li>
+      <li><strong>Prywatność:</strong> instalator wyłącza telemetrię Wranglera, chyba że została przez Ciebie włączona, i pracuje w folderze tymczasowym, który po zakończeniu usuwa.</li>
+    </ul>
+
+    <h2 id="button">Przyciskiem</h2>
+    <p>Jeśli wolisz trzymać instancję we własnym repozytorium w serwisie GitHub lub GitLab:</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare tworzy małe repozytorium na Twoim koncie GitHub lub GitLab, prosi o kod konfiguracyjny (<code>SETUP_CODE</code>), który wymyślasz samodzielnie, i wdraża instancję. Potem:</p>
+    <ul>
+      <li>Każda zmiana w tym repozytorium jest wdrażana automatycznie.</li>
+      <li>Dependabot proponuje nowe wersje Orqevio w pull requeście; po jego scaleniu instancja się aktualizuje.</li>
+      <li>Jeśli zgubisz klucz, zmień sekret <code>SETUP_CODE</code> w panelu Cloudflare i użyj opcji „Zgubiony klucz?” na ekranie logowania.</li>
+    </ul>
+
+    <h2 id="docker">W Dockerze na Twoim serwerze</h2>
+    <p>Jeden kontener (dla amd64 i arm64) z bazą danych SQLite i załącznikami w wolumenie. Pobierz konfigurację:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>Edytuj <code>.env</code>: w <code>APP_URL</code> ustaw publiczny adres instancji (np. <code>https://orqevio.twoja-domena.com</code>) i, jeśli chcesz, własny <code>SETUP_CODE</code> złożony z co najmniej 12 liter lub cyfr. Potem:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>Instancja nasłuchuje na porcie 3000. Postaw przed nią reverse proxy z HTTPS (Caddy, Nginx lub Traefik) i dodaj <code>TRUST_PROXY=true</code> do <code>.env</code>.</p>
+    <p><strong>Kopie zapasowe:</strong> instancja codziennie zapisuje własną kopię zapasową w folderze <code>backups</code> swojego wolumenu i przechowuje 7 najnowszych kopii dziennych, 7 najnowszych utworzonych ręcznie oraz tę sprzed ostatniego przywracania (zobacz <a href="#backups">Kopie zapasowe i eksport</a>). Aby mieć je także poza serwerem, od czasu do czasu je stamtąd skopiuj:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>Aby zrobić kopię zapasową ręcznie, przy działającej instancji wykonaj kopię bazy danych na żywo i skopiuj ją z kontenera razem z załącznikami z folderu <code>uploads</code>:</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>Aby ją przywrócić, zatrzymaj instancję i wykonaj kroki opisane w pliku <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>. Możesz też skopiować cały wolumen <code>orqevio-data</code>, gdy instancja jest zatrzymana.</p>
+
+    <h2 id="access">Pierwsze logowanie</h2>
+    <ol>
+      <li><strong>Przypisz instancję do siebie.</strong> Otwórz jej adres i wpisz kod konfiguracyjny oraz swoje imię. Na Cloudflare kod podaje instalator; w Dockerze to <code>SETUP_CODE</code> z <code>.env</code> albo, jeśli nie został ustawiony, kod z logu kontenera (<code>docker compose logs app</code>).</li>
+      <li><strong>Zapisz klucz dostępu.</strong> Orqevio generuje losowy, 160-bitowy klucz i pokazuje go tylko raz. Zapisz go w menedżerze haseł: tylko tego potrzebujesz, aby logować się z dowolnego urządzenia.</li>
+      <li><strong>Jeśli go zgubisz,</strong> wygeneruj nowy kod poleceniem <code>npx create-orqevio@latest recover</code> (Cloudflare) lub <code>docker compose exec app node dist/cli.js reset-access</code> (Docker) i użyj go w „Zgubiony klucz?”. Nie ma to wpływu na sejf: serwer nigdy nie zna jego hasła głównego.</li>
+    </ol>
+    <p>W chwili przypisania instancja przyjmuje język Twojej przeglądarki: angielski, hiszpański, francuski, portugalski, włoski, niemiecki, niderlandzki, polski, japoński, koreański lub chiński (uproszczony albo tradycyjny). Możesz go zmienić w każdej chwili w sekcji <strong>Ustawienia</strong>.</p>
+    <p class="note"><strong>Twoje dane, Twoja odpowiedzialność.</strong> Orqevio jest udostępniane w stanie, w jakim jest, bez gwarancji. Przechowuj bezpiecznie klucz dostępu i klucz odzyskiwania sejfu, trzymaj kopie zapasowe także gdzie indziej i od czasu do czasu eksportuj sejf.</p>
+
+    <h2 id="app">Jako aplikacja na telefonie i komputerze</h2>
+    <p>Instancję można zainstalować jako aplikację z własną ikoną i oknem. Aplikacja nadal musi mieć dostęp do instancji i aktualizuje się razem z nią. Instancja musi być udostępniana przez HTTPS.</p>
+    <ul>
+      <li><strong>iPhone i iPad:</strong> otwórz instancję w Safari, dotknij <strong>Udostępnij</strong> i wybierz <strong>Do ekranu głównego</strong>.</li>
+      <li><strong>Android:</strong> otwórz instancję w Chrome, otwórz menu ⋮ i wybierz <strong>Zainstaluj i utwórz skrót</strong> → <strong>Zainstaluj</strong> (lub <strong>Dodaj do ekranu głównego</strong>).</li>
+      <li><strong>Komputer:</strong> w Chrome lub Edge użyj ikony instalacji na pasku adresu; w Safari na Macu <strong>Plik → Dodaj do Docka</strong>.</li>
+    </ul>
+    <p>Za pierwszym razem aplikacja może ponownie poprosić o klucz dostępu.</p>
+
+    <h2 id="backups">Kopie zapasowe i eksport</h2>
+    <p>Instancja codziennie tworzy własną kopię zapasową, z sejfem, koszem, historią i załącznikami, i przechowuje 7 najnowszych kopii dziennych, 7 najnowszych utworzonych ręcznie oraz tę sprzed ostatniego przywracania: w Dockerze w folderze <code>backups</code> swojego wolumenu, a na Cloudflare w buckecie R2 <code>&lt;nazwa&gt;-backups</code> na Twoim koncie. W sekcji <strong>Ustawienia → Kopie zapasowe</strong> zobaczysz je, utworzysz kopię przyciskiem <strong>Utwórz kopię teraz</strong> i przywrócisz dowolną z nich po wpisaniu klucza dostępu. Przed przywróceniem instancja robi kopię zapasową obecnego stanu, więc można do niego wrócić.</p>
+    <p><strong>Ustawienia → Eksport danych</strong> pobiera plik ZIP, który odczytasz bez Orqevio: zadania każdej przestrzeni roboczej w JSON, jej dokumenty w Markdown i załączniki. Sejf ma własny zaszyfrowany eksport.</p>
+    <p>Instancje zainstalowane na Cloudflare przed wersją 1.2.0 dostają bucket na kopie zapasowe przy następnej aktualizacji.</p>
+
+    <h2 id="agents">Podłączanie agentów</h2>
+    <p>Adres MCP Twojej instancji to <code>https://&lt;twoja-instancja&gt;/mcp</code>.</p>
+    <ul>
+      <li><strong>Claude w przeglądarce, na komputerze i na telefonie:</strong> dodaj własny łącznik z tym adresem. Instancja poprosi o zgodę na ekranie, na którym wybierasz przestrzeń roboczą i to, co może robić. Instancja musi być dostępna z internetu przez HTTPS; na Cloudflare już jest.</li>
+      <li><strong>Claude Code, Cursor, VS Code i inne:</strong> w sekcji <strong>Agenci → Podłącz agenta</strong> tworzysz token, a aplikacja daje Ci konfigurację do wklejenia.</li>
+    </ul>
+    <p class="note agent">Żaden agent nie może odczytać sejfu, nawet zaszyfrowanego. To, co usuwa agent, trafia do kosza, a opróżnić go lub coś z niego przywrócić możesz tylko Ty.</p>
+
+    <h2 id="update">Aktualizacja</h2>
+    <p>O nowej wersji instancja informuje w sekcji <strong>Ustawienia → Ta instancja</strong> i podaje dokładny krok dla Twojej instalacji. Dane, klucz i sejf są zawsze zachowywane.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Instalacja</th><th scope="col">Jak zaktualizować</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Poleceniem</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>Przyciskiem</td><td>Scal pull request od Dependabota w swoim repozytorium</td></tr>
+          <tr><td>W Dockerze</td><td><code>docker compose pull</code> i <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">Odinstalowanie</h2>
+    <p><strong>Ustawienia → Odinstaluj Orqevio</strong> usuwa wszystko na zawsze: przestrzenie robocze, dokumenty, załączniki, sejf i dostęp Twoich agentów. Potwierdzasz to kluczem dostępu i wpisaniem nazwy instancji. Potem instancja pokazuje, jak usunąć to, co zostało.</p>
+    <p class="note"><strong>Najpierw zabierz to, co chcesz zachować.</strong> <strong>Ustawienia → Eksport danych</strong> pobiera ZIP; sejf ma własny zaszyfrowany eksport.</p>
+    <h3>Instalacja poleceniem</h3>
+    <p>Polecenie <code>npx create-orqevio@latest uninstall</code> uruchomione na Twoim komputerze zrobi wszystko, bez zaglądania do Ustawień: zapyta, czy usunąć też kopie zapasowe, poprosi o wpisanie nazwy instancji i, jeśli w jej bucketach nadal są pliki, o adres instancji, aby najpierw je opróżnić. Dodaj <code>--name &lt;nazwa&gt;</code>, jeśli Twoja instancja nie nazywa się <code>orqevio</code>.</p>
+    <h3>Instalacja przyciskiem</h3>
+    <p>W tej kolejności:</p>
+    <ol>
+      <li>W swojej instancji otwórz <strong>Ustawienia → Odinstaluj Orqevio</strong>: ta opcja usuwa dane i załączniki oraz pozwala zachować lub usunąć kopie zapasowe. Potem pokazuje, co zostało, z nazwami Workera i bucketów.</li>
+      <li>W Cloudflare usuń Workera: <strong>Workers &amp; Pages → Twój Worker → Settings → Delete</strong>.</li>
+      <li>Usuń dwa buckety R2 wymienione na tym ekranie, na załączniki i na kopie zapasowe: <strong>R2 → bucket → Settings → Delete Bucket</strong>. Bucket musi być wcześniej pusty (<strong>Empty Bucket</strong>, w tym samym miejscu). Zostaw bucket z kopiami, jeśli być może zainstalujesz instancję ponownie i zechcesz je przywrócić.</li>
+      <li>W GitHub lub GitLab usuń repozytorium utworzone przez przycisk.</li>
+      <li>W Cloudflare otwórz <strong>My Profile → API Tokens</strong> i usuń token kompilacji instancji, jeśli nic innego go nie używa.</li>
+    </ol>
+    <h3>W Dockerze</h3>
+    <ol>
+      <li>Aby zachować kopie zapasowe, najpierw skopiuj je z folderu, w którym zainstalowano Orqevio: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Jeśli zmieniono <code>BACKUP_DIR</code>, skopiuj zamiast tego tamten folder. Nie trzeba niczego kopiować, jeśli to folder Twojego serwera zamontowany w kontenerze: kopie tam zostaną.</li>
+      <li><code>docker compose down -v</code> usuwa kontenery i wolumen wraz z całą zawartością.</li>
+      <li>Usuń pobrane pliki: <code>docker-compose.yml</code> i <code>.env</code>.</li>
+    </ol>
+
+    <h2 id="costs">Koszty</h2>
+    <p>Orqevio nic nie kosztuje. Korzystając z Dockera, płacisz za swój serwer. Na Cloudflare darmowy plan wystarczy do użytku osobistego:</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Zasób</th><th scope="col">Darmowy plan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Żądania</td><td>100 000 dziennie</td></tr>
+          <tr><td>CPU</td><td>10 ms na żądanie; przy zwykłym użyciu 1–5 ms</td></tr>
+          <tr><td>Baza danych</td><td>1 GB na instancję</td></tr>
+          <tr><td>Załączniki (R2)</td><td>10 GB i 1 milion zapisów miesięcznie</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Limity obowiązujące w listopadzie 2026 r. Aktualne sprawdź w dokumentacji Cloudflare.</p>
+  </div>

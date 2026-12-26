@@ -13,7 +13,7 @@ export const ja: Messages = {
 オプション：
   --name <名前>     Orqevioの名前（既定は${defaultName}）。アドレスの一部になります。
   --account <id>    使用するCloudflareアカウント（複数ある場合。CLOUDFLARE_ACCOUNT_IDでも指定可）
-  --lang <コード>   メッセージの言語：en、es、fr、pt、it、de、nl、ja
+  --lang <コード>   メッセージの言語：en、es、fr、pt、it、de、nl、pl、ja、ko、zh-Hans、zh-Hant
   -h, --help        このヘルプを表示
   -v, --version     インストールされるOrqevioのバージョンを表示
 

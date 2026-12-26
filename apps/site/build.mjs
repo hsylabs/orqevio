@@ -2,11 +2,11 @@
 // and its pages in src/pages/<lang>/; every page is put into src/layout.html. English lives
 // at the root (/, /install/, /privacy/) and every other language under /<lang>/, with
 // hreflang links between the versions of a page. Fonts are the app's own, Latin subsets only.
-// Japanese pages get a place to break between their phrases (phrases.mjs).
+// Japanese and Chinese pages get a place to break between their phrases (phrases.mjs).
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
-import { withPhrases } from './phrases.mjs'
+import { PHRASED, withPhrases } from './phrases.mjs'
 
 const here = path.dirname(new URL(import.meta.url).pathname)
 const src = path.join(here, 'src')
@@ -15,15 +15,16 @@ const require = createRequire(import.meta.url)
 
 export const ORIGIN = 'https://orqevio.com'
 /** The languages of Orqevio, in the order of the language list; a language is built once its texts exist. */
-export const LANGUAGES = ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja'].filter((lang) => existsSync(path.join(src, 'i18n', `${lang}.json`)))
+export const LANGUAGES = ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'ja', 'ko', 'zh-Hans', 'zh-Hant'].filter((lang) => existsSync(path.join(src, 'i18n', `${lang}.json`)))
 /** Portuguese is written for Brazil. */
 const TAGS = { pt: 'pt-BR' }
-const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', ja: 'ja_JP' }
+const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', pl: 'pl_PL', ja: 'ja_JP', ko: 'ko_KR', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' }
 /** Each page and where it goes, relative to the language's root. */
 export const PAGES = { home: '', install: 'install/', privacy: 'privacy/', 404: '404.html' }
 
 const tag = (lang) => TAGS[lang] ?? lang
-const base = (lang) => (lang === 'en' ? '' : `/${lang}`)
+// Addresses are written in lowercase: /zh-hans/.
+const base = (lang) => (lang === 'en' ? '' : `/${lang.toLowerCase()}`)
 export const pathOf = (lang, page) => `${base(lang)}/${PAGES[page]}`
 const fileOf = (lang, page) => path.join(dist, pathOf(lang, page).replace(/\/$/, '/index.html'))
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -117,7 +118,7 @@ export function build() {
       )
       mkdirSync(path.dirname(fileOf(lang, page)), { recursive: true })
       // Split before the links say they open a new tab: that is read out, never shown.
-      writeFileSync(fileOf(lang, page), openOutsideInNewTab(lang === 'ja' ? withPhrases(html) : html, escape(texts.newTab)))
+      writeFileSync(fileOf(lang, page), openOutsideInNewTab(PHRASED.includes(lang) ? withPhrases(html, lang) : html, escape(texts.newTab)))
     }
   }
 

@@ -16,7 +16,7 @@ beforeAll(() => {
 
 describe('the public website', () => {
   it('is built in all eight languages of Orqevio, English at the root', () => {
-    expect(LANGUAGES).toEqual(['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja'])
+    expect(LANGUAGES).toEqual(['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'ja', 'ko', 'zh-Hans', 'zh-Hant'])
     expect(fileOf('en', 'install')).toBe('install/index.html')
     expect(fileOf('ja', 'privacy')).toBe('ja/privacy/index.html')
   })
@@ -126,10 +126,10 @@ describe('the public website', () => {
     }
   })
 
-  it('builds the Japanese pages with a place to break between phrases, and only them', () => {
+  it('builds the Japanese and Chinese pages with a place to break between phrases, and only them', () => {
     for (const { lang, file } of pages) {
       const html = read(file)
-      if (lang !== 'ja') {
+      if (lang !== 'ja' && !lang.startsWith('zh')) {
         expect(html, file).not.toContain('<wbr>')
         continue
       }

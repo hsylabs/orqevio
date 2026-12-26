@@ -5,9 +5,16 @@ describe('locales', () => {
   it('matches browser language tags to the closest available language', () => {
     expect(matchLocale(['es-ES', 'en'], LOCALES)).toBe('es')
     expect(matchLocale(['pt-BR'], LOCALES)).toBe('pt')
-    expect(matchLocale(['zh-CN', 'ja-JP'], LOCALES)).toBe('ja')
-    expect(matchLocale(['ZH_tw'], LOCALES)).toBeNull()
+    expect(matchLocale(['sv-SE', 'ja-JP'], LOCALES)).toBe('ja')
+    expect(matchLocale(['sv'], LOCALES)).toBeNull()
     expect(matchLocale(['fr-CA'], ['en', 'es'])).toBeNull()
+  })
+
+  it('tells the two ways of writing Chinese apart, by script or else by region', () => {
+    for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-HK', 'ZH_cn']) expect(matchLocale([tag], LOCALES), tag).toBe('zh-Hans')
+    for (const tag of ['zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-CN', 'ZH_tw']) expect(matchLocale([tag], LOCALES), tag).toBe('zh-Hant')
+    expect(matchLocale(['ko-KR'], LOCALES)).toBe('ko')
+    expect(matchLocale(['pl'], LOCALES)).toBe('pl')
   })
 
   it('recognises only the languages Orqevio speaks', () => {

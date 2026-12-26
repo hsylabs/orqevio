@@ -46,7 +46,8 @@ i18next picks the form with `Intl.PluralRules`. Give every form the language has
 | --- | --- |
 | en, de, nl | `_one`, `_other` |
 | es, fr, it, pt | `_one`, `_many`, `_other` (`_many` is for exact millions; usually the same text as `_other`) |
-| ja | `_other` |
+| ja, ko, zh-Hans, zh-Hant | `_other` |
+| pl | `_one`, `_few`, `_many`, `_other` |
 
 A missing form shows the key instead of the text.
 
@@ -63,6 +64,12 @@ A missing form shows the key instead of the text.
 - **Dutch**: informal *je*/*jij*. Quotes ‘ ’ for short names, “ ” for longer text.
 - **Japanese**: polite です/ます form, no spaces between words, full-width punctuation (、。),
   quotes 「 」. Keep product and protocol names (Orqevio, MCP, OAuth, Markdown) in Latin script.
+- **Polish**: informal *ty*. Quotes „ ”. Past tense shows gender, so activity lines name the
+  author first («{{actor}}: utworzono…»).
+- **Korean**: 해요체, noun labels on buttons and menus. No particle after an inserted value
+  whose ending it would depend on.
+- **Chinese**: `zh-Hans` as written in mainland China, `zh-Hant` as in Taiwan, each with its own
+  words (页面 / 頁面, 项目 / 專案). Full-width punctuation; 「 」 in `zh-Hant`.
 - Keep product words consistent:
 
 | English | es | fr | it | pt | de | nl | ja |
@@ -86,6 +93,26 @@ A missing form shows the key instead of the text.
 | agent · token | agente · token | agent · jeton | agente · token | agente · token | Agent · Token | agent · token | エージェント · トークン |
 | archive · restore | archivar · restaurar | archiver · restaurer | archiviare · ripristinare | arquivar · restaurar | archivieren · wiederherstellen | archiveren · herstellen | アーカイブ · 復元 |
 | Settings | Ajustes | Paramètres | Impostazioni | Configurações | Einstellungen | Instellingen | 設定 |
+
+| English | pl | ko | zh-Hans | zh-Hant |
+| --- | --- | --- | --- | --- |
+| workspace | przestrzeń robocza | 워크스페이스 | 工作区 | 工作區 |
+| project | projekt | 프로젝트 | 项目 | 專案 |
+| board | tablica | 보드 | 看板 | 看板 |
+| column | kolumna | 열 | 列 | 欄位 |
+| card | karta | 카드 | 卡片 | 卡片 |
+| label | etykieta | 라벨 | 标签 | 標籤 |
+| checklist | lista kontrolna | 체크리스트 | 清单 | 檢查清單 |
+| page · document | strona · dokument | 페이지 · 문서 | 页面 · 文档 | 頁面 · 文件 |
+| vault | sejf | 보관함 | 保险库 | 保險庫 |
+| master password | hasło główne | 마스터 비밀번호 | 主密码 | 主密碼 |
+| recovery key | klucz odzyskiwania | 복구 키 | 恢复密钥 | 復原金鑰 |
+| access key | klucz dostępu | 액세스 키 | 访问密钥 | 存取金鑰 |
+| setup code | kod konfiguracyjny | 초기 설정 코드 | 设置码 | 設定碼 |
+| copy (an installation) | instancja | 인스턴스 | 实例 | 站台 |
+| agent · token | agent · token | 에이전트 · 토큰 | 智能体 · 令牌 | 代理程式 · 權杖 |
+| archive · restore | archiwizuj · przywróć | 아카이브 · 복원 | 归档 · 恢复 | 封存 · 還原 |
+| Settings | Ustawienia | 설정 | 设置 | 設定 |
 
 Every language except English and Spanish was translated with care but without a native
 speaker yet; reviews by native speakers are welcome.
