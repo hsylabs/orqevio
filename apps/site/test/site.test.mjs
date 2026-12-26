@@ -105,7 +105,7 @@ describe('the public website', () => {
       'npx create-orqevio@latest recover',
       'npx create-orqevio@latest uninstall',
       'docker compose down -v',
-      'docker compose cp app:/data/backups ./orqevio-backups',
+      'docker compose cp app:/data/backups ../orqevio-backups',
       'docker compose exec app node dist/cli.js reset-access',
       'docker compose exec app node dist/cli.js backup /data/backup.db',
       'docker compose cp app:/data/uploads',

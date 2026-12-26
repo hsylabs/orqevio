@@ -104,21 +104,21 @@
     <p><strong>Settings → Uninstall Orqevio</strong> deletes everything for good: workspaces, documents, attachments, the vault and your agents’ access. You confirm with your access key and by typing the copy’s name. Then the copy shows how to remove what’s left.</p>
     <p class="note"><strong>First, take what you want to keep.</strong> <strong>Settings → Export your data</strong> downloads a ZIP; the vault has its own encrypted export.</p>
     <h3>Installed with a command</h3>
-    <p>From your computer, <code>npx create-orqevio@latest uninstall</code> does it all, without going through Settings: it asks you to type the copy’s name and whether to delete the backups too and, if attachments are left, asks for your copy’s address to empty it first. Add <code>--name &lt;name&gt;</code> if your copy isn’t called <code>orqevio</code>.</p>
+    <p>From your computer, <code>npx create-orqevio@latest uninstall</code> does it all, without going through Settings: it asks whether to delete the backups too, has you type the copy’s name and, if its buckets still hold files, asks for your copy’s address to empty them first. Add <code>--name &lt;name&gt;</code> if your copy isn’t called <code>orqevio</code>.</p>
     <h3>Installed with the button</h3>
     <p>In this order:</p>
     <ol>
-      <li>In your copy, <strong>Settings → Uninstall Orqevio</strong>: it deletes your data and attachments, and lets you keep or delete the backups.</li>
+      <li>In your copy, <strong>Settings → Uninstall Orqevio</strong>: it deletes your data and attachments, and lets you keep or delete the backups. It then shows what is left, with the names of its Worker and buckets.</li>
       <li>In Cloudflare, delete the Worker: <strong>Workers &amp; Pages → your Worker → Settings → Delete</strong>.</li>
-      <li>Delete its two R2 buckets, for attachments and for backups (<code>orqevio-uploads</code> and <code>orqevio-backups</code> unless you renamed them): <strong>R2 → bucket → Settings → Delete Bucket</strong>. A bucket has to be empty first (<strong>Empty Bucket</strong>, in the same place). Keep the backups one if you may restore them in another copy.</li>
+      <li>Delete the two R2 buckets that screen names, for attachments and for backups: <strong>R2 → bucket → Settings → Delete Bucket</strong>. A bucket has to be empty first (<strong>Empty Bucket</strong>, in the same place). Keep the backups one if you may install a copy again and restore them.</li>
       <li>In GitHub or GitLab, delete the repository the button created.</li>
       <li>In Cloudflare, <strong>My Profile → API Tokens</strong>: delete its build token, if nothing else uses it.</li>
     </ol>
     <h3>With Docker</h3>
     <ol>
-      <li>To keep the backups, copy them out first: <code>docker compose cp app:/data/backups ./orqevio-backups</code></li>
+      <li>To keep the backups, first copy them out of the folder you installed in: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (if you set <code>BACKUP_DIR</code> to a folder of your own, they stay there)</li>
       <li><code>docker compose down -v</code> deletes the containers and the volume, with everything in it.</li>
-      <li>Delete the folder where you installed it.</li>
+      <li>Delete the files you downloaded, <code>docker-compose.yml</code> and <code>.env</code>.</li>
     </ol>
 
     <h2 id="costs">Costs</h2>

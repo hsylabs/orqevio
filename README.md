@@ -343,22 +343,23 @@ First, take what you want to keep: **Settings → Export your data** downloads a
 
 | Installation | What's left, and how to remove it |
 | --- | --- |
-| Command (Cloudflare) | The Worker and its R2 bucket: `npx create-orqevio@latest uninstall` (with `--name <name>` if it isn't `orqevio`) |
+| Command (Cloudflare) | The Worker and its R2 buckets: `npx create-orqevio@latest uninstall` (with `--name <name>` if it isn't `orqevio`) |
 | Button (Cloudflare) | The Worker, its R2 buckets, the repository and the build token: [in this order](#copies-installed-with-the-button) |
-| Docker | The containers and the `orqevio-data` volume: `docker compose down -v`; then the folder where you installed it. That volume holds the backups too: to keep them, run `docker compose cp app:/data/backups ./orqevio-backups` first |
+| Docker | The containers and the `orqevio-data` volume: `docker compose down -v`; then the folder where you installed it. By default that volume holds the backups too: to keep them, first run `docker compose cp app:/data/backups ../orqevio-backups`, which puts them outside that folder |
 | From source | The `DATA_DIR` folder, once the server is stopped |
 
 ### Copies installed with the button
 
-1. In your copy, **Settings → Uninstall Orqevio**: it deletes your data and attachments, and lets you keep or delete the backups.
+1. In your copy, **Settings → Uninstall Orqevio**: it deletes your data and attachments, and lets you keep or delete the backups. It then shows what is left, with the names of its Worker and buckets.
 2. In Cloudflare, delete the Worker: **Workers & Pages → your Worker → Settings → Delete**.
-3. Delete its two R2 buckets, for attachments and for backups (`orqevio-uploads` and `orqevio-backups` unless you renamed them): **R2 → bucket → Settings → Delete Bucket**. A bucket has to be empty first (**Empty Bucket**, in the same place). Keep the backups one if you may restore them in another copy.
+3. Delete the two R2 buckets that screen names, for attachments and for backups: **R2 → bucket → Settings → Delete Bucket**. A bucket has to be empty first (**Empty Bucket**, in the same place). Keep the backups one if you may install a copy again and restore them.
 4. In GitHub or GitLab, delete the repository the button created.
 5. In Cloudflare, **My Profile → API Tokens**: delete its build token, if nothing else uses it.
 
 ### Copies installed with the command
 
 **In one step.** `npx create-orqevio@latest uninstall` does both steps from your computer, without going through the app:
+- It asks whether to delete the backups too: unless you answer yes, their bucket is kept.
 - It asks you to type the copy's name.
 - It deletes the bucket and, after it, the Worker with all its data.
 - Cloudflare only deletes empty buckets. If yours still holds attachments, the installer asks for your copy's address and has the copy delete its data first, as the button does. It authorizes the copy from your Cloudflare account with a one-time token (a Worker secret that expires in 15 minutes), so your access key isn't needed, and a copy in another account, even one with the same name, can't be erased by mistake.
