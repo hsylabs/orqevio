@@ -1,3 +1,4 @@
+import { intlLocale } from '../../../lib/intl-locale'
 import type { Node as PMNode } from '@tiptap/pm/model'
 import { TableMap } from '@tiptap/pm/tables'
 
@@ -206,7 +207,7 @@ function format(locale: string, value: number, decimals: number) {
   const digits = Math.min(decimals, 6)
   const key = `${locale}:${digits}`
   let formatter = formats.get(key)
-  if (!formatter) formats.set(key, (formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: digits })))
+  if (!formatter) formats.set(key, (formatter = new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: digits })))
   return formatter.format(Object.is(value, -0) ? 0 : value)
 }
 

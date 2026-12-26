@@ -195,8 +195,8 @@ const NO_YEAR = /^(\d{1,2})\/(\d{1,2})$/
 
 function named(text: string, thisYear: number): Day | null {
   // «5-mar-2026» as «5 mar 2026».
-  // Thai may name the era before the year.
-  const spaced = text.replace(/(\d)-(?=\p{L})/gu, '$1 ').replace(/(\p{L}\.?)-(?=\d)/gu, '$1 ').replace(/\s(?:พ\.ศ\.|พุทธศักราช)(?=\s*\d)/u, '')
+  // Thai may name the era before the year, Buddhist or common: «พ.ศ. 2569», «ค.ศ. 2026».
+  const spaced = text.replace(/(\d)-(?=\p{L})/gu, '$1 ').replace(/(\p{L}\.?)-(?=\d)/gu, '$1 ').replace(/\s(?:พ\.ศ\.|พุทธศักราช|ค\.ศ\.|คริสต์ศักราช)(?=\s*\d)/u, '')
   const said = plain(spaced).replace(/(\d)(?:er|º|°|ª|st|nd|rd|th)(?![\p{L}])/gu, '$1')
   for (const { pattern, month, buddhist } of dateTemplates()) {
     const groups = pattern.exec(said)?.groups

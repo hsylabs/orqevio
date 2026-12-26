@@ -26,7 +26,7 @@ describe('a date written in a cell', () => {
   })
 
   it('is read with the years of the Buddhist era, as Thai writes them', () => {
-    for (const said of ['5 มีนาคม 2569', '5 มี.ค. 2569', 'วันพฤหัสบดีที่ 5 มีนาคม พ.ศ. 2569', '5 มีนาคม พุทธศักราช 2569', '5 มีนาคม 2026', '5/3/2569', '5/3/69', '5/3/26', '2569-03-05']) {
+    for (const said of ['5 มีนาคม 2569', '5 มี.ค. 2569', 'วันพฤหัสบดีที่ 5 มีนาคม พ.ศ. 2569', '5 มีนาคม พุทธศักราช 2569', '5 มีนาคม 2026', '5 มีนาคม ค.ศ. 2026', 'วันพฤหัสบดีที่ 5 มีนาคม ค.ศ. 2026', '5/3/2569', '5/3/69', '5/3/26', '2569-03-05']) {
       expect(dayOf(said, 'dmy', 2026, true), said).toEqual(march(5))
     }
     // Elsewhere the year is the one written.

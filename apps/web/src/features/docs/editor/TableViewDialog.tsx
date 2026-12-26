@@ -5,6 +5,7 @@ import { Button } from '../../../components/ui/Button'
 import { Dialog } from '../../../components/ui/Dialog'
 import { Segmented } from '../../../components/ui/Segmented'
 import { currentLocale } from '../../../i18n'
+import { intlLocale } from '../../../lib/intl-locale'
 import { cn } from '../../../lib/cn'
 import { choicesOf } from './table-totals'
 import { type Column, type Sort, type TableData, columnsIn, countedOf, filteredRows, monthKey, monthsIn, sortedRows } from './table-view'
@@ -14,7 +15,7 @@ type Tab = 'rows' | 'months' | 'calendar'
 
 const capitalized = (text: string, locale: string) => text.charAt(0).toLocaleUpperCase(locale) + text.slice(1)
 /** «Marzo de 2026», from «2026-03». */
-const monthName = (month: string, locale: string) => capitalized(new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1)), locale)
+const monthName = (month: string, locale: string) => capitalized(new Intl.DateTimeFormat(intlLocale(locale), { month: 'long', year: 'numeric' }).format(new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1)), locale)
 
 /**
  * A table of the page sorted, filtered, added up by month or on a calendar. Only what is seen
@@ -247,8 +248,8 @@ function Calendar({ date, start, rows, label, detail }: { date: Column; start: s
     setChosen(monthKey({ year: next.getFullYear(), month: next.getMonth() + 1, day: 1 }))
     setPressed(null)
   }
-  const dayText = (day: number) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }).format(new Date(year, index, day))
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+  const dayText = (day: number) => new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long' }).format(new Date(year, index, day))
+  const weekday = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'short' })
 
   return (
     <div>

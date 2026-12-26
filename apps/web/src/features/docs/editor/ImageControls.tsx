@@ -5,6 +5,7 @@ import { Captions, ImageUpscale } from 'lucide-react'
 import { type ComponentProps, type KeyboardEvent, useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { reading, readingSign } from '../../../lib/direction'
+import { intlLocale } from '../../../lib/intl-locale'
 import { cn } from '../../../lib/cn'
 import { isConverting } from '../../../lib/ime'
 import { setImageCaption, setImageWidth } from './image'
@@ -137,7 +138,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
     const viewTop = Math.max(0, scroller.current?.getBoundingClientRect().top ?? 0) + GAP
     const top = Math.min(Math.max(box.top - height - GAP, viewTop), box.bottom - height)
     const width = (image!.attrs.width as string | null) ?? null
-    const percent = new Intl.NumberFormat(i18n.language, { style: 'percent' })
+    const percent = new Intl.NumberFormat(intlLocale(i18n.language), { style: 'percent' })
 
     /** Back to the editor, its cursor or selection as it was: a cursor next to the image stays a cursor. */
     function back() {

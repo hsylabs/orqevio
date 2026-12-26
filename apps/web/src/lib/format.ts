@@ -1,4 +1,5 @@
 import { differenceInCalendarDays } from 'date-fns'
+import { intlLocale } from './intl-locale'
 import { t } from 'i18next'
 import { currentLocale } from '../i18n'
 
@@ -20,7 +21,7 @@ const UNITS: Array<[Intl.RelativeTimeFormatUnit, number]> = [
 export function relativeTime(iso: string) {
   const seconds = (new Date(iso).getTime() - Date.now()) / 1000
   if (Math.abs(seconds) < 45) return t('time.justNow')
-  const format = new Intl.RelativeTimeFormat(currentLocale(), { numeric: 'auto' })
+  const format = new Intl.RelativeTimeFormat(intlLocale(currentLocale()), { numeric: 'auto' })
   const [unit, size] = UNITS.find(([, size]) => Math.abs(seconds) >= size) ?? ['second', 1]
   return format.format(Math.round(seconds / size), unit)
 }
@@ -29,7 +30,7 @@ export function relativeTime(iso: string) {
 export function shortDate(iso: string) {
   const date = new Date(iso)
   const thisYear = date.getFullYear() === new Date().getFullYear()
-  return new Intl.DateTimeFormat(currentLocale(), { day: 'numeric', month: 'short', ...(thisYear ? {} : { year: 'numeric' }) }).format(date)
+  return new Intl.DateTimeFormat(intlLocale(currentLocale()), { day: 'numeric', month: 'short', ...(thisYear ? {} : { year: 'numeric' }) }).format(date)
 }
 
 /**
@@ -37,12 +38,12 @@ export function shortDate(iso: string) {
  * time as the language writes it (no "03:12 AM" in English, "03:12" in German).
  */
 export function dateTime(iso: string) {
-  return new Intl.DateTimeFormat(currentLocale(), { dateStyle: 'full', timeStyle: 'short' }).format(new Date(iso))
+  return new Intl.DateTimeFormat(intlLocale(currentLocale()), { dateStyle: 'full', timeStyle: 'short' }).format(new Date(iso))
 }
 
 /** "Friday, November 13" */
 export function longDate(date = new Date()) {
-  return new Intl.DateTimeFormat(currentLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(date)
+  return new Intl.DateTimeFormat(intlLocale(currentLocale()), { weekday: 'long', day: 'numeric', month: 'long' }).format(date)
 }
 
 export type DueState = 'overdue' | 'today' | 'soon' | 'later'
@@ -92,7 +93,8 @@ function firstCharacter(text: string) {
 
 /** In capitals, unless that makes it more than one character (ß would become SS). */
 function capital(character: string) {
-  const upper = character.toUpperCase()
+  // As the app's language does it: Turkish capitalises «i» as «İ».
+  const upper = character.toLocaleUpperCase(currentLocale())
   return [...upper].length === [...character].length ? upper : character
 }
 
@@ -111,12 +113,12 @@ export function initials(name: string) {
 export function bytes(n: number) {
   const [unit, value, digits] =
     n < 1024 ? ['byte', n, 0] : n < 1024 * 1024 ? ['kilobyte', n / 1024, 0] : n < 1024 ** 3 ? ['megabyte', n / 1024 / 1024, 1] : ['gigabyte', n / 1024 ** 3, 1]
-  return new Intl.NumberFormat(currentLocale(), { style: 'unit', unit, unitDisplay: unit === 'byte' ? 'narrow' : 'short', maximumFractionDigits: digits as number }).format(
+  return new Intl.NumberFormat(intlLocale(currentLocale()), { style: 'unit', unit, unitDisplay: unit === 'byte' ? 'narrow' : 'short', maximumFractionDigits: digits as number }).format(
     value as number,
   )
 }
 
-export const formatNumber = (n: number) => new Intl.NumberFormat(currentLocale()).format(n)
+export const formatNumber = (n: number) => new Intl.NumberFormat(intlLocale(currentLocale())).format(n)
 
 /** "a, b and c" */
-export const formatList = (items: string[]) => new Intl.ListFormat(currentLocale(), { type: 'conjunction' }).format(items)
+export const formatList = (items: string[]) => new Intl.ListFormat(intlLocale(currentLocale()), { type: 'conjunction' }).format(items)
