@@ -86,13 +86,14 @@ export function toHistoryEntryDTO(row: Row, withBodies: boolean): HistoryEntryDT
 const isLimited = (actor: Actor) => actor.kind === 'agent' && actor.projects !== null
 
 /**
- * The details of an activity entry without page titles for a token that can't read documents, and
- * with none at all for one limited to some projects: they may name things of the others.
+ * An entry of a card's or a page's recent activity without page titles for a token that can't
+ * read documents. For one limited to some projects, without details and under the name it has
+ * now: what it was called or held before may belong to the others.
  */
-export function readableMeta<M extends Record<string, unknown>>(actor: Actor, meta: M): M {
-  if (isLimited(actor)) return {} as M
-  if (hasScope(actor, 'docs:read') || !('page' in meta)) return meta
-  return Object.fromEntries(Object.entries(meta).filter(([key]) => key !== 'page')) as M
+export function readableActivity<E extends { summary: string; meta: Record<string, unknown> }>(actor: Actor, entry: E, name: string): E {
+  if (isLimited(actor)) return { ...entry, summary: name, meta: {} }
+  if (hasScope(actor, 'docs:read') || !('page' in entry.meta)) return entry
+  return { ...entry, meta: Object.fromEntries(Object.entries(entry.meta).filter(([key]) => key !== 'page')) }
 }
 
 /**

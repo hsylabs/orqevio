@@ -35,7 +35,7 @@ import type { Access } from './access'
 import type { ActivityService } from './activity'
 import { toAttachmentDTO } from './attachments'
 import type { Deps } from './deps'
-import { type Change, type HistoryService, readableMeta } from './history'
+import { type Change, type HistoryService, readableActivity } from './history'
 import type { TrashService } from './trash'
 import { indexIn, positionAt } from './ordering'
 
@@ -205,8 +205,8 @@ export class CardService {
       pages: [...linked.values()],
       attachmentList: files.map(toAttachmentDTO),
       commentCount: summary!.comments,
-      // Not even the titles of pages the actor can't read; no details for an agent limited to some projects.
-      activity: history.map((entry) => ({ ...entry, meta: readableMeta(actor, entry.meta) })),
+      // Not even the titles of pages the actor can't read; no details or earlier titles for an agent limited to some projects.
+      activity: history.map((entry) => readableActivity(actor, entry, card.title)),
     }
   }
 

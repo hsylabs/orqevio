@@ -176,13 +176,16 @@ describe('an access limited to some projects', () => {
     expect((await owner.get(`/api/pages/${mentioning.id}`)).body.cards).toEqual([])
 
     // A card that came from the other project says nothing of where it was.
-    const moved = await made(`/api/columns/${other.column}/cards`, { title: 'Viajera' })
+    const moved = await made(`/api/columns/${other.column}/cards`, { title: 'Nombre Fuera' })
+    await owner.patch(`/api/cards/${moved.id}`, { title: 'Viajera' })
     await made(`/api/boards/${other.board}/labels`, { name: 'x', color: 'tomato' })
     await owner.patch(`/api/cards/${moved.id}`, { labelIds: [other.label] })
     expect((await owner.post(`/api/cards/${moved.id}/move`, { columnId: mine.column, index: 0 })).status).toBe(200)
     const card2 = (await api.get(`/api/cards/${moved.id}`)).body
-    for (const gone of ['Tablero Fuera', 'Etiqueta Fuera']) expect(JSON.stringify(card2)).not.toContain(gone)
+    for (const gone of ['Tablero Fuera', 'Etiqueta Fuera', 'Nombre Fuera']) expect(JSON.stringify(card2)).not.toContain(gone)
     expect((card2.activity as Array<{ meta: object }>).map((e) => e.meta)).toEqual(card2.activity.map(() => ({})))
+    // Under its name of today, not those it had elsewhere.
+    expect((card2.activity as Array<{ summary: string }>).map((e) => e.summary)).toEqual(card2.activity.map(() => card2.title))
     // Its history, with what it was elsewhere, is not for this access at all.
     for (const url of [`/api/cards/${moved.id}/history`, `/api/pages/${mine.page}/history`]) {
       expect((await api.get(url)).body.error.code).toBe('history_limited')
