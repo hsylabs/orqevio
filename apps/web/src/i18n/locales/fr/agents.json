@@ -118,10 +118,10 @@
     "expired": "A expiré le",
     "projects": {
       "all": "Tous les projets",
-      "noneLeft": "Ses projets n’y sont plus : il ne voit rien.",
+      "noneLeft": "Ses projets n’y sont plus : il ne voit rien.",
       "change": "Modifier",
-      "changeOf": "Modifier les projets de « {{name}} »",
-      "title": "Projets de « {{name}} »",
+      "changeOf": "Modifier les projets de « {{name}} »",
+      "title": "Projets de « {{name}} »",
       "saved": "Projets mis à jour",
       "noCreate": "Ne crée pas de projets"
     }
