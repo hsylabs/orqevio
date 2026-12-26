@@ -34,6 +34,8 @@ import { SuggestionMenu } from './SuggestionMenu'
 import { TableControls } from './TableControls'
 import { TableTotals } from './table-totals'
 import { TableTotalsMenu } from './TableTotalsMenu'
+import { TableViewDialog } from './TableViewDialog'
+import { type TableData, tableData } from './table-view'
 import { type MenuItem, createSuggestionStore } from './suggestion-store'
 import '../../../styles/editor.css'
 
@@ -197,6 +199,8 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
   const fileInput = useRef<HTMLInputElement>(null)
   /** The «/» menu's «Date» is asking which day. */
   const [pickingDate, setPickingDate] = useState(false)
+  /** The table being looked at sorted, filtered or by month: as it was when asked for. */
+  const [viewed, setViewed] = useState<TableData | null>(null)
   const pendingUploadKind = useRef<keyof typeof PICKED>('image')
   /** The video and audio uploaded here, played before the list of attachments has them. */
   const uploaded = useRef(new Map<string, Shown>())
@@ -521,11 +525,17 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
     if (editor && !editor.isDestroyed) setPlayable(editor.view, new Map([...playable(attachments ?? []), ...uploaded.current]))
   }, [editor, attachments])
 
+  function viewTable(pos: number) {
+    const table = editor?.state.doc.nodeAt(pos)
+    if (table?.type.spec.tableRole === 'table') setViewed(tableData(table))
+  }
+
   return (
     <div className={cn('relative', className)}>
       <EditorContent editor={editor} />
       {editor && <FormatMenu editor={editor} />}
-      {editor && <TableControls editor={editor} />}
+      {editor && <TableControls editor={editor} onView={viewTable} />}
+      {viewed && <TableViewDialog data={viewed} scope={upload?.type === 'page' ? upload.id : ''} onClose={() => setViewed(null)} />}
       {editor && upload?.type === 'page' && <TableTotalsMenu editor={editor} />}
       {editor && <CodeControls editor={editor} />}
       {editor && <CalloutControls editor={editor} />}

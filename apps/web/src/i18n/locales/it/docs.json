@@ -325,6 +325,30 @@
         "label": "Calcolo di «{{column}}»: {{shown}}",
         "menu": "Calcolo di «{{column}}»",
         "column": "colonna {{n}}"
+      },
+      "view": {
+        "open": "Visualizza, ordina e filtra",
+        "title": "Visualizza la tabella",
+        "description": "Cambia solo la vista: la pagina resta com’è.",
+        "as": "Vista",
+        "rows": "Righe",
+        "months": "Per mese",
+        "calendar": "Calendario",
+        "search": "Filtra le righe…",
+        "dateColumn": "Colonna data",
+        "month": "Mese",
+        "allMonths": "Tutti i mesi",
+        "noDate": "Senza data",
+        "sortBy": "Ordina per «{{column}}»",
+        "empty": "Nessuna riga corrisponde.",
+        "previousMonth": "Mese precedente",
+        "nextMonth": "Mese successivo",
+        "shown_one": "{{shown}} di {{count}} riga",
+        "shown_many": "{{shown}} di {{count}} righe",
+        "shown_other": "{{shown}} di {{count}} righe",
+        "day_one": "{{day}}: {{count}} riga",
+        "day_many": "{{day}}: {{count}} righe",
+        "day_other": "{{day}}: {{count}} righe"
       }
     },
     "block": {

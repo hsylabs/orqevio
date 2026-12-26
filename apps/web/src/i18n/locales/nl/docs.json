@@ -323,6 +323,28 @@
         "label": "Berekening voor ‘{{column}}’: {{shown}}",
         "menu": "Berekening voor ‘{{column}}’",
         "column": "kolom {{n}}"
+      },
+      "view": {
+        "open": "Bekijken, sorteren en filteren",
+        "title": "Tabel bekijken",
+        "description": "Alleen de weergave verandert: de pagina blijft zoals ze is.",
+        "as": "Weergave",
+        "rows": "Rijen",
+        "months": "Per maand",
+        "calendar": "Kalender",
+        "search": "Rijen filteren…",
+        "dateColumn": "Datumkolom",
+        "month": "Maand",
+        "allMonths": "Alle maanden",
+        "noDate": "Zonder datum",
+        "sortBy": "Sorteren op ‘{{column}}’",
+        "empty": "Geen rij komt overeen.",
+        "previousMonth": "Vorige maand",
+        "nextMonth": "Volgende maand",
+        "shown_one": "{{shown}} van {{count}} rij",
+        "shown_other": "{{shown}} van {{count}} rijen",
+        "day_one": "{{day}}: {{count}} rij",
+        "day_other": "{{day}}: {{count}} rijen"
       }
     },
     "block": {

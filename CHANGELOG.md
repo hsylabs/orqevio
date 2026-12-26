@@ -7,6 +7,7 @@ To update your copy, see [Updates](README.md#updates) in the README.
 ## [Unreleased]
 
 ### Added
+- **A table, seen in other ways.** **View, sort and filter**, in a table's menu, opens it in a window where you can sort by any column, search its rows and, when a column holds dates, filter by month, see each month's totals or lay the rows on a calendar. Dates are read as each language of the app writes them (`2026-03-05`, `5/3/2026`, «5 de marzo de 2026»…). Only the view changes: the page keeps the same Markdown table.
 - **A section for general documentation.** A project can be marked as general documentation, when it is created or from its menu and settings: the sidebar then lists it under **Documentation**, above **Projects**. In every other way it is a project like any other, and its boards and pages stay as they were.
   - Each section is ordered on its own by dragging.
   - Agents: `list_projects` says which projects are documentation, and `create_project` takes `documentation`. The REST API has `documentation` on projects, and so does the ZIP export (`tasks.json`).
