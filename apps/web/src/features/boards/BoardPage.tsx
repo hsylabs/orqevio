@@ -7,15 +7,15 @@ import {
   type DragOverEvent,
   DragOverlay,
   type DragStartEvent,
+  type DroppableContainer,
   MeasuringStrategy,
-  getFirstCollision,
   type KeyboardCoordinateGetter,
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
+  type UniqueIdentifier,
   closestCenter,
   pointerWithin,
-  rectIntersection,
   useSensor,
   useSensors,
 } from '@dnd-kit/core'
@@ -59,6 +59,23 @@ interface Filter {
 const NO_FILTER: Filter = { text: '', labels: [], due: 'all', hideCompleted: false }
 
 type DragMessage = 'picked' | 'over' | 'outside' | 'dropped' | 'droppedOutside' | 'cancelled'
+
+/** The column level with a point across the board: the one it is over, else the nearest. */
+function columnAt(x: number, containers: DroppableContainer[], rects: Parameters<CollisionDetection>[0]['droppableRects']) {
+  let nearest: UniqueIdentifier | null = null
+  let distance = Infinity
+  for (const container of containers) {
+    if (container.data.current?.type !== 'column') continue
+    const rect = rects.get(container.id)
+    if (!rect) continue
+    const away = Math.max(rect.left - x, x - rect.right, 0)
+    if (away < distance) {
+      nearest = container.id
+      distance = away
+    }
+  }
+  return nearest
+}
 
 const announcementsFor = (say: (id: string | number, message: DragMessage) => string | undefined): Announcements => ({
   onDragStart: ({ active }) => say(active.id, 'picked'),
@@ -174,40 +191,25 @@ export function BoardPage() {
     [items],
   )
 
-  // Collision strategy for multiple sortable containers (after dnd-kit's reference example):
-  // prefer cards inside the hovered column and keep the last target while layouts settle,
-  // which avoids oscillation right after a card changes column.
-  const lastOverId = useRef<string | null>(null)
-  const recentlyMoved = useRef(false)
+  // The column is never told by how far down the drag is: a card changes the height of the column
+  // it enters and of the one it leaves, and a choice that depends on height can send it straight
+  // back, over and over, until React gives up (#185). A mouse or a finger says which one by the
+  // pointer's place across the board; the keyboard, by the arrows pressed.
   const collision: CollisionDetection = useCallback((args) => {
     if (args.active.data.current?.type === 'column') {
       return closestCenter({ ...args, droppableContainers: args.droppableContainers.filter((c) => c.data.current?.type === 'column') })
     }
-    const pointerHits = pointerWithin(args)
-    const hits = pointerHits.length > 0 ? pointerHits : rectIntersection(args)
-    let overId = getFirstCollision(hits, 'id')
-    if (overId != null) {
-      const columnItems = itemsRef.current[String(overId)]
-      if (columnItems && columnItems.length > 0) {
-        const closest = closestCenter({
-          ...args,
-          droppableContainers: args.droppableContainers.filter((c) => c.id !== overId && columnItems.includes(String(c.id))),
-        })[0]
-        if (closest) overId = closest.id
-      }
-      lastOverId.current = String(overId)
-      return [{ id: overId }]
-    }
-    if (recentlyMoved.current) lastOverId.current = String(args.active.id)
-    return lastOverId.current ? [{ id: lastOverId.current }] : []
+    const active = String(args.active.id)
+    const column = args.pointerCoordinates
+      ? columnAt(args.pointerCoordinates.x, args.droppableContainers, args.droppableRects)
+      : (keyboardColumn.current ?? Object.keys(itemsRef.current).find((col) => itemsRef.current[col]!.includes(active)))
+    if (column == null) return []
+    // In the column, the card under the pointer, else the nearest one; with none, the column itself.
+    const ids = itemsRef.current[String(column)]
+    const cards = args.droppableContainers.filter((c) => c.id !== column && ids?.includes(String(c.id)))
+    const over = pointerWithin({ ...args, droppableContainers: cards })[0] ?? closestCenter({ ...args, droppableContainers: cards })[0]
+    return [{ id: over?.id ?? column }]
   }, [])
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      recentlyMoved.current = false
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [items])
 
   /** What a screen reader hears while dragging: the item, and where it is now. */
   const say = (id: string | number, message: DragMessage) => {
@@ -250,7 +252,6 @@ export function BoardPage() {
         [to]: [...target.slice(0, index), activeId, ...target.slice(index)],
       }
       itemsRef.current = next
-      recentlyMoved.current = true
       return next
     })
   }

@@ -12,6 +12,10 @@ To update your copy, see [Updates](README.md#updates) in the README.
   - Agents: `list_projects` says which projects are documentation, and `create_project` takes `documentation`. The REST API has `documentation` on projects, and so does the ZIP export (`tasks.json`).
   - Existing projects are unchanged.
 
+### Fixed
+- **Moving a card to another column could break the whole screen.** Resting a dragged card where no column is under the pointer, such as just below a short column, could make it jump back and forth between two columns until the app was replaced by «Unexpected Application Error» (React error #185). With a mouse or a finger, the card now goes to the column the pointer is level with, however high or low it is.
+- **A screen that fails to draw or to load now says so in your language**, with a button to reload and the technical details to report, instead of an English error message.
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

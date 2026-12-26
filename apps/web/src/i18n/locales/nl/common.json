@@ -22,6 +22,12 @@
     "cleared": "Klembord gewist",
     "clearFailed": "Het klembord kon niet worden gewist"
   },
+  "crash": {
+    "title": "Er is iets misgegaan",
+    "body": "Dit scherm kon niet worden getoond. Laad de pagina opnieuw om verder te gaan: wat al was opgeslagen, blijft bewaard.",
+    "reload": "Opnieuw laden",
+    "details": "Foutdetails"
+  },
   "notFound": {
     "title": "Hier is niets te vinden",
     "body": "De pagina bestaat niet of je hebt er geen toegang toe."
