@@ -126,7 +126,7 @@
     </ol>
     <h3>Dockerの場合</h3>
     <ol>
-      <li>バックアップを残す場合は、先にインストールしたフォルダーの外へコピーします：<code>docker compose cp app:/data/backups ../orqevio-backups</code>（<code>BACKUP_DIR</code>に自分のフォルダーを指定した場合は、そこに残ります）</li>
+      <li>バックアップを残す場合は、先にインストールしたフォルダーの外へコピーします：<code>docker compose cp app:/data/backups ../orqevio-backups</code>。<code>BACKUP_DIR</code>を変更した場合は、そのフォルダーをコピーします。サーバーのフォルダーをコンテナにマウントして指定しているなら、バックアップはそこに残るため、コピーは不要です。</li>
       <li><code>docker compose down -v</code>で、コンテナーとボリュームを中身ごと削除します。</li>
       <li>ダウンロードした<code>docker-compose.yml</code>と<code>.env</code>を削除します。</li>
     </ol>
