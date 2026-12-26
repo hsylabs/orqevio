@@ -111,19 +111,25 @@
     </div>
 
     <h2 id="uninstall">Uninstall</h2>
-    <p><strong>Settings → Uninstall Orqevio</strong> deletes everything for good: workspaces, documents, attachments, the vault and your agents’ access. You confirm with your access key and by typing the copy’s name. Then the copy shows how to remove what’s left:</p>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Installation</th><th scope="col">How to remove the rest</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>With a command</td><td><code>npx create-orqevio@latest uninstall</code> deletes the Worker and its bucket. It can also do everything in one step, without going through Settings: it asks for your copy’s address to empty it first</td></tr>
-          <tr><td>With the button</td><td>The Worker and its R2 bucket, in the Cloudflare dashboard; then the repository the button created</td></tr>
-          <tr><td>With Docker</td><td><code>docker compose down -v</code>, then the folder where you installed it</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p><strong>Settings → Uninstall Orqevio</strong> deletes everything for good: workspaces, documents, attachments, the vault and your agents’ access. You confirm with your access key and by typing the copy’s name. Then the copy shows how to remove what’s left.</p>
+    <p class="note"><strong>First, take what you want to keep.</strong> <strong>Settings → Export your data</strong> downloads a ZIP; the vault has its own encrypted export.</p>
+    <h3>Installed with a command</h3>
+    <p>From your computer, <code>npx create-orqevio@latest uninstall</code> does it all, without going through Settings: it asks whether to delete the backups too, has you type the copy’s name and, if its buckets still hold files, asks for your copy’s address to empty them first. Add <code>--name &lt;name&gt;</code> if your copy isn’t called <code>orqevio</code>.</p>
+    <h3>Installed with the button</h3>
+    <p>In this order:</p>
+    <ol>
+      <li>In your copy, <strong>Settings → Uninstall Orqevio</strong>: it deletes your data and attachments, and lets you keep or delete the backups. It then shows what is left, with the names of its Worker and buckets.</li>
+      <li>In Cloudflare, delete the Worker: <strong>Workers &amp; Pages → your Worker → Settings → Delete</strong>.</li>
+      <li>Delete the two R2 buckets that screen names, for attachments and for backups: <strong>R2 → bucket → Settings → Delete Bucket</strong>. A bucket has to be empty first (<strong>Empty Bucket</strong>, in the same place). Keep the backups one if you may install a copy again and restore them.</li>
+      <li>In GitHub or GitLab, delete the repository the button created.</li>
+      <li>In Cloudflare, <strong>My Profile → API Tokens</strong>: delete its build token, if nothing else uses it.</li>
+    </ol>
+    <h3>With Docker</h3>
+    <ol>
+      <li>To keep the backups, first copy them out of the folder you installed in: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. If you changed <code>BACKUP_DIR</code>, copy that folder instead. There is nothing to copy if it is a folder of your server that you mounted into the container: the backups stay there.</li>
+      <li><code>docker compose down -v</code> deletes the containers and the volume, with everything in it.</li>
+      <li>Delete the files you downloaded, <code>docker-compose.yml</code> and <code>.env</code>.</li>
+    </ol>
 
     <h2 id="costs">Costs</h2>
     <p>Orqevio costs nothing. With Docker you pay for your server. On Cloudflare, the free plan is enough for personal use:</p>

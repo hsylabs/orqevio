@@ -347,16 +347,29 @@ Cada versión tiene número y notas (`CHANGELOG.md`, en inglés, y las releases 
 
 ## Desinstalar
 
+Antes, llévate lo que quieras conservar: **Ajustes → Exportar tus datos** descarga un ZIP, y la bóveda tiene su propia exportación cifrada.
+
 **Ajustes → Desinstalar Orqevio** lo borra todo para siempre: espacios, documentos, adjuntos, la bóveda, los agentes y las sesiones. Lo confirmas con tu clave de acceso y escribiendo el nombre de la copia. Desde ese momento, la copia solo muestra cómo quitar lo que queda, que depende de cómo la instalaste:
 
 | Instalación | Qué queda y cómo quitarlo |
 | --- | --- |
-| Comando (Cloudflare) | El Worker y su bucket de R2: `npx create-orqevio@latest uninstall` (con `--name <nombre>` si no se llama `orqevio`) |
-| Botón (Cloudflare) | El Worker y su bucket de R2, que borras en el panel; después, el repositorio que creó el botón y, si nada más lo usa, su token de compilación |
-| Docker | Los contenedores y el volumen `orqevio-data`: `docker compose down -v`; después, la carpeta donde la instalaste |
+| Comando (Cloudflare) | El Worker y sus buckets de R2: `npx create-orqevio@latest uninstall` (con `--name <nombre>` si no se llama `orqevio`) |
+| Botón (Cloudflare) | El Worker, sus buckets de R2, el repositorio y el token de compilación: [en este orden](#copias-instaladas-con-el-botón) |
+| Docker | Los contenedores y el volumen `orqevio-data`: `docker compose down -v`; después, la carpeta donde la instalaste. Por defecto, ese volumen guarda también las copias de seguridad: para conservarlas, ejecuta antes `docker compose cp app:/data/backups ../orqevio-backups`, que las deja fuera de esa carpeta. Si cambiaste `BACKUP_DIR`, copia esa carpeta, salvo que sea una carpeta de tu servidor que montaste en el contenedor |
 | Desde el código | La carpeta `DATA_DIR`, con el servidor parado |
 
-**En un solo paso, para las copias instaladas con el comando.** `npx create-orqevio@latest uninstall` hace los dos pasos desde tu ordenador, sin pasar por la app:
+### Copias instaladas con el botón
+
+1. En tu copia, **Ajustes → Desinstalar Orqevio**: borra tus datos y adjuntos, y te deja conservar o borrar las copias de seguridad. Después muestra lo que queda, con los nombres de su Worker y sus buckets.
+2. En Cloudflare, borra el Worker: **Workers & Pages → tu Worker → Settings → Delete**.
+3. Borra los dos buckets de R2 que nombra esa pantalla, el de adjuntos y el de copias de seguridad: **R2 → bucket → Settings → Delete Bucket**. Antes, el bucket tiene que estar vacío (**Empty Bucket**, en el mismo sitio). Conserva el de copias si quizá vuelvas a instalarla y quieras restaurarlas.
+4. En GitHub o GitLab, borra el repositorio que creó el botón.
+5. En Cloudflare, **My Profile → API Tokens**: borra su token de compilación, si no lo usa nada más.
+
+### Copias instaladas con el comando
+
+**En un solo paso.** `npx create-orqevio@latest uninstall` hace los dos pasos desde tu ordenador, sin pasar por la app:
+- Pregunta si borrar también las copias de seguridad: si no respondes que sí, su bucket se conserva.
 - Te pide que escribas el nombre de la copia.
 - Borra el bucket y, después, el Worker con todos sus datos.
 - Cloudflare solo borra buckets vacíos. Si el tuyo aún guarda adjuntos, el instalador te pide la dirección de tu copia y le pide que borre antes sus datos, como hace el botón. La autoriza desde tu cuenta de Cloudflare con un token de un solo uso (un secreto del Worker que caduca en 15 minutos): no necesita tu clave de acceso, y una copia de otra cuenta, aunque se llame igual, no se puede borrar por error.
