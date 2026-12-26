@@ -113,7 +113,7 @@ clave de la bóveda ── AES-256-GCM, datos asociados = usuario + id del eleme
 - Las rutas `/api/vault/*` rechazan cualquier petición que lleve un token de agente u OAuth (`Authorization: Bearer …`) antes de leer datos, y el servidor MCP no expone ninguna herramienta de bóveda. Otras credenciales, como las de un proxy inverso que pide contraseña, dejan la petición a tu sesión.
 
 **Agentes**
-- Cada token pertenece a un único espacio y tiene permisos por área: tareas y documentos (sin acceso, lectura, o lectura y escritura). Se muestra una sola vez y se guarda su hash.
+- Cada token pertenece a un único espacio y tiene permisos por área: tareas y documentos (sin acceso, lectura, o lectura y escritura). Llega a todos los proyectos del espacio, o solo a los que elijas. Se muestra una sola vez y se guarda su hash.
 - Cada agente solo ve las herramientas que permite su token. Con **Puede borrar y mover**, que activas o quitas en cada token y conexión, un agente borra lo que puede escribir y mueve tarjetas a otro tablero y archivos a otra tarjeta o página. Lo que borra va a la **papelera**, que solo las personas ven, restauran o vacían, y cualquier cambio suyo se puede deshacer desde el historial.
 - Ningún agente puede vaciar la papelera, borrar nada para siempre, borrar un espacio o la cuenta, ni tocar los tokens, los ajustes o la bóveda.
 - Toda acción queda registrada con su autor (persona o agente) y es visible en la app. Los tokens se pueden revocar al instante y caducar a los 30, 90 o 365 días.
