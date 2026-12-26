@@ -148,7 +148,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
     'list_projects',
     {
       title: 'List projects',
-      description: 'Lists every project in the workspace with its boards and its document outline (ids, names, titles).',
+      description: 'Lists every project in the workspace with its boards and its document outline (ids, names, titles). A project marked documentation holds general documentation, not the work of one project.',
       annotations: READ,
     },
     () =>
@@ -169,6 +169,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
             id: p.id,
             name: p.name,
             description: p.description,
+            ...(p.documentation ? { documentation: true } : {}),
             ...(canReadTasks ? { boards: p.boards.map((b) => ({ id: b.id, name: b.name, open_cards: b.cardCount })) } : {}),
             ...(canReadDocs
               ? { pages: p.pages.map((pg) => ({ id: pg.id, title: pg.title || 'Untitled', parent_id: pg.parentId })) }
@@ -222,6 +223,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
         inputSchema: {
           name: z.string().min(1).max(80),
           description: z.string().max(500).optional(),
+          documentation: z.boolean().optional().describe('True for general documentation: it is shown in its own section of the app. A project otherwise.'),
           color: z
             .union([z.enum(PALETTE), z.string().regex(/^#[0-9a-fA-F]{6}$/)])
             .optional()
@@ -229,9 +231,9 @@ export function createMcpServer(services: Services, actor: AgentActor) {
         },
         annotations: WRITE,
       },
-      ({ name, description, color }) =>
+      ({ name, description, color, documentation }) =>
         run(async () => {
-          const project = await services.workspaces.createProject(actor, ws, { name, description, color })
+          const project = await services.workspaces.createProject(actor, ws, { name, description, color, documentation })
           return { created: true, project_id: project.id, name: project.name }
         }),
     )

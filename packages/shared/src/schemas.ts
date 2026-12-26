@@ -125,11 +125,14 @@ export const projectCreateInput = z.object({
   name: name(80),
   color: projectColor.default('cobalt'),
   description: z.string().trim().max(500).optional(),
+  /** General documentation, shown apart from the other projects. */
+  documentation: z.boolean().optional(),
 })
 export const projectUpdateInput = z.object({
   name: name(80).optional(),
   color: projectColor.optional(),
   description: z.string().trim().max(500).optional(),
+  documentation: z.boolean().optional(),
   /** Its place among the workspace's projects: 0 first. */
   index: index.optional(),
 })

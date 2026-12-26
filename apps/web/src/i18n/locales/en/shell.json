@@ -9,6 +9,8 @@
     "agentLive": "Agent active",
     "projects": "Projects",
     "newProject": "New project",
+    "documentation": "Documentation",
+    "newDocumentation": "New documentation",
     "firstProject": {
       "title": "Create your first project",
       "body": "Group boards and documents in one place."
@@ -36,6 +38,8 @@
     "newPage": "New page",
     "newPageIn": "New page in {{name}}",
     "rename": "Name and color",
+    "toDocumentation": "Move to Documentation",
+    "toProjects": "Move to Projects",
     "delete": "Delete project",
     "empty": "Empty"
   },
@@ -73,14 +77,20 @@
     "startWithBoard": "Start with a board",
     "boardHint": "Columns {{columns}}. You can change them at any time.",
     "boardName": "Tasks",
-    "create": "Create project"
+    "create": "Create project",
+    "documentationTitle": "New general documentation",
+    "documentation": "General documentation",
+    "documentationHint": "Shown under “Documentation”, above the projects.",
+    "documentationPlaceholder": "e.g. Team handbook"
   },
   "projectSettings": {
     "title": "Project",
     "name": "Name",
     "description": "Description",
     "optional": "Optional",
-    "color": "Color"
+    "color": "Color",
+    "documentation": "General documentation",
+    "documentationHint": "Shown under “Documentation”, above the projects."
   },
   "actions": {
     "newBoard": {

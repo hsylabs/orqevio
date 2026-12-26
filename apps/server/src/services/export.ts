@@ -517,6 +517,7 @@ export class ExportService {
           name: project.name,
           color: project.color,
           description: project.description,
+          documentation: project.documentation,
           documents: `documents/${projectFolder.get(project.id)}`,
           boards: boardsOf(project.id).map((board) => ({
             name: board.name,

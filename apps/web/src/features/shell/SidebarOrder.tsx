@@ -32,6 +32,8 @@ interface Row {
   kind: Kind
   id: string
   projectId: string
+  /** For a project: which of the sidebar's two lists it is in. */
+  documentation?: boolean
 }
 
 /** How far a page is dragged sideways to go in or out one level. */
@@ -126,7 +128,7 @@ export const useDragging = () => useContext(DragContext)
  */
 export function useSidebarSortable(row: Row) {
   const dragging = useDragging()
-  const elsewhere = dragging !== null && (dragging.kind !== row.kind || (row.kind !== 'project' && dragging.projectId !== row.projectId))
+  const elsewhere = dragging !== null && !same(dragging, row)
   return useSortable({ id: row.id, data: row, disabled: { droppable: elsewhere } })
 }
 
@@ -146,7 +148,10 @@ export function useShownPages(project: ProjectTreeDTO) {
   return dragging?.kind === 'page' && dragging.projectId === project.id && dragging.pages ? dragging.pages.map((p) => p.id) : flatten(project.pages, open).map((p) => p.id)
 }
 
-const same = (a: unknown, b: Row) => (a as Row | undefined)?.kind === b.kind && (b.kind === 'project' || (a as Row).projectId === b.projectId)
+const same = (a: unknown, b: Row) => {
+  const row = a as Row | undefined
+  return row?.kind === b.kind && (b.kind === 'project' ? row.documentation === b.documentation : row.projectId === b.projectId)
+}
 
 /** The sidebar's drag: what moves where, said to screen readers, saved, and undone from a toast. */
 export function SidebarOrder({ workspaceId, overview, children }: { workspaceId: string; overview: OverviewDTO; children: ReactNode }) {
@@ -171,6 +176,9 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
     return project?.pages.find((p) => p.id === row.id)?.title || t('common:untitled')
   }
 
+  /** The projects of the list `row` is in, in the order they show. */
+  const projectsBeside = (row: Row) => overview.projects.filter((p) => p.documentation === row.documentation).map((p) => p.id)
+
   const coordinates: KeyboardCoordinateGetter = (event, args) => {
     const { active, over, collisionRect, droppableRects } = args.context
     const kind = (active?.data.current as Row | undefined)?.kind
@@ -182,7 +190,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
     // A project goes to the next one up or down, whatever each holds open: centred on it.
     if (kind === 'project' && active && collisionRect && (event.code === 'ArrowDown' || event.code === 'ArrowUp')) {
       event.preventDefault()
-      const ids = overview.projects.map((p) => p.id)
+      const ids = projectsBeside(active.data.current as Row)
       const at = ids.indexOf(String(over?.id ?? active.id))
       const next = ids[Math.min(Math.max(at + (event.code === 'ArrowDown' ? 1 : -1), 0), ids.length - 1)]
       const rect = next ? droppableRects.get(next) : undefined
@@ -208,7 +216,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
 
   /** The rows of `row`'s kind, in its project or the workspace, in the order they show. */
   const listOf = (row: Row): string[] => {
-    if (row.kind === 'project') return overview.projects.map((p) => p.id)
+    if (row.kind === 'project') return projectsBeside(row)
     if (row.kind === 'board') return projectOf(row.projectId)?.boards.map((b) => b.id) ?? []
     return (latest.current?.pages ?? []).map((p) => p.id)
   }
@@ -337,8 +345,10 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
       keepFocus(row.id)
       return
     }
-    const from = list.indexOf(row.id)
-    const to = list.indexOf(String(event.over.id))
+    // A project's place is counted among all of them, both lists, as the server holds it.
+    const order = row.kind === 'project' ? overview.projects.map((p) => p.id) : list
+    const from = order.indexOf(row.id)
+    const to = order.indexOf(String(event.over.id))
     if (from < 0 || to < 0 || from === to) return
     void moveRow(row, from, to)
     keepFocus(row.id)

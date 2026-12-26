@@ -9,6 +9,8 @@
     "agentLive": "エージェント稼働中",
     "projects": "プロジェクト",
     "newProject": "新規プロジェクト",
+    "documentation": "共通ドキュメント",
+    "newDocumentation": "新しい共通ドキュメント",
     "firstProject": {
       "title": "最初のプロジェクトを作成",
       "body": "ボードとドキュメントを1か所にまとめましょう。"
@@ -36,6 +38,8 @@
     "newPage": "新規ページ",
     "newPageIn": "{{name}}に新規ページ",
     "rename": "名前と色",
+    "toDocumentation": "共通ドキュメントに移動",
+    "toProjects": "プロジェクトに移動",
     "delete": "プロジェクトを削除",
     "empty": "空です"
   },
@@ -73,14 +77,20 @@
     "startWithBoard": "ボード付きで始める",
     "boardHint": "列：{{columns}}。いつでも変更できます。",
     "boardName": "タスク",
-    "create": "プロジェクトを作成"
+    "create": "プロジェクトを作成",
+    "documentationTitle": "新しい共通ドキュメント",
+    "documentation": "共通ドキュメント",
+    "documentationHint": "プロジェクトの上の「共通ドキュメント」に表示されます。",
+    "documentationPlaceholder": "例：チームのハンドブック"
   },
   "projectSettings": {
     "title": "プロジェクト",
     "name": "名前",
     "description": "説明",
     "optional": "任意",
-    "color": "色"
+    "color": "色",
+    "documentation": "共通ドキュメント",
+    "documentationHint": "プロジェクトの上の「共通ドキュメント」に表示されます。"
   },
   "actions": {
     "newBoard": {

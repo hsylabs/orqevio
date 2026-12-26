@@ -9,6 +9,8 @@ export interface WorkspaceContextValue {
   toggleSidebar: () => void
   openPalette: () => void
   openNewProject: () => void
+  /** The same dialog, set for general documentation. */
+  openNewDocumentation: () => void
 }
 
 export const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)

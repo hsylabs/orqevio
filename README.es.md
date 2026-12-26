@@ -9,7 +9,7 @@ Orqevio reúne cuatro piezas y solo esas cuatro:
 | Módulo | Qué incluye |
 | --- | --- |
 | **Tareas** | Espacios, proyectos, tableros Kanban, columnas, tarjetas, etiquetas, fechas, checklists, tarjetas marcadas como completadas, archivo y adjuntos, en el orden que elijas. Las tarjetas se mueven entre tableros, y los tableros entre proyectos. |
-| **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, diagramas Mermaid, emoji, imágenes, vídeo, audio, PDF y archivos, y enlaces directos con tareas. |
+| **Documentación** | Páginas jerárquicas con editor por bloques que guarda Markdown: tablas, código, avisos, desplegables, fórmulas, diagramas Mermaid, emoji, imágenes, vídeo, audio, PDF y archivos, y enlaces directos con tareas. Un proyecto puede marcarse como documentación general, con su propio apartado en el panel lateral. |
 | **Bóveda** | Credenciales y notas privadas cifradas de extremo a extremo, códigos de verificación en dos pasos (TOTP), importación y exportación, generador de contraseñas, clave de recuperación y bloqueo automático. |
 | **Agentes (MCP)** | Servidor MCP con permisos diferenciados por espacio, para que los agentes hagan casi todo lo que haces tú con tareas y documentos: consultar, escribir, reorganizar, adjuntar archivos y poner orden. Se conecta con OAuth (por ejemplo, como conector de Claude) o con un token. |
 

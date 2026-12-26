@@ -183,11 +183,13 @@ describe('backups', () => {
 
     const earlier = await copy({ migrationsDir: old, backupDir: shared })
     const before = await signUp(earlier, 'Lucía Martín')
-    const project = await before.client.post(`/api/workspaces/${before.workspaceId}/projects`, { name: 'Lanzamiento', color: 'tomato' })
-    const boardId = (await before.client.post(`/api/projects/${project.body.id}/boards`, { name: 'Producto' })).body.id as string
     // Read and written straight in the tables, as that version has them: today's code reads the
-    // columns a card has now, which the tables of that version may lack.
-    const column = [...earlier.sql.rows('SELECT id FROM board_columns WHERE board_id = ? ORDER BY position LIMIT 1', boardId)][0]?.[0] as string
+    // columns a project or a card has now, which the tables of that version may lack.
+    const [projectId, boardId, column] = [crypto.randomUUID(), crypto.randomUUID(), crypto.randomUUID()]
+    const at = Date.now()
+    earlier.sql.run('INSERT INTO projects (id, workspace_id, name, color, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)', projectId, before.workspaceId, 'Lanzamiento', 'tomato', 'a0', at, at)
+    earlier.sql.run('INSERT INTO boards (id, workspace_id, project_id, name, position, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)', boardId, before.workspaceId, projectId, 'Producto', 'a0', at, at)
+    earlier.sql.run('INSERT INTO board_columns (id, workspace_id, board_id, name, position, created_at) VALUES (?, ?, ?, ?, ?, ?)', column, before.workspaceId, boardId, 'Por hacer', 'a0', at)
     expect(column).toBeDefined()
     const card = crypto.randomUUID()
     earlier.sql.run(
@@ -212,8 +214,11 @@ describe('backups', () => {
     expect(restored.status, JSON.stringify(restored.body)).toBe(200)
     expect((await now.client.get('/api/auth/me')).body.user.name).toBe('Lucía Martín')
     expect((await now.client.get(`/api/cards/${card}`)).body.title).toBe('De la versión anterior')
-    // The migrations the backup didn't have ran afterwards: its cards come back unticked.
+    // The migrations the backup didn't have ran afterwards: its cards come back unticked, and
+    // none of its projects is general documentation.
     expect((await now.client.get(`/api/cards/${card}`)).body.completed).toBe(false)
+    const overview = (await now.client.get(`/api/workspaces/${before.workspaceId}/overview`)).body as { projects: Array<{ id: string; documentation: boolean }> }
+    expect(overview.projects.find((p) => p.id === projectId)?.documentation).toBe(false)
     expect([...fresh.sql.rows('SELECT name FROM pragma_table_info(?)', 'cards')].flat()).toContain('completed')
     expect([...fresh.sql.rows("SELECT name FROM sqlite_master WHERE type = 'table'")].flat()).toContain('cards_trigram')
     const found = (await now.client.get(`/api/workspaces/${before.workspaceId}/search?q=ersión`)).body as Array<{ title: string }>
