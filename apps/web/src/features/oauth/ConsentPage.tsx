@@ -10,9 +10,10 @@ import { Avatar } from '../../components/ui/Avatar'
 import { Button } from '../../components/ui/Button'
 import { errorMessage, post } from '../../lib/api'
 import { relativeTime } from '../../lib/format'
-import { useMe } from '../../lib/queries'
+import { useMe, useOverview } from '../../lib/queries'
 import { localPref } from '../../lib/theme'
 import { AccessRows } from '../agents/AccessRows'
+import { ALL_PROJECTS, ProjectAccess, type ProjectLimits } from '../agents/ProjectAccess'
 import { destination } from './destination'
 import { FullScreenLoader } from '../shell/States'
 
@@ -105,12 +106,19 @@ function Consent({ params, request, workspaces }: { params: Record<string, strin
   const [replace, setReplace] = useState(true)
   const previous = request.existing.filter((access) => access.workspaceId === workspaceId)
   const lastUsed = previous.map((access) => access.lastUsedAt).filter((when): when is string => when !== null).sort().at(-1)
+  // Which projects: what was chosen here for this workspace, or else what the application had,
+  // the one used last if it had several. Those in the trash meanwhile are not chosen again.
+  const [chosen, setChosen] = useState<Record<string, ProjectLimits>>({})
+  const overview = useOverview(workspaceId)
+  const had = previous.find((access) => access.lastUsedAt === (lastUsed ?? null))
+  const known = new Set(overview.data?.projects.map((project) => project.id))
+  const limits: ProjectLimits = chosen[workspaceId] ?? (had ? { projectIds: had.projectIds && had.projectIds.filter((id) => known.has(id)), createProjects: had.createProjects } : ALL_PROJECTS)
 
   async function decide(allow: boolean) {
     setBusy(allow ? 'allow' : 'deny')
     setError(null)
     try {
-      const { redirect } = await post<OAuthDecisionDTO>('/oauth/decision', { params, allow, workspaceId, scopes, replace: previous.length > 0 && replace })
+      const { redirect } = await post<OAuthDecisionDTO>('/oauth/decision', { params, allow, workspaceId, scopes, replace: previous.length > 0 && replace, ...(allow && limits) })
       setLeaving(redirect)
     } catch (err) {
       setError(errorMessage(err))
@@ -173,6 +181,7 @@ function Consent({ params, request, workspaces }: { params: Record<string, strin
         )}
 
         <AccessRows tasks={tasks} docs={docs} organize={organize} onTasks={setTasks} onDocs={setDocs} onOrganize={setOrganize} />
+        <ProjectAccess workspaceId={workspaceId} value={limits} onChange={(next) => setChosen({ ...chosen, [workspaceId]: next })} writes={tasks === 'write' || docs === 'write'} />
         {scopes.length === 0 && <p className="text-[12.5px] text-danger">{t('agents:access.atLeastOne')}</p>}
         {error && (
           <p role="alert" className="rounded-[10px] bg-danger-soft px-3 py-2.5 text-[13px] text-danger">
@@ -184,7 +193,7 @@ function Consent({ params, request, workspaces }: { params: Record<string, strin
           <Button variant="ghost" loading={busy === 'deny'} disabled={busy !== null} onClick={() => void decide(false)}>
             {t('common:actions.cancel')}
           </Button>
-          <Button variant="agent" icon={<ArrowRight />} loading={busy === 'allow'} disabled={busy !== null || scopes.length === 0 || !workspaceId} onClick={() => void decide(true)}>
+          <Button variant="agent" icon={<ArrowRight />} loading={busy === 'allow'} disabled={busy !== null || scopes.length === 0 || !workspaceId || limits.projectIds?.length === 0} onClick={() => void decide(true)}>
             {t('consent.allow')}
           </Button>
         </div>

@@ -3,7 +3,8 @@ import { projectCreateInput, projectUpdateInput, workspaceInput } from '@orqevio
 import { and, asc, count, desc, eq, isNotNull, isNull, lte, sql } from 'drizzle-orm'
 import type { Actor } from '../auth/actor'
 import { actorRef, hasScope } from '../auth/actor'
-import { boards, cards, columns, pages, projects, workspaceMembers, workspaces } from '../db/schema'
+import { inList } from '../db/in-list'
+import { apiTokens, boards, cards, columns, pages, projects, workspaceMembers, workspaces } from '../db/schema'
 import { forbidden, notFound } from '../lib/errors'
 import { parse } from '../lib/validate'
 import type { Access } from './access'
@@ -102,10 +103,11 @@ export class WorkspaceService {
     const db = this.deps.db
     const [w] = await db.select().from(workspaces).where(eq(workspaces.id, workspaceId))
     if (!w) throw notFound('Workspace')
+    const reach = this.access.projectsOf(actor)
     const projectRows = await db
       .select()
       .from(projects)
-      .where(eq(projects.workspaceId, workspaceId))
+      .where(and(eq(projects.workspaceId, workspaceId), reach ? inList(projects.id, reach) : undefined))
       .orderBy(asc(projects.position), asc(projects.id))
 
     const canTasks = hasScope(actor, 'tasks:read')
@@ -211,7 +213,7 @@ export class WorkspaceService {
   async getProject(actor: Actor, projectId: string) {
     const [p] = await this.deps.db.select().from(projects).where(eq(projects.id, projectId))
     if (!p) throw notFound('Project')
-    await this.access.workspace(actor, p.workspaceId)
+    await this.access.project(actor, p.workspaceId, p.id)
     return p
   }
 
@@ -219,15 +221,23 @@ export class WorkspaceService {
   async createProject(actor: Actor, workspaceId: string, input: unknown) {
     this.access.requireAnyScope(actor, ['tasks:write', 'docs:write'])
     await this.access.workspace(actor, workspaceId)
+    this.access.requireProjectCreation(actor)
     const data = parse(projectCreateInput, input)
     const project = this.deps.db.transaction((tx) => {
       const position = positionAt(tx, projects, eq(projects.workspaceId, workspaceId), undefined)
-      return tx
+      const row = tx
         .insert(projects)
         .values({ workspaceId, name: data.name, color: data.color, description: data.description ?? null, documentation: data.documentation ?? false, position })
         .returning()
         .get()
+      // An agent limited to some projects reaches the one it has just made too.
+      if (actor.kind === 'agent' && actor.projects) {
+        const grant = tx.select({ projectIds: apiTokens.projectIds }).from(apiTokens).where(eq(apiTokens.id, actor.tokenId)).get()
+        if (grant?.projectIds) tx.update(apiTokens).set({ projectIds: [...grant.projectIds, row.id] }).where(eq(apiTokens.id, actor.tokenId)).run()
+      }
+      return row
     })
+    if (actor.kind === 'agent') actor.projects?.add(project.id)
     await this.activity.record(
       actor,
       workspaceId,

@@ -124,13 +124,16 @@ const DELETE = { readOnlyHint: false, destructiveHint: true, idempotentHint: tru
  * (and permission checks) as the web app.
  */
 export function createMcpServer(services: Services, actor: AgentActor) {
-  const server = new McpServer({ name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION }, { instructions: INSTRUCTIONS })
+  // Said only to an access limited to some projects: an id from another one reads as not found.
+  const limited = actor.projects ? `\n\nThis access is limited to the projects that list_projects shows: anything outside them reads as not found. If something a person asks for is missing, tell them this access may not reach its project; they can change that in Orqevio, under Agents.` : ''
+  const server = new McpServer({ name: MCP_SERVER_NAME, version: MCP_SERVER_VERSION }, { instructions: INSTRUCTIONS + limited })
   const canReadTasks = hasScope(actor, 'tasks:read')
   const canWriteTasks = hasScope(actor, 'tasks:write')
   const canReadDocs = hasScope(actor, 'docs:read')
   const canWriteDocs = hasScope(actor, 'docs:write')
   /** Delete (to the trash) and move things to another board, card or page. */
   const canOrganize = hasScope(actor, 'organize') && (canWriteTasks || canWriteDocs)
+  const canCreateProjects = (canWriteTasks || canWriteDocs) && actor.createProjects
   const ws = actor.workspaceId
   const commentSummary = (c: CommentDTO) => ({
     id: c.id,
@@ -159,8 +162,9 @@ export function createMcpServer(services: Services, actor: AgentActor) {
           workspace: overview.workspace.name,
           ...(empty
             ? {
-                hint:
-                  canWriteTasks || canWriteDocs
+                hint: actor.projects
+                  ? 'The projects this access is limited to are not there any more. Ask the person to choose others in Orqevio, under Agents.'
+                  : canCreateProjects
                     ? 'This workspace has no projects yet. Create one with create_project, then add boards and documents to it.'
                     : 'This workspace has no projects yet, and this token cannot create one. Ask the person to create a project in the Orqevio app.',
               }
@@ -214,7 +218,7 @@ export function createMcpServer(services: Services, actor: AgentActor) {
   )
 
   // ── Projects ──────────────────────────────────────────────────
-  if (canWriteTasks || canWriteDocs) {
+  if (canCreateProjects) {
     server.registerTool(
       'create_project',
       {

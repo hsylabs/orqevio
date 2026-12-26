@@ -35,7 +35,7 @@ import type { Access } from './access'
 import type { ActivityService } from './activity'
 import { toAttachmentDTO } from './attachments'
 import type { Deps } from './deps'
-import type { Change, HistoryService } from './history'
+import { type Change, type HistoryService, readableActivity } from './history'
 import type { TrashService } from './trash'
 import { indexIn, positionAt } from './ordering'
 
@@ -74,12 +74,13 @@ export class CardService {
     this.access.requireScope(actor, scope)
     const [card] = await db.select().from(cards).where(eq(cards.id, cardId))
     if (!card) throw notFound('Card')
-    await this.access.workspace(actor, card.workspaceId)
+    await this.access.board(actor, card.workspaceId, card.boardId, 'Card')
     return card
   }
 
   /** Builds list summaries (labels, checklist progress, links) for many cards with few queries. */
-  async summarize(rows: CardRow[], db: DbOrTx = this.deps.db): Promise<CardSummaryDTO[]> {
+  /** `reach`: the only projects whose pages count as linked; null is all of them. */
+  async summarize(rows: CardRow[], reach: string[] | null = null, db: DbOrTx = this.deps.db): Promise<CardSummaryDTO[]> {
     if (rows.length === 0) return []
     const ids = rows.map((r) => r.id)
     const [labelRows, checklistRows, linkRows, attachmentRows, commentRows, creators] = await Promise.all([
@@ -97,7 +98,8 @@ export class CardService {
       db
         .select({ cardId: cardPageLinks.cardId, total: sql<number>`count(distinct ${cardPageLinks.pageId})` })
         .from(cardPageLinks)
-        .where(inList(cardPageLinks.cardId, ids))
+        .innerJoin(pages, eq(pages.id, cardPageLinks.pageId))
+        .where(and(inList(cardPageLinks.cardId, ids), reach ? inList(pages.projectId, reach) : undefined))
         .groupBy(cardPageLinks.cardId),
       db
         .select({ cardId: attachments.cardId, total: sql<number>`count(*)` })
@@ -161,8 +163,9 @@ export class CardService {
   async detail(actor: Actor, cardId: string): Promise<CardDetailDTO> {
     const card = await this.load(actor, cardId)
     const db = this.deps.db
+    const reach = this.access.projectsOf(actor)
     const [[summary], [column], [board], labelRows, checklistData, pageLinks, files, history] = await Promise.all([
-      this.summarize([card]),
+      this.summarize([card], this.access.projectsOf(actor)),
       db.select({ id: columns.id, name: columns.name }).from(columns).where(eq(columns.id, card.columnId)),
       db.select({ id: boards.id, name: boards.name, projectId: boards.projectId }).from(boards).where(eq(boards.id, card.boardId)),
       db
@@ -177,7 +180,8 @@ export class CardService {
             .select({ id: pages.id, title: pages.title, icon: pages.icon, projectId: pages.projectId, source: cardPageLinks.source })
             .from(cardPageLinks)
             .innerJoin(pages, eq(pages.id, cardPageLinks.pageId))
-            .where(eq(cardPageLinks.cardId, cardId))
+            // Pages of projects the agent is not let into are not told.
+            .where(and(eq(cardPageLinks.cardId, cardId), reach ? inList(pages.projectId, reach) : undefined))
             .orderBy(asc(cardPageLinks.createdAt))
         : [],
       db.select().from(attachments).where(eq(attachments.cardId, cardId)).orderBy(asc(attachments.createdAt)),
@@ -201,8 +205,8 @@ export class CardService {
       pages: [...linked.values()],
       attachmentList: files.map(toAttachmentDTO),
       commentCount: summary!.comments,
-      // Without docs:read, not even the titles of the pages it was linked to.
-      activity: hasScope(actor, 'docs:read') ? history : history.map((entry) => ({ ...entry, meta: Object.fromEntries(Object.entries(entry.meta).filter(([key]) => key !== 'page')) })),
+      // Not even the titles of pages the actor can't read; no details or earlier titles for an agent limited to some projects.
+      activity: history.map((entry) => readableActivity(actor, entry, card.title)),
     }
   }
 
@@ -243,7 +247,7 @@ export class CardService {
     const data = parse(cardCreateInput, input)
     const [column] = await this.deps.db.select().from(columns).where(eq(columns.id, columnId))
     if (!column) throw notFound('Column')
-    await this.access.workspace(actor, column.workspaceId)
+    await this.access.board(actor, column.workspaceId, column.boardId, 'Column')
     const card = this.deps.db.transaction((tx) => {
       const position = positionAt(tx, cards, and(eq(cards.columnId, columnId), isNull(cards.archivedAt)), data.index)
       const row = tx
@@ -276,7 +280,7 @@ export class CardService {
       { action: 'card.created', entityType: 'card', entityId: card.id, summary: card.title, meta: { column: column.name } },
       { boardId: card.boardId, cardId: card.id, structure: true },
     )
-    const [summary] = await this.summarize([card])
+    const [summary] = await this.summarize([card], this.access.projectsOf(actor))
     return summary!
   }
 
@@ -370,7 +374,7 @@ export class CardService {
         { boardId: card.boardId, cardId, ...(edited.includes('description') ? { version: updated.version } : {}) },
       )
     }
-    const [summary] = await this.summarize([updated])
+    const [summary] = await this.summarize([updated], this.access.projectsOf(actor))
     return summary!
   }
 
@@ -379,6 +383,7 @@ export class CardService {
     const card = await this.load(actor, cardId, 'tasks:write')
     const [target] = await this.deps.db.select().from(columns).where(eq(columns.id, columnId))
     if (!target || target.workspaceId !== card.workspaceId) throw badRequest('The column must belong to the same workspace')
+    await this.access.board(actor, target.workspaceId, target.boardId, 'Column')
     // Another board is a move between boards: agents need to be allowed to delete and move.
     const otherBoard = target.boardId !== card.boardId
     if (otherBoard) this.access.requireScope(actor, 'organize')
@@ -422,7 +427,7 @@ export class CardService {
         cardId,
       })
     }
-    const [summary] = await this.summarize([moved])
+    const [summary] = await this.summarize([moved], this.access.projectsOf(actor))
     return summary!
   }
 
@@ -632,7 +637,7 @@ export class CardService {
     this.access.requireScope(actor, 'docs:read')
     const card = await this.load(actor, cardId, 'tasks:read')
     const [page] = await this.deps.db.select().from(pages).where(eq(pages.id, pageId))
-    if (!page || page.workspaceId !== card.workspaceId) throw notFound('Page')
+    if (!page || page.workspaceId !== card.workspaceId || !this.access.reaches(actor, page.projectId)) throw notFound('Page')
     const added = this.deps.db.transaction((tx) => {
       const added = tx
         .insert(cardPageLinks)
@@ -660,7 +665,8 @@ export class CardService {
     // As for linking: it takes reading both the card and the page.
     this.access.requireScope(actor, 'docs:read')
     const card = await this.load(actor, cardId, 'tasks:read')
-    const [page] = await this.deps.db.select({ title: pages.title }).from(pages).where(eq(pages.id, pageId))
+    const [page] = await this.deps.db.select({ title: pages.title, projectId: pages.projectId }).from(pages).where(eq(pages.id, pageId))
+    if (page && !this.access.reaches(actor, page.projectId)) throw notFound('Page')
     const trashId = this.deps.db.transaction((tx) => {
       const trashId = this.trash.move(tx, actor, card.workspaceId, { kind: 'link', cardId, pageId })
       if (trashId) this.change(tx, actor, card, { kind: 'card.unlinked', subjectId: pageId, meta: { page: page?.title ?? '', trashId } })

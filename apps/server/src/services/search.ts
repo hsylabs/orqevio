@@ -199,6 +199,9 @@ export class SearchService {
     const limit = Math.min(opts.limit ?? 20, 50)
     const types = opts.types ?? ['card', 'page']
     const results: SearchResultDTO[] = []
+    // An agent limited to some projects finds nothing of the others.
+    const reach = this.access.projectsOf(actor)
+    const reached = reach ? inList(sql`p.id`, reach) : sql`1`
 
     if (types.includes('card') && hasScope(actor, 'tasks:read')) {
       const cards = finder(CARDS, planned)
@@ -219,7 +222,7 @@ export class SearchService {
         JOIN boards b ON b.id = c.board_id
         JOIN board_columns col ON col.id = c.column_id
         JOIN projects p ON p.id = b.project_id
-        WHERE c.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL) AND ${cards.where}
+        WHERE c.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL) AND ${reached} AND ${cards.where}
         ORDER BY (${cards.inTitle}) DESC, f.rank, c.updated_at DESC
         LIMIT ${limit}`)
       for (const r of rows) {
@@ -268,7 +271,7 @@ export class SearchService {
             JOIN boards b ON b.id = c.board_id
             JOIN board_columns col ON col.id = c.column_id
             JOIN projects p ON p.id = b.project_id
-            WHERE cm.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL)
+            WHERE cm.workspace_id = ${workspaceId} AND (${opts.archived ? 1 : 0} OR c.archived_at IS NULL) AND ${reached}
               AND NOT ${inList(sql`c.id`, results.map((r) => r.id))} AND ${found.where}
           )
           WHERE place = 1
@@ -299,7 +302,7 @@ export class SearchService {
         SELECT pg.id, pg.title, pg.icon, pg.content, p.id AS projectId, p.name AS projectName
         FROM ${pages.from}
         JOIN projects p ON p.id = pg.project_id
-        WHERE pg.workspace_id = ${workspaceId} AND ${pages.where}
+        WHERE pg.workspace_id = ${workspaceId} AND ${reached} AND ${pages.where}
         ORDER BY (${pages.inTitle}) DESC, f.rank, pg.updated_at DESC
         LIMIT ${limit}`)
       for (const r of rows) {
