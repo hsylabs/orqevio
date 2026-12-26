@@ -73,6 +73,8 @@ test('a table is sorted, filtered, added up by month and laid on a calendar, and
   // Closed, the page is the version it was.
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
+  // The focus goes back to the table or to its menu, not to the page itself.
+  await expect.poll(() => page.evaluate(() => document.activeElement === document.body)).toBe(false)
   await page.waitForTimeout(1500)
   expect(await read()).toEqual(first)
 

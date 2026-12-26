@@ -165,15 +165,18 @@ export interface ColumnFigures {
 }
 
 /** The figures of a column, from what its cells say; empty ones, or ones with only a dash, left out. */
-export function figuresOf(texts: readonly string[], language: DecimalSign): ColumnFigures {
+export function figuresOf(texts: readonly string[], language: DecimalSign, sign?: DecimalSign): ColumnFigures {
   const filled = texts.map((text) => text.trim()).filter(isFilled)
   const figures: ColumnFigures = { numeric: filled.length > 0, filled: filled.length, sum: 0, decimals: 0, before: '', after: '' }
   const found = filled.map(written)
   if (found.some((one) => !one)) return { ...figures, numeric: false }
-  const decimal = decimalSignOfBodies(
-    found.map((one) => one!.body),
-    language,
-  )
+  // For some rows of a column, `sign` is the one the whole column is read with.
+  const decimal =
+    sign ??
+    decimalSignOfBodies(
+      found.map((one) => one!.body),
+      language,
+    )
   /** The one currency or unit of the column, wherever its cells write it. */
   let symbol = ''
   for (const one of found as Written[]) {

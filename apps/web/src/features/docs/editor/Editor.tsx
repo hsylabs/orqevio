@@ -535,7 +535,7 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
       <EditorContent editor={editor} />
       {editor && <FormatMenu editor={editor} />}
       {editor && <TableControls editor={editor} onView={viewTable} />}
-      {viewed && <TableViewDialog data={viewed} scope={upload?.type === 'page' ? upload.id : ''} onClose={() => setViewed(null)} />}
+      {viewed && <TableViewDialog data={viewed} scope={upload?.type === 'page' ? upload.id : ''} onClose={() => setViewed(null)} fallbackFocus={() => editor?.commands.focus()} />}
       {editor && upload?.type === 'page' && <TableTotalsMenu editor={editor} />}
       {editor && <CodeControls editor={editor} />}
       {editor && <CalloutControls editor={editor} />}
