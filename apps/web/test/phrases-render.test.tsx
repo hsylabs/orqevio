@@ -56,6 +56,21 @@ describe('a sentence with a name in italics, as the greeting on Home', () => {
     } else expect(now).toBe(before)
   })
 
+  it('in Chinese, breaks between its phrases too, simplified and traditional', async () => {
+    for (const [language, title] of [
+      ['zh-Hans', '今天天气很好，我们去公园散步'],
+      ['zh-Hant', '今天天氣很好，我們去公園散步'],
+    ] as const) {
+      await i18n.changeLanguage(language)
+      await budoux()
+      const out = html(title)
+      expect(out, language).toContain('<wbr/>')
+      expect(out.replace(/<[^>]+>/g, ''), language).toBe(title)
+      // No line starts with the comma.
+      expect(out, language).not.toContain('<wbr/>，')
+    }
+  })
+
   it('takes the marks out of a sentence, and leaves one without them as it is', () => {
     expect(withoutMarks('Hola, <name>Ana</name>.')).toEqual(['Hola, Ana.', [6, 9]])
     expect(withoutMarks('Hola, <name></name>.')).toEqual(['Hola, .', [6, 6]])
