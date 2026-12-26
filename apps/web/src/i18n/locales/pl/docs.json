@@ -1,0 +1,449 @@
+{
+  "page": {
+    "status": {
+      "saving": "Zapisywanie…",
+      "pending": "Niezapisane zmiany",
+      "saved": "Zapisano",
+      "error": "Nie zapisano"
+    },
+    "actions": "Działania strony",
+    "newSubpage": "Nowa podstrona",
+    "move": "Przenieś do…",
+    "delete": "Usuń stronę",
+    "titleLabel": "Tytuł strony",
+    "editedBy": "Ostatnia edycja: <name>{{name}}</name> · {{time}}",
+    "agentWorking": "{{name}} pracuje tutaj",
+    "agentUpdated": "{{name}}: zaktualizowano tę stronę",
+    "linkedTasks": "Powiązane zadania",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong>: strona zmieniła się w trakcie Twojej edycji. Twoje ostatnie zmiany nie zostały zapisane.",
+      "byOtherSession": "<strong>Inna sesja</strong> zmieniła tę stronę w trakcie Twojej edycji. Twoje ostatnie zmiany nie zostały zapisane.",
+      "loadTheirs": "Wczytaj tamtą wersję",
+      "keepMine": "Zachowaj moją"
+    },
+    "content": "Treść strony",
+    "subpages": "Podstrony",
+    "attachments": "Załączniki",
+    "history": "Historia",
+    "download": "Pobierz jako Markdown",
+    "print": "Drukuj lub zapisz jako PDF",
+    "downloadUnsaved": "Nie można pobrać, dopóki ostatnie zmiany nie zostaną zapisane.",
+    "downloadAsk": {
+      "title": "Pobierz „{{title}}”",
+      "description": "Ta strona ma podstrony. Dołączyć je do pobieranego pliku?",
+      "only": "Tylko tę stronę",
+      "withSubpages": "Razem z podstronami"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong>: ta strona została usunięta.",
+      "byYou": "Ta strona została usunięta przez Ciebie w innej karcie przeglądarki lub sesji.",
+      "withByName": "<strong>{{name}}</strong>: usunięto „{{title}}”, a wraz z tym tę stronę.",
+      "withByYou": "Usunięcie „{{title}}” przez Ciebie w innej karcie przeglądarki lub sesji objęło też tę stronę.",
+      "unknown": "Ta strona została usunięta.",
+      "inTrash": "Jest w koszu.",
+      "unsaved": "Twoje ostatnie zmiany nie zostały zapisane: zapiszą się po przywróceniu strony.",
+      "unsavedLost": "Twoich ostatnich zmian nie zapisano i nie da się już tego zrobić: skopiuj je przed wyjściem.",
+      "restore": "Przywróć"
+    },
+    "problem": {
+      "tooLong": "Długość dokumentu w znakach: {{length}}, a limit to {{max}}. Skróć go, aby dało się go zapisać: do tego czasu zmiany nie są zapisywane.",
+      "retrying": "Nie udało się zapisać ostatnich zmian. {{reason}} Kolejna próba nastąpi automatycznie.",
+      "refused": "Nie udało się zapisać ostatnich zmian. {{reason}}",
+      "retry": "Spróbuj ponownie"
+    },
+    "leave": {
+      "title": "Wyjść bez zapisywania?",
+      "body": "Ostatnie zmiany na tej stronie nie zostały zapisane i przepadną.",
+      "confirm": "Wyjdź bez zapisywania"
+    },
+    "subpage": {
+      "title": "Nowa strona",
+      "label": "Nazwa strony",
+      "placeholder": "np. Notatki",
+      "confirm": "Utwórz stronę"
+    }
+  },
+  "editor": {
+    "placeholder": "Pisz lub naciśnij „/”, aby wstawić…",
+    "lineHint": "Naciśnij „/”, aby wstawić…",
+    "headingPlaceholder": "Nagłówek",
+    "label": "Treść",
+    "uploading": "Przesyłanie: {{name}}…",
+    "uploaded": "Dołączono plik",
+    "noBlocks": "Brak pasujących bloków",
+    "mentionHint": "Pisz, aby wyszukać zadania i strony",
+    "groups": {
+      "blocks": "Bloki",
+      "lists": "Listy",
+      "insert": "Wstaw",
+      "tasks": "Zadania",
+      "pages": "Strony",
+      "suggested": "Sugestie",
+      "recent": "Ostatnie",
+      "emoji": "Emoji"
+    },
+    "slash": {
+      "p": {
+        "title": "Tekst",
+        "subtitle": "Zwykły akapit",
+        "keywords": "tekst akapit paragraf text paragraph",
+        "hint": "Zwykły tekst. Po prostu zacznij pisać."
+      },
+      "h1": {
+        "title": "Nagłówek 1",
+        "subtitle": "Duży nagłówek",
+        "keywords": "nagłówek naglowek tytuł tytul heading h1",
+        "hint": "Największy nagłówek, dla głównych części strony."
+      },
+      "h2": {
+        "title": "Nagłówek 2",
+        "subtitle": "Nagłówek sekcji",
+        "keywords": "nagłówek naglowek tytuł tytul heading h2",
+        "hint": "Nagłówek sekcji."
+      },
+      "h3": {
+        "title": "Nagłówek 3",
+        "subtitle": "Podsekcja",
+        "keywords": "nagłówek naglowek tytuł tytul heading h3",
+        "hint": "Nagłówek podsekcji."
+      },
+      "h4": {
+        "title": "Nagłówek 4",
+        "subtitle": "Mały nagłówek",
+        "keywords": "nagłówek naglowek tytuł tytul heading h4",
+        "hint": "Mały nagłówek wewnątrz podsekcji."
+      },
+      "h5": {
+        "title": "Nagłówek 5",
+        "subtitle": "Mniejszy nagłówek",
+        "keywords": "nagłówek naglowek tytuł tytul heading h5",
+        "hint": "Jeszcze mniejszy nagłówek."
+      },
+      "h6": {
+        "title": "Nagłówek 6",
+        "subtitle": "Najmniejszy nagłówek",
+        "keywords": "nagłówek naglowek tytuł tytul heading h6",
+        "hint": "Najmniejszy z nagłówków."
+      },
+      "ul": {
+        "title": "Lista",
+        "subtitle": "Lista punktowana",
+        "keywords": "lista punktowana wypunktowanie punkty bullet ul",
+        "hint": "Lista punktów, każdy z kropką."
+      },
+      "ol": {
+        "title": "Lista numerowana",
+        "subtitle": "1, 2, 3…",
+        "keywords": "lista numerowana numeracja ordered ol",
+        "hint": "Lista kroków ponumerowanych po kolei."
+      },
+      "todo": {
+        "title": "Lista zadań",
+        "subtitle": "Pola wyboru do odhaczania",
+        "keywords": "zadania lista kontrolna do zrobienia todo checklist check",
+        "hint": "Lista zadań, każde z polem do odhaczenia po wykonaniu."
+      },
+      "quote": {
+        "title": "Cytat",
+        "subtitle": "Wyróżnij fragment tekstu",
+        "keywords": "cytat quote blockquote",
+        "hint": "Wydziela fragment jako cytat."
+      },
+      "callout": {
+        "title": "Ramka",
+        "subtitle": "Wyróżniona ramka: notatka, wskazówka, ostrzeżenie…",
+        "keywords": "ramka wyróżnienie wyroznienie callout alert notatka wskazówka wskazowka ważne wazne ostrzeżenie ostrzezenie uwaga",
+        "hint": "Zwraca uwagę na notatkę, wskazówkę lub ostrzeżenie w kolorowej ramce."
+      },
+      "toggle": {
+        "title": "Sekcja zwijana",
+        "subtitle": "Tytuł, który pokazuje lub ukrywa to, co pod nim",
+        "keywords": "zwijana rozwijana zwiń zwin rozwiń rozwin ukryj pokaż pokaz akordeon toggle details",
+        "hint": "Tytuł, pod którym treść jest ukryta, dopóki jej nie otworzysz."
+      },
+      "toggleH1": {
+        "title": "Zwijany nagłówek 1",
+        "subtitle": "Duży nagłówek, który zwija treść pod nim",
+        "keywords": "zwijany rozwijany nagłówek naglowek toggle heading h1 details zwiń zwin",
+        "hint": "Nagłówek głównej części strony, który pokazuje lub ukrywa to, co pod nim."
+      },
+      "toggleH2": {
+        "title": "Zwijany nagłówek 2",
+        "subtitle": "Średni nagłówek, który zwija treść pod nim",
+        "keywords": "zwijany rozwijany nagłówek naglowek toggle heading h2 details zwiń zwin",
+        "hint": "Nagłówek sekcji, który pokazuje lub ukrywa to, co pod nim."
+      },
+      "toggleH3": {
+        "title": "Zwijany nagłówek 3",
+        "subtitle": "Mały nagłówek, który zwija treść pod nim",
+        "keywords": "zwijany rozwijany nagłówek naglowek toggle heading h3 details zwiń zwin",
+        "hint": "Mały nagłówek, który pokazuje lub ukrywa to, co pod nim."
+      },
+      "code": {
+        "title": "Kod",
+        "subtitle": "Blok kodu",
+        "keywords": "kod code snippet fragment",
+        "hint": "Kod czcionką o stałej szerokości, kolorowany zgodnie z językiem."
+      },
+      "mermaid": {
+        "title": "Diagram Mermaid",
+        "subtitle": "Diagram rysowany na podstawie kodu",
+        "keywords": "diagram mermaid schemat blokowy wykres sekwencja gantt graf flowchart",
+        "hint": "Diagram zapisany w Mermaid, rysowany tak jak na GitHubie: zapisuje się kod, a widać rysunek."
+      },
+      "math": {
+        "title": "Równanie",
+        "subtitle": "Równanie w osobnym wierszu, w notacji LaTeX",
+        "keywords": "równanie rownanie wzór wzor matematyka math latex katex tex blok",
+        "hint": "Pokazuje równanie wyśrodkowane w osobnym wierszu. Zapisz je w notacji LaTeX."
+      },
+      "inlineMath": {
+        "title": "Równanie w tekście",
+        "subtitle": "Równanie w treści, w notacji LaTeX",
+        "keywords": "równanie rownanie wzór wzor matematyka math latex katex tex w tekście tekscie",
+        "hint": "Równanie wewnątrz wiersza tekstu, zapisane w notacji LaTeX."
+      },
+      "table": {
+        "title": "Tabela",
+        "subtitle": "3 × 3 z wierszem nagłówka",
+        "keywords": "tabela siatka table",
+        "hint": "Wiersze i kolumny z wierszem nagłówka."
+      },
+      "hr": {
+        "title": "Separator",
+        "subtitle": "Linia pozioma",
+        "keywords": "separator linia pozioma kreska divider hr",
+        "hint": "Linia między dwiema częściami strony."
+      },
+      "mention": {
+        "title": "Link do zadania lub strony",
+        "subtitle": "Wpisz @ i wyszukaj",
+        "keywords": "wzmianka link zadanie strona odnośnik odnosnik mention",
+        "hint": "Link do zadania lub strony: wpisz @ i nazwę."
+      },
+      "emoji": {
+        "title": "Emoji",
+        "subtitle": "Wpisz : i nazwę",
+        "keywords": "emoji emotikon buźka buzka ikona twarz smiley",
+        "hint": "Emoji w tekście. Możesz też wpisać : i jego nazwę albo cały kod, np. :rocket:."
+      },
+      "date": {
+        "title": "Data",
+        "subtitle": "Dzisiaj lub inny dzień, jako tekst",
+        "keywords": "data dzisiaj dziś dzis jutro wczoraj dzień dzien kalendarz date today",
+        "hint": "Data zapisana tekstem w języku aplikacji: dzisiaj, jutro, wczoraj lub wybrany dzień."
+      },
+      "page": {
+        "title": "Strona",
+        "subtitle": "Strona wewnątrz tej",
+        "keywords": "strona podstrona dokument nowa page",
+        "hint": "Tworzy stronę wewnątrz tej i wstawia tu link do niej."
+      },
+      "image": {
+        "title": "Obraz",
+        "subtitle": "Prześlij PNG, JPG, GIF, WebP lub AVIF",
+        "keywords": "obraz zdjęcie zdjecie grafika image photo",
+        "hint": "Obraz przesłany z Twojego urządzenia i pokazany na stronie."
+      },
+      "video": {
+        "title": "Wideo",
+        "subtitle": "Prześlij MP4, WebM lub MOV",
+        "keywords": "wideo film nagranie klip video mp4 webm mov",
+        "hint": "Wideo przesłane z Twojego urządzenia i odtwarzane na stronie. W Markdown zostaje link do niego."
+      },
+      "audio": {
+        "title": "Audio",
+        "subtitle": "Prześlij MP3, M4A, WAV, Ogg lub FLAC",
+        "keywords": "audio dźwięk dzwiek muzyka nagranie głos glos podcast mp3",
+        "hint": "Dźwięk przesłany z Twojego urządzenia i odtwarzany na stronie. W Markdown zostaje link do niego."
+      },
+      "file": {
+        "title": "Plik",
+        "subtitle": "Dołącz dowolny plik",
+        "keywords": "plik załącznik zalacznik przesłanie przeslanie file upload",
+        "hint": "Dowolny plik, dołączony i podlinkowany na stronie."
+      }
+    },
+    "mention": {
+      "card": "Zadanie · {{board}} · {{column}}",
+      "page": "Strona · {{project}}"
+    },
+    "menu": {
+      "slash": "Wstaw blok",
+      "mention": "Link do zadania lub strony",
+      "emoji": "Wstaw emoji",
+      "searching": "Szukam…",
+      "noMatches": "Brak dopasowań",
+      "shortcut": "Skrót Markdown: {{keys}}",
+      "close": "Zamknij menu"
+    },
+    "format": {
+      "linkPlaceholder": "https://… lub /doc/…",
+      "linkLabel": "Adres linku",
+      "openLink": "Otwórz link",
+      "editLink": "Edytuj link",
+      "removeLink": "Usuń link",
+      "bold": "Pogrubienie",
+      "italic": "Kursywa",
+      "strike": "Przekreślenie",
+      "code": "Kod",
+      "link": "Link",
+      "math": "Równanie"
+    },
+    "table": {
+      "toolbar": "Tabela",
+      "hint": "Tabela. Naciśnij Alt+F10, aby edytować wiersze i kolumny.",
+      "rowAbove": "Wstaw wiersz powyżej",
+      "rowBelow": "Wstaw wiersz poniżej",
+      "columnLeft": "Wstaw kolumnę z lewej",
+      "columnRight": "Wstaw kolumnę z prawej",
+      "alignLeft": "Wyrównaj kolumnę do lewej",
+      "alignCenter": "Wyśrodkuj kolumnę",
+      "alignRight": "Wyrównaj kolumnę do prawej",
+      "more": "Więcej opcji tabeli",
+      "moveRowUp": "Przenieś wiersz w górę",
+      "moveRowDown": "Przenieś wiersz w dół",
+      "moveColumnLeft": "Przenieś kolumnę w lewo",
+      "moveColumnRight": "Przenieś kolumnę w prawo",
+      "deleteRows_one": "Usuń wiersz",
+      "deleteRows_few": "Usuń {{count}} wiersze",
+      "deleteRows_many": "Usuń {{count}} wierszy",
+      "deleteRows_other": "Usuń {{count}} wiersza",
+      "deleteColumns_one": "Usuń kolumnę",
+      "deleteColumns_few": "Usuń {{count}} kolumny",
+      "deleteColumns_many": "Usuń {{count}} kolumn",
+      "deleteColumns_other": "Usuń {{count}} kolumny",
+      "deleteTable": "Usuń tabelę",
+      "rowMenu": "Opcje wiersza",
+      "columnMenu": "Opcje kolumny",
+      "addRow": "Dodaj wiersz",
+      "addColumn": "Dodaj kolumnę",
+      "totals": {
+        "sum": "Suma",
+        "average": "Średnia",
+        "count": "Liczba",
+        "none": "Brak",
+        "calculate": "Oblicz",
+        "label": "Obliczenie dla „{{column}}”: {{shown}}",
+        "menu": "Obliczenie dla „{{column}}”",
+        "column": "kolumna {{n}}"
+      },
+      "view": {
+        "open": "Widok, sortowanie i filtry",
+        "title": "Widok tabeli",
+        "description": "Zmienia się tylko widok: strona zostaje bez zmian.",
+        "as": "Wyświetl jako",
+        "rows": "Wiersze",
+        "months": "Wg miesięcy",
+        "calendar": "Kalendarz",
+        "search": "Filtruj wiersze…",
+        "dateColumn": "Kolumna z datą",
+        "month": "Miesiąc",
+        "allMonths": "Wszystkie miesiące",
+        "noDate": "Bez daty",
+        "sortBy": "Sortuj wg „{{column}}”",
+        "empty": "Żaden wiersz nie pasuje.",
+        "previousMonth": "Poprzedni miesiąc",
+        "nextMonth": "Następny miesiąc",
+        "shown_one": "{{shown}} z {{count}} wiersza",
+        "shown_few": "{{shown}} z {{count}} wierszy",
+        "shown_many": "{{shown}} z {{count}} wierszy",
+        "shown_other": "{{shown}} z {{count}} wiersza",
+        "day_one": "{{day}}: {{count}} wiersz",
+        "day_few": "{{day}}: {{count}} wiersze",
+        "day_many": "{{day}}: {{count}} wierszy",
+        "day_other": "{{day}}: {{count}} wiersza"
+      }
+    },
+    "block": {
+      "handle": "Opcje bloku",
+      "handleHint": "Przeciągnij, aby przenieść. Kliknij lub naciśnij {{key}}, aby zobaczyć opcje.",
+      "insertBelow": "Wstaw poniżej",
+      "insertHint": "Kliknij, aby wstawić blok poniżej.",
+      "turnInto": "Zamień na",
+      "duplicate": "Duplikuj",
+      "moveUp": "Przenieś w górę",
+      "moveDown": "Przenieś w dół",
+      "language": "Język…",
+      "delete": "Usuń"
+    },
+    "callout": {
+      "note": "Notatka",
+      "tip": "Wskazówka",
+      "important": "Ważne",
+      "warning": "Ostrzeżenie",
+      "caution": "Uwaga",
+      "typeOf": "Rodzaj ramki: {{type}}",
+      "menu": "Rodzaj ramki",
+      "remove": "Usuń ramkę"
+    },
+    "toggle": {
+      "expand": "Pokaż zawartość",
+      "collapse": "Ukryj zawartość",
+      "title": "Tytuł sekcji zwijanej"
+    },
+    "image": {
+      "toolbar": "Obraz",
+      "hint": "Obraz. Naciśnij Alt+F10, aby zmienić jego szerokość lub podpis.",
+      "width": "Szerokość: {{size}}",
+      "original": "Oryginalny rozmiar",
+      "caption": "Podpis",
+      "captionPlaceholder": "Napisz podpis",
+      "resize": "Przeciągnij, aby zmienić szerokość"
+    },
+    "math": {
+      "field": "Równanie w notacji LaTeX",
+      "placeholder": "Na przykład: E = mc^2",
+      "done": "Gotowe",
+      "keysInline": "Enter zapisuje · Esc anuluje",
+      "keysBlock": "Enter zapisuje · Shift+Enter: nowy wiersz · Esc anuluje",
+      "empty": "Puste równanie",
+      "error": "Błąd w równaniu",
+      "hint": "Równanie. Naciśnij Enter, aby je edytować.",
+      "dialog": "Edytuj równanie",
+      "preview": "Podgląd"
+    },
+    "code": {
+      "plain": "Zwykły tekst",
+      "language": "Język: {{name}}",
+      "copy": "Kopiuj kod",
+      "copied": "Skopiowano kod",
+      "search": "Szukaj języka…",
+      "picker": "Język bloku kodu",
+      "noResults": "Brak pasującego języka",
+      "use": "Użyj „{{name}}”"
+    },
+    "diagram": {
+      "views": "Pokaż diagram jako",
+      "diagram": "Diagram",
+      "code": "Kod",
+      "both": "Oba",
+      "empty": "Napisz diagram w Mermaid.",
+      "error": "Nie można narysować diagramu:",
+      "slow": "Rysowanie diagramu trwało zbyt długo."
+    },
+    "media": {
+      "video": "Wideo: {{name}}",
+      "audio": "Audio: {{name}}",
+      "pdf": "PDF: {{name}}"
+    },
+    "date": {
+      "title": "Wstaw datę"
+    },
+    "taskCheckbox": "Do zrobienia: {{text}}",
+    "taskCheckboxEmpty": "Puste zadanie do zrobienia"
+  },
+  "icon": {
+    "change": "Zmień ikonę",
+    "add": "Dodaj ikonę",
+    "use": "Użyj {{icon}}",
+    "remove": "Usuń ikonę"
+  },
+  "move": {
+    "title": "Przenieś stronę",
+    "description": "Wybierz, gdzie ją umieścić: w tym projekcie lub w innym. Podstrony przeniosą się razem z nią.",
+    "root": "główny poziom projektu",
+    "moved": "Stronę przeniesiono",
+    "movedToProject": "Stronę przeniesiono do projektu „{{project}}”"
+  }
+}

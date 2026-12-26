@@ -1,0 +1,182 @@
+{
+  "notifications": "通知",
+  "nav": {
+    "label": "主要導覽",
+    "search": "搜尋或跳至…",
+    "home": "首頁",
+    "vault": "保險庫",
+    "agents": "代理程式",
+    "agentLive": "代理程式運作中",
+    "projects": "專案",
+    "newProject": "新增專案",
+    "documentation": "文件庫",
+    "newDocumentation": "新增文件庫",
+    "firstProject": {
+      "title": "建立你的第一個專案",
+      "body": "把看板和文件集中在一處。"
+    },
+    "vaultLocked": "已鎖定",
+    "vaultUnlocked": "已解鎖",
+    "trash": "垃圾桶",
+    "resize": "調整側邊欄寬度",
+    "resizeHint": "拖曳即可調整寬度。按兩下：恢復標準寬度。"
+  },
+  "workspace": {
+    "fallback": "工作區",
+    "heading": "工作區",
+    "new": "新增工作區",
+    "newDescription": "工作區用來區隔不同情境，例如私人和工作。每個代理程式權杖只屬於一個工作區。",
+    "name": "名稱",
+    "create": "建立工作區",
+    "settings": "設定"
+  },
+  "project": {
+    "collapse": "收合 {{name}}",
+    "expand": "展開 {{name}}",
+    "actions": "{{name}} 的操作",
+    "newBoard": "新增看板",
+    "newPage": "新增頁面",
+    "newPageIn": "在 {{name}} 新增頁面",
+    "rename": "名稱與顏色",
+    "toDocumentation": "移至文件庫",
+    "toProjects": "移至專案",
+    "delete": "刪除專案",
+    "empty": "空的"
+  },
+  "tree": {
+    "collapse": "收合",
+    "expand": "展開",
+    "newSubpage": "新增子頁面"
+  },
+  "user": {
+    "updateAvailable": "Orqevio 有新版本可用",
+    "settings": "設定",
+    "newVersion": "新版本",
+    "appearance": "外觀",
+    "theme": {
+      "system": "跟隨系統",
+      "light": "淺色",
+      "dark": "深色"
+    },
+    "signOut": "登出"
+  },
+  "header": {
+    "hideSidebar": "隱藏側邊欄",
+    "showSidebar": "顯示側邊欄",
+    "toggleSidebar": "切換側邊欄",
+    "breadcrumb": "導覽路徑",
+    "moreCrumbs": "顯示中間層級"
+  },
+  "newProject": {
+    "title": "新增專案",
+    "description": "專案用來集中相關的看板和文件。",
+    "name": "名稱",
+    "namePlaceholder": "例如：網站上線",
+    "color": "顏色",
+    "withBoard": "建立看板",
+    "startWithBoard": "先建立一個看板",
+    "boardHint": "欄位：{{columns}}。你隨時可以變更。",
+    "boardName": "任務",
+    "create": "建立專案",
+    "documentationTitle": "新增通用文件庫",
+    "documentation": "通用文件庫",
+    "documentationHint": "顯示在專案上方的「文件庫」下。",
+    "documentationPlaceholder": "例如：團隊手冊"
+  },
+  "projectSettings": {
+    "title": "專案",
+    "name": "名稱",
+    "description": "說明",
+    "optional": "選填",
+    "color": "顏色",
+    "documentation": "通用文件庫",
+    "documentationHint": "顯示在專案上方的「文件庫」下。"
+  },
+  "actions": {
+    "newBoard": {
+      "title": "新增看板",
+      "label": "看板名稱",
+      "placeholder": "例如：上線衝刺",
+      "confirm": "建立看板"
+    },
+    "deleteBoard": {
+      "title": "要刪除「{{name}}」嗎？",
+      "body": "它的欄位和卡片會一起移到垃圾桶。",
+      "confirm": "刪除看板",
+      "done": "看板已移到垃圾桶"
+    },
+    "deletePage": {
+      "title": "要刪除「{{name}}」嗎？",
+      "body": "它的子頁面和附件會一起移到垃圾桶。",
+      "confirm": "刪除頁面",
+      "done": "頁面已移到垃圾桶"
+    },
+    "deleteProject": {
+      "title": "要刪除專案「{{name}}」嗎？",
+      "body": "其中的所有看板、卡片、頁面和附件會一起移到垃圾桶。",
+      "confirm": "刪除專案",
+      "done": "專案已移到垃圾桶"
+    },
+    "renamePage": {
+      "title": "重新命名頁面",
+      "label": "頁面標題"
+    },
+    "renameBoard": {
+      "title": "重新命名看板",
+      "label": "名稱"
+    }
+  },
+  "palette": {
+    "label": "指令面板",
+    "title": "搜尋",
+    "description": "搜尋專案、看板、頁面和卡片，或執行操作。",
+    "placeholder": "搜尋任務、文件或操作…",
+    "searching": "搜尋中…",
+    "noResults": "沒有結果。請換個關鍵字。",
+    "inContent": "內容中",
+    "navigate": "前往",
+    "structure": "專案、看板和頁面",
+    "project": "專案",
+    "actions": "操作",
+    "newProject": "新增專案",
+    "lightTheme": "切換為淺色主題",
+    "darkTheme": "切換為深色主題",
+    "lockVault": "鎖定保險庫",
+    "hintNavigate": "移動",
+    "hintOpen": "開啟",
+    "keywords": {
+      "home": "首頁 home",
+      "vault": "保險庫 密碼 vault password",
+      "agents": "代理程式 MCP 權杖 agents token",
+      "settings": "設定 帳號 settings account",
+      "project": "專案 project",
+      "board": "看板 board",
+      "page": "頁面 page",
+      "newProject": "新增專案 建立 new project create",
+      "theme": "變更主題 淺色 深色 外觀 theme light dark",
+      "lockVault": "鎖定保險庫 lock vault",
+      "trash": "垃圾桶 回收 刪除 還原 trash bin deleted restore"
+    },
+    "includeArchived": "包含已封存",
+    "archived": "已封存"
+  },
+  "row": {
+    "actions": "{{name}} 的操作",
+    "rename": "重新命名",
+    "icon": "變更圖示",
+    "newSubpage": "新增子頁面",
+    "move": "移至…",
+    "deletePage": "刪除頁面",
+    "deleteBoard": "刪除看板"
+  },
+  "order": {
+    "at": "「{{name}}」：第 {{position}} 個，共 {{total}} 個。",
+    "atIn": "「{{name}}」：在「{{parent}}」裡，第 {{position}} 個，共 {{total}} 個。",
+    "atTop": "「{{name}}」：在最上層，第 {{position}} 個，共 {{total}} 個。",
+    "dropped": "你放下了「{{name}}」。",
+    "cancelled": "已取消移動「{{name}}」。",
+    "moved": "已移動「{{name}}」",
+    "undo": "復原",
+    "instructions": "若要變更順序，請按空白鍵。用上下方向鍵移動；用左右方向鍵可將頁面移入或移出另一個頁面。再按一次空白鍵放下。按 Escape 取消，按 Enter 開啟。"
+  }
+}

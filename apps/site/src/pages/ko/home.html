@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">나만의 인스턴스에 담는 워크스페이스</span>
+        <h1>정리하고.<br />기록하고.<br /><em>지키세요.</em></h1>
+        <p class="lead">작업, 문서, 종단 간 암호화 보관함을 Cloudflare 계정이나 내 서버에 있는 하나의 인스턴스에 담았어요. AI 에이전트는 내가 정한 권한으로 MCP를 통해 그 안에서 일해요.</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">인스턴스 설치하기</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">코드 보기</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">명령 하나와 몇 분이면 돼요. Cloudflare에 로그인하고 이름을 고르면 인스턴스 주소를 받아요. 개인용이라면 Cloudflare 무료 요금제로 충분해요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">함께 움직이는 네 가지</h2>
+      <p class="lead">프로젝트를 운영하는 데 필요한 것을 한곳에 모으고, 변경 내용은 실시간으로 보여 줘요.</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · 작업</span>
+          <h3>계속 움직이는 보드</h3>
+          <p>칸반 보드, 라벨, 마감일, 체크리스트, 첨부 파일, 그리고 나와 에이전트의 댓글이 있는 프로젝트. 마우스나 키보드로 끌어 옮기고, 카드는 보드 사이에서, 보드는 프로젝트 사이에서 옮기고, 더 필요 없는 것은 아카이브하세요.</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · 문서</span>
+          <h3>서로 연결되는 지식</h3>
+          <p>블록 편집기를 갖춘 계층형 Markdown 페이지. 표, 코드, 콜아웃, 토글, 수식, 다이어그램, 이모지, 이미지, 동영상, 오디오를 넣을 수 있고, 모든 블록에는 손잡이와 ‘+’가 있어요. 문서에서 작업을 링크하고, 악센트나 대소문자를 신경 쓰지 않고 모든 것을 검색하세요. 페이지를 Markdown으로 다운로드하거나, 인쇄하거나, PDF로 저장할 수 있어요.</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · 보관함</span>
+          <h3>나만 읽을 수 있는 비밀번호</h3>
+          <p>로그인 정보와 메모는 브라우저를 벗어나기 전에 그 안에서 암호화돼요. 비밀번호 생성기, 2단계 인증 코드, 자동 잠금도 있어요. 브라우저나 Bitwarden에서 가져올 수 있어요.</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · 에이전트</span>
+          <h3>내 에이전트, 명확한 권한</h3>
+          <p>Claude 같은 AI 도우미가 문서를 읽고, 작업을 만들고, 보드를 정리할 수 있는 MCP 서버. 에이전트가 하는 일은 실시간으로 볼 수 있고, 보관함에는 절대 닿지 않아요.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">한 사람에 인스턴스 하나. 내 데이터는 내 곁에.</h2>
+      <p class="lead">Orqevio는 남의 클라우드 서비스가 아니에요. 누구나 자기 인스턴스를 설치하고, orqevio.com은 누구의 데이터도 보관하지 않아요.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>인스턴스가 있는 곳</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>내 Cloudflare 계정</strong><span>Worker, SQLite 데이터베이스, 첨부 파일용과 백업용 버킷.</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>또는 Docker를 쓰는 내 서버</strong><span>컨테이너 하나와 SQLite 파일 하나.</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>에이전트가 인스턴스에 연결</strong><span>MCP를 통해, OAuth나 워크스페이스별 토큰으로.</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>계정도, 비밀번호도 없이</h3>
+          <p>가입도, 이메일도 필요 없어요. 초기 설정 코드로 인스턴스를 한 번 등록하고, 나만 가진 무작위 160비트 키로 로그인해요. 키를 잃어버리면 Cloudflare 계정이나 서버에서 새로 만들면 돼요.</p>
+          <ul>
+            <li>업데이트는 명령 하나 또는 풀 리퀘스트 병합으로 끝나요.</li>
+            <li>새 버전이 나오면 인스턴스가 알려 줘요.</li>
+            <li>데이터, 키, 보관함은 항상 유지돼요.</li>
+            <li>매일 스스로 백업하고, 어디서나 읽을 수 있는 ZIP으로 모든 것을 내보내요.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">깨알 조항 없는 보안</h2>
+      <ul class="checks">
+        <li><strong>영지식 보관함.</strong> 브라우저에서 Argon2id와 AES-256-GCM으로 암호화해요. 서버에는 제목을 포함해 암호화된 데이터만 저장돼요.</li>
+        <li><strong>한계가 정해진 에이전트.</strong> 각 연결은 워크스페이스 하나에 속하고 영역별 권한을 가져요. 에이전트가 삭제한 것은 휴지통으로 가고, 휴지통은 나만 비울 수 있어요.</li>
+        <li><strong>모든 것이 기록돼요.</strong> 모든 변경에는 사람이든 에이전트든 누가 했는지 남고, 액세스는 즉시 해지할 수 있어요. 어떤 변경이든 30일 동안 하나씩, 또는 한 에이전트가 특정 시점부터 한 모든 작업을 한꺼번에 실행 취소할 수 있고, 삭제한 것은 원래 자리로 돌아와요.</li>
+        <li><strong>처음부터 안전하게.</strong> 보안 쿠키, CSRF 보호, 엄격한 콘텐츠 보안 정책, 요청 횟수 제한.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">소스 공개, 무료 사용</h2>
+      <p class="lead">Orqevio는 <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a> 라이선스로 공개돼요. 업무용을 포함해 사용하고, 수정하고, 인스턴스를 직접 호스팅할 수 있어요. 허용되지 않는 것은 Orqevio와 경쟁하는 상용 제품이나 서비스로 제공하는 것뿐이에요. 각 버전은 출시 2년 뒤 Apache 2.0이 돼요.</p>
+      <p>Orqevio는 어떠한 보증도 없이 있는 그대로 제공돼요. 인스턴스와 데이터는 직접 관리해야 해요. 백업을 다른 곳에도 보관하고, 가끔 보관함을 내보내 두세요.</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">인스턴스 설치하기</a>
+      </div>
+    </div>
+  </section>

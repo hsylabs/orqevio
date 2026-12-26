@@ -1,0 +1,20 @@
+{
+  "edit": "编辑",
+  "delete": "删除项目",
+  "summary": "{{boards}} · {{pages}}",
+  "boardCount_other": "{{count}} 个看板",
+  "pageCount_other": "{{count}} 个页面",
+  "boards": {
+    "title": "看板",
+    "new": "新建看板",
+    "openCards_other": "{{count}} 张未完成卡片",
+    "empty": "创建一个 Kanban 看板，整理本项目的任务。"
+  },
+  "docs": {
+    "title": "文档",
+    "new": "新建页面",
+    "subpages_other": "{{count}} 个子页面",
+    "empty": "写一个页面来记录本项目，比如规格说明、决策记录或会议纪要。"
+  },
+  "recent": "最近编辑"
+}

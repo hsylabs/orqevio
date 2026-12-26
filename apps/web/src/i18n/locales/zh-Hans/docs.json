@@ -1,0 +1,437 @@
+{
+  "page": {
+    "status": {
+      "saving": "正在保存…",
+      "pending": "有未保存的更改",
+      "saved": "已保存",
+      "error": "未保存"
+    },
+    "actions": "页面操作",
+    "newSubpage": "新建子页面",
+    "move": "移动到…",
+    "delete": "删除页面",
+    "titleLabel": "页面标题",
+    "editedBy": "由 <name>{{name}}</name> 编辑 · {{time}}",
+    "agentWorking": "{{name}} 正在这里工作",
+    "agentUpdated": "{{name}} 更新了此页面",
+    "linkedTasks": "关联任务",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> 在你编辑时修改了此页面。你最新的更改没有保存。",
+      "byOtherSession": "<strong>另一个会话</strong>在你编辑时修改了此页面。你最新的更改没有保存。",
+      "loadTheirs": "载入对方的版本",
+      "keepMine": "保留我的版本"
+    },
+    "content": "页面内容",
+    "subpages": "子页面",
+    "attachments": "附件",
+    "history": "历史记录",
+    "download": "下载为 Markdown",
+    "print": "打印或存为 PDF",
+    "downloadUnsaved": "最新更改保存后才能下载。",
+    "downloadAsk": {
+      "title": "下载“{{title}}”",
+      "description": "此页面有子页面。下载时要一起包含吗？",
+      "only": "仅此页面",
+      "withSubpages": "包含子页面"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> 删除了此页面。",
+      "byYou": "你在另一个标签页或会话中删除了此页面。",
+      "withByName": "<strong>{{name}}</strong> 删除了“{{title}}”，此页面也随之删除。",
+      "withByYou": "你在另一个标签页或会话中删除了“{{title}}”，此页面也随之删除。",
+      "unknown": "此页面已被删除。",
+      "inTrash": "它在回收站里。",
+      "unsaved": "你最新的更改没有保存：恢复页面后会保存。",
+      "unsavedLost": "你最新的更改没有保存，而且无法再保存了：离开前请先复制下来。",
+      "restore": "恢复"
+    },
+    "problem": {
+      "tooLong": "此文档有 {{length}} 个字符，上限为 {{max}}。请缩短内容后才能保存：在此之前，你的更改不会保存。",
+      "retrying": "无法保存你最新的更改。{{reason}}系统会自动重试。",
+      "refused": "无法保存你最新的更改。{{reason}}",
+      "retry": "重试"
+    },
+    "leave": {
+      "title": "不保存就离开？",
+      "body": "此页面的最新更改还没有保存，离开后将丢失。",
+      "confirm": "不保存并离开"
+    },
+    "subpage": {
+      "title": "新建页面",
+      "label": "页面名称",
+      "placeholder": "例如：笔记",
+      "confirm": "创建页面"
+    }
+  },
+  "editor": {
+    "placeholder": "开始书写，或按“/”插入…",
+    "lineHint": "按“/”插入…",
+    "headingPlaceholder": "标题",
+    "label": "内容",
+    "uploading": "正在上传 {{name}}…",
+    "uploaded": "文件已添加",
+    "noBlocks": "没有匹配的内容块",
+    "mentionHint": "输入内容搜索任务和页面",
+    "groups": {
+      "blocks": "内容块",
+      "lists": "列表",
+      "insert": "插入",
+      "tasks": "任务",
+      "pages": "页面",
+      "suggested": "建议",
+      "recent": "最近",
+      "emoji": "表情符号"
+    },
+    "slash": {
+      "p": {
+        "title": "文本",
+        "subtitle": "普通段落",
+        "keywords": "文本 段落 正文 text paragraph body",
+        "hint": "纯文本，直接开始输入即可。"
+      },
+      "h1": {
+        "title": "一级标题",
+        "subtitle": "大标题",
+        "keywords": "标题 大标题 heading title h1",
+        "hint": "最大的标题，用于页面的主要章节。"
+      },
+      "h2": {
+        "title": "二级标题",
+        "subtitle": "章节标题",
+        "keywords": "标题 章节 heading title h2",
+        "hint": "章节的标题。"
+      },
+      "h3": {
+        "title": "三级标题",
+        "subtitle": "小节",
+        "keywords": "标题 小节 heading title h3",
+        "hint": "小节的标题。"
+      },
+      "h4": {
+        "title": "四级标题",
+        "subtitle": "小标题",
+        "keywords": "标题 小标题 heading title h4",
+        "hint": "小节内的小标题。"
+      },
+      "h5": {
+        "title": "五级标题",
+        "subtitle": "更小的标题",
+        "keywords": "标题 小标题 heading title h5",
+        "hint": "再小一级的标题。"
+      },
+      "h6": {
+        "title": "六级标题",
+        "subtitle": "最小的标题",
+        "keywords": "标题 小标题 heading title h6",
+        "hint": "最小的标题。"
+      },
+      "ul": {
+        "title": "列表",
+        "subtitle": "无序列表",
+        "keywords": "列表 无序列表 项目符号 list bullet bulleted ul",
+        "hint": "要点列表，每项前带项目符号。"
+      },
+      "ol": {
+        "title": "编号列表",
+        "subtitle": "1、2、3…",
+        "keywords": "列表 编号 有序列表 list numbered ordered ol",
+        "hint": "按顺序编号的步骤列表。"
+      },
+      "todo": {
+        "title": "待办列表",
+        "subtitle": "可打勾的复选框",
+        "keywords": "待办 任务 清单 勾选 todo task checklist check",
+        "hint": "任务列表，每项带一个复选框，完成后打勾。"
+      },
+      "quote": {
+        "title": "引用",
+        "subtitle": "让一段话更醒目",
+        "keywords": "引用 引言 quote blockquote",
+        "hint": "以引文形式突出显示一段内容。"
+      },
+      "callout": {
+        "title": "标注",
+        "subtitle": "高亮框：备注、提示、警告…",
+        "keywords": "标注 提示框 备注 提示 重要 警告 注意 callout alert admonition note tip important warning caution",
+        "hint": "用彩色框突出备注、提示或警告。"
+      },
+      "toggle": {
+        "title": "折叠块",
+        "subtitle": "点击标题显示或隐藏其下内容",
+        "keywords": "折叠 展开 隐藏 显示 手风琴 toggle details collapse expand fold hide show accordion",
+        "hint": "一个标题，收起其下内容，点开后才显示。"
+      },
+      "toggleH1": {
+        "title": "折叠一级标题",
+        "subtitle": "可收起其下内容的大标题",
+        "keywords": "折叠 标题 toggle heading h1 details collapse expand fold",
+        "hint": "页面主要章节的标题，可显示或隐藏其下内容。"
+      },
+      "toggleH2": {
+        "title": "折叠二级标题",
+        "subtitle": "可收起其下内容的中标题",
+        "keywords": "折叠 标题 toggle heading h2 details collapse expand fold",
+        "hint": "章节标题，可显示或隐藏其下内容。"
+      },
+      "toggleH3": {
+        "title": "折叠三级标题",
+        "subtitle": "可收起其下内容的小标题",
+        "keywords": "折叠 标题 toggle heading h3 details collapse expand fold",
+        "hint": "小标题，可显示或隐藏其下内容。"
+      },
+      "code": {
+        "title": "代码",
+        "subtitle": "代码块",
+        "keywords": "代码 代码块 代码片段 code snippet",
+        "hint": "等宽字体显示的代码，按语言着色。"
+      },
+      "mermaid": {
+        "title": "Mermaid 图表",
+        "subtitle": "由代码绘制的图表",
+        "keywords": "图表 流程图 时序图 甘特图 diagram mermaid flowchart chart sequence gantt graph",
+        "hint": "用 Mermaid 编写的图表，绘制效果与 GitHub 一致：保存的是代码，显示的是图形。"
+      },
+      "math": {
+        "title": "公式",
+        "subtitle": "单独成行的 LaTeX 公式",
+        "keywords": "公式 数学 方程 equation formula math maths latex katex tex block",
+        "hint": "单独成行、居中显示的公式。用 LaTeX 编写。"
+      },
+      "inlineMath": {
+        "title": "行内公式",
+        "subtitle": "文字中的 LaTeX 公式",
+        "keywords": "公式 数学 行内 文本 equation formula math maths latex katex tex inline text",
+        "hint": "嵌在一行文字里的公式，用 LaTeX 编写。"
+      },
+      "table": {
+        "title": "表格",
+        "subtitle": "3 × 3，带表头行",
+        "keywords": "表格 网格 table grid",
+        "hint": "由行和列组成，带表头行。"
+      },
+      "hr": {
+        "title": "分隔线",
+        "subtitle": "水平线",
+        "keywords": "分隔线 水平线 divider separator hr line rule",
+        "hint": "分隔页面前后两部分的横线。"
+      },
+      "mention": {
+        "title": "链接任务或页面",
+        "subtitle": "输入 @ 后搜索",
+        "keywords": "提及 链接 任务 页面 mention link task page",
+        "hint": "指向任务或页面的链接：输入 @ 和它的名称。"
+      },
+      "emoji": {
+        "title": "表情符号",
+        "subtitle": "输入 : 和名称",
+        "keywords": "表情 表情符号 笑脸 图标 emoji emoticon smiley icon face",
+        "hint": "文字中的表情符号。也可以输入 : 加名称，或完整代码，例如 :rocket:。"
+      },
+      "date": {
+        "title": "日期",
+        "subtitle": "以文字插入今天或其他日期",
+        "keywords": "日期 今天 明天 昨天 日历 date today tomorrow yesterday day calendar",
+        "hint": "按应用语言写成文字的日期：今天、明天、昨天或你选的任意一天。"
+      },
+      "page": {
+        "title": "页面",
+        "subtitle": "在此页面内新建页面",
+        "keywords": "页面 子页面 文档 新建 page subpage document child new",
+        "hint": "在当前页面下新建一个页面，并在此处添加指向它的链接。"
+      },
+      "image": {
+        "title": "图片",
+        "subtitle": "上传 PNG、JPG、GIF、WebP 或 AVIF",
+        "keywords": "图片 照片 图像 image photo picture",
+        "hint": "从你的设备上传图片，显示在页面中。"
+      },
+      "video": {
+        "title": "视频",
+        "subtitle": "上传 MP4、WebM 或 MOV",
+        "keywords": "视频 影片 录像 video movie recording clip mp4 webm mov",
+        "hint": "从你的设备上传视频，可在页面中播放。Markdown 中保留它的链接。"
+      },
+      "audio": {
+        "title": "音频",
+        "subtitle": "上传 MP3、M4A、WAV、Ogg 或 FLAC",
+        "keywords": "音频 声音 音乐 录音 语音 播客 audio sound music recording voice podcast mp3",
+        "hint": "从你的设备上传音频，可在页面中播放。Markdown 中保留它的链接。"
+      },
+      "file": {
+        "title": "文件",
+        "subtitle": "添加任意文件",
+        "keywords": "文件 附件 上传 file attachment upload",
+        "hint": "任意文件，作为附件添加，并在页面中链接。"
+      }
+    },
+    "mention": {
+      "card": "任务 · {{board}} · {{column}}",
+      "page": "页面 · {{project}}"
+    },
+    "menu": {
+      "slash": "插入内容块",
+      "mention": "链接任务或页面",
+      "emoji": "插入表情符号",
+      "searching": "正在搜索…",
+      "noMatches": "没有匹配项",
+      "shortcut": "Markdown 快捷输入：{{keys}}",
+      "close": "关闭菜单"
+    },
+    "format": {
+      "linkPlaceholder": "https://… 或 /doc/…",
+      "linkLabel": "链接地址",
+      "openLink": "打开链接",
+      "editLink": "编辑链接",
+      "removeLink": "移除链接",
+      "bold": "加粗",
+      "italic": "斜体",
+      "strike": "删除线",
+      "code": "代码",
+      "link": "链接",
+      "math": "公式"
+    },
+    "table": {
+      "toolbar": "表格",
+      "hint": "表格。按 Alt+F10 编辑行和列。",
+      "rowAbove": "在上方插入行",
+      "rowBelow": "在下方插入行",
+      "columnLeft": "在左侧插入列",
+      "columnRight": "在右侧插入列",
+      "alignLeft": "本列左对齐",
+      "alignCenter": "本列居中",
+      "alignRight": "本列右对齐",
+      "more": "更多表格选项",
+      "moveRowUp": "上移行",
+      "moveRowDown": "下移行",
+      "moveColumnLeft": "左移列",
+      "moveColumnRight": "右移列",
+      "deleteRows_other": "删除 {{count}} 行",
+      "deleteColumns_other": "删除 {{count}} 列",
+      "deleteTable": "删除表格",
+      "rowMenu": "行选项",
+      "columnMenu": "列选项",
+      "addRow": "添加行",
+      "addColumn": "添加列",
+      "totals": {
+        "sum": "求和",
+        "average": "平均值",
+        "count": "计数",
+        "none": "无",
+        "calculate": "计算",
+        "label": "“{{column}}”的计算结果：{{shown}}",
+        "menu": "“{{column}}”的计算方式",
+        "column": "第 {{n}} 列"
+      },
+      "view": {
+        "open": "查看、排序和筛选",
+        "title": "查看表格",
+        "description": "只改变查看方式，页面内容保持不变。",
+        "as": "查看方式",
+        "rows": "行",
+        "months": "按月",
+        "calendar": "日历",
+        "search": "筛选行…",
+        "dateColumn": "日期列",
+        "month": "月份",
+        "allMonths": "所有月份",
+        "noDate": "无日期",
+        "sortBy": "按“{{column}}”排序",
+        "empty": "没有匹配的行。",
+        "previousMonth": "上个月",
+        "nextMonth": "下个月",
+        "shown_other": "显示 {{shown}} 行，共 {{count}} 行",
+        "day_other": "{{day}}：{{count}} 行"
+      }
+    },
+    "block": {
+      "handle": "内容块选项",
+      "handleHint": "拖动可移动。点击或按 {{key}} 打开选项。",
+      "insertBelow": "在下方插入",
+      "insertHint": "点击在下方插入内容块。",
+      "turnInto": "转换为",
+      "duplicate": "创建副本",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "language": "语言…",
+      "delete": "删除"
+    },
+    "callout": {
+      "note": "备注",
+      "tip": "提示",
+      "important": "重要",
+      "warning": "警告",
+      "caution": "注意",
+      "typeOf": "标注类型：{{type}}",
+      "menu": "标注类型",
+      "remove": "移除标注"
+    },
+    "toggle": {
+      "expand": "显示内容",
+      "collapse": "隐藏内容",
+      "title": "折叠块标题"
+    },
+    "image": {
+      "toolbar": "图片",
+      "hint": "图片。按 Alt+F10 更改宽度或说明文字。",
+      "width": "宽度：{{size}}",
+      "original": "原始大小",
+      "caption": "说明文字",
+      "captionPlaceholder": "添加说明文字",
+      "resize": "拖动可更改宽度"
+    },
+    "math": {
+      "field": "LaTeX 公式",
+      "placeholder": "例如：E = mc^2",
+      "done": "完成",
+      "keysInline": "按 Enter 保存 · 按 Esc 取消",
+      "keysBlock": "按 Enter 保存 · 按 Shift+Enter 换行 · 按 Esc 取消",
+      "empty": "空公式",
+      "error": "公式有误",
+      "hint": "公式。按 Enter 编辑。",
+      "dialog": "编辑公式",
+      "preview": "预览"
+    },
+    "code": {
+      "plain": "纯文本",
+      "language": "语言：{{name}}",
+      "copy": "复制代码",
+      "copied": "代码已复制",
+      "search": "搜索语言…",
+      "picker": "代码块语言",
+      "noResults": "没有匹配的语言",
+      "use": "使用“{{name}}”"
+    },
+    "diagram": {
+      "views": "图表显示方式",
+      "diagram": "图表",
+      "code": "代码",
+      "both": "两者",
+      "empty": "用 Mermaid 编写图表。",
+      "error": "无法绘制图表：",
+      "slow": "绘制图表耗时过长。"
+    },
+    "media": {
+      "video": "视频：{{name}}",
+      "audio": "音频：{{name}}",
+      "pdf": "PDF：{{name}}"
+    },
+    "date": {
+      "title": "插入日期"
+    },
+    "taskCheckbox": "待办：{{text}}",
+    "taskCheckboxEmpty": "空待办"
+  },
+  "icon": {
+    "change": "更换图标",
+    "add": "添加图标",
+    "use": "使用 {{icon}}",
+    "remove": "移除图标"
+  },
+  "move": {
+    "title": "移动页面",
+    "description": "选择放到哪里，可以是本项目或其他项目。子页面会一起移动。",
+    "root": "项目根目录",
+    "moved": "页面已移动",
+    "movedToProject": "页面已移到“{{project}}”"
+  }
+}

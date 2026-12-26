@@ -12,7 +12,7 @@ Verwendung:
 Optionen:
   --name <name>     Name der Instanz (standardmäßig ${defaultName}). Er wird Teil ihrer Adresse.
   --account <id>    Zu verwendendes Cloudflare-Konto, falls du mehrere hast (oder CLOUDFLARE_ACCOUNT_ID)
-  --lang <code>     Sprache dieser Meldungen: en, es, fr, pt, it, de, nl oder ja
+  --lang <code>     Sprache dieser Meldungen: en, es, fr, pt, it, de, nl, pl, ja, ko, zh-Hans oder zh-Hant
   -h, --help        Zeigt diese Hilfe an
   -v, --version     Zeigt die Orqevio-Version an, die installiert wird
 

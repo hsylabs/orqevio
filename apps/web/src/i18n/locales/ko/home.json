@@ -1,0 +1,38 @@
+{
+  "title": "홈",
+  "greeting": "{{greeting}}, <name>{{name}}</name>님.",
+  "onboarding": {
+    "title": "시작하기",
+    "dismiss": "시작하기 숨기기",
+    "progress": "{{total}}개 중 {{done}}개 완료",
+    "project": {
+      "title": "프로젝트 만들기",
+      "body": "보드와 문서를 함께 묶어요."
+    },
+    "page": {
+      "title": "페이지 작성하기",
+      "body": "‘/’와 ‘@’를 쓰는 Markdown 문서예요."
+    },
+    "vault": {
+      "title": "보관함 설정하기",
+      "body": "종단 간 암호화돼요."
+    },
+    "agent": {
+      "title": "에이전트 연결하기",
+      "body": "MCP로 Claude, Cursor, VS Code를 연결해요."
+    }
+  },
+  "due": {
+    "title": "마감 임박",
+    "empty": "앞으로 7일 안에 마감되는 항목이 없어요."
+  },
+  "recent": {
+    "title": "최근 문서",
+    "empty": "아직 문서가 없어요."
+  },
+  "activity": {
+    "title": "활동",
+    "agents": "에이전트 활동",
+    "empty": "나와 에이전트가 한 작업이 여기에 표시돼요."
+  }
+}

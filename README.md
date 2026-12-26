@@ -34,7 +34,7 @@ And **nothing an agent does is final.** Every change can be undone for 30 days, 
 - **Your data, safe and yours.** Your copy backs itself up every day, apart from its data, and you restore any of the last 7 daily ones, of the last 7 you made, or the one made before your last restore, from **Settings**. **Export your data** gives you everything as a ZIP you can read without Orqevio: tasks in JSON, documents in Markdown and the attachments.
 - **Keyboard first.** `⌘K`/`Ctrl K` opens the command palette to search and jump anywhere; `⌘\` hides the sidebar; and you can rearrange the whole Kanban board from the keyboard (space to pick up, arrow keys to move, space to drop), with screen reader announcements.
 - **A look of its own.** Warm paper, ink and two signal colors: khaki for you, ultramarine for your agents. Editorial type (Fraunces) over a restrained interface (Instrument Sans). Light and dark themes, with text colors tuned to WCAG AA contrast.
-- **In your language.** The app and the installer speak English, Spanish, French, Portuguese, Italian, German, Dutch and Japanese. Your copy takes your browser's language when you claim it, and you can change it anytime in **Settings**.
+- **In your language.** The app and the installer speak English, Spanish, French, Portuguese, Italian, German, Dutch, Polish, Japanese, Korean and Chinese (Simplified and Traditional). Your copy takes your browser's language when you claim it, and you can change it anytime in **Settings**.
 
 ## Undo and recover
 
@@ -214,7 +214,7 @@ Deletes your copy and everything in it, in one step, after you type its name: se
 
 - **Several copies:** add `--name <name>` to any of these commands.
 - **Several Cloudflare accounts:** the installer asks which one to use; you can also pass it with `--account <id>` or `CLOUDFLARE_ACCOUNT_ID`.
-- **Language:** the installer speaks your terminal's language; pick another with `--lang <code>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl` or `ja`).
+- **Language:** the installer speaks your terminal's language; pick another with `--lang <code>` (`en`, `es`, `fr`, `pt`, `it`, `de`, `nl`, `pl`, `ja`, `ko`, `zh-Hans` or `zh-Hant`).
 - **Backups:** your copy backs itself up every day to its backups bucket, and keeps the 7 newest daily backups, the 7 newest made by hand and the one made before the last restore. **Settings → Backups** lists them, makes one on the spot and restores any of them; **Settings → Export your data** downloads everything as a readable ZIP. Copies installed before 1.2.0 get the bucket with their next update, and make their first backup within the hour. A copy installed again with the same name finds the backups of the one before, if you kept them when uninstalling, and can restore them from **Settings → Backups**.
 - **Your settings are kept:** the variables you set in the Cloudflare dashboard (`APP_URL`, `MAX_UPLOAD_MB`) survive updates.
 - **Privacy:** the installer turns off Wrangler's anonymous telemetry, unless you turned it on yourself.

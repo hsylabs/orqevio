@@ -1,0 +1,280 @@
+{
+  "actions": {
+    "delete": "刪除",
+    "restore": "還原",
+    "archive": "封存",
+    "rename": "重新命名",
+    "back": "返回",
+    "undo": "復原"
+  },
+  "board": {
+    "region": "看板 {{name}}",
+    "archived": "已封存",
+    "actions": "看板操作",
+    "rename": "重新命名看板",
+    "delete": "刪除看板",
+    "empty": {
+      "title": "這個看板沒有任何欄位",
+      "body": "為工作的各個階段建立欄位。"
+    },
+    "filterActive": "篩選中 · 已停用拖曳",
+    "removeFilter": "移除篩選"
+  },
+  "drag": {
+    "instructions": "若要拿起項目，請按空白鍵。用方向鍵移動，再按一次空白鍵放下。按 Escape 取消。",
+    "card": {
+      "picked": "你拿起了卡片「{{title}}」。欄位「{{column}}」，第 {{position}} 個，共 {{total}} 個。",
+      "over": "卡片「{{title}}」位於欄位「{{column}}」，第 {{position}} 個，共 {{total}} 個。",
+      "outside": "卡片「{{title}}」不在可放下的區域上。",
+      "dropped": "你放下了卡片「{{title}}」。欄位「{{column}}」，第 {{position}} 個，共 {{total}} 個。",
+      "droppedOutside": "你放下了卡片「{{title}}」。",
+      "cancelled": "已取消移動卡片「{{title}}」。"
+    },
+    "column": {
+      "picked": "你拿起了欄位「{{title}}」。第 {{position}} 個，共 {{total}} 個。",
+      "over": "欄位「{{title}}」位於第 {{position}} 個，共 {{total}} 個。",
+      "outside": "欄位「{{title}}」不在可放下的區域上。",
+      "dropped": "你放下了欄位「{{title}}」。第 {{position}} 個，共 {{total}} 個。",
+      "droppedOutside": "你放下了欄位「{{title}}」。",
+      "cancelled": "已取消移動欄位「{{title}}」。"
+    },
+    "item": {
+      "picked": "你拿起了項目「{{title}}」。第 {{position}} 個，共 {{total}} 個。",
+      "over": "項目「{{title}}」位於第 {{position}} 個，共 {{total}} 個。",
+      "dropped": "你放下了項目「{{title}}」。第 {{position}} 個，共 {{total}} 個。",
+      "cancelled": "已取消移動項目「{{title}}」。"
+    },
+    "checklist": {
+      "picked": "你拿起了檢查清單「{{title}}」。第 {{position}} 個，共 {{total}} 個。",
+      "over": "檢查清單「{{title}}」位於第 {{position}} 個，共 {{total}} 個。",
+      "dropped": "你放下了檢查清單「{{title}}」。第 {{position}} 個，共 {{total}} 個。",
+      "cancelled": "已取消移動檢查清單「{{title}}」。"
+    }
+  },
+  "filter": {
+    "button": "篩選",
+    "search": "依標題搜尋…",
+    "searchLabel": "依標題搜尋",
+    "hideCompleted": "隱藏已完成的卡片",
+    "due": "到期日",
+    "dues": {
+      "all": "全部",
+      "overdue": "已逾期",
+      "week": "本週",
+      "none": "無日期"
+    },
+    "labels": "標籤",
+    "clear": "清除篩選"
+  },
+  "column": {
+    "region": "欄位 {{name}}",
+    "roleDescription": "欄位",
+    "handle": "{{name}}。按兩下即可重新命名，按空白鍵可移動",
+    "name": "欄位名稱",
+    "add": "新增欄位",
+    "addCardTo": "在 {{name}} 新增卡片",
+    "actions": "{{name}} 的操作",
+    "addCard": "新增卡片",
+    "delete": "刪除欄位",
+    "cards": "{{name}} 中的卡片",
+    "noMatches": "沒有符合篩選條件的項目",
+    "dropHere": "將卡片拖到這裡",
+    "deleteConfirm": {
+      "title": "要刪除欄位「{{name}}」嗎？",
+      "empty": "這個欄位是空的。",
+      "withCards_other": "其中的 {{count}} 張卡片會一起移到垃圾桶。",
+      "withArchived_other": "其中的 {{count}} 張已封存卡片會一起移到垃圾桶。"
+    },
+    "deleted": "欄位「{{name}}」已移到垃圾桶"
+  },
+  "composer": {
+    "placeholder": "要完成什麼事？",
+    "hint": "<kbd>↵</kbd> 新增 · <kbd>esc</kbd> 關閉",
+    "submit": "新增"
+  },
+  "card": {
+    "title": "卡片標題",
+    "roleDescription": "卡片",
+    "checklist": "檢查清單",
+    "hasDescription": "有說明",
+    "linkedDocs": "已連結的文件",
+    "attachments": "附件",
+    "comments": "留言",
+    "createdByName": "由 {{name}} 建立",
+    "completedFor": "已完成：{{title}}",
+    "a11y": {
+      "labels": "標籤：{{list}}",
+      "due": "到期日：{{date}}",
+      "checklist": "檢查清單：{{total}} 項中已完成 {{done}} 項",
+      "completed": "已完成"
+    }
+  },
+  "sheet": {
+    "fallbackTitle": "卡片",
+    "label": "卡片詳細資料",
+    "gone": "這張卡片已不存在",
+    "archived": "已封存",
+    "completed": "已完成",
+    "agentEditing": "{{name}} 正在編輯",
+    "agentUpdated": "{{name}} 更新了說明",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> 在你編輯時變更了說明。你最新的變更尚未儲存。",
+      "byOtherSession": "<strong>另一個工作階段</strong>在你編輯時變更了說明。你最新的變更尚未儲存。",
+      "loadTheirs": "載入對方的版本",
+      "keepMine": "保留我的版本",
+      "notSaved": "你對說明的變更未儲存：有人同時修改了它。"
+    },
+    "saving": "儲存中…",
+    "saved": "已儲存",
+    "actions": "卡片操作",
+    "archivedToast": "已封存卡片",
+    "deleteConfirm": {
+      "title": "要刪除這張卡片嗎？",
+      "description": "卡片會連同檢查清單、留言和附件一起移到垃圾桶。如果只是想隱藏，請改用封存。"
+    },
+    "labels": "標籤",
+    "addLabels": "新增標籤",
+    "due": "到期日",
+    "noDate": "無日期",
+    "createdBy": "建立者",
+    "unknownCreator": "不明",
+    "description": "說明",
+    "descriptionPlaceholder": "補充背景、驗收條件或備註。按「/」插入內容。",
+    "descriptionLabel": "卡片說明",
+    "checklists": "檢查清單",
+    "addChecklist": "+ 新增",
+    "newChecklistTitle": "檢查清單",
+    "checklistsEmpty": "把任務拆成可以逐一勾選的步驟。",
+    "linkedDocs": "已連結的文件",
+    "attachments": "附件",
+    "comments": {
+      "title": "留言",
+      "titleCount_other": "留言 · {{count}}",
+      "list": "留言",
+      "empty": "還沒有留言。在這裡記下進度、問題或決定；代理程式也能在此留言。",
+      "placeholder": "寫下留言，或按「/」插入內容…支援 Markdown。",
+      "label": "新留言",
+      "hint": "按 <kbd>{{mod}}</kbd>+<kbd>Enter</kbd> 送出",
+      "submit": "留言",
+      "edit": "編輯",
+      "editLabel": "編輯留言",
+      "save": "儲存",
+      "cancel": "取消",
+      "delete": "刪除",
+      "deleted": "留言已移到垃圾桶",
+      "edited": "（已編輯）",
+      "actions": "{{name}} 的留言操作",
+      "older": "顯示更早的留言",
+      "tooLong_other": "超過 {{max}} 字元上限 {{count}} 個字元。"
+    },
+    "activity": "動態",
+    "deleted": "卡片已移到垃圾桶",
+    "history": "歷史紀錄",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "moveBoard": "移到其他看板…"
+  },
+  "checklist": {
+    "titleLabel": "檢查清單標題",
+    "actions": "檢查清單操作",
+    "delete": "刪除檢查清單",
+    "progress": "進度",
+    "item": "項目",
+    "deleteItem": "刪除「{{text}}」",
+    "addItem": "新增項目",
+    "newItemPlaceholder": "輸入新項目後按 Enter",
+    "newItem": "新項目",
+    "deleted": "檢查清單「{{name}}」已移到垃圾桶",
+    "itemDeleted": "「{{text}}」已移到垃圾桶",
+    "move": "移動檢查清單「{{title}}」",
+    "moveItem": "移動「{{text}}」"
+  },
+  "due": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "monday": "週一",
+    "inAWeek": "一週後",
+    "remove": "移除日期"
+  },
+  "labels": {
+    "title": "標籤",
+    "newTitle": "新標籤",
+    "editTitle": "編輯標籤",
+    "namePlaceholder": "名稱（選填）",
+    "nameLabel": "標籤名稱",
+    "empty": "這個看板還沒有任何標籤。",
+    "unnamed": "未命名",
+    "editNamed": "編輯 {{name}}",
+    "editUnnamed": "編輯標籤",
+    "create": "建立標籤",
+    "deleted": "標籤「{{name}}」已移到垃圾桶",
+    "deletedUnnamed": "未命名標籤已移到垃圾桶",
+    "manage": "標籤…",
+    "manageTitle": "看板標籤",
+    "manageDescription": "這個看板上的所有卡片共用這些標籤。",
+    "cards_other": "{{count}} 張卡片",
+    "deleteNamed": "刪除 {{name}}",
+    "deleteUnnamed": "刪除標籤",
+    "deleteConfirm": "要刪除標籤「{{name}}」嗎？",
+    "deleteConfirmUnnamed": "要刪除這個未命名標籤嗎？",
+    "deleteUsed_other": "會從使用它的 {{count}} 張卡片上移除。",
+    "changed": "已變更標籤「{{name}}」",
+    "changedUnnamed": "已變更未命名標籤"
+  },
+  "linked": {
+    "mentioned": "已提及",
+    "unlinkNamed": "取消連結 {{title}}",
+    "unlinkUntitled": "取消連結頁面",
+    "link": "連結文件",
+    "search": "搜尋頁面…",
+    "searchLabel": "搜尋頁面",
+    "noResults": "沒有結果。",
+    "hint": "輸入文字即可搜尋整個工作區。",
+    "unlinked": "連結已移到垃圾桶"
+  },
+  "archived": {
+    "sheetTitle": "已封存的卡片",
+    "heading": "已封存",
+    "emptyTitle": "沒有封存的項目",
+    "emptyBody": "你或代理程式封存的卡片會顯示在這裡，可以隨時還原。",
+    "deleteConfirm": "要將「{{title}}」移到垃圾桶嗎？",
+    "loadMore": "載入更多",
+    "showing": "{{shown}} / {{total}}"
+  },
+  "attachments": {
+    "deleteConfirm": "要刪除「{{name}}」嗎？",
+    "download": "下載 {{name}}",
+    "actions": "{{name}} 的操作",
+    "move": "移至…",
+    "renameTitle": "重新命名檔案",
+    "renameLabel": "檔案名稱",
+    "moveTitle": "移動檔案",
+    "moveDescription": "選擇要將「{{name}}」移到哪張卡片或哪個頁面。它原有的連結仍可使用。",
+    "moveSearch": "搜尋卡片或頁面",
+    "moveHint": "輸入文字即可搜尋卡片和頁面。",
+    "moveNone": "沒有符合這段文字的卡片或頁面。",
+    "moveCards": "卡片",
+    "movePages": "頁面",
+    "moved": "「{{name}}」已移至「{{to}}」",
+    "uploading": "上傳中…",
+    "attach": "附加檔案",
+    "deleted": "「{{name}}」已移到垃圾桶"
+  },
+  "moveBoard": {
+    "title": "移到其他看板",
+    "pickBoard": "選擇看板。卡片會放到你所選欄位的最後。",
+    "pickColumn": "選擇欄位。卡片會放到該欄位的最後。",
+    "back": "其他看板",
+    "labels": "它的標籤屬於這個看板：在另一個看板上不會加上。復原這次移動即可取回標籤。",
+    "none": "這個工作區沒有其他看板。",
+    "moved": "卡片已移至「{{board}}」",
+    "noColumns": "這個看板沒有欄位。"
+  },
+  "toProject": {
+    "menu": "移到其他專案…",
+    "title": "移到其他專案",
+    "description": "「{{name}}」會連同欄位、卡片和標籤一起移動。",
+    "empty": "沒有其他專案。",
+    "moved": "看板已移至「{{project}}」"
+  }
+}

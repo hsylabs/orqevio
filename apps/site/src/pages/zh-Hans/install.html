@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">安装指南</span>
+      <h1>安装你的实例</h1>
+      <p class="lead">选择它运行在哪里：用一条命令或一个按钮安装到你的 Cloudflare 账户，或用 Docker 安装到你的服务器。三种方式装出的实例都归你所有，用法也完全一样。</p>
+      <nav class="toc" aria-label="本页内容">
+        <a href="#command">用命令安装</a>
+        <a href="#button">用按钮安装</a>
+        <a href="#docker">用 Docker 安装</a>
+        <a href="#access">首次登录</a>
+        <a href="#app">作为应用使用</a>
+        <a href="#backups">备份与导出</a>
+        <a href="#agents">连接智能体</a>
+        <a href="#update">更新</a>
+        <a href="#uninstall">卸载</a>
+        <a href="#costs">费用</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">用命令安装 <span class="badge">推荐</span></h2>
+    <p>实例安装在你自己的 Cloudflare 账户中：一个包含网页应用、API 和 MCP 的 Worker，一个 SQLite 数据库，以及用于附件和备份的 R2 存储桶。</p>
+    <p><strong>你需要</strong>一个 Cloudflare 账户（免费套餐就够用）和 Node.js 22.12 或更高版本。</p>
+    <p class="note"><strong>开始之前，请先启用 R2</strong>：在 Cloudflare 控制台的 <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a> 中启用。包含的用量是免费的（每月 10 GB 存储空间），不过 Cloudflare 可能会要求你添加付款方式。在 Cloudflare 上安装的两种方式（命令和按钮）都需要启用 R2。</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>浏览器会打开，让你登录 Cloudflare。</li>
+      <li>为实例取一个名称（默认为 <code>orqevio</code>），它是实例地址的一部分。</li>
+      <li>安装程序部署实例，并创建用于附件和备份的存储桶。</li>
+      <li>安装程序会显示地址（<code>https://orqevio.&lt;你的子域名&gt;.workers.dev</code>）和一个一次性<strong>设置码</strong>。</li>
+    </ol>
+    <p>打开该地址，按照<a href="#access">首次登录</a>的步骤操作。</p>
+    <ul>
+      <li><strong>多个实例：</strong>在任何命令后加上 <code>--name &lt;名称&gt;</code>。</li>
+      <li><strong>多个 Cloudflare 账户：</strong>安装程序会询问使用哪一个，也可以用 <code>--account &lt;id&gt;</code> 指定。</li>
+      <li><strong>如果浏览器没有打开</strong>登录页面，请打开安装程序显示的链接。如果还是不行，请用 <code>npx wrangler login --browser=false</code> 单独登录，然后重新运行安装程序。</li>
+      <li><strong>语言：</strong>安装程序使用你终端的语言；可用 <code>--lang &lt;代码&gt;</code> 选择其他语言。</li>
+      <li><strong>隐私：</strong>安装程序会关闭 Wrangler 的遥测（除非是你自己开启的），并在一个临时文件夹中工作，完成后将其删除。</li>
+    </ul>
+
+    <h2 id="button">用按钮安装</h2>
+    <p>如果你希望把实例放在 GitHub 或 GitLab 上你自己的代码仓库里：</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare 会在你的 GitHub 或 GitLab 账户中创建一个小型代码仓库，向你询问由你自己设定的设置码（<code>SETUP_CODE</code>），然后部署实例。之后：</p>
+    <ul>
+      <li>该仓库的每次改动都会自动部署。</li>
+      <li>Dependabot 会通过拉取请求提出 Orqevio 的新版本；合并它即可更新你的实例。</li>
+      <li>如果密钥丢了，请在 Cloudflare 控制台中修改机密变量 <code>SETUP_CODE</code>，然后在登录界面点击“密钥丢了？”。</li>
+    </ul>
+
+    <h2 id="docker">用 Docker 安装到你的服务器</h2>
+    <p>单个容器（支持 amd64 和 arm64），SQLite 数据库和附件保存在一个卷中。下载配置文件：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>编辑 <code>.env</code>：把 <code>APP_URL</code> 设为实例的公开地址（例如 <code>https://orqevio.your-domain.com</code>），如果愿意，再设一个你自己的 <code>SETUP_CODE</code>，至少包含 12 个字母或数字。然后运行：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>实例监听 3000 端口。请把它放在支持 HTTPS 的反向代理（Caddy、Nginx 或 Traefik）之后，并在 <code>.env</code> 中添加 <code>TRUST_PROXY=true</code>。</p>
+    <p><strong>备份：</strong>实例每天自动备份到卷中的 <code>backups</code> 文件夹，并保留最近 7 个每日备份、最近 7 个手动备份，以及上次恢复前创建的备份（见<a href="#backups">备份与导出</a>）。如果还想在服务器之外保存，请不时把它们复制出来：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>如需手动备份，请在实例运行时为数据库做一次在线备份，再把它和 <code>uploads</code> 文件夹中的附件一起从容器中复制出来：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>要恢复备份，请停止实例，然后按 <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden">（在新标签页中打开）</span></a> 中的步骤操作。也可以在实例停止时复制整个 <code>orqevio-data</code> 卷。</p>
+
+    <h2 id="access">首次登录</h2>
+    <ol>
+      <li><strong>认领你的实例。</strong>打开它的地址，输入设置码和你的名字。在 Cloudflare 上，设置码由安装程序给出；用 Docker 时，它是 <code>.env</code> 中的 <code>SETUP_CODE</code>，如果你没有设置，则是容器日志中的那一个（<code>docker compose logs app</code>）。</li>
+      <li><strong>保存你的访问密钥。</strong>Orqevio 会生成一个 160 位随机密钥，且只显示一次。请把它保存到密码管理器中：从任何设备登录都只需要它。</li>
+      <li><strong>如果丢了密钥，</strong>请用 <code>npx create-orqevio@latest recover</code>（Cloudflare）或 <code>docker compose exec app node dist/cli.js reset-access</code>（Docker）生成一个新的设置码，然后在“密钥丢了？”中使用它。保险库不受影响：服务器从不知道它的主密码。</li>
+    </ol>
+    <p>认领实例时，它会使用浏览器所用的语言，支持英语、西班牙语、法语、葡萄牙语、意大利语、德语、荷兰语、波兰语、日语、韩语和中文（简体和繁体）。你可以随时在<strong>设置</strong>中更改。</p>
+    <p class="note"><strong>你的数据，由你负责。</strong>Orqevio 按“现状”提供，不附带担保。请妥善保管访问密钥和保险库的恢复密钥，在别处也保存一份备份，并不时导出保险库。</p>
+
+    <h2 id="app">在手机和电脑上作为应用使用</h2>
+    <p>你的实例可以安装为应用，拥有自己的图标和窗口。它仍需要能连上你的实例，并随实例一起更新。实例必须通过 HTTPS 提供访问。</p>
+    <ul>
+      <li><strong>iPhone 和 iPad：</strong>在 Safari 中打开实例，点按<strong>分享</strong>，然后选择<strong>添加到主屏幕</strong>。</li>
+      <li><strong>Android：</strong>在 Chrome 中打开实例，打开 ⋮ 菜单，选择<strong>安装并创建快捷方式</strong> → <strong>安装</strong>（或<strong>添加到主屏幕</strong>）。</li>
+      <li><strong>电脑：</strong>在 Chrome 或 Edge 中，使用地址栏中的安装图标；在 Mac 的 Safari 中，选择<strong>文件 → 添加到程序坞</strong>。</li>
+    </ul>
+    <p>第一次打开时，可能会再次要求输入访问密钥。</p>
+
+    <h2 id="backups">备份与导出</h2>
+    <p>你的实例每天自动备份，包括保险库、回收站、历史记录和附件，并保留最近 7 个每日备份、最近 7 个手动备份，以及上次恢复前创建的备份：用 Docker 时保存在卷中的 <code>backups</code> 文件夹；在 Cloudflare 上保存在你账户的 R2 存储桶 <code>&lt;名称&gt;-backups</code> 中。在<strong>设置 → 备份</strong>中可以查看备份、用<strong>立即备份</strong>创建备份，并在输入访问密钥后恢复任意一个。恢复之前，实例会先备份当前状态，方便你退回。</p>
+    <p><strong>设置 → 导出数据</strong>会下载一个无需 Orqevio 即可读取的 ZIP：每个工作区的任务为 JSON，文档为 Markdown，外加附件。保险库有它单独的加密导出。</p>
+    <p>在 1.2.0 版本之前安装到 Cloudflare 的实例，会在下一次更新时获得备份存储桶。</p>
+
+    <h2 id="agents">连接智能体</h2>
+    <p>实例的 MCP 地址是 <code>https://&lt;你的实例地址&gt;/mcp</code>。</p>
+    <ul>
+      <li><strong>网页版、桌面版和移动版的 Claude：</strong>用该地址添加一个自定义连接器。实例会显示一个授权页面，让你选择工作区以及它能做什么。实例必须能从互联网通过 HTTPS 访问；在 Cloudflare 上已经满足。</li>
+      <li><strong>Claude Code、Cursor、VS Code 等：</strong>在<strong>智能体 → 连接智能体</strong>中创建令牌，应用会给出可粘贴的配置。</li>
+    </ul>
+    <p class="note agent">任何智能体都读不了保险库，连加密数据也不行。智能体删除的内容会进入回收站，只有你能清空回收站或把内容找回来。</p>
+
+    <h2 id="update">更新</h2>
+    <p>有新版本时，实例会在<strong>设置 → 本实例</strong>中告诉你，并给出针对你这种安装方式的具体步骤。你的数据、密钥和保险库始终保留。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">安装方式</th><th scope="col">如何更新</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>用命令安装</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>用按钮安装</td><td>在你的代码仓库中合并 Dependabot 的拉取请求</td></tr>
+          <tr><td>用 Docker 安装</td><td><code>docker compose pull</code> 和 <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">卸载</h2>
+    <p><strong>设置 → 卸载 Orqevio</strong> 会永久删除全部内容：工作区、文档、附件、保险库和智能体的访问权限。你需要用访问密钥并输入实例名称来确认。之后实例会说明如何移除剩下的部分。</p>
+    <p class="note"><strong>先把想保留的东西带走。</strong><strong>设置 → 导出数据</strong>会下载一个 ZIP；保险库有它单独的加密导出。</p>
+    <h3>用命令安装的实例</h3>
+    <p>在你的电脑上运行 <code>npx create-orqevio@latest uninstall</code> 即可完成全部操作，无需进入“设置”：它会询问是否一并删除备份，让你输入实例名称，如果存储桶中还有文件，会询问实例地址，先清空它们。如果你的实例不叫 <code>orqevio</code>，请加上 <code>--name &lt;名称&gt;</code>。</p>
+    <h3>用按钮安装的实例</h3>
+    <p>按以下顺序操作：</p>
+    <ol>
+      <li>在实例中进入<strong>设置 → 卸载 Orqevio</strong>：它会删除你的数据和附件，并让你选择保留或删除备份。随后会列出剩下的内容，以及它的 Worker 和存储桶名称。</li>
+      <li>在 Cloudflare 中删除 Worker：<strong>Workers &amp; Pages → 你的 Worker → Settings → Delete</strong>。</li>
+      <li>删除该页面上列出的两个 R2 存储桶（附件和备份各一个）：<strong>R2 → 存储桶 → Settings → Delete Bucket</strong>。删除前存储桶必须是空的（在同一处点击 <strong>Empty Bucket</strong>）。如果你以后可能重新安装实例并恢复备份，请保留备份存储桶。</li>
+      <li>在 GitHub 或 GitLab 中删除按钮创建的代码仓库。</li>
+      <li>在 Cloudflare 的 <strong>My Profile → API Tokens</strong> 中删除它的构建令牌（如果没有其他地方在用）。</li>
+    </ol>
+    <h3>用 Docker 安装的实例</h3>
+    <ol>
+      <li>如需保留备份，请先在安装时所用的文件夹中把它们复制出来：<code>docker compose cp app:/data/backups ../orqevio-backups</code>。如果你改过 <code>BACKUP_DIR</code>，请改为复制那个文件夹。如果它是你挂载到容器中的服务器文件夹，则无需复制：备份会留在那里。</li>
+      <li><code>docker compose down -v</code> 会删除容器和卷，连同其中的所有内容。</li>
+      <li>删除你下载的文件 <code>docker-compose.yml</code> 和 <code>.env</code>。</li>
+    </ol>
+
+    <h2 id="costs">费用</h2>
+    <p>Orqevio 本身免费。用 Docker 时，你支付服务器的费用。在 Cloudflare 上，免费套餐足够个人使用：</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">资源</th><th scope="col">免费套餐</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>请求</td><td>每天 100,000 次</td></tr>
+          <tr><td>CPU</td><td>每个请求 10 毫秒；正常使用为 1–5 毫秒</td></tr>
+          <tr><td>数据库</td><td>每个实例 1 GB</td></tr>
+          <tr><td>附件（R2）</td><td>每月 10 GB 和 100 万次写入</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>以上限额为 2026 年 11 月时的数据。请在 Cloudflare 文档中查看当前限额。</p>
+  </div>
