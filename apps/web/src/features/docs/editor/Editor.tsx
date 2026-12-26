@@ -499,6 +499,9 @@ export function Editor({ content, onChange, placeholder, workspaceId, upload, co
       if (autofocus) {
         editor.view.dispatch(editor.state.tr.setSelection(textEnd(editor.state.doc)).setMeta('addToHistory', false))
         editor.commands.focus()
+        // The command places the caret with the next frame, and in Safari it focuses before that,
+        // with the caret at the start: what is typed meanwhile went there. Both are done now.
+        editor.view.focus()
       }
     },
     // Content set from outside (another tab, an agent) is the new starting point.

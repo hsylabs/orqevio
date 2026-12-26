@@ -57,6 +57,9 @@ To update your copy, see [Updates](README.md#updates) in the README.
 - **A screen that fails to draw or to load now says so in your language**, with a button to reload and the technical details to report, instead of an English error message.
 - **Undoing a move in the sidebar right after it** no longer shows the row back where it was moved to for a moment.
 - **Moving, ticking or deleting a checklist item** no longer shows it for a moment as it was before.
+- **The totals menu of a table** gives the focus back to its button when used right after another one.
+- **What you type the moment a comment opens for editing** goes after its text; in Safari it could
+  land before it.
 
 ## [1.8.0] - 2026-12-21
 
