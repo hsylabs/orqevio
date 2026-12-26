@@ -133,16 +133,26 @@ test('with the keyboard, a card crosses a board wider than the screen, column by
 
 test('a screen that fails to load says so, and reloading brings it back', async ({ page, browser, baseURL }) => {
   const { columns } = await board(page)
-  // Another device, with nothing cached: WebKit answers a reload from its cache, asking nobody.
+  // Another device, which has not fetched the board's code yet.
   const device = await browser.newContext({ ...behindProxy, baseURL, storageState: OWNER_STATE, locale: 'es-ES', timezoneId: 'Europe/Madrid' })
   try {
     const fresh = await device.newPage()
     await settle(fresh, baseURL!)
-    // The board's code cannot be fetched, as after an update while the tab was open.
-    await fresh.route('**/assets/BoardPage-*.js', (route) => route.abort())
+    // The board's code fails as it first runs, and is itself from then on: WebKit keeps what it
+    // was once answered for a script, and runs that same answer again after a reload.
+    await fresh.route('**/assets/BoardPage-*.js', (route) =>
+      route.fulfill({
+        contentType: 'text/javascript',
+        headers: { 'Cache-Control': 'no-store' },
+        body: `if (!sessionStorage.getItem('failed')) {
+          sessionStorage.setItem('failed', 'once')
+          throw new Error('The board could not load')
+        }
+        export * from '${new URL(route.request().url()).pathname}?again'`,
+      }),
+    )
     await fresh.goto(page.url())
     await expect(fresh.getByRole('alert').getByRole('heading', { name: 'Algo ha fallado' })).toBeVisible()
-    await fresh.unroute('**/assets/BoardPage-*.js')
     await fresh.getByRole('button', { name: 'Recargar' }).click()
     await expect(fresh.getByRole('region', { name: `Columna ${columns[0]!.name}` })).toBeVisible()
   } finally {

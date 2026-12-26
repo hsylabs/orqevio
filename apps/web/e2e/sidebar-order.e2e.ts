@@ -63,6 +63,8 @@ test('projects and boards put in order with the mouse, without opening them; und
   // Undone from the toast that says so.
   await page.getByRole('button', { name: 'Deshacer' }).click()
   await expect.poll(order).toEqual(['Casa: Obras, Compras', 'Trabajo: '])
+  // The rows are back in their places before one of them is measured.
+  await expect(nav(page).getByRole('link').filter({ hasText: /^.(Casa|Trabajo)$/ })).toHaveText([/Casa$/, /Trabajo$/])
 
   // A board above the other in its project; the project's page shows them so.
   await drag(page, row(page, 'Compras'), row(page, 'Obras'))
@@ -70,6 +72,42 @@ test('projects and boards put in order with the mouse, without opening them; und
   expect(new URL(page.url()).pathname).toBe(url)
   await page.goto(`${url}/p/${casa}`)
   await expect(page.getByRole('main').getByRole('link', { name: /^(Compras|Obras)/ })).toHaveText([/^Compras/, /^Obras/])
+})
+
+test('an undo stays on screen when a reading asked before it answers late', async ({ page }) => {
+  const { url, order } = await setUp(page)
+  await page.goto(url)
+  await expect(row(page, 'Compras')).toBeVisible()
+  // From here on the sidebar's readings bring what there was when asked, once released; and the
+  // undo is saved only after that.
+  let release = () => {}
+  let save = () => {}
+  const released = new Promise<void>((resolve) => (release = resolve))
+  const saved = new Promise<void>((resolve) => (save = resolve))
+  let held = 0
+  let saves = 0
+  await page.route('**/api/**', async (route) => {
+    if (route.request().method() === 'PATCH' && ++saves === 2) await saved
+    if (!route.request().url().endsWith('/overview')) return route.continue()
+    const response = await route.fetch()
+    held++
+    await released
+    // The app may have called it off meanwhile.
+    await route.fulfill({ response }).catch(() => {})
+  })
+
+  const projects = nav(page).getByRole('link').filter({ hasText: /^.(Casa|Trabajo)$/ })
+  await drag(page, row(page, 'Trabajo'), row(page, 'Casa'))
+  await expect(page.getByRole('button', { name: 'Deshacer' })).toBeVisible()
+  await expect.poll(() => held).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Deshacer' }).click()
+  await expect(projects).toHaveText([/Casa$/, /Trabajo$/])
+  release()
+  // Long enough for a late answer to be drawn.
+  await page.waitForTimeout(500)
+  await expect(projects).toHaveText([/Casa$/, /Trabajo$/])
+  save()
+  await expect.poll(order).toEqual(['Casa: Obras, Compras', 'Trabajo: '])
 })
 
 test('with the keyboard, a project below the other however much it holds open, and a page into another and out of it; said to a screen reader', async ({ page }) => {

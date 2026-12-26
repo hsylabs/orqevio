@@ -366,11 +366,22 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
       queryClient.invalidateQueries({ queryKey: ['page'] }),
     ])
 
-  async function save(name: string, apply: () => void, send: () => Promise<unknown>, back: () => Promise<unknown>) {
-    apply()
+  /** A move: how the list shows it, at once, and how it is saved. */
+  type Move = { show: () => void; send: () => Promise<unknown> }
+
+  async function make({ show, send }: Move) {
+    show()
+    // A reading on its way holds the order of before, and would show it again: called off, which
+    // puts back what it started from, so the move is shown again.
+    await queryClient.cancelQueries({ queryKey: overviewKey })
+    show()
+    await send()
+  }
+
+  async function save(name: string, move: Move, back: Move) {
     try {
-      await send()
-      toast.success(t('order.moved', { name }), { action: { label: t('order.undo'), onClick: () => void back().catch((error) => toast.error(errorMessage(error))).finally(refresh) } })
+      await make(move)
+      toast.success(t('order.moved', { name }), { action: { label: t('order.undo'), onClick: () => void make(back).catch((error) => toast.error(errorMessage(error))).finally(refresh) } })
     } catch (error) {
       toast.error(errorMessage(error))
     } finally {
@@ -392,15 +403,7 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
           ? { ...o, projects: put(o.projects, index) }
           : { ...o, projects: o.projects.map((p) => (p.id === row.projectId ? { ...p, boards: put(p.boards, index) } : p)) },
       )
-    await save(
-      name,
-      () => reorder(to),
-      () => patch(path, { index: to }),
-      async () => {
-        reorder(from)
-        await patch(path, { index: from })
-      },
-    )
+    await save(name, { show: () => reorder(to), send: () => patch(path, { index: to }) }, { show: () => reorder(from), send: () => patch(path, { index: from }) })
   }
 
   async function movePage(row: Row, page: PageNodeDTO, goes: { parentId: string | null; index: number }, was: { parentId: string | null; index: number }) {
@@ -419,15 +422,11 @@ export function SidebarOrder({ workspaceId, overview, children }: { workspaceId:
       }))
     // Put inside a page, that page opens to show it.
     if (goes.parentId) setExpanded(goes.parentId, true)
-    await save(
-      page.title || t('common:untitled'),
-      () => place(goes.parentId, goes.index),
-      () => post(`/pages/${page.id}/move`, { parentId: goes.parentId, index: goes.index }),
-      async () => {
-        place(was.parentId, was.index)
-        await post(`/pages/${page.id}/move`, { parentId: was.parentId, index: was.index })
-      },
-    )
+    const to = (at: { parentId: string | null; index: number }): Move => ({
+      show: () => place(at.parentId, at.index),
+      send: () => post(`/pages/${page.id}/move`, { parentId: at.parentId, index: at.index }),
+    })
+    await save(page.title || t('common:untitled'), to(goes), to(was))
   }
 
   return (
