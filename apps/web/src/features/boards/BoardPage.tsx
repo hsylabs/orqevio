@@ -32,6 +32,7 @@ import { MenuContent, MenuItem, MenuRoot, MenuSeparator, MenuTrigger } from '../
 import { Popover } from '../../components/ui/Popover'
 import { del, errorMessage, patch, post } from '../../lib/api'
 import { cn } from '../../lib/cn'
+import { readingSign } from '../../lib/direction'
 import { dueState } from '../../lib/format'
 import { keys, queryClient, useBoard } from '../../lib/queries'
 import { PageHeader } from '../shell/PageHeader'
@@ -168,7 +169,7 @@ export function BoardPage() {
       const isColumn = active.data.current?.type === 'column'
       const activeId = String(active.id)
       const current = keyboardColumn.current ?? (isColumn ? activeId : order.find((col) => itemsRef.current[col]?.includes(activeId)) ?? null)
-      const target = current ? order[order.indexOf(current) + (event.code === 'ArrowRight' ? 1 : -1)] : undefined
+      const target = current ? order[order.indexOf(current) + (event.code === 'ArrowRight' ? 1 : -1) * readingSign()] : undefined
       // Rects may not be measured yet right after lifting; fall back to the DOM node.
       const rect = target ? (droppableRects.get(target) ?? droppableContainers.get(target)?.node.current?.getBoundingClientRect()) : undefined
       if (!target || !rect) return args.currentCoordinates
@@ -445,7 +446,7 @@ export function BoardPage() {
       ) : (
         <div className="relative min-h-0 flex-1">
           {filtering && (
-            <div className="animate-pop absolute top-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-surface py-1 pr-1 pl-3 text-[12px] text-ink-2 shadow-md">
+            <div className="animate-pop absolute top-2 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-surface py-1 pe-1 ps-3 text-[12px] text-ink-2 shadow-md">
               {t('board.filterActive')}
               <button type="button" onClick={() => setFilter(NO_FILTER)} className="grid size-5 place-items-center rounded-full hover:bg-hover" aria-label={t('board.removeFilter')}>
                 <X className="size-3" />
@@ -602,11 +603,11 @@ function FilterPopover({ filter, onChange, labels }: { filter: Filter; onChange:
         role="switch"
         aria-checked={filter.hideCompleted}
         onClick={() => onChange({ ...filter, hideCompleted: !filter.hideCompleted })}
-        className="mt-3 flex w-full items-center justify-between gap-3 rounded-[8px] text-left text-[12.5px] font-medium text-ink-2 hover:text-ink"
+        className="mt-3 flex w-full items-center justify-between gap-3 rounded-[8px] text-start text-[12.5px] font-medium text-ink-2 hover:text-ink"
       >
         {t('filter.hideCompleted')}
         <span className={cn('relative h-4.5 w-8 shrink-0 rounded-full transition-colors', filter.hideCompleted ? 'bg-ink' : 'bg-ink-4')}>
-          <span className={cn('absolute top-0.5 left-0.5 size-3.5 rounded-full bg-sheet shadow-sm transition-transform', filter.hideCompleted && 'translate-x-3.5')} />
+          <span className={cn('absolute top-0.5 start-0.5 size-3.5 rounded-full bg-sheet shadow-sm transition-transform', filter.hideCompleted && 'translate-x-3.5 rtl:-translate-x-3.5')} />
         </span>
       </button>
       <p className="mt-3 mb-1.5 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{t('filter.due')}</p>

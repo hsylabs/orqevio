@@ -93,7 +93,7 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
                     data-active={i === state.index}
                     onMouseEnter={() => store.set({ index: i })}
                     onClick={() => store.choose(i)}
-                    className={cn('flex w-full items-center gap-3 rounded-[9px] px-2 py-1.5 text-left', i === state.index && 'bg-hover')}
+                    className={cn('flex w-full items-center gap-3 rounded-[9px] px-2 py-1.5 text-start', i === state.index && 'bg-hover')}
                   >
                     <span
                       className={cn(
@@ -127,7 +127,7 @@ export function SuggestionMenu({ store, emptyLabel }: { store: SuggestionStore; 
           <button
             type="button"
             onClick={() => state.close?.()}
-            className="flex items-center justify-between border-t border-line px-3.5 py-2 text-left text-[12.5px] text-ink-2 hover:bg-hover"
+            className="flex items-center justify-between border-t border-line px-3.5 py-2 text-start text-[12.5px] text-ink-2 hover:bg-hover"
           >
             {t('editor.menu.close')}
             <kbd aria-hidden="true" className="kbd">

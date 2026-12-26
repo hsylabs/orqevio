@@ -97,7 +97,7 @@ function AutoLockRing() {
   const mm = Math.floor(remaining / 60)
   const ss = String(remaining % 60).padStart(2, '0')
   return (
-    <span className="mr-1 inline-flex items-center gap-1.5 text-[12px] text-ink-3 tabular max-sm:hidden" title={t('toolbar.autoLockTimer')}>
+    <span className="me-1 inline-flex items-center gap-1.5 text-[12px] text-ink-3 tabular max-sm:hidden" title={t('toolbar.autoLockTimer')}>
       <svg width="20" height="20" viewBox="0 0 20 20" className="-rotate-90" aria-hidden="true">
         <circle cx="10" cy="10" r={r} fill="none" stroke="var(--line-strong)" strokeWidth="2" />
         <circle cx="10" cy="10" r={r} fill="none" stroke={pct < 0.15 ? 'var(--warn)' : 'var(--ok)'} strokeWidth="2" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c - pct * c} style={{ transition: 'stroke-dashoffset 1s linear' }} />
@@ -278,12 +278,12 @@ function Unlocked() {
 
   return (
     <div className="grid h-full min-h-0 md:grid-cols-[minmax(280px,340px)_1fr]">
-      <aside className={cn('flex min-h-0 flex-col border-line md:border-r', (draft || selected) && 'max-md:hidden')}>
+      <aside className={cn('flex min-h-0 flex-col border-line md:border-e', (draft || selected) && 'max-md:hidden')}>
         <div className="flex flex-col gap-2.5 border-b border-line p-3">
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-ink-4" />
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('list.search')} aria-label={t('list.search')} className="field h-8.5 pl-8" />
+              <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-ink-4" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('list.search')} aria-label={t('list.search')} className="field h-8.5 ps-8" />
             </div>
             <MenuRoot>
               <MenuTrigger asChild>
@@ -325,7 +325,7 @@ function Unlocked() {
                   setSelectedId(item.id)
                 }}
                 aria-current={item.id === selectedId && !draft}
-                className={cn('flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2 text-left transition-colors', item.id === selectedId && !draft ? 'bg-surface shadow-sm' : 'hover:bg-hover')}
+                className={cn('flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2 text-start transition-colors', item.id === selectedId && !draft ? 'bg-surface shadow-sm' : 'hover:bg-hover')}
               >
                 <Monogram item={item} />
                 <span className="min-w-0 flex-1">
@@ -593,10 +593,10 @@ function ItemEditor({ initial, onSave, onCancel }: { initial: VaultItem; onSave:
             onChange={(e) => set('password', e.target.value)}
             autoComplete="new-password"
             spellCheck={false}
-            className="[&_input]:pr-[72px] [&_input]:font-mono"
+            className="[&_input]:pe-[72px] [&_input]:font-mono"
             maxLength={ITEM_LIMITS.password}
             trailing={
-              <span className="flex items-center gap-0.5 pr-0.5">
+              <span className="flex items-center gap-0.5 pe-0.5">
                 <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? t('reveal.hide') : t('reveal.show')} className="grid size-8 place-items-center rounded-[8px] text-ink-3 hover:bg-hover hover:text-ink">
                   {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 </button>

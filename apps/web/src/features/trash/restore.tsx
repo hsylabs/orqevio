@@ -280,14 +280,14 @@ function RestoreManyDialog({
       footer={
         <>
           {failed ? (
-            <p className="mr-auto flex min-w-0 items-center gap-2 text-[12.5px] text-danger" role="alert">
+            <p className="me-auto flex min-w-0 items-center gap-2 text-[12.5px] text-danger" role="alert">
               {t('restoreDialog.planFailed')}
               <Button size="xs" variant="ghost" onClick={() => setAttempt((a) => a + 1)}>
                 {t('restoreDialog.retry')}
               </Button>
             </p>
           ) : (
-            !stale && pending.length > 0 && <p className="mr-auto min-w-0 text-[12.5px] text-warn">{t('many.pending', { count: pending.length })}</p>
+            !stale && pending.length > 0 && <p className="me-auto min-w-0 text-[12.5px] text-warn">{t('many.pending', { count: pending.length })}</p>
           )}
           <Button variant="ghost" onClick={onCancel}>
             {t('common:actions.cancel')}
@@ -520,14 +520,14 @@ function RestoreDialog({
       footer={
         <>
           {failed ? (
-            <p className="mr-auto flex min-w-0 items-center gap-2 text-[12.5px] text-danger" role="alert">
+            <p className="me-auto flex min-w-0 items-center gap-2 text-[12.5px] text-danger" role="alert">
               {t('restoreDialog.planFailed')}
               <Button size="xs" variant="ghost" onClick={() => setAttempt((a) => a + 1)}>
                 {t('restoreDialog.retry')}
               </Button>
             </p>
           ) : (
-            where.location && !blocked && !waitingPlace && <p className="mr-auto min-w-0 truncate text-[12.5px] text-ink-3">{t('restoreDialog.goesTo', { place: where.location })}</p>
+            where.location && !blocked && !waitingPlace && <p className="me-auto min-w-0 truncate text-[12.5px] text-ink-3">{t('restoreDialog.goesTo', { place: where.location })}</p>
           )}
           <Button variant="ghost" onClick={onCancel}>
             {t('common:actions.cancel')}
@@ -736,7 +736,7 @@ function Choice({ checked, onSelect, title, children }: { checked: boolean; onSe
         <input type="radio" checked={checked} onChange={onSelect} className="size-4 accent-[var(--accent)]" />
         {title}
       </label>
-      <div className="mt-1.5 pl-[26px] text-[13px] text-ink-2">{children}</div>
+      <div className="mt-1.5 ps-[26px] text-[13px] text-ink-2">{children}</div>
     </div>
   )
 }
@@ -760,7 +760,7 @@ function Tree({ nodes, exclude, onChange }: { nodes: TrashPlanNodeDTO[]; exclude
     const label = n.title || t('common:untitled')
     return (
       <li key={n.key}>
-        <div className="flex min-h-8 items-center gap-2 rounded-[8px] pr-2 hover:bg-hover" style={{ paddingLeft: depth * 18 }}>
+        <div className="flex min-h-8 items-center gap-2 rounded-[8px] pe-2 hover:bg-hover" style={{ paddingInlineStart: depth * 18 }}>
           {below.length > 0 ? (
             <button
               type="button"
@@ -769,7 +769,7 @@ function Tree({ nodes, exclude, onChange }: { nodes: TrashPlanNodeDTO[]; exclude
               aria-label={t(expanded ? 'collapse' : 'expand', { name: label })}
               onClick={() => setOpen((s) => new Set(expanded ? [...s].filter((k) => k !== n.key) : [...s, n.key]))}
             >
-              <ChevronRight className={cn('size-3.5 transition-transform', expanded && 'rotate-90')} />
+              <ChevronRight className={cn('size-3.5 transition-transform', expanded ? 'rotate-90' : 'rtl:rotate-180')} />
             </button>
           ) : (
             <span className="size-6" />
@@ -988,7 +988,7 @@ function CardSearch({ workspaceId, value, onChange }: { workspaceId: string; val
                 type="button"
                 aria-pressed={value === r.id}
                 onClick={() => onChange(value === r.id ? '' : r.id)}
-                className={cn('flex w-full flex-col items-start rounded-[8px] px-2 py-1.5 text-left hover:bg-hover', value === r.id && 'bg-accent-soft')}
+                className={cn('flex w-full flex-col items-start rounded-[8px] px-2 py-1.5 text-start hover:bg-hover', value === r.id && 'bg-accent-soft')}
               >
                 <span className="truncate font-medium">{r.title || t('common:untitled')}</span>
                 <span className="truncate text-[12px] text-ink-3">{[r.projectName, r.boardName, r.columnName].filter(Boolean).join(' › ')}</span>

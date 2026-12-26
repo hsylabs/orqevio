@@ -163,7 +163,7 @@ function RestoreDialog({ backup, onClose }: { backup: BackupDTO | null; onClose:
       description={backup ? t('backups.restoreDescription', { date: dateTime(backup.createdAt) }) : undefined}
     >
       <form className="flex flex-col gap-4" onSubmit={submit}>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[13px] leading-relaxed text-ink-2">
+        <ul className="flex list-disc flex-col gap-1.5 ps-5 text-[13px] leading-relaxed text-ink-2">
           <li>{t('backups.restoreLoses')}</li>
           <li>{t('backups.restoreSafety')}</li>
           <li>{t('backups.restoreSessions')}</li>

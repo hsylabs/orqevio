@@ -50,7 +50,7 @@ function PlayMark({ className }: { className: string }) {
 function Progress() {
   return (
     <span className="relative block h-[4px] w-full rounded-full bg-ink-3/30">
-      <span className="absolute inset-y-0 left-0 w-[38%] rounded-full bg-accent/70" />
+      <span className="absolute inset-y-0 start-0 w-[38%] rounded-full bg-accent/70" />
     </span>
   )
 }
@@ -71,12 +71,12 @@ const PREVIEWS: Record<string, () => ReactNode> = {
     />
   ),
   quote: () => (
-    <span className="flex gap-2.5 border-l-[3px] border-ink-3/50 pl-2.5">
+    <span className="flex gap-2.5 border-s-[3px] border-ink-3/50 ps-2.5">
       <Lines widths={['94%', '100%', '70%']} />
     </span>
   ),
   callout: () => (
-    <span className="flex gap-2 rounded-[6px] border-l-[3px] p-2" style={{ borderColor: 'var(--c-teal)', background: 'color-mix(in oklab, var(--c-teal) 10%, transparent)' }}>
+    <span className="flex gap-2 rounded-[6px] border-s-[3px] p-2" style={{ borderColor: 'var(--c-teal)', background: 'color-mix(in oklab, var(--c-teal) 10%, transparent)' }}>
       <span className="text-[11px] leading-none" style={{ color: 'var(--c-teal)' }}>
         ⓘ
       </span>
@@ -91,7 +91,7 @@ const PREVIEWS: Record<string, () => ReactNode> = {
         <span className="text-[10px] leading-none text-ink-2">▾</span>
         <Line width="56%" strong />
       </span>
-      <span className="pl-4">
+      <span className="ps-4">
         <Lines widths={['88%', '70%']} />
       </span>
     </span>
@@ -102,7 +102,7 @@ const PREVIEWS: Record<string, () => ReactNode> = {
         <Line width="22%" style={{ background: 'var(--c-iris)', opacity: 0.7 }} />
         <Line width="34%" />
       </span>
-      <span className="flex gap-1.5 pl-3">
+      <span className="flex gap-1.5 ps-3">
         <Line width="18%" style={{ background: 'var(--c-teal)', opacity: 0.7 }} />
         <Line width="40%" />
       </span>
@@ -120,7 +120,7 @@ const PREVIEWS: Record<string, () => ReactNode> = {
   table: () => (
     <span className="grid grid-cols-3 overflow-hidden rounded-[4px] border border-line-strong">
       {Array.from({ length: 9 }, (_, i) => (
-        <span key={i} className={cn('h-5 border-line-strong', i % 3 < 2 && 'border-r', i < 6 && 'border-b', i < 3 && 'bg-ink/[0.05]')} />
+        <span key={i} className={cn('h-5 border-line-strong', i % 3 < 2 && 'border-e', i < 6 && 'border-b', i < 3 && 'bg-ink/[0.05]')} />
       ))}
     </span>
   ),
@@ -254,7 +254,7 @@ for (const level of [1, 2, 3]) {
           {SPECIMEN}
         </span>
       </span>
-      <span className="pl-4">
+      <span className="ps-4">
         <Lines widths={['88%', '70%']} />
       </span>
     </span>

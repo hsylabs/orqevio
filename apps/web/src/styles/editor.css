@@ -111,7 +111,7 @@
 .orq-prose a[href^='/card/']::before,
 .orq-prose a[href^='/doc/']::before {
   display: inline-block;
-  margin-right: 5px;
+  margin-inline-end: 5px;
   font-family: var(--font-mono);
   font-size: 0.82em;
   color: var(--accent);
@@ -480,8 +480,9 @@ span.orq-code-lang .orq-code-chevron {
   font-weight: 650;
 }
 .orq-prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding: 2px 0 2px 16px;
+  border-inline-start: 3px solid var(--accent);
+  padding-block: 2px;
+  padding-inline: 16px 0;
   color: var(--ink-2);
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 80;
@@ -492,8 +493,9 @@ span.orq-code-lang .orq-code-chevron {
    name on top. In the editor the name is a button that opens the menu of types; shown (a comment,
    a page printed), it is only a name. Each name reads at 4.5:1 or more on its box, also hovered. */
 .orq-prose .orq-callout {
-  padding: 8px 16px 10px 14px;
-  border-left: 3px solid var(--callout);
+  padding-block: 8px 10px;
+  padding-inline: 14px 16px;
+  border-inline-start: 3px solid var(--callout);
   border-radius: 10px;
   background: color-mix(in oklab, var(--callout) 8%, transparent);
   color: var(--ink);
@@ -566,7 +568,7 @@ span.orq-code-lang .orq-code-chevron {
   align-items: center;
   gap: 6px;
   height: 26px;
-  margin-left: -6px;
+  margin-inline-start: -6px;
   padding: 0 6px;
   border-radius: 7px;
   font-size: 13px;
@@ -621,11 +623,11 @@ blockquote.orq-callout > .orq-callout-title + * {
    browser's own <details>. On paper it is open. */
 .orq-prose .orq-toggle {
   position: relative;
-  padding-left: 26px;
+  padding-inline-start: 26px;
 }
 .orq-toggle-button {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.18em;
   display: grid;
   place-items: center;
@@ -677,7 +679,7 @@ details.orq-toggle > summary {
 details.orq-toggle > summary::before {
   content: '';
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   top: 0.55em;
   width: 7px;
   height: 7px;
@@ -688,6 +690,13 @@ details.orq-toggle > summary::before {
 }
 details.orq-toggle[open] > summary::before {
   transform: rotate(45deg);
+}
+/* From right to left, a closed toggle's arrow points left. */
+details.orq-toggle:not([open]):dir(rtl) > summary::before {
+  transform: rotate(135deg);
+}
+.orq-toggle:not([data-open]):dir(rtl) > .orq-toggle-button .orq-toggle-icon {
+  transform: rotate(180deg);
 }
 
 /* A toggle whose title is a heading (<summary><h2>…</h2></summary>, as GitHub shows it): its title as
@@ -775,7 +784,7 @@ details.orq-toggle[open] > summary::before {
 }
 .orq-prose ul,
 .orq-prose ol {
-  padding-left: 1.4em;
+  padding-inline-start: 1.4em;
 }
 .orq-prose ul {
   list-style: disc;
@@ -794,7 +803,7 @@ details.orq-toggle[open] > summary::before {
 }
 .orq-prose ul[data-type='taskList'] {
   list-style: none;
-  padding-left: 0.1em;
+  padding-inline-start: 0.1em;
 }
 .orq-prose ul[data-type='taskList'] > li {
   display: flex;
@@ -859,15 +868,15 @@ details.orq-toggle[open] > summary::before {
 .orq-prose th,
 .orq-prose td {
   border-bottom: 1px solid var(--line);
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   padding: 7px 11px;
   vertical-align: top;
-  text-align: left;
+  text-align: start;
   position: relative;
 }
 .orq-prose th:last-child,
 .orq-prose td:last-child {
-  border-right: none;
+  border-inline-end: none;
 }
 .orq-prose tr:last-child td {
   border-bottom: none;
@@ -887,7 +896,7 @@ details.orq-toggle[open] > summary::before {
 .orq-prose tfoot.orq-table-totals td {
   padding: 0;
   border-top: 1px solid var(--line);
-  border-right: none;
+  border-inline-end: none;
   border-bottom: none;
 }
 .orq-table-totals button {
@@ -1046,7 +1055,7 @@ details.orq-toggle[open] > summary::before {
 .orq-prose .orq-image-handle {
   position: absolute;
   top: 50%;
-  right: -7px;
+  inset-inline-end: -7px;
   width: 6px;
   height: min(48px, 40%);
   min-height: 20px;
@@ -1120,7 +1129,7 @@ details.orq-toggle[open] > summary::before {
 .orq-prose .is-empty::before,
 .orq-prose p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  float: left;
+  float: inline-start;
   height: 0;
   pointer-events: none;
   color: var(--ink-3);
@@ -1307,4 +1316,23 @@ details.orq-toggle[open] > summary::before {
   .orq-print table {
     width: 100%;
   }
+}
+
+/* Each heading and paragraph reads the way its own text does, whatever the app's language: Arabic in
+   an app in English, English in an app in Arabic. Lists keep the app's side, with their markers. */
+.orq-prose p:not(li p),
+.orq-prose :is(h1, h2, h3, h4, h5, h6) {
+  unicode-bidi: plaintext;
+}
+/* Code, formulas and diagrams are written from left to right in every language. */
+.orq-prose :is(pre, code),
+.orq-code,
+.orq-diagram,
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.orq-prose pre,
+.orq-code {
+  text-align: left;
 }

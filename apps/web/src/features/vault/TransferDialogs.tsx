@@ -173,7 +173,7 @@ export function ImportDialog({ open, onOpenChange }: { open: boolean; onOpenChan
           <>
             <div className="rounded-[12px] border border-line bg-surface p-4 text-[13.5px] leading-relaxed" role="status">
               <p className="font-medium">{t(`import.sources.${SOURCES[review.source]}`)}</p>
-              <ul className="mt-1.5 list-disc pl-5 text-ink-2">
+              <ul className="mt-1.5 list-disc ps-5 text-ink-2">
                 <li>
                   {formatList([logins > 0 && t('import.newLogins', { count: logins }), notes > 0 && t('import.newNotes', { count: notes })].filter((part) => part !== false)) ||
                     t('import.nothingNew')}

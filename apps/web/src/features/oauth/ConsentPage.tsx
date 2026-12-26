@@ -193,7 +193,7 @@ function Consent({ params, request, workspaces }: { params: Record<string, strin
           <Button variant="ghost" loading={busy === 'deny'} disabled={busy !== null} onClick={() => void decide(false)}>
             {t('common:actions.cancel')}
           </Button>
-          <Button variant="agent" icon={<ArrowRight />} loading={busy === 'allow'} disabled={busy !== null || scopes.length === 0 || !workspaceId || limits.projectIds?.length === 0} onClick={() => void decide(true)}>
+          <Button variant="agent" icon={<ArrowRight className="rtl:rotate-180" />} loading={busy === 'allow'} disabled={busy !== null || scopes.length === 0 || !workspaceId || limits.projectIds?.length === 0} onClick={() => void decide(true)}>
             {t('consent.allow')}
           </Button>
         </div>

@@ -30,7 +30,7 @@ export function ArchivedPanel({ open, onOpenChange, board, onOpenCard }: { open:
         <Archive className="size-4 text-ink-3" />
         <h2 className="text-[14px] font-semibold">{t('archived.heading')}</h2>
         <SheetClose asChild>
-          <Button variant="ghost" size="sm" iconOnly icon={<X />} aria-label={t('common:actions.close')} className="ml-auto" />
+          <Button variant="ghost" size="sm" iconOnly icon={<X />} aria-label={t('common:actions.close')} className="ms-auto" />
         </SheetClose>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
@@ -42,7 +42,7 @@ export function ArchivedPanel({ open, onOpenChange, board, onOpenCard }: { open:
         <ul className="flex flex-col gap-3">
           {shown?.map((card) => (
             <li key={card.id} className="list-none">
-              <button type="button" className="block w-full text-left" onClick={() => onOpenCard(card.id)}>
+              <button type="button" className="block w-full text-start" onClick={() => onOpenCard(card.id)}>
                 <CardView card={card} labels={labels} />
               </button>
               <div className="mt-1.5 flex gap-1">

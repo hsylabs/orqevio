@@ -48,7 +48,7 @@ export function BoardColumn({ column, cards, labels, dragDisabled, filtered, onO
       aria-label={t('column.region', { name: column.name })}
       className={cn('flex max-h-full w-[288px] shrink-0 flex-col rounded-[14px] bg-sunken shadow-[inset_0_0_0_1px_var(--line)]', isDragging && 'opacity-40')}
     >
-      <header className="flex h-10 shrink-0 items-center gap-1.5 pt-1 pr-1.5 pl-3">
+      <header className="flex h-10 shrink-0 items-center gap-1.5 pt-1 pe-1.5 ps-3">
         {/* A heading to go from column to column with a screen reader; the name shows in the handle. */}
         <h2 className="sr-only">{column.name}</h2>
         {renaming ? (
@@ -81,7 +81,7 @@ export function BoardColumn({ column, cards, labels, dragDisabled, filtered, onO
             onDoubleClick={() => setRenaming(true)}
             aria-roledescription={t('column.roleDescription')}
             aria-label={t('column.handle', { name: column.name })}
-            className={cn('flex min-w-0 flex-1 items-center gap-2 rounded-[7px] py-1 text-left select-none [-webkit-touch-callout:none]', !dragDisabled && 'cursor-grab active:cursor-grabbing')}
+            className={cn('flex min-w-0 flex-1 items-center gap-2 rounded-[7px] py-1 text-start select-none [-webkit-touch-callout:none]', !dragDisabled && 'cursor-grab active:cursor-grabbing')}
           >
             <span className="truncate text-[13px] font-semibold text-ink">{column.name}</span>
             <span className="font-mono text-[11px] text-ink-3 tabular">{cards.length}</span>

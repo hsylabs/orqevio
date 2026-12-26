@@ -60,7 +60,7 @@ export function MoveBoardDialog({ open, onOpenChange, board }: { open: boolean; 
       ) : (
         <div className="flex max-h-[50vh] flex-col gap-0.5 overflow-y-auto">
           {others.map((p) => (
-            <button key={p.id} type="button" disabled={busy} onClick={() => void move(p.id, p.name)} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover disabled:opacity-60">
+            <button key={p.id} type="button" disabled={busy} onClick={() => void move(p.id, p.name)} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13.5px] hover:bg-hover disabled:opacity-60">
               <span aria-hidden>
                 <ProjectGlyph color={p.color} className="size-[18px] text-[10.5px]">
                   {monogram(p.name)}

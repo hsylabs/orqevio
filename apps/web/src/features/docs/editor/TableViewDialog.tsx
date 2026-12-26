@@ -81,8 +81,8 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
       <div className="flex flex-wrap items-center gap-2 pb-3">
         {date && <Segmented size="sm" label={t('editor.table.view.as')} value={tab} onChange={setTab} options={tabs} />}
         <label className="relative min-w-[160px] flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-ink-3" />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('editor.table.view.search')} aria-label={t('editor.table.view.search')} className="field h-8 w-full pl-8 text-[13px]" />
+          <Search className="pointer-events-none absolute top-1/2 start-2.5 size-3.5 -translate-y-1/2 text-ink-3" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('editor.table.view.search')} aria-label={t('editor.table.view.search')} className="field h-8 w-full ps-8 text-[13px]" />
         </label>
         {date && dates.length > 1 && (
           <select value={dateColumn} onChange={(e) => (setDateColumn(Number(e.target.value)), setMonth(null))} aria-label={t('editor.table.view.dateColumn')} className="field h-8 w-auto max-w-[180px] text-[13px]">
@@ -112,7 +112,7 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
               <thead>
                 <tr className="border-b border-line bg-sunken">
                   {names.map((name, i) => (
-                    <th key={i} aria-sort={sort?.column === i ? (sort.descending ? 'descending' : 'ascending') : 'none'} className="p-0 text-left font-semibold" style={{ textAlign: data.align[i] ?? undefined }}>
+                    <th key={i} aria-sort={sort?.column === i ? (sort.descending ? 'descending' : 'ascending') : 'none'} className="p-0 text-start font-semibold" style={{ textAlign: data.align[i] ?? undefined }}>
                       <button
                         type="button"
                         // Ascending, descending, and back to the table's own order.
@@ -169,11 +169,11 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
         <div className="overflow-x-auto rounded-[12px] border border-line bg-surface">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="border-b border-line bg-sunken text-left">
+              <tr className="border-b border-line bg-sunken text-start">
                 <th className="px-3 py-2 font-semibold">{t('editor.table.view.month')}</th>
-                <th className="px-3 py-2 text-right font-semibold">{t('editor.table.view.rows')}</th>
+                <th className="px-3 py-2 text-end font-semibold">{t('editor.table.view.rows')}</th>
                 {totaled.map((col) => (
-                  <th key={col} className="px-3 py-2 text-right font-semibold whitespace-nowrap">
+                  <th key={col} className="px-3 py-2 text-end font-semibold whitespace-nowrap">
                     {names[col]}
                     <span className="block text-[11px] font-normal text-ink-3">{t(`editor.table.totals.${modes[col]!}`)}</span>
                   </th>
@@ -183,14 +183,14 @@ export function TableViewDialog({ data, scope, onClose, fallbackFocus }: { data:
             <tbody>
               {monthsIn(matching, date).map(({ month: key, rows: inMonth }) => (
                 <tr key={key} className="border-b border-line last:border-0">
-                  <th scope="row" className="px-3 py-1.5 text-left font-medium whitespace-nowrap">
+                  <th scope="row" className="px-3 py-1.5 text-start font-medium whitespace-nowrap">
                     <button type="button" onClick={() => (setMonth(key), setTab('rows'))} className="text-accent hover:underline">
                       {key ? monthName(key, locale) : t('editor.table.view.noDate')}
                     </button>
                   </th>
-                  <td className="px-3 py-1.5 text-right">{inMonth.length}</td>
+                  <td className="px-3 py-1.5 text-end">{inMonth.length}</td>
                   {totaled.map((col) => (
-                    <td key={col} className="px-3 py-1.5 text-right whitespace-nowrap">
+                    <td key={col} className="px-3 py-1.5 text-end whitespace-nowrap">
                       {total(col, inMonth)?.value}
                     </td>
                   ))}
@@ -253,11 +253,11 @@ function Calendar({ date, start, rows, label, detail }: { date: Column; start: s
   return (
     <div>
       <div className="flex items-center justify-between pb-2">
-        <Button variant="ghost" size="sm" iconOnly icon={<ChevronLeft />} aria-label={t('editor.table.view.previousMonth')} onClick={() => step(-1)} />
+        <Button variant="ghost" size="sm" iconOnly icon={<ChevronLeft className="rtl:rotate-180" />} aria-label={t('editor.table.view.previousMonth')} onClick={() => step(-1)} />
         <h3 aria-live="polite" className="text-[14px] font-semibold">
           {monthName(month, locale)}
         </h3>
-        <Button variant="ghost" size="sm" iconOnly icon={<ChevronRight />} aria-label={t('editor.table.view.nextMonth')} onClick={() => step(1)} />
+        <Button variant="ghost" size="sm" iconOnly icon={<ChevronRight className="rtl:rotate-180" />} aria-label={t('editor.table.view.nextMonth')} onClick={() => step(1)} />
       </div>
       <div className="grid grid-cols-7 gap-px overflow-hidden rounded-[12px] border border-line bg-line">
         {Array.from({ length: 7 }, (_, i) => (
@@ -270,7 +270,7 @@ function Calendar({ date, start, rows, label, detail }: { date: Column; start: s
         ))}
         {Array.from({ length }, (_, i) => i + 1).map((day) => {
           const found = byDay.get(day) ?? []
-          const cell = 'flex min-h-[52px] min-w-0 flex-col items-stretch gap-0.5 bg-surface p-1 text-left sm:min-h-[72px]'
+          const cell = 'flex min-h-[52px] min-w-0 flex-col items-stretch gap-0.5 bg-surface p-1 text-start sm:min-h-[72px]'
           // A day with nothing is not a button: there is nothing to press.
           if (found.length === 0)
             return (

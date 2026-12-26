@@ -147,7 +147,7 @@ export function AppShell() {
 
   return (
     <WorkspaceContext.Provider value={value}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[8px] focus:bg-ink focus:px-3 focus:py-2 focus:text-sheet">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[60] focus:rounded-[8px] focus:bg-ink focus:px-3 focus:py-2 focus:text-sheet">
         {t('skipToContent')}
       </a>
       <div className="flex h-dvh overflow-hidden bg-desk">
@@ -164,8 +164,8 @@ export function AppShell() {
           style={{ '--sidebar-w': `${sidebarWidth}px` } as CSSProperties}
           className={cn(
             'z-40 shrink-0 transition-[width,transform] duration-300 ease-[var(--ease-out-quint)] min-[900px]:relative',
-            'max-[900px]:fixed max-[900px]:inset-y-0 max-[900px]:left-0 max-[900px]:w-[272px] max-[900px]:bg-desk max-[900px]:shadow-lg',
-            sidebarOpen ? 'max-[900px]:translate-x-0 min-[900px]:w-(--sidebar-w)' : 'max-[900px]:-translate-x-full min-[900px]:w-0',
+            'max-[900px]:fixed max-[900px]:inset-y-0 max-[900px]:start-0 max-[900px]:w-[272px] max-[900px]:bg-desk max-[900px]:shadow-lg',
+            sidebarOpen ? 'max-[900px]:translate-x-0 min-[900px]:w-(--sidebar-w)' : 'max-[900px]:-translate-x-full max-[900px]:rtl:translate-x-full min-[900px]:w-0',
             // Dragging its edge, the panel follows the pointer at once.
             resizing && 'transition-none',
           )}
@@ -179,7 +179,7 @@ export function AppShell() {
         <main
           id="main"
           tabIndex={-1}
-          className={cn('sheet relative my-2 mr-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-[16px] outline-none max-[900px]:m-0 max-[900px]:rounded-none', !sidebarOpen && 'min-[900px]:ml-2')}
+          className={cn('sheet relative my-2 me-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-[16px] outline-none max-[900px]:m-0 max-[900px]:rounded-none', !sidebarOpen && 'min-[900px]:ms-2')}
         >
           <Outlet />
         </main>

@@ -20,7 +20,7 @@ export function ActivityList({ items, workspaceId, compact, showSummary = true }
         )
         return (
           <li key={a.id} className="relative flex gap-3 pb-3.5 last:pb-0">
-            {i < items.length - 1 && <span className="absolute top-7 bottom-0 left-[11px] w-px bg-line" aria-hidden="true" />}
+            {i < items.length - 1 && <span className="absolute top-7 bottom-0 start-[11px] w-px bg-line" aria-hidden="true" />}
             <Avatar name={a.actor.name} kind={a.actor.kind} size={compact ? 22 : 24} className="relative z-[1] mt-px" />
             <div className="min-w-0 flex-1 text-[13px] leading-snug text-ink-2">
               <Trans
@@ -30,7 +30,7 @@ export function ActivityList({ items, workspaceId, compact, showSummary = true }
                 components={{ actor: <span className={a.actor.kind === 'agent' ? 'font-medium text-agent' : 'font-medium text-ink'} />, target }}
               />
               {detail && <span className="text-ink-3"> · {detail}</span>}
-              {a.inTrash && <span className="ml-1.5 rounded-full bg-sunken px-1.5 py-px text-[11px] text-ink-3">{t('inTrash')}</span>}
+              {a.inTrash && <span className="ms-1.5 rounded-full bg-sunken px-1.5 py-px text-[11px] text-ink-3">{t('inTrash')}</span>}
               <span className="mt-0.5 block text-[11.5px] text-ink-3">
                 <time dateTime={a.createdAt}>{relativeTime(a.createdAt)}</time>
                 {a.actor.kind === 'agent' && ` · ${t('viaMcp')}`}

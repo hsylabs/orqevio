@@ -4,6 +4,7 @@ import { useEditorState } from '@tiptap/react'
 import { Captions, ImageUpscale } from 'lucide-react'
 import { type ComponentProps, type KeyboardEvent, useEffect, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { readingSign } from '../../../lib/direction'
 import { cn } from '../../../lib/cn'
 import { isConverting } from '../../../lib/ime'
 import { setImageCaption, setImageWidth } from './image'
@@ -161,7 +162,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
       }
       const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
       const at = buttons.indexOf(document.activeElement as HTMLButtonElement)
-      const next = ({ ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key]
+      const next = ({ ArrowRight: at + readingSign(), ArrowLeft: at - readingSign(), Home: 0, End: buttons.length - 1 } as Record<string, number>)[event.key]
       if (next === undefined) return
       event.preventDefault()
       buttons[(next + buttons.length) % buttons.length]?.focus()
@@ -227,7 +228,7 @@ export function ImageControls({ editor }: { editor: Editor }) {
               setCaption(null)
               setImageCaption(editor, writing.pos, writing.text)
             }}
-            className="ml-0.5 h-7 w-[min(260px,60vw)] min-w-0 rounded-[7px] bg-sunken px-2 text-[13px] outline-none placeholder:text-ink-3"
+            className="ms-0.5 h-7 w-[min(260px,60vw)] min-w-0 rounded-[7px] bg-sunken px-2 text-[13px] outline-none placeholder:text-ink-3"
           />
         )}
       </div>

@@ -1,6 +1,7 @@
 import { addDays } from 'date-fns'
 import { DayPicker } from 'react-day-picker'
 import { useTranslation } from 'react-i18next'
+import { isRtl } from '../../../lib/direction'
 import { Dialog } from '../../../components/ui/Dialog'
 import { currentLocale } from '../../../i18n'
 import { DATE_LOCALES } from '../../../lib/date-locales'
@@ -51,6 +52,7 @@ export function DateDialog({ open, onPick, onClose }: { open: boolean; onPick: (
         selected={today}
         // Any day pressed, today included: a selection that stays as it is is still a choice.
         onDayClick={(day) => onPick(day)}
+        dir={isRtl() ? 'rtl' : 'ltr'}
         locale={DATE_LOCALES[locale]}
         weekStartsOn={1}
         className="orq-daypicker"

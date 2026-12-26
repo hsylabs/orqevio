@@ -117,11 +117,11 @@ function Section({ title, icon, children, action }: { title: string; icon?: Reac
   return (
     // Wider on the left: the room the description's block handle takes (BlockControls), a finger's
     // size on a phone, and with a mouse a table's, clear of its rows' handles.
-    <section className="border-t border-line py-5 pr-6 pl-9 sm:pr-8 sm:pl-12">
+    <section className="border-t border-line py-5 pe-6 ps-9 sm:pe-8 sm:ps-12">
       <div className="mb-3 flex items-center gap-2">
         {icon && <span className="text-ink-3 [&_svg]:size-[15px]">{icon}</span>}
         <h3 className="text-[11.5px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{title}</h3>
-        <span className="ml-auto">{action}</span>
+        <span className="ms-auto">{action}</span>
       </div>
       {children}
     </section>
@@ -372,7 +372,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
             <Bot className="size-3" /> {t('sheet.agentEditing', { name: agent })}
           </span>
         )}
-        <span className="ml-auto text-[11.5px] text-ink-3" aria-live="polite">
+        <span className="ms-auto text-[11.5px] text-ink-3" aria-live="polite">
           {saving === 'saving' ? t('sheet.saving') : saving === 'saved' ? t('sheet.saved') : ''}
         </span>
         <MenuRoot>
@@ -445,7 +445,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {/* Wider on the left, as each Section: the room the description's block handle takes, a finger's size on a phone. */}
-        <div className="pt-6 pr-6 pb-5 pl-9 sm:pr-8 sm:pl-12">
+        <div className="pt-6 pe-6 pb-5 ps-9 sm:pe-8 sm:ps-12">
           <div className="grid">
             <textarea
               ref={titleRef}
@@ -482,7 +482,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
                 selected={card.labelIds}
                 onChange={(labelIds) => void update({ labelIds }).then(refresh)}
                 trigger={
-                  <button type="button" className="flex min-h-8 w-full flex-wrap items-center gap-1 rounded-[8px] px-1.5 py-1 text-left hover:bg-hover">
+                  <button type="button" className="flex min-h-8 w-full flex-wrap items-center gap-1 rounded-[8px] px-1.5 py-1 text-start hover:bg-hover">
                     {labels.length ? (
                       labels.map((l) => (
                         <span key={l.id} className={cn('label-chip', `c-${l.color}`)}>
@@ -501,7 +501,7 @@ function CardBody({ card, board, onClose }: { card: CardDetailDTO; board: BoardD
                 value={card.dueAt}
                 onChange={(dueAt) => void update({ dueAt })}
                 trigger={
-                  <button type="button" className="flex h-8 items-center rounded-[8px] px-1.5 text-left hover:bg-hover">
+                  <button type="button" className="flex h-8 items-center rounded-[8px] px-1.5 text-start hover:bg-hover">
                     {card.dueAt ? <DueChip dueAt={card.dueAt} completed={card.completed} /> : <span className="text-[13px] text-ink-3">{t('sheet.noDate')}</span>}
                   </button>
                 }

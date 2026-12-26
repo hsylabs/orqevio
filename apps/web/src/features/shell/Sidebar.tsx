@@ -71,7 +71,7 @@ export function Sidebar() {
         className="mt-2 flex h-8.5 items-center gap-2 rounded-[9px] border border-line bg-surface/70 px-2.5 text-[13px] text-ink-3 shadow-sm transition-colors hover:border-line-strong hover:text-ink-2"
       >
         <Search className="size-[15px]" />
-        <span className="flex-1 text-left">{t('nav.search')}</span>
+        <span className="flex-1 text-start">{t('nav.search')}</span>
         <Kbd keys={['mod', 'K']} />
       </button>
 
@@ -82,7 +82,7 @@ export function Sidebar() {
         <NavItem to={`${base}/vault`} icon={<LockKeyhole />} trailing={<VaultState locked={vaultLocked} />}>
           {t('nav.vault')}
         </NavItem>
-        <NavItem to={`${base}/agents`} icon={<Bot />} trailing={agentLive ? <span className="live-dot mr-1" aria-label={t('nav.agentLive')} /> : null}>
+        <NavItem to={`${base}/agents`} icon={<Bot />} trailing={agentLive ? <span className="live-dot me-1" aria-label={t('nav.agentLive')} /> : null}>
           {t('nav.agents')}
         </NavItem>
         <NavItem to={`${base}/trash`} icon={<Trash2 />}>
@@ -110,7 +110,7 @@ export function Sidebar() {
             <button
               type="button"
               onClick={openNewProject}
-              className="mt-1 w-full rounded-[10px] border border-dashed border-line-strong px-3 py-4 text-left text-[12.5px] text-ink-3 transition-colors hover:border-ink-3 hover:text-ink-2"
+              className="mt-1 w-full rounded-[10px] border border-dashed border-line-strong px-3 py-4 text-start text-[12.5px] text-ink-3 transition-colors hover:border-ink-3 hover:text-ink-2"
             >
               <span className="block font-medium text-ink-2">{t('nav.firstProject.title')}</span>
               {t('nav.firstProject.body')}
@@ -132,7 +132,7 @@ export function Sidebar() {
 
 function SectionHeader({ label, add, onAdd, className }: { label: string; add: string; onAdd: () => void; className?: string }) {
   return (
-    <div className={cn('flex items-center justify-between pr-1 pl-2.5', className)}>
+    <div className={cn('flex items-center justify-between pe-1 ps-2.5', className)}>
       <span data-sidebar-heading className="text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{label}</span>
       <Tooltip label={add}>
         <button type="button" onClick={onAdd} aria-label={add} className="grid size-6 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
@@ -157,7 +157,7 @@ function VaultState({ locked }: { locked: boolean }) {
   const { t } = useTranslation(['shell', 'common'])
   return (
     <span
-      className={cn('mr-1 size-1.5 rounded-full transition-colors', locked ? 'bg-ink-4' : 'bg-ok')}
+      className={cn('me-1 size-1.5 rounded-full transition-colors', locked ? 'bg-ink-4' : 'bg-ok')}
       aria-label={locked ? t('nav.vaultLocked') : t('nav.vaultUnlocked')}
       title={locked ? t('nav.vaultLocked') : t('nav.vaultUnlocked')}
     />
@@ -209,7 +209,7 @@ function WorkspaceSwitcher({ live }: { live: boolean }) {
     <MenuRoot>
       <OverflowTooltip label={name} text={nameRef}>
         <MenuTrigger asChild>
-          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover aria-expanded:bg-hover">
+          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-start transition-colors hover:bg-hover aria-expanded:bg-hover">
             <LogoMark size={28} live={live} />
             <span className="min-w-0 flex-1">
               <span ref={nameRef} className="block truncate text-[13.5px] leading-tight font-semibold">
@@ -284,7 +284,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
 
   return (
     <div {...drag.node} className={cn('mt-0.5', sortable.isDragging && 'relative z-10 rounded-[8px] bg-surface shadow-md')}>
-      <div className={cn('group flex h-8 items-center gap-1 rounded-[8px] pr-1 transition-colors', active ? 'bg-surface shadow-sm' : 'hover:bg-hover')}>
+      <div className={cn('group flex h-8 items-center gap-1 rounded-[8px] pe-1 transition-colors', active ? 'bg-surface shadow-sm' : 'hover:bg-hover')}>
         <button
           type="button"
           onClick={() => toggle()}
@@ -292,7 +292,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
           aria-expanded={open}
           className="grid size-6 shrink-0 place-items-center rounded-[6px] text-ink-4 hover:text-ink"
         >
-          <ChevronRight className={cn('size-[13px] transition-transform duration-200', open && 'rotate-90')} />
+          <ChevronRight className={cn('size-[13px] transition-transform duration-200', open ? 'rotate-90' : 'rtl:rotate-180')} />
         </button>
         <OverflowTooltip label={project.name} text={nameRef} disabled={dragging !== null}>
           <NavLink to={`${base}/p/${project.id}`} {...drag.link} className={cn('flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]', LIFTABLE)}>
@@ -334,7 +334,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
         </Tooltip>
       </div>
       {open && !sortable.isDragging && (
-        <div className="relative ml-[13px] border-l border-line pl-1.5">
+        <div className="relative ms-[13px] border-s border-line ps-1.5">
           <SidebarList ids={project.boards.map((b) => b.id)}>
             {project.boards.map((b) => (
               <BoardItem key={b.id} board={b} projectId={project.id} />
@@ -414,10 +414,10 @@ function TreeLink({
         {...drag?.link}
         classFor={(isActive) =>
           cn(
-            'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pr-1 pl-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
+            'group/tree relative flex h-7.5 items-center gap-2 rounded-[7px] pe-1 ps-1.5 text-[13px] transition-colors [&>svg]:size-[14px] [&>svg]:shrink-0',
             drag && LIFTABLE,
             // Room for its «⋯» beside it, while it shows.
-            menu ? 'group-hover/row:pr-8 group-has-[:focus-visible]/row:pr-8 group-has-data-[state=open]/row:pr-8 pointer-coarse:pr-8' : null,
+            menu ? 'group-hover/row:pe-8 group-has-[:focus-visible]/row:pe-8 group-has-data-[state=open]/row:pe-8 pointer-coarse:pe-8' : null,
             isActive ? 'bg-surface font-medium text-ink shadow-sm [&>svg]:text-accent' : 'text-ink-2 hover:bg-hover hover:text-ink group-hover/row:bg-hover group-hover/row:text-ink [&>svg]:text-ink-3',
           )
         }
@@ -432,9 +432,9 @@ function TreeLink({
               e.stopPropagation()
               onToggle?.()
             }}
-            className="-ml-0.5 grid size-4 shrink-0 place-items-center rounded-[4px] text-ink-4 hover:text-ink"
+            className="-ms-0.5 grid size-4 shrink-0 place-items-center rounded-[4px] text-ink-4 hover:text-ink"
           >
-            <ChevronRight className={cn('size-[11px] transition-transform', expanded && 'rotate-90')} />
+            <ChevronRight className={cn('size-[11px] transition-transform', expanded ? 'rotate-90' : 'rtl:rotate-180')} />
           </span>
         ) : null}
         {icon}
@@ -450,7 +450,7 @@ function TreeLink({
   return (
     <div {...drag?.node} className={cn('group/row relative', sortable?.isDragging && 'z-10 rounded-[7px] bg-surface shadow-md')}>
       {link}
-      {menu && <div className="absolute top-1/2 right-0.5 -translate-y-1/2">{menu}</div>}
+      {menu && <div className="absolute top-1/2 end-0.5 -translate-y-1/2">{menu}</div>}
     </div>
   )
 }
@@ -461,8 +461,8 @@ function TreeLink({
  * tree goes. The path at the top of the page names every level.
  */
 function nested(depth: number) {
-  if (depth < 3) return 'ml-[11px] border-l border-line pl-1.5'
-  if (depth < 7) return 'ml-[5px] border-l border-line'
+  if (depth < 3) return 'ms-[11px] border-s border-line ps-1.5'
+  if (depth < 7) return 'ms-[5px] border-s border-line'
   return ''
 }
 
@@ -553,10 +553,10 @@ function UserMenu() {
     <MenuRoot>
       <OverflowTooltip label={me.user.name} text={nameRef}>
         <MenuTrigger asChild>
-          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-left transition-colors hover:bg-hover aria-expanded:bg-hover">
+          <button type="button" className="flex h-10 items-center gap-2.5 rounded-[10px] px-1.5 text-start transition-colors hover:bg-hover aria-expanded:bg-hover">
             <span className="relative">
               <Avatar name={me.user.name} size={26} />
-              {updateAvailable && <span aria-label={t('user.updateAvailable')} className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-accent ring-2 ring-desk" />}
+              {updateAvailable && <span aria-label={t('user.updateAvailable')} className="absolute -top-0.5 -end-0.5 size-2.5 rounded-full bg-accent ring-2 ring-desk" />}
             </span>
             <span ref={nameRef} className="min-w-0 flex-1 truncate text-[13px] leading-tight font-medium">
               {me.user.name}

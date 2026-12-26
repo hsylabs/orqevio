@@ -80,7 +80,7 @@ export function MovePageDialog({ open, onOpenChange, page }: { open: boolean; on
                 type="button"
                 disabled={own && parentId === null}
                 onClick={() => void move(project, null)}
-                className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover disabled:opacity-40"
+                className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13.5px] hover:bg-hover disabled:opacity-40"
               >
                 <FolderOpen className="size-4 text-ink-3" />
                 <span className="font-medium">{project.name}</span>
@@ -92,8 +92,8 @@ export function MovePageDialog({ open, onOpenChange, page }: { open: boolean; on
                   type="button"
                   disabled={own && parentId === p.id}
                   onClick={() => void move(project, p.id)}
-                  style={{ paddingLeft: 10 + depth * 18 }}
-                  className={cn('flex items-center gap-2.5 rounded-[9px] py-2 pr-2.5 text-left text-[13.5px] hover:bg-hover disabled:opacity-40')}
+                  style={{ paddingInlineStart: 10 + depth * 18 }}
+                  className={cn('flex items-center gap-2.5 rounded-[9px] py-2 pe-2.5 text-start text-[13.5px] hover:bg-hover disabled:opacity-40')}
                 >
                   {depth > 0 ? <CornerDownRight className="size-3.5 text-ink-4" /> : null}
                   <span className="w-4 text-center text-[13px]">{p.icon ?? <FileText className="size-4 text-ink-3" />}</span>

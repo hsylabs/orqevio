@@ -471,7 +471,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
         ]}
         actions={
           <>
-            <span className={cn('mr-2 text-[12px] max-sm:hidden', status === 'error' ? 'text-danger' : 'text-ink-3')} aria-live="polite">
+            <span className={cn('me-2 text-[12px] max-sm:hidden', status === 'error' ? 'text-danger' : 'text-ink-3')} aria-live="polite">
               {statusLabel}
             </span>
             <MenuRoot>
@@ -526,7 +526,7 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         {/* Wider on the left on a phone: the room the editor's block handle takes there, a finger's size (BlockControls). */}
-        <article className="mx-auto w-full max-w-[780px] pt-12 pr-6 pl-9 sm:px-12 sm:pt-16">
+        <article className="mx-auto w-full max-w-[780px] pt-12 pe-6 ps-9 sm:px-12 sm:pt-16">
           <div className="group/title">
             <IconPicker
               value={icon}
@@ -603,13 +603,13 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                 <Link
                   key={c.id}
                   to={`/w/${workspaceId}/b/${c.boardId}?card=${c.id}`}
-                  className={cn('group inline-flex h-7 max-w-full items-center gap-1.5 rounded-[8px] border border-line bg-surface pr-2 pl-1.5 text-[12.5px] shadow-sm transition-colors hover:border-line-strong', c.archived && 'opacity-60')}
+                  className={cn('group inline-flex h-7 max-w-full items-center gap-1.5 rounded-[8px] border border-line bg-surface pe-2 ps-1.5 text-[12.5px] shadow-sm transition-colors hover:border-line-strong', c.archived && 'opacity-60')}
                   title={`${c.boardName} · ${c.columnName}`}
                 >
                   <SquareKanban className="size-3.5 shrink-0 text-accent" />
                   <span className="truncate font-medium">{c.title}</span>
                   <span className="shrink-0 text-ink-3">{c.columnName}</span>
-                  {c.dueAt && <DueChip dueAt={c.dueAt} completed={c.completed} className="-mr-1" />}
+                  {c.dueAt && <DueChip dueAt={c.dueAt} completed={c.completed} className="-me-1" />}
                 </Link>
               ))}
             </div>
@@ -718,13 +718,13 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
                   <div className="grid gap-2 sm:grid-cols-2">
                     {page.children.map((c) => (
                       <div key={c.id} className="group/row relative">
-                        <Link to={`/w/${workspaceId}/d/${c.id}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface py-2.5 pr-10 pl-3 shadow-sm transition-all group-hover/row:-translate-y-px group-hover/row:border-line-strong group-hover/row:shadow-md">
+                        <Link to={`/w/${workspaceId}/d/${c.id}`} className="group flex items-center gap-3 rounded-[12px] border border-line bg-surface py-2.5 pe-10 ps-3 shadow-sm transition-all group-hover/row:-translate-y-px group-hover/row:border-line-strong group-hover/row:shadow-md">
                           <CornerDownRight className="size-3.5 text-ink-4" />
                           <span className="text-[15px]">{c.icon ?? <FileText className="size-4 text-ink-3" />}</span>
                           <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium">{c.title || t('untitled', { ns: 'common' })}</span>
                           <span className="text-[11.5px] text-ink-3">{relativeTime(c.updatedAt)}</span>
                         </Link>
-                        <PageRowMenu page={c} className="absolute top-1/2 right-1.5 -translate-y-1/2" />
+                        <PageRowMenu page={c} className="absolute top-1/2 end-1.5 -translate-y-1/2" />
                       </div>
                     ))}
                   </div>

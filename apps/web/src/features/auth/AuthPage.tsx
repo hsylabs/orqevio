@@ -42,7 +42,7 @@ interface CopyInfo {
 
 function CommandLine({ value }: { value: string }) {
   return (
-    <div className="mt-2 flex items-center gap-2 rounded-[10px] border border-line bg-sheet py-1.5 pr-1.5 pl-3">
+    <div className="mt-2 flex items-center gap-2 rounded-[10px] border border-line bg-sheet py-1.5 pe-1.5 ps-3">
       <code className="min-w-0 flex-1 font-mono text-[12.5px] break-words text-ink">{value}</code>
       <CopyButton value={value} />
     </div>
@@ -53,7 +53,7 @@ function AuthLayout({ title, subtitle, children }: { title: string; subtitle: Re
   const { t } = useTranslation('auth')
   return (
     <div className="grid min-h-dvh bg-desk lg:grid-cols-[minmax(0,1.1fr)_minmax(440px,0.9fr)]">
-      <aside className="grain relative hidden overflow-hidden border-r border-line lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+      <aside className="grain relative hidden overflow-hidden border-e border-line lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="flex items-center gap-2.5">
           <LogoMark size={30} />
           <Wordmark />
@@ -366,7 +366,7 @@ function RecoveryPanel({ copy, onRecovered }: { copy: CopyInfo; onRecovered: (ac
       {resetCommand && (
         <>
           <p>{t('recovery.intro')}</p>
-          <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          <ul className="mt-2 flex list-disc flex-col gap-1.5 ps-5">
             <li>
               {t('recovery.withCommand')}
               <CommandLine value={resetCommand} />
@@ -452,7 +452,7 @@ function Uninstalled({ details }: { details: UninstalledDTO }) {
   const name = details.copyName ?? 'orqevio'
   const bucket = details.bucket ?? `${name}-uploads`
   const steps = (keys: Array<'worker' | 'bucket' | 'repository' | 'token'>) => (
-    <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+    <ul className="mt-2 flex list-disc flex-col gap-1.5 ps-5">
       {keys.map((key) => (
         <li key={key}>{t(`uninstalled.steps.${key}` as const, { name, bucket })}</li>
       ))}

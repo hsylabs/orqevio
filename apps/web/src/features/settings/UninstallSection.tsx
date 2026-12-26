@@ -61,7 +61,7 @@ export function UninstallSection() {
       </Button>
       <Dialog open={open} onOpenChange={setOpen} title={t('uninstall.title')} description={t('uninstall.confirmDescription')}>
         <form className="flex flex-col gap-4" onSubmit={submit}>
-          <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[13px] leading-relaxed text-ink-2">
+          <ul className="flex list-disc flex-col gap-1.5 ps-5 text-[13px] leading-relaxed text-ink-2">
             {LOSSES.map((loss) => (
               <li key={loss}>{t(`uninstall.loses.${loss}`)}</li>
             ))}

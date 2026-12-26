@@ -10,7 +10,7 @@ import { errorMessage, get, post } from '../../lib/api'
 import { keys, queryClient } from '../../lib/queries'
 import { useWorkspace } from '../shell/workspace'
 
-const ROW = 'flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-left text-[13.5px] hover:bg-hover focus-visible:bg-hover disabled:opacity-40'
+const ROW = 'flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-2 text-start text-[13.5px] hover:bg-hover focus-visible:bg-hover disabled:opacity-40'
 
 /**
  * A card to another board of the workspace: first the board, by project, then its column, at the
@@ -103,7 +103,7 @@ export function MoveCardDialog({ open, onOpenChange, card }: { open: boolean; on
         ) : (
           <>
             <button type="button" data-back className={`${ROW} text-ink-2`} onClick={back}>
-              <ArrowLeft className="size-4 shrink-0 text-ink-3" />
+              <ArrowLeft className="size-4 shrink-0 text-ink-3 rtl:rotate-180" />
               <span className="min-w-0 truncate">{t('moveBoard.back')}</span>
             </button>
             <h3 className="px-2.5 pt-2 pb-1 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{chosen?.name}</h3>

@@ -73,7 +73,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                 placeholder={t('palette.placeholder')}
                 className="h-14 min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-ink-3"
               />
-              <label className="flex w-full shrink-0 cursor-pointer items-center gap-1.5 pl-[30px] text-[12px] text-ink-3 select-none sm:w-auto sm:pl-0">
+              <label className="flex w-full shrink-0 cursor-pointer items-center gap-1.5 ps-[30px] text-[12px] text-ink-3 select-none sm:w-auto sm:ps-0">
                 <input type="checkbox" checked={withArchived} onChange={(e) => setWithArchived(e.target.checked)} className="accent-[var(--accent)]" />
                 {t('palette.includeArchived')}
               </label>
@@ -182,7 +182,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
               <span className="flex items-center gap-1.5">
                 <kbd className="kbd">↵</kbd> {t('palette.hintOpen')}
               </span>
-              {search.isFetching && <span className="ml-auto">{t('palette.searching')}</span>}
+              {search.isFetching && <span className="ms-auto">{t('palette.searching')}</span>}
             </div>
           </Command>
         </D.Content>

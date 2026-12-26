@@ -49,6 +49,7 @@ const lazyCatalogs: BackendModule = {
 export async function setupI18n() {
   i18n.on('languageChanged', (language) => {
     document.documentElement.lang = language
+    document.documentElement.dir = i18n.dir(language)
   })
   await i18n
     .use(lazyCatalogs)

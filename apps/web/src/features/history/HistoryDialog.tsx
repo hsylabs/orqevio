@@ -62,7 +62,7 @@ function Entry({ entry, last, undo }: { entry: HistoryEntryDTO; last: boolean; u
     .join(' · ')
   return (
     <li className="relative flex gap-3 pb-4 last:pb-0" aria-label={t('entry', { name: entry.actor.name, when: relativeTime(entry.updatedAt) })}>
-      {!last && <span className="absolute top-7 bottom-0 left-[11px] w-px bg-line" aria-hidden="true" />}
+      {!last && <span className="absolute top-7 bottom-0 start-[11px] w-px bg-line" aria-hidden="true" />}
       <Avatar name={entry.actor.name} kind={entry.actor.kind} size={24} className="relative z-[1] mt-px" />
       <div className="min-w-0 flex-1 text-[13px] leading-snug text-ink-2">
         <span className="break-words">
@@ -85,10 +85,10 @@ function Entry({ entry, last, undo }: { entry: HistoryEntryDTO; last: boolean; u
             </span>
           )}
         </span>
-        <span className="mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1">
+        <span className="mt-1 -ms-1.5 flex flex-wrap items-center gap-x-1">
           {body && (
             <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className={ACTION}>
-              {open ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+              {open ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5 rtl:rotate-180" />}
               {open ? t('hideChanges') : t('showChanges')}
             </button>
           )}

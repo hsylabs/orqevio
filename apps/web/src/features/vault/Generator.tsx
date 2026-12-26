@@ -40,9 +40,9 @@ export function Generator({ onUse }: { onUse?: (password: string) => void }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative rounded-[12px] border border-line bg-sunken px-4 py-4 pr-20">
+      <div className="relative rounded-[12px] border border-line bg-sunken px-4 py-4 pe-20">
         <PasswordText value={value} className="text-[17px] leading-relaxed" />
-        <div className="absolute top-2 right-2 flex gap-0.5">
+        <div className="absolute top-2 end-2 flex gap-0.5">
           <button type="button" onClick={() => regenerate(opts)} aria-label={t('generator.regenerate')} title={t('generator.regenerate')} className="grid size-8 place-items-center rounded-[8px] text-ink-3 hover:bg-hover hover:text-ink">
             <RefreshCw className="size-4" />
           </button>
@@ -84,7 +84,7 @@ export function Generator({ onUse }: { onUse?: (password: string) => void }) {
             role="switch"
             aria-checked={opts[key]}
             onClick={() => toggle(key)}
-            className={cn('flex items-center justify-between rounded-[10px] border px-3 py-2 text-left text-[13px] transition-colors', opts[key] ? 'border-ink/20 bg-surface text-ink shadow-sm' : 'border-line text-ink-3')}
+            className={cn('flex items-center justify-between rounded-[10px] border px-3 py-2 text-start text-[13px] transition-colors', opts[key] ? 'border-ink/20 bg-surface text-ink shadow-sm' : 'border-line text-ink-3')}
           >
             {t(`generator.sets.${key}`)}
             <span className="font-mono text-[11.5px] text-ink-3">{sample}</span>
