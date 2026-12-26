@@ -5,6 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import docs from '../src/i18n/locales/es/docs.json'
 import docsEn from '../src/i18n/locales/en/docs.json'
 import { documentExtensions } from '../src/features/docs/editor/markdown'
+import { columnsIn, tableData } from '../src/features/docs/editor/table-view'
 import { TableTotals, chooseTotal, choicesOf, totalButton, totalsStorage } from '../src/features/docs/editor/table-totals'
 import { type DecimalSign, decimalSignOf, decimalSignOfColumn, figuresOf, totalOf } from '../src/features/docs/editor/totals'
 
@@ -248,5 +249,18 @@ describe('in the editor of a page', () => {
     expect(choicesOf('page-1')).toEqual({ Nombre: 'count' })
     localStorage.setItem('orqevio.tableTotals.page-1', '[1]')
     expect(choicesOf('page-1')).toEqual({})
+  })
+})
+
+describe('what the view of a table reads of it', () => {
+  it('keeps the lines of a cell apart, so it adds up what the totals under the table do', () => {
+    const markdown = '| Nombre | Horas |\n| --- | --- |\n| Ana<br>y Eva | 1<br>234 |\n| $x^2$ | 2 |'
+    const editor = new Editor({ element: document.body.appendChild(document.createElement('div')), extensions: documentExtensions(), content: markdown, contentType: 'markdown' })
+    const data = tableData(editor.state.doc.firstChild!)
+    editor.destroy()
+    expect(data.rows).toEqual([['Ana\ny Eva', '1\n234'], ['$x^2$', '2']])
+    expect(data.keys).toEqual(['Nombre', 'Horas'])
+    // «1» over «234» is not 1234: the column is not one of numbers, as under the table.
+    expect(columnsIn(data, 'es')[1]!.kind).toBe('text')
   })
 })
