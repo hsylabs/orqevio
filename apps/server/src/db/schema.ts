@@ -185,6 +185,8 @@ export const projects = sqliteTable(
     name: text('name').notNull(),
     color: text('color').notNull(),
     description: text('description'),
+    /** General documentation, shown apart from the other projects. Otherwise an ordinary project. */
+    documentation: integer('documentation', { mode: 'boolean' }).notNull().default(false),
     position: position('position').notNull(),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

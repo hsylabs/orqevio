@@ -9,6 +9,8 @@
     "agentLive": "Agente ativo",
     "projects": "Projetos",
     "newProject": "Novo projeto",
+    "documentation": "Documentação",
+    "newDocumentation": "Nova documentação",
     "firstProject": {
       "title": "Crie seu primeiro projeto",
       "body": "Agrupe quadros e documentos em um só lugar."
@@ -36,6 +38,8 @@
     "newPage": "Nova página",
     "newPageIn": "Nova página em {{name}}",
     "rename": "Nome e cor",
+    "toDocumentation": "Mover para Documentação",
+    "toProjects": "Mover para Projetos",
     "delete": "Excluir projeto",
     "empty": "Vazio"
   },
@@ -73,14 +77,20 @@
     "startWithBoard": "Começar com um quadro",
     "boardHint": "Colunas {{columns}}. Você pode alterá-las quando quiser.",
     "boardName": "Tarefas",
-    "create": "Criar projeto"
+    "create": "Criar projeto",
+    "documentationTitle": "Nova documentação geral",
+    "documentation": "Documentação geral",
+    "documentationHint": "Aparece em “Documentação”, acima dos projetos.",
+    "documentationPlaceholder": "ex.: Manual da equipe"
   },
   "projectSettings": {
     "title": "Projeto",
     "name": "Nome",
     "description": "Descrição",
     "optional": "Opcional",
-    "color": "Cor"
+    "color": "Cor",
+    "documentation": "Documentação geral",
+    "documentationHint": "Aparece em “Documentação”, acima dos projetos."
   },
   "actions": {
     "newBoard": {

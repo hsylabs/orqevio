@@ -6,6 +6,12 @@ To update your copy, see [Updates](README.md#updates) in the README.
 
 ## [Unreleased]
 
+### Added
+- **A section for general documentation.** A project can be marked as general documentation, when it is created or from its menu and settings: the sidebar then lists it under **Documentation**, above **Projects**. In every other way it is a project like any other, and its boards and pages stay as they were.
+  - Each section is ordered on its own by dragging.
+  - Agents: `list_projects` says which projects are documentation, and `create_project` takes `documentation`. The REST API has `documentation` on projects, and so does the ZIP export (`tasks.json`).
+  - Existing projects are unchanged.
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

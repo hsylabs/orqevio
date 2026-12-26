@@ -65,6 +65,15 @@ export function useStructureActions(workspaceId: string) {
         toast.error(errorMessage(error))
       }
     },
+    /** Moves a project to the documentation list, or back. */
+    async markDocumentation(project: { id: string }, documentation: boolean) {
+      try {
+        await patch(`/projects/${project.id}`, { documentation })
+        await refresh()
+      } catch (error) {
+        toast.error(errorMessage(error))
+      }
+    },
     async renameBoard(board: { id: string; name: string }) {
       const name = await prompt({ title: t('actions.renameBoard.title'), label: t('actions.renameBoard.label'), initialValue: board.name, maxLength: 80 })
       if (!name || name === board.name) return

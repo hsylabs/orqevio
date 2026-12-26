@@ -27,6 +27,7 @@ export const toProjectDTO = (p: typeof projects.$inferSelect) => ({
   name: p.name,
   color: p.color as ProjectColor,
   description: p.description,
+  documentation: p.documentation,
   position: p.position,
   createdAt: p.createdAt.toISOString(),
   updatedAt: p.updatedAt.toISOString(),
@@ -223,7 +224,7 @@ export class WorkspaceService {
       const position = positionAt(tx, projects, eq(projects.workspaceId, workspaceId), undefined)
       return tx
         .insert(projects)
-        .values({ workspaceId, name: data.name, color: data.color, description: data.description ?? null, position })
+        .values({ workspaceId, name: data.name, color: data.color, description: data.description ?? null, documentation: data.documentation ?? false, position })
         .returning()
         .get()
     })

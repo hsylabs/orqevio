@@ -3,12 +3,14 @@ import type { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { useQueryClient } from '@tanstack/react-query'
 import {
+  BookOpen,
   Bot,
   Check,
   ChevronRight,
   ChevronsUpDown,
   Ellipsis,
   FileText,
+  FolderKanban,
   House,
   LockKeyhole,
   LogOut,
@@ -50,10 +52,14 @@ import { useWorkspace } from './workspace'
 
 export function Sidebar() {
   const { t } = useTranslation(['shell', 'common'])
-  const { workspaceId, overview, openPalette, openNewProject } = useWorkspace()
+  const { workspaceId, overview, openPalette, openNewProject, openNewDocumentation } = useWorkspace()
   const agentLive = useAgentLive()
   const vaultLocked = useVaultLocked()
   const base = `/w/${workspaceId}`
+  // General documentation has its own list, above the projects, once there is any.
+  const documentation = overview?.projects.filter((p) => p.documentation) ?? []
+  const projects = overview?.projects.filter((p) => !p.documentation) ?? []
+  const hasDocumentation = documentation.length > 0
 
   return (
     <nav aria-label={t('nav.label')} className="flex h-full flex-col px-2.5 pt-2.5 pb-2">
@@ -84,24 +90,23 @@ export function Sidebar() {
         </NavItem>
       </div>
 
-      <div className="mt-5 flex items-center justify-between pr-1 pl-2.5">
-        <span className="text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{t('nav.projects')}</span>
-        <Tooltip label={t('nav.newProject')}>
-          <button type="button" onClick={openNewProject} aria-label={t('nav.newProject')} className="grid size-6 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
-            <Plus className="size-[15px]" />
-          </button>
-        </Tooltip>
-      </div>
+      {hasDocumentation ? (
+        <SectionHeader label={t('nav.documentation')} add={t('nav.newDocumentation')} onAdd={openNewDocumentation} className="mt-5" />
+      ) : (
+        <SectionHeader label={t('nav.projects')} add={t('nav.newProject')} onAdd={openNewProject} className="mt-5" />
+      )}
 
       <div className="-mx-1 mt-1 min-h-0 flex-1 overflow-y-auto px-1 pb-4">
         {overview ? (
           overview.projects.length ? (
             <SidebarOrder workspaceId={workspaceId} overview={overview}>
-              <SidebarList ids={overview.projects.map((p) => p.id)}>
-                {overview.projects.map((p) => (
-                  <ProjectItem key={p.id} project={p} />
-                ))}
-              </SidebarList>
+              {hasDocumentation && (
+                <>
+                  <ProjectList projects={documentation} />
+                  <SectionHeader label={t('nav.projects')} add={t('nav.newProject')} onAdd={openNewProject} className="mt-4 mb-1 px-0" />
+                </>
+              )}
+              <ProjectList projects={projects} />
             </SidebarOrder>
           ) : (
             <button
@@ -124,6 +129,29 @@ export function Sidebar() {
 
       <UserMenu />
     </nav>
+  )
+}
+
+function SectionHeader({ label, add, onAdd, className }: { label: string; add: string; onAdd: () => void; className?: string }) {
+  return (
+    <div className={cn('flex items-center justify-between pr-1 pl-2.5', className)}>
+      <span data-sidebar-heading className="text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">{label}</span>
+      <Tooltip label={add}>
+        <button type="button" onClick={onAdd} aria-label={add} className="grid size-6 place-items-center rounded-[7px] text-ink-3 hover:bg-hover hover:text-ink">
+          <Plus className="size-[15px]" />
+        </button>
+      </Tooltip>
+    </div>
+  )
+}
+
+function ProjectList({ projects }: { projects: ProjectTreeDTO[] }) {
+  return (
+    <SidebarList ids={projects.map((p) => p.id)}>
+      {projects.map((p) => (
+        <ProjectItem key={p.id} project={p} />
+      ))}
+    </SidebarList>
   )
 }
 
@@ -250,7 +278,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
   const base = `/w/${workspaceId}`
   const roots = project.pages.filter((p) => p.parentId === null)
   const active = location.pathname === `${base}/p/${project.id}`
-  const sortable = useSidebarSortable({ kind: 'project', id: project.id, projectId: project.id })
+  const sortable = useSidebarSortable({ kind: 'project', id: project.id, projectId: project.id, documentation: project.documentation })
   const drag = dragged(sortable)
   const dragging = useDragging()
   const nameRef = useRef<HTMLSpanElement>(null)
@@ -271,7 +299,7 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
         <OverflowTooltip label={project.name} text={nameRef} disabled={dragging !== null}>
           <NavLink to={`${base}/p/${project.id}`} {...drag.link} className={cn('flex min-w-0 flex-1 items-center gap-2 py-1 text-[13.5px]', LIFTABLE)}>
             <ProjectGlyph color={project.color} className="size-[18px] text-[10.5px]">{monogram(project.name)}</ProjectGlyph>
-            <span ref={nameRef} className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>
+            <span ref={nameRef} data-project-name className={cn('truncate', active ? 'font-medium text-ink' : 'text-ink-2 group-hover:text-ink')}>
               {project.name}
             </span>
           </NavLink>
@@ -292,6 +320,9 @@ function ProjectItem({ project }: { project: ProjectTreeDTO }) {
             <MenuSeparator />
             <MenuItem icon={<Pencil />} onSelect={() => setSettingsOpen(true)}>
               {t('project.rename')}
+            </MenuItem>
+            <MenuItem icon={project.documentation ? <FolderKanban /> : <BookOpen />} onSelect={() => void actions.markDocumentation(project, !project.documentation)}>
+              {t(project.documentation ? 'project.toProjects' : 'project.toDocumentation')}
             </MenuItem>
             <MenuItem icon={<Trash />} danger onSelect={() => void actions.deleteProject(project)}>
               {t('project.delete')}

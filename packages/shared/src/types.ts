@@ -155,6 +155,8 @@ export interface ProjectDTO {
   name: string
   color: ProjectColor
   description: string | null
+  /** General documentation, shown in its own section; in every other way a project. */
+  documentation: boolean
   position: string
   createdAt: string
   updatedAt: string

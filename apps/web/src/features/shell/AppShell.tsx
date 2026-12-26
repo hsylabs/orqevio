@@ -34,7 +34,7 @@ export function AppShell() {
   const [sidebarWidth, setSidebarWidth] = useState(storedSidebarWidth)
   const [resizing, setResizing] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
-  const [newProjectOpen, setNewProjectOpen] = useState(false)
+  const [newProject, setNewProject] = useState<'project' | 'documentation' | null>(null)
   const sidebar = useRef<HTMLDivElement>(null)
 
   // Live updates only for a session that is still valid and a workspace this person can open:
@@ -126,7 +126,8 @@ export function AppShell() {
                 return !o
               }),
             openPalette: () => setPaletteOpen(true),
-            openNewProject: () => setNewProjectOpen(true),
+            openNewProject: () => setNewProject('project'),
+            openNewDocumentation: () => setNewProject('documentation'),
           }
         : null,
     [me.data, wid, overview.data, sidebarOpen],
@@ -184,7 +185,7 @@ export function AppShell() {
         </main>
       </div>
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
-      <NewProjectDialog open={newProjectOpen} onOpenChange={setNewProjectOpen} />
+      <NewProjectDialog open={newProject !== null} documentation={newProject === 'documentation'} onOpenChange={(open) => setNewProject(open ? 'project' : null)} />
     </WorkspaceContext.Provider>
   )
 }

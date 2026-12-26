@@ -9,6 +9,8 @@
     "agentLive": "Agente attivo",
     "projects": "Progetti",
     "newProject": "Nuovo progetto",
+    "documentation": "Documentazione",
+    "newDocumentation": "Nuova documentazione",
     "firstProject": {
       "title": "Crea il tuo primo progetto",
       "body": "Raggruppa bacheche e documenti in un unico posto."
@@ -36,6 +38,8 @@
     "newPage": "Nuova pagina",
     "newPageIn": "Nuova pagina in {{name}}",
     "rename": "Nome e colore",
+    "toDocumentation": "Sposta in Documentazione",
+    "toProjects": "Sposta in Progetti",
     "delete": "Elimina progetto",
     "empty": "Vuoto"
   },
@@ -73,14 +77,20 @@
     "startWithBoard": "Inizia con una bacheca",
     "boardHint": "Colonne {{columns}}. Puoi cambiarle quando vuoi.",
     "boardName": "Attività",
-    "create": "Crea progetto"
+    "create": "Crea progetto",
+    "documentationTitle": "Nuova documentazione generale",
+    "documentation": "Documentazione generale",
+    "documentationHint": "Compare in «Documentazione», sopra i progetti.",
+    "documentationPlaceholder": "es. Manuale del team"
   },
   "projectSettings": {
     "title": "Progetto",
     "name": "Nome",
     "description": "Descrizione",
     "optional": "Facoltativa",
-    "color": "Colore"
+    "color": "Colore",
+    "documentation": "Documentazione generale",
+    "documentationHint": "Compare in «Documentazione», sopra i progetti."
   },
   "actions": {
     "newBoard": {
