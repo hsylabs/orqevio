@@ -55,6 +55,9 @@ export const foldWord = (text: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    // Polish «ł» and Vietnamese «đ», typed without their stroke.
+    .replace(/ł/g, 'l')
+    .replace(/đ/g, 'd')
     .replace(/[\u3041-\u3096]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) + 0x60))
 
 /**

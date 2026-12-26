@@ -39,6 +39,12 @@ To update your copy, see [Updates](README.md#updates) in the README.
   - Existing projects are unchanged.
 
 ### Fixed
+- **Search ignores the stroke of Polish «ł» and Vietnamese «đ»**, as it already ignored accents:
+  «lodz» finds «Łódź» and «duong» finds «đường», also in emoji names, the command palette and the
+  view of a table.
+- `npx create-orqevio uninstall` deletes the backups when asked to even if the copy had been
+  uninstalled from Settings keeping them: it said the copy was empty and left them there.
+- The uninstaller no longer says nothing was deleted when one of the two buckets already was.
 - **Spacing in “Edited by”** in Japanese: the name and what follows it are no longer pushed apart under a document’s title. A long search label in the side panel is shortened instead of wrapping onto a second line.
 - **Moving a card to another column could break the whole screen.** Resting a dragged card where no column is under the pointer, such as just below a short column, could make it jump back and forth between two columns until the app was replaced by «Unexpected Application Error» (React error #185). With a mouse or a finger, the card now goes to the column the pointer is level with, however high or low it is.
 - **A screen that fails to draw or to load now says so in your language**, with a button to reload and the technical details to report, instead of an English error message.

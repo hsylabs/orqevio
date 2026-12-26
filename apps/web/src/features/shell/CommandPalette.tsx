@@ -12,9 +12,9 @@ import { useSearch } from '../../lib/queries'
 import { applyTheme } from '../../lib/theme'
 import { lockVault, useVaultLocked } from '../vault/session'
 import { useWorkspace } from './workspace'
+import { fold } from '../vault/fold'
 
 /** Accents and case never matter when searching: "pagina" finds "Página". */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 const filter = (value: string, search: string, keywords?: string[]) => defaultFilter(fold(value), fold(search), keywords?.map(fold))
 
 export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
