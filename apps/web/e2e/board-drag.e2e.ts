@@ -113,6 +113,8 @@ test('a card dropped on one of a long column takes its place there', async ({ pa
 test('with the keyboard, a card crosses a board wider than the screen, column by column', async ({ page }) => {
   const { boardId, columns, column, ids } = await board(page, [[long(3), long(14)], [long(20), long(2)], [long(9)]])
   await page.setViewportSize({ width: 700, height: 700 })
+  // The window's «resize» can reach the page after a key pressed now, and it cancels a keyboard drag.
+  await frames(page)
   const card = page.getByRole('button', { name: `Card 0-1 ${long(14)}`, exact: true })
   await card.focus()
   await page.keyboard.press('Space')
