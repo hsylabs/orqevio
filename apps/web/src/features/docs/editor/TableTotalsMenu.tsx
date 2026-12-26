@@ -14,23 +14,26 @@ import type { TotalMode } from './totals'
 export function TableTotalsMenu({ editor }: { editor: Editor }) {
   const { t } = useTranslation('docs')
   const root = useRef<HTMLDivElement>(null)
-  const [open, setOpen] = useState<HTMLButtonElement | null>(null)
+  /**
+   * The button whose menu is open, and what had the focus as it opened: the editor after a click,
+   * the button from the keyboard. Each opening keeps its own: the focus is given back a moment after
+   * a menu closes, when the next one may be open already.
+   */
+  const [menu, setMenu] = useState<{ button: HTMLButtonElement; back: Element | null } | null>(null)
+  const open = menu?.button ?? null
   const openRef = useRef<HTMLButtonElement | null>(null)
   openRef.current = open
-  /** What had the focus as the menu opened: the editor after a click, the button from the keyboard. */
-  const before = useRef<Element | null>(null)
 
   useEffect(() => {
     const storage = totalsStorage(editor)
     if (!storage) return
     storage.open = (button) => {
-      if (openRef.current === button) return setOpen(null)
-      before.current = document.activeElement
-      setOpen(button)
+      if (openRef.current === button) return setMenu(null)
+      setMenu({ button, back: document.activeElement })
     }
     // An agent or another tab can change the page while the menu is open: gone with its table, it closes.
     const changed = () => {
-      if (openRef.current && !openRef.current.isConnected) setOpen(null)
+      if (openRef.current && !openRef.current.isConnected) setMenu(null)
     }
     editor.on('transaction', changed)
     return () => {
@@ -49,7 +52,7 @@ export function TableTotalsMenu({ editor }: { editor: Editor }) {
   // Opened from the keyboard, the calculation shown has the focus, as in a list of options: wherever
   // the menu puts it as it opens, until a key or the pointer is used.
   useEffect(() => {
-    if (!open || before.current !== open) return
+    if (!menu || menu.back !== menu.button) return
     const checked = () => {
       const item = document.querySelector<HTMLElement>('.orq-totals-menu [role="menuitemradio"][data-state="checked"]')
       if (item && item.closest('[role="menu"]')?.contains(document.activeElement) && document.activeElement !== item) item.focus({ preventScroll: true })
@@ -67,12 +70,10 @@ export function TableTotalsMenu({ editor }: { editor: Editor }) {
       cancelAnimationFrame(frame)
       stop()
     }
-  }, [open])
+  }, [menu])
 
-  function closeFocus(event: Event) {
+  function closeFocus(event: Event, back: Element | null) {
     event.preventDefault()
-    const back = before.current
-    before.current = null
     if (editor.isDestroyed) return
     if (back instanceof HTMLElement && back !== document.body && back !== editor.view.dom && back.isConnected) back.focus({ preventScroll: true })
     // Back to the text: where the menu was opened from with a click, or when the choice took the row away.
@@ -89,13 +90,13 @@ export function TableTotalsMenu({ editor }: { editor: Editor }) {
 
   return (
     <div ref={root} className="pointer-events-none absolute inset-0 z-30 print:hidden">
-      {open && shown && rect && (
+      {menu && open && shown && rect && (
         <div className="absolute" style={rect}>
-          <MenuRoot open onOpenChange={(value) => !value && setOpen(null)}>
+          <MenuRoot open onOpenChange={(value) => !value && setMenu(null)}>
             <MenuTrigger asChild>
               <span aria-hidden="true" aria-label={t('editor.table.totals.menu', { column: shown.name })} className="pointer-events-none absolute inset-0" />
             </MenuTrigger>
-            <MenuContent align={(shown.column.align === 'right') !== isRtl() ? 'end' : 'start'} className="orq-totals-menu" onCloseAutoFocus={closeFocus}>
+            <MenuContent align={(shown.column.align === 'right') !== isRtl() ? 'end' : 'start'} className="orq-totals-menu" onCloseAutoFocus={(event) => closeFocus(event, menu.back)}>
               <MenuLabel>{t('editor.table.totals.menu', { column: shown.name })}</MenuLabel>
               <MenuRadioGroup
                 value={shown.mode}
