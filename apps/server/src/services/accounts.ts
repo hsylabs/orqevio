@@ -154,7 +154,14 @@ export class AccountService {
     if (!expected || !(expiresAt > Date.now()) || !safeEqual(sha256(token), sha256(expected))) {
       throw forbidden('The installer has not authorized this uninstall', 'uninstall_not_authorized')
     }
-    return this.wipe(deleteBackups)
+    const done = await this.uninstalled()
+    if (!done) return this.wipe(deleteBackups)
+    // Uninstalled from Settings keeping the backups, and now told to delete them too.
+    if (!deleteBackups || !done.backups?.kept) return done
+    await this.backups?.deleteAll()
+    await this.deps.db.insert(copyState).values({ key: UNINSTALLED_BACKUPS_KEY, value: 'deleted' }).onConflictDoUpdate({ target: copyState.key, set: { value: 'deleted' } })
+    this.uninstalledState = this.uninstalledDetails(done.at, false)
+    return this.uninstalledState
   }
 
   /**

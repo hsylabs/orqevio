@@ -67,23 +67,26 @@ async function run(argv: string[], answers: string[] | null = null, language: La
  * state), and uninstalling empties the fake Wrangler's bucket, as the real copy empties R2.
  * `lagging` answers are refused as if the secret had not reached the copy yet.
  */
-function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0 } = {}) {
+function fakeCopy({ name = 'ana', account = 'acc-1', lagging = 0, keptBackups = false, old = false } = {}) {
   const requests: Array<{ origin: string; path: string; body: Record<string, unknown> | null }> = []
   const respond = (status: number, data: unknown) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } })
-  let uninstalled = false
+  // `keptBackups`: already uninstalled from Settings, keeping them. `old`: a version that then only answers 410.
+  let uninstalled = keptBackups
+  let kept = keptBackups
   let refused = 0
   const impl = (async (input: string | URL | Request, init: RequestInit = {}) => {
     const url = new URL(String(input))
     const body = init.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null
     requests.push({ origin: url.origin, path: url.pathname, body })
     if (url.pathname === '/api/auth/session') {
-      return respond(200, { user: null, workspaces: [], claimed: !uninstalled, recoverable: false, install: 'cli', copyName: name, ...(uninstalled ? { uninstalled: { install: 'cli' } } : {}) })
+      return respond(200, { user: null, workspaces: [], claimed: !uninstalled, recoverable: false, install: 'cli', copyName: name, ...(uninstalled ? { uninstalled: { install: 'cli', backups: { kept } } } : {}) })
     }
     if (url.pathname === '/api/uninstall') {
-      if (uninstalled) return respond(410, { error: { code: 'uninstalled' } })
+      if (uninstalled && old) return respond(410, { error: { code: 'uninstalled' } })
       const secret = deployedSecrets(account, name).ORQEVIO_UNINSTALL_TOKEN
       if (!secret || body?.token !== secret || refused++ < lagging) return respond(403, { error: { code: 'uninstall_not_authorized' } })
       uninstalled = true
+      kept = !body?.deleteBackups
       // Like the copy: the attachments go, and its backups only when asked.
       const current = JSON.parse(readFileSync(state, 'utf8'))
       writeFileSync(state, JSON.stringify({ ...current, bucket: 'empty', ...(body?.deleteBackups && current.backups ? { backups: 'empty' } : {}) }))
@@ -313,6 +316,22 @@ describe('create-orqevio', () => {
     const alone = await run(['uninstall', '--name', 'ana'], ['s', 'ana'])
     expect(alone.code).toBe(1)
     expect(alone.err).toContain('Vacíalo en el panel de Cloudflare (R2 → ana-backups → Settings → Empty Bucket)')
+  })
+
+  it('deletes the backups an uninstall from Settings kept, and says so when the copy is too old to', async () => {
+    const answers = ['s', 'ana', 'ana.ana.workers.dev']
+    setState({ exists: true, bucket: 'empty', backups: 'full' })
+    const copy = fakeCopy({ keptBackups: true })
+    const result = await run(['uninstall', '--name', 'ana'], [...answers], 'es', { fetch: copy.impl })
+    expect(result.code).toBe(0)
+    expect(copy.calls.find((c) => c.path === '/api/uninstall')!.body).toMatchObject({ deleteBackups: true })
+    expect(JSON.parse(readFileSync(state, 'utf8')).backups).toBeUndefined()
+
+    setState({ exists: true, bucket: 'empty', backups: 'full' })
+    const old = await run(['uninstall', '--name', 'ana'], [...answers], 'es', { fetch: fakeCopy({ keptBackups: true, old: true }).impl })
+    expect(old.code).toBe(1)
+    expect(old.err).toContain('R2 → ana-backups → Settings → Empty Bucket')
+    expect(old.err).not.toContain('No se ha borrado nada')
   })
 
   it('never deletes anything without the name typed, or without a terminal to type it', async () => {

@@ -43,7 +43,10 @@ export async function emptyCopy(origin: string, name: string, token: string, fet
   if (!session.res.ok || !state || !('claimed' in state || 'user' in state)) return { ok: false, reason: 'not-orqevio' }
   // A quick, friendly check; the token is what proves it is the copy of this account.
   if (typeof state.copyName === 'string' && state.copyName !== name) return { ok: false, reason: 'other-copy', detail: state.copyName }
-  if (state.uninstalled) return { ok: true, already: true }
+  // Uninstalled from Settings already: nothing is left to ask for, unless it kept the backups
+  // that are to go now. A version that can't delete them then answers 410, and keeps them.
+  const uninstalled = state.uninstalled as { backups?: { kept?: boolean } | null } | undefined
+  if (uninstalled && !(deleteBackups && uninstalled.backups?.kept)) return { ok: true, already: true }
 
   const uninstall = await call('/api/uninstall', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(deleteBackups ? { token, deleteBackups } : { token }) })
   if ('error' in uninstall) return { ok: false, reason: 'unreachable', detail: uninstall.error }
