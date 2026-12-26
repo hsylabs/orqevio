@@ -6,7 +6,7 @@ const march = (day: number) => ({ year: 2026, month: 3, day })
 
 describe('a date written in a cell', () => {
   it('is read as each language of the app writes it in full', () => {
-    for (const locale of ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja']) {
+    for (const locale of LOCALES) {
       for (const day of [1, 5, 28]) {
         for (const style of ['long', 'medium', 'full'] as const) {
           const said = new Intl.DateTimeFormat(locale, { dateStyle: style }).format(new Date(2026, 2, day))

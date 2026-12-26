@@ -5,10 +5,15 @@ import { en } from '../src/messages/en'
 describe('installer languages', () => {
   it('follow the terminal, as gettext reads it, then the system, then English', () => {
     expect(detectLanguage({ LANG: 'es_ES.UTF-8' }, 'en-US')).toBe('es')
-    expect(detectLanguage({ LANGUAGE: 'zh_CN:ja_JP', LANG: 'es_ES.UTF-8' }, 'en-US')).toBe('ja')
+    expect(detectLanguage({ LANGUAGE: 'sv_SE:ja_JP', LANG: 'es_ES.UTF-8' }, 'en-US')).toBe('ja')
     expect(detectLanguage({ LC_ALL: 'C', LANG: 'pt_BR.UTF-8' }, 'en-US')).toBe('pt')
     expect(detectLanguage({}, 'de-DE')).toBe('de')
-    expect(detectLanguage({ LANG: 'zh_TW.UTF-8' }, 'ko-KR')).toBe('en')
+    expect(detectLanguage({ LANG: 'sv_SE.UTF-8' }, 'ar-EG')).toBe('en')
+  })
+
+  it('tells the two ways of writing Chinese apart, by script or else by region', () => {
+    for (const tag of ['zh_CN.UTF-8', 'zh-SG', 'zh', 'zh-Hans-TW']) expect(detectLanguage({ LANG: tag }, 'en-US'), tag).toBe('zh-Hans')
+    for (const tag of ['zh_TW.UTF-8', 'zh_HK', 'zh-Hant', 'ZH-tw']) expect(detectLanguage({ LANG: tag }, 'en-US'), tag).toBe('zh-Hant')
   })
 
   it.each(LANGUAGES)('%s: every message keeps the commands, codes and names it is given', (language) => {

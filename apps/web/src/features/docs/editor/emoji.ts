@@ -35,6 +35,10 @@ const LABELS: Record<string, () => Promise<{ default: Compact[] }>> = {
   de: () => import('emojibase-data/de/compact.json'),
   nl: () => import('emojibase-data/nl/compact.json'),
   ja: () => import('emojibase-data/ja/compact.json'),
+  pl: () => import('emojibase-data/pl/compact.json'),
+  ko: () => import('emojibase-data/ko/compact.json'),
+  zh: () => import('emojibase-data/zh/compact.json'),
+  'zh-hant': () => import('emojibase-data/zh-hant/compact.json'),
 }
 
 /**
@@ -50,11 +54,12 @@ export const foldWord = (text: string) =>
 
 /**
  * Whether what follows a «:» is the start of an emoji's name: two letters or more, as Slack asks,
- * starting with a letter or a digit, or `+1` and `-1`; in Japanese, one is a word already (火, ねこ's
- * ね). A «:» in the text then opens nothing, nor a smiley typed as one: «10:30», «:-D», «:P».
+ * starting with a letter or a digit, or `+1` and `-1`; in Japanese, Chinese and Korean, one is a word
+ * already (火, ねこ's ね, 불). A «:» in the text then opens nothing, nor a smiley typed as one: «10:30»,
+ * «:-D», «:P».
  */
 export const isEmojiName = (query: string) =>
-  query.length >= 2 ? /^(?:[\p{L}\p{N}]|[+-]\d)/u.test(query) : /^[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]$/u.test(query)
+  query.length >= 2 ? /^(?:[\p{L}\p{N}]|[+-]\d)/u.test(query) : /^[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]$/u.test(query)
 
 /** Skin tones and hair, which only modify another emoji. */
 const COMPONENTS = 2
@@ -65,8 +70,9 @@ let ready: Emoji[] | null = null
 
 /** The emoji with their names in `locale` (English where there are none). Loaded once per language. */
 export function loadEmoji(locale: string): Promise<Emoji[]> {
-  const lang = locale.split('-')[0]!.toLowerCase()
-  const key = lang in LABELS ? lang : 'en'
+  // The whole tag first («zh-Hant» has names of its own), else its language.
+  const tag = locale.toLowerCase()
+  const key = [tag, tag.split('-')[0]!].find((candidate) => candidate in LABELS) ?? 'en'
   let list = loaded.get(key)
   if (!list) {
     list = Promise.all([LABELS[key]!(), import('emojibase-data/en/shortcodes/github.json')]).then(([{ default: data }, { default: shortcodes }]) =>

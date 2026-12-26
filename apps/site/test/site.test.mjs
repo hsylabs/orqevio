@@ -16,7 +16,7 @@ beforeAll(() => {
 
 describe('the public website', () => {
   it('is built in all eight languages of Orqevio, English at the root', () => {
-    expect(LANGUAGES).toEqual(['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja'])
+    expect(LANGUAGES).toEqual(['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'ja', 'ko', 'zh-Hans', 'zh-Hant'])
     expect(fileOf('en', 'install')).toBe('install/index.html')
     expect(fileOf('ja', 'privacy')).toBe('ja/privacy/index.html')
   })

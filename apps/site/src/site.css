@@ -684,6 +684,12 @@ td {
   overflow-wrap: break-word;
 }
 
+/* Korean breaks its lines between words, not inside one. */
+[lang|="ko"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* ── Footer ──────────────────────────────────────────────────── */
 .foot {
   border-top: 1px solid var(--line);

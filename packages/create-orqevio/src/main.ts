@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util'
 import { readFileSync } from 'node:fs'
 import { DEFAULT_NAME, type BaseConfig, backupBucketName, bucketName, copyConfig, isValidName, loadOrqevio } from './config'
 import { parseJsonc } from './jsonc'
-import { CATALOGS, LANGUAGES, type Language, type Messages, detectLanguage, isLanguage } from './messages'
+import { CATALOGS, LANGUAGES, type Language, type Messages, detectLanguage, languageOf } from './messages'
 import { generateSetupCode } from './setup-code'
 import { openOnWindows } from './browser'
 import { copyOrigin, emptyCopy } from './copy'
@@ -61,7 +61,7 @@ const R2_DASHBOARD = 'https://dash.cloudflare.com/?to=/:account/r2/overview'
 export async function main(argv: string[], io: Io = terminalIo(), deps: Deps = {}): Promise<number> {
   // An explicit --lang applies even to the errors found while reading the arguments.
   const asked = requestedLanguage(argv)
-  let m = CATALOGS[asked && isLanguage(asked) ? asked : (deps.language ?? detectLanguage())]
+  let m = CATALOGS[(asked ? languageOf(asked) : null) ?? deps.language ?? detectLanguage()]
   let parsed: ReturnType<typeof parse>
   try {
     parsed = parse(argv, m)
@@ -71,11 +71,12 @@ export async function main(argv: string[], io: Io = terminalIo(), deps: Deps = {
   }
   const { command, name: givenName, account: givenAccount, help, version, dryRun, lang } = parsed
   if (lang !== undefined) {
-    if (!isLanguage(lang)) {
+    const language = languageOf(lang)
+    if (!language) {
       io.err(m.unknownLanguage(lang, LANGUAGES.join(', ')))
       return 2
     }
-    m = CATALOGS[lang]
+    m = CATALOGS[language]
   }
   if (help) {
     io.out(m.help(DEFAULT_NAME))

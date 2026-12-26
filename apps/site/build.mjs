@@ -15,15 +15,16 @@ const require = createRequire(import.meta.url)
 
 export const ORIGIN = 'https://orqevio.com'
 /** The languages of Orqevio, in the order of the language list; a language is built once its texts exist. */
-export const LANGUAGES = ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'ja'].filter((lang) => existsSync(path.join(src, 'i18n', `${lang}.json`)))
+export const LANGUAGES = ['en', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'pl', 'ja', 'ko', 'zh-Hans', 'zh-Hant'].filter((lang) => existsSync(path.join(src, 'i18n', `${lang}.json`)))
 /** Portuguese is written for Brazil. */
 const TAGS = { pt: 'pt-BR' }
-const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', ja: 'ja_JP' }
+const OG_LOCALES = { en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', it: 'it_IT', de: 'de_DE', nl: 'nl_NL', pl: 'pl_PL', ja: 'ja_JP', ko: 'ko_KR', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' }
 /** Each page and where it goes, relative to the language's root. */
 export const PAGES = { home: '', install: 'install/', privacy: 'privacy/', 404: '404.html' }
 
 const tag = (lang) => TAGS[lang] ?? lang
-const base = (lang) => (lang === 'en' ? '' : `/${lang}`)
+// Addresses are written in lowercase: /zh-hans/.
+const base = (lang) => (lang === 'en' ? '' : `/${lang.toLowerCase()}`)
 export const pathOf = (lang, page) => `${base(lang)}/${PAGES[page]}`
 const fileOf = (lang, page) => path.join(dist, pathOf(lang, page).replace(/\/$/, '/index.html'))
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
