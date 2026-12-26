@@ -355,7 +355,7 @@ First, take what you want to keep: **Settings → Export your data** downloads a
 | --- | --- |
 | Command (Cloudflare) | The Worker and its R2 buckets: `npx create-orqevio@latest uninstall` (with `--name <name>` if it isn't `orqevio`) |
 | Button (Cloudflare) | The Worker, its R2 buckets, the repository and the build token: [in this order](#copies-installed-with-the-button) |
-| Docker | The containers and the `orqevio-data` volume: `docker compose down -v`; then the folder where you installed it. By default that volume holds the backups too: to keep them, first run `docker compose cp app:/data/backups ../orqevio-backups`, which puts them outside that folder |
+| Docker | The containers and the `orqevio-data` volume: `docker compose down -v`; then the folder where you installed it. By default that volume holds the backups too: to keep them, first run `docker compose cp app:/data/backups ../orqevio-backups`, which puts them outside that folder. If you changed `BACKUP_DIR`, copy that folder instead, unless it is a folder of your server that you mounted into the container |
 | From source | The `DATA_DIR` folder, once the server is stopped |
 
 ### Copies installed with the button

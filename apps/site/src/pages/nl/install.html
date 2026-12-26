@@ -126,7 +126,7 @@
     </ol>
     <h3>Met Docker</h3>
     <ol>
-      <li>Wil je de back-ups bewaren, haal ze dan eerst uit de installatiemap: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (heb je <code>BACKUP_DIR</code> op een eigen map gezet, dan blijven ze daar)</li>
+      <li>Wil je de back-ups bewaren, haal ze dan eerst uit de installatiemap: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Heb je <code>BACKUP_DIR</code> gewijzigd, kopieer dan die map. Je hoeft niets te kopiëren als het een map van je server is die je in de container hebt gekoppeld: daar blijven de back-ups.</li>
       <li><code>docker compose down -v</code> verwijdert de containers en het volume, met alles erin.</li>
       <li>Verwijder de gedownloade bestanden <code>docker-compose.yml</code> en <code>.env</code>.</li>
     </ol>

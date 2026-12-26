@@ -126,7 +126,7 @@
     </ol>
     <h3>Com Docker</h3>
     <ol>
-      <li>Para guardar os backups, primeiro copie-os para fora da pasta de instalação: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (se você definiu em <code>BACKUP_DIR</code> uma pasta sua, eles ficam lá)</li>
+      <li>Para guardar os backups, primeiro copie-os para fora da pasta de instalação: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Se você mudou <code>BACKUP_DIR</code>, copie essa pasta. Não há nada a copiar se for uma pasta do seu servidor montada no contêiner: os backups ficam lá.</li>
       <li><code>docker compose down -v</code> apaga os contêineres e o volume, com tudo o que há nele.</li>
       <li>Apague os arquivos que você baixou, <code>docker-compose.yml</code> e <code>.env</code>.</li>
     </ol>
