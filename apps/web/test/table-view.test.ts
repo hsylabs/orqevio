@@ -1,3 +1,4 @@
+import { LOCALES } from '@orqevio/shared'
 import { describe, expect, it } from 'vitest'
 import { type TableData, columnsIn, dayOf, dayOrderOf, filteredRows, monthsIn, sortedRows } from '../src/features/docs/editor/table-view'
 import { decimalSignOfColumn, figuresOf, totalOf } from '../src/features/docs/editor/totals'

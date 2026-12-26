@@ -176,7 +176,8 @@ function valid(year: number, month: number, day: number): Day | null {
 
 /** A time after a date: «10:30», «T10:30:00Z», «a las 10:30», «10 h 30», «3:00 pm». */
 const TIME = /(?:[\s,T]+(?:(?:a las?|at|um|à|às|alle|om)\s+)?)\d{1,2}(?::|\s?h\s?)\d{2}(?::\d{2}(?:\.\d+)?)?(?:\s*(?:Z|UTC|GMT|Uhr|[+-]\d{2}:?\d{2}|[ap]\.?\s?m\.?))?$/i
-const ISO = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})$/
+/** Year first, also spaced and closed by a full stop, as Korean writes it: «2026. 3. 5.». */
+const ISO = /^(\d{4})\s?([-/.])\s?(\d{1,2})\s?\2\s?(\d{1,2})\.?$/
 const NUMERIC = /^(\d{1,2})([-/.])(\d{1,2})\2(\d{4}|\d{2})$/
 /** A day and a month without a year, only with a slash: «3.5» is a number and «3-5» a range. */
 const NO_YEAR = /^(\d{1,2})\/(\d{1,2})$/

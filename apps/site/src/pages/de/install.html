@@ -126,7 +126,7 @@
     </ol>
     <h3>Mit Docker</h3>
     <ol>
-      <li>Um die Sicherungen zu behalten, kopiere sie zuerst aus dem Installationsordner heraus: <code>docker compose cp app:/data/backups ../orqevio-backups</code> (hast du <code>BACKUP_DIR</code> auf einen eigenen Ordner gesetzt, bleiben sie dort)</li>
+      <li>Um die Sicherungen zu behalten, kopiere sie zuerst aus dem Installationsordner heraus: <code>docker compose cp app:/data/backups ../orqevio-backups</code>. Hast du <code>BACKUP_DIR</code> geändert, kopiere stattdessen diesen Ordner. Nichts zu kopieren brauchst du, wenn es ein Ordner deines Servers ist, den du in den Container eingebunden hast: Dort bleiben die Sicherungen.</li>
       <li><code>docker compose down -v</code> löscht die Container und das Volume mit allem darin.</li>
       <li>Lösche die heruntergeladenen Dateien <code>docker-compose.yml</code> und <code>.env</code>.</li>
     </ol>
