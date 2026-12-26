@@ -1,0 +1,151 @@
+{
+  "title": "设置",
+  "profile": {
+    "title": "个人资料",
+    "description": "你的名字会显示在工作区的动态中。",
+    "name": "名字",
+    "saved": "个人资料已更新"
+  },
+  "appearance": {
+    "title": "外观",
+    "description": "保存在你的实例中，并应用到你的所有设备。",
+    "theme": "主题",
+    "themes": {
+      "system": "跟随系统",
+      "light": "浅色",
+      "dark": "深色"
+    }
+  },
+  "language": {
+    "title": "语言",
+    "description": "本应用在你的所有设备上都使用此语言，新看板的默认列也使用此语言。"
+  },
+  "accessKey": {
+    "title": "访问密钥",
+    "description": "用它登录此实例。生成新密钥会让你的其他会话退出登录。保险库的主密码不受影响。",
+    "current": "当前密钥",
+    "generate": "生成新密钥",
+    "newTitle": "你的新访问密钥",
+    "newDescription": "旧密钥已失效，你的其他会话都已退出登录。新密钥只显示这一次。",
+    "done": "完成",
+    "updated": "访问密钥已更新"
+  },
+  "workspace": {
+    "title": "工作区",
+    "description": "智能体令牌和项目都归属于某个特定的工作区。",
+    "name": "工作区名称",
+    "saved": "工作区已更新",
+    "delete": "删除工作区",
+    "deleteTitle": "删除工作区“{{name}}”？",
+    "deleteDescription": "它的项目、看板、文档、附件、回收站和令牌都会被删除。此操作无法撤销。",
+    "deleted": "工作区已删除"
+  },
+  "copy": {
+    "title": "本实例",
+    "description": "你正在运行的 Orqevio 版本。你的实例最多每 12 小时检查一次新版本。"
+  },
+  "version": {
+    "upToDate": "已是最新版本。",
+    "available": "有新版本可用：{{version}}",
+    "how": {
+      "cli": "在你的电脑上运行：",
+      "button": "在实例的代码仓库中合并 Dependabot 的拉取请求，它会自动部署。如果没有看到拉取请求，请在该仓库的 package.json 中调高 create-orqevio 的版本号。",
+      "docker": "在实例所在的文件夹中运行：",
+      "source": "在代码仓库中运行，然后重启服务器："
+    },
+    "copy": "复制命令",
+    "copied": "命令已复制",
+    "kept": "你的数据、访问密钥和保险库都会保留。",
+    "releaseNotes": "查看更新内容"
+  },
+  "backups": {
+    "title": "备份",
+    "description": "此实例每天自动备份：按原样备份全部内容，包括加密的保险库、回收站、历史记录和附件。备份与实例数据分开存放。",
+    "whereFolder": "备份位于服务器的文件夹 <code>{{name}}</code> 中。如需存到其他磁盘或卷，请设置 BACKUP_DIR。",
+    "whereBucket": "备份位于你 Cloudflare 账户的 R2 存储桶 <code>{{name}}</code> 中，与附件分开。",
+    "off": "此实例不做备份（BACKUPS=off）。",
+    "now": "立即备份",
+    "made": "备份已完成",
+    "none": "还没有备份：首次备份会在一小时内完成。",
+    "list": "保留的备份",
+    "kind": {
+      "daily": "自动",
+      "manual": "手动创建",
+      "before-restore": "恢复前创建"
+    },
+    "contents": "卡片：{{cards}} · 文档：{{pages}} · 附件：{{files}}",
+    "missingFiles_other": "有 {{count}} 个附件未能复制到备份中。",
+    "newer": "由 Orqevio {{version}} 创建：请先更新此实例，再恢复。",
+    "restore": "恢复…",
+    "keep_other": "保留最近 {{count}} 个每日备份、最近 {{count}} 个手动备份，以及上次恢复前创建的备份。",
+    "restoreTitle": "恢复此备份？",
+    "restoreDescription": "此实例将回到 {{date}} 时的状态。",
+    "restoreLoses": "一切都会回退：工作区、文档、卡片、保险库、智能体、回收站和历史记录。此后的所有更改都会丢失。",
+    "restoreSafety": "恢复前会先备份实例的当前状态并单独保存，方便你返回。",
+    "restoreSessions": "所有会话都会结束。你在此处保持登录，访问密钥仍是现在使用的这一个。",
+    "restoreAgents": "在那之后被你收回访问权限的智能体，不会重新获得权限。",
+    "accessKey": "访问密钥",
+    "typeName": "输入“{{name}}”以确认",
+    "restoreConfirm": "恢复",
+    "problem": {
+      "title": "无法在该位置创建备份",
+      "access": "Orqevio（服务器用户 <code>{{user}}</code>）无法读写 <code>{{path}}</code>。请把备份文件夹的权限交还给它：如果是从服务器挂载的，对它执行 <code>sudo chown -R {{user}}</code>；如果在卷内（<code>docker compose cp</code> 复制进去的内容归 root 所有），执行 <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code>。",
+      "readonly": "<code>{{path}}</code> 是只读的。",
+      "full": "<code>{{path}}</code> 所在的磁盘已满。",
+      "other": "无法使用 <code>{{path}}</code>：{{detail}}"
+    },
+    "damaged": {
+      "title_other": "此备份中有 {{count}} 个附件已损坏或丢失：",
+      "list": "损坏的附件",
+      "reason": {
+        "missing": "丢失",
+        "size": "不完整",
+        "changed": "已被改动"
+      },
+      "body": "本实例保持原样。如果不带这些附件恢复，它们所属的卡片和文档会回来，但这些文件不会。",
+      "confirm": "不带这些文件恢复"
+    }
+  },
+  "export": {
+    "title": "导出数据",
+    "description": "一个 ZIP 文件，用于阅读数据或迁移到别处：每个工作区的任务为 JSON，文档为 Markdown，外加附件。不含保险库（它有单独的加密导出），也不含历史记录和回收站。",
+    "action": "下载 ZIP"
+  },
+  "erase": {
+    "title": "清空本实例",
+    "description": "永久清除你的工作区、保险库和令牌。实例会重新要求输入设置码。",
+    "action": "清除我的全部数据",
+    "confirmDescription": "此操作无法撤销。请输入访问密钥确认。",
+    "accessKey": "访问密钥",
+    "confirm": "永久清除",
+    "done": "数据已清除"
+  },
+  "uninstall": {
+    "title": "卸载 Orqevio",
+    "description": "永久删除全部内容（包括附件），并使本实例无法再使用。之后会告诉你如何从 Cloudflare 账户或服务器中移除实例本身。",
+    "action": "卸载 Orqevio…",
+    "confirmDescription": "此操作无法撤销。你将失去：",
+    "loses": {
+      "data": "你的工作区、项目、看板和文档。",
+      "files": "所有附件。",
+      "vault": "你的保险库。如需保留，请先从保险库做一次加密导出。",
+      "agents": "智能体的访问权限和所有会话。"
+    },
+    "afterwards": "这是第 1 步（共 2 步）。在第 2 步中，你会看到如何从 Cloudflare 账户或服务器中移除实例本身。",
+    "oneCommand": "是用命令安装的？在你的电脑上运行 <code>{{command}}</code>，可一次完成两步。",
+    "accessKey": "访问密钥",
+    "typeName": "输入“{{name}}”以确认",
+    "confirm": "彻底卸载",
+    "backups": {
+      "legend": "它的备份",
+      "keep": {
+        "label": "保留备份",
+        "hint": "用相同名称重新安装的实例，或使用同一备份文件夹的实例，可以恢复它们。不再需要时请手动删除。"
+      },
+      "delete": {
+        "label": "一并删除",
+        "hint": "之后本实例的任何内容都无法找回。"
+      }
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "title": "에이전트",
+  "connect": "에이전트 연결",
+  "intro": {
+    "title": "내 에이전트, 명확한 권한",
+    "body": "MCP를 지원하는 클라이언트를 연결해 문서를 조회하고, 작업을 만들고, 보드를 정리하세요. 각 토큰은 하나의 워크스페이스에 속하며 허용한 작업만 할 수 있어요.",
+    "endpoint": "엔드포인트",
+    "copyEndpoint": "엔드포인트 복사",
+    "endpointCopied": "엔드포인트를 복사했어요",
+    "oauth": "Claude(웹, 데스크톱, 모바일)에서 이 엔드포인트로 맞춤 커넥터를 추가하세요. 토큰은 필요 없고, 여기에서 권한을 물어봐요. OAuth를 지원하는 클라이언트는 모두 같은 방식으로 작동해요."
+  },
+  "vault": {
+    "title": "에이전트는 보관함에 닿을 수 없어요",
+    "unreadable": "어떤 토큰도 보관함을 읽을 수 없어요. 암호화된 상태로도 안 돼요. 서버가 데이터를 건드리기 전에 요청을 거부해요.",
+    "noDeletes": "에이전트가 삭제한 항목은 휴지통으로 가요. 휴지통은 나만 비울 수 있고, 모든 변경은 기록에서 실행 취소할 수 있어요.",
+    "logged": "모든 작업이 기록되고, 앱에서 실시간으로 볼 수 있어요."
+  },
+  "tokens": {
+    "active": "활성 연결",
+    "emptyTitle": "아직 연결한 에이전트가 없어요",
+    "emptyBody": "토큰을 만들고 구성을 Claude Code, Cursor, VS Code 또는 Claude Desktop에 붙여 넣으세요.",
+    "inactive_other": "해지되었거나 만료된 항목 {{count}}개",
+    "elsewhere": "다른 워크스페이스에도 액세스 권한이 있어요:",
+    "elsewhereLink": "{{name}} ({{count}})"
+  },
+  "activity": {
+    "title": "에이전트 활동",
+    "titleFor": "‘{{name}}’의 활동",
+    "showAll": "모두 보기",
+    "loading": "불러오는 중…",
+    "empty": "에이전트가 이 워크스페이스에서 작업하면 여기에 표시돼요.",
+    "older": "이전 활동 보기"
+  },
+  "tools": {
+    "title": "MCP 도구",
+    "show_other": "도구 {{count}}개 모두 보기",
+    "hide": "도구 숨기기",
+    "footnote": "각 에이전트에는 권한이 허용하는 도구만 보여요.",
+    "scopes": {
+      "read": "읽기",
+      "write": "쓰기",
+      "tasksRead": "작업 · 읽기",
+      "tasksWrite": "작업 · 쓰기",
+      "docsRead": "문서 · 읽기",
+      "docsWrite": "문서 · 쓰기",
+      "organize": "삭제 및 이동 가능"
+    },
+    "descriptions": {
+      "listProjects": "프로젝트, 보드, 페이지 개요",
+      "search": "카드와 페이지 전체 검색",
+      "readAttachments": "텍스트 및 이미지 첨부 파일 읽기",
+      "readBoards": "열, 카드, 댓글, 체크리스트, 링크",
+      "editCards": "카드 만들기, 수정, 이동",
+      "archiveCard": "아카이브(앱에서 복원 가능)",
+      "comments": "카드에 댓글 달기 및 자기 댓글 수정",
+      "organizeBoards": "보드 재구성",
+      "labels": "라벨과 체크리스트",
+      "readPages": "페이지 트리와 Markdown 내용",
+      "writePages": "버전 관리를 적용한 생성 및 수정",
+      "movePage": "프로젝트 안에서 페이지 이동",
+      "uploadAttachment": "카드와 페이지에 파일 첨부 및 이름 바꾸기",
+      "linkCard": "작업과 문서 연결",
+      "createProject": "프로젝트 만들기",
+      "deleteTasks": "카드, 보드, 열, 라벨, 체크리스트, 자기 댓글 삭제(휴지통으로)",
+      "deleteDocs": "페이지, 프로젝트, 첨부 파일 삭제(휴지통으로)",
+      "moveElsewhere": "보드와 페이지를 다른 프로젝트로 이동, 첨부 파일 이동, 카드와 페이지 연결 해제"
+    }
+  },
+  "revoke": {
+    "action": "해지",
+    "title": "‘{{name}}’의 액세스를 해지할까요?",
+    "description": "에이전트가 즉시 액세스 권한을 잃어요. 지난 활동은 남아요.",
+    "confirm": "액세스 해지",
+    "done": "액세스를 해지했어요"
+  },
+  "rename": {
+    "action": "‘{{name}}’ 이름 바꾸기",
+    "title": "액세스 이름 바꾸기",
+    "done": "액세스 이름을 바꿨어요"
+  },
+  "token": {
+    "oauth": {
+      "plain": "OAuth로 연결됨 · 돌아갈 곳: {{name}}",
+      "computer": "OAuth로 연결됨 · 돌아갈 곳: 이 컴퓨터의 {{name}}",
+      "app": "OAuth로 연결됨 · 돌아갈 곳: 이 컴퓨터의 ‘{{name}}’ 앱"
+    },
+    "access": {
+      "tasks": {
+        "none": "작업: 액세스 없음",
+        "read": "작업: 읽기",
+        "write": "작업: 읽기 및 쓰기"
+      },
+      "docs": {
+        "none": "문서: 액세스 없음",
+        "read": "문서: 읽기",
+        "write": "문서: 읽기 및 쓰기"
+      }
+    },
+    "vaultNever": "보관함: 절대 불가",
+    "lastUsed": "마지막 사용",
+    "created": "생성",
+    "revoked": "해지됨",
+    "expires": "만료",
+    "expiresUnused": "사용하지 않으면 만료",
+    "never": "없음",
+    "idle": "{{days}}일 동안 사용하지 않음",
+    "showActivity": "활동 보기",
+    "organize": {
+      "pill": "삭제 및 이동",
+      "hint": "삭제한 것은 휴지통으로 가며, 되살릴지는 내가 정해요.",
+      "on": "{{name}}: 이제 삭제하고 이동할 수 있어요",
+      "off": "{{name}}: 이제 삭제하거나 이동할 수 없어요"
+    },
+    "expired": "만료됨",
+    "projects": {
+      "all": "모든 프로젝트",
+      "noneLeft": "지정한 프로젝트가 더 이상 없어서 아무것도 볼 수 없어요.",
+      "change": "변경",
+      "changeOf": "‘{{name}}’의 프로젝트 변경",
+      "title": "‘{{name}}’의 프로젝트",
+      "saved": "프로젝트를 업데이트했어요",
+      "noCreate": "프로젝트 생성 불가"
+    }
+  },
+  "access": {
+    "levels": {
+      "none": "액세스 없음",
+      "read": "읽기",
+      "write": "읽기 및 쓰기"
+    },
+    "tasks": {
+      "label": "작업",
+      "hint": "보드, 열, 카드, 체크리스트",
+      "group": "작업 액세스"
+    },
+    "docs": {
+      "label": "문서",
+      "hint": "페이지와 Markdown 내용",
+      "group": "문서 액세스"
+    },
+    "vault": {
+      "label": "보관함",
+      "hint": "에이전트는 절대 액세스할 수 없음",
+      "blocked": "차단됨"
+    },
+    "atLeastOne": "하나 이상의 영역에 읽기 액세스를 허용하세요.",
+    "organize": {
+      "label": "삭제 및 이동 가능",
+      "hint": "삭제한 것은 휴지통으로 가며 거기에서 되살릴 수 있어요. 이동에는 보드와 페이지를 다른 프로젝트로, 카드를 다른 보드로, 첨부 파일을 다른 카드나 페이지로 옮기는 것이 포함돼요.",
+      "needsWrite": "영역 하나 이상에 읽기 및 쓰기 액세스가 필요해요."
+    },
+    "projects": {
+      "label": "프로젝트",
+      "group": "액세스할 수 있는 프로젝트",
+      "all": "전체",
+      "some": "일부만",
+      "hintAll": "나중에 만드는 프로젝트를 포함해 전부예요.",
+      "hintSome": "선택한 프로젝트만 해당해요. 나중에 만드는 프로젝트는 제외돼요.",
+      "list": "선택할 프로젝트",
+      "empty": "이 워크스페이스에는 아직 프로젝트가 없어요.",
+      "pickOne": "프로젝트를 하나 이상 선택하세요.",
+      "documentation": "문서 모음",
+      "create": "프로젝트 생성 가능",
+      "createHintAll": "새 문서 모음도 포함돼요.",
+      "createHintSome": "에이전트가 만든 프로젝트는 목록에 추가돼요."
+    }
+  },
+  "kit": {
+    "clients": "MCP 클라이언트",
+    "terminal": "터미널",
+    "copy": "구성 복사",
+    "copied": "구성을 복사했어요",
+    "desktopNote": "Claude Desktop은 인증 헤더를 보내기 위해 mcp-remote 브리지(Node.js)를 사용해요.",
+    "httpNote": "Bearer 인증을 사용하는 Streamable HTTP 전송 방식이에요. 클라이언트가 서버를 찾지 못하면 클라이언트를 다시 시작하세요."
+  },
+  "create": {
+    "description": "‘{{workspace}}’ 워크스페이스용 토큰을 만드세요. 이 워크스페이스에만 접근하며, 여기에서 허용한 것만 할 수 있어요.",
+    "descriptionFallback": "이 워크스페이스용 토큰을 만드세요. 이 워크스페이스에만 접근하며, 여기에서 허용한 것만 할 수 있어요.",
+    "name": "에이전트 이름",
+    "namePlaceholder": "예: Claude Code, Cursor, 지원 도우미",
+    "expiry": "만료 기간",
+    "expiries": {
+      "30": "30일",
+      "90": "90일",
+      "365": "1년",
+      "never": "만료 없음"
+    },
+    "submit": "토큰 만들기"
+  },
+  "created": {
+    "title": "‘{{name}}’ 준비 완료",
+    "description": "지금 토큰을 복사하세요. 보안을 위해 지문만 저장하므로 다시 볼 수 없어요.",
+    "copy": "토큰 복사",
+    "copied": "토큰을 복사했어요",
+    "done": "완료"
+  }
+}

@@ -582,12 +582,15 @@ function DocBody({ page, missing, readAt }: { page: PageDTO; missing: boolean; r
             {page.updatedBy && (
               <span className="inline-flex items-center gap-1.5">
                 {page.updatedBy.kind === 'agent' && <Bot className="size-3.5 text-agent" />}
-                <Trans
-                  t={t}
-                  i18nKey="page.editedBy"
-                  values={{ name: page.updatedBy.name, time: relativeTime(page.updatedAt) }}
-                  components={{ name: <span className={page.updatedBy.kind === 'agent' ? 'font-medium text-agent' : 'font-medium text-ink-2'} /> }}
-                />
+                {/* One item of the row: the sentence keeps its own spacing around the name. */}
+                <span>
+                  <Trans
+                    t={t}
+                    i18nKey="page.editedBy"
+                    values={{ name: page.updatedBy.name, time: relativeTime(page.updatedAt) }}
+                    components={{ name: <span className={page.updatedBy.kind === 'agent' ? 'font-medium text-agent' : 'font-medium text-ink-2'} /> }}
+                  />
+                </span>
               </span>
             )}
             {agent && (

@@ -12,7 +12,7 @@ Gebruik:
 Opties:
   --name <naam>     Naam van de installatie (standaard ${defaultName}). Wordt onderdeel van het adres.
   --account <id>    Te gebruiken Cloudflare-account, als je er meerdere hebt (of CLOUDFLARE_ACCOUNT_ID)
-  --lang <code>     Taal van deze berichten: en, es, fr, pt, it, de, nl of ja
+  --lang <code>     Taal van deze berichten: en, es, fr, pt, it, de, nl, pl, ja, ko, zh-Hans of zh-Hant
   -h, --help        Deze hulp tonen
   -v, --version     De versie van Orqevio tonen die wordt geïnstalleerd
 

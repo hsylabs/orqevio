@@ -1,0 +1,437 @@
+{
+  "page": {
+    "status": {
+      "saving": "儲存中…",
+      "pending": "有未儲存的變更",
+      "saved": "已儲存",
+      "error": "未儲存"
+    },
+    "actions": "頁面操作",
+    "newSubpage": "新增子頁面",
+    "move": "移至…",
+    "delete": "刪除頁面",
+    "titleLabel": "頁面標題",
+    "editedBy": "由 <name>{{name}}</name> 編輯 · {{time}}",
+    "agentWorking": "{{name}} 正在這裡作業",
+    "agentUpdated": "{{name}} 更新了這個頁面",
+    "linkedTasks": "已連結的任務",
+    "conflict": {
+      "byName": "<strong>{{name}}</strong> 在你編輯時變更了這個頁面。你最新的變更尚未儲存。",
+      "byOtherSession": "<strong>另一個工作階段</strong>在你編輯時變更了這個頁面。你最新的變更尚未儲存。",
+      "loadTheirs": "載入對方的版本",
+      "keepMine": "保留我的版本"
+    },
+    "content": "頁面內容",
+    "subpages": "子頁面",
+    "attachments": "附件",
+    "history": "歷史紀錄",
+    "download": "下載為 Markdown",
+    "print": "列印或另存為 PDF",
+    "downloadUnsaved": "最新的變更儲存完成前，無法下載。",
+    "downloadAsk": {
+      "title": "下載「{{title}}」",
+      "description": "這個頁面有子頁面。下載時要一起包含嗎？",
+      "only": "只下載這個頁面",
+      "withSubpages": "包含子頁面"
+    },
+    "gone": {
+      "byName": "<strong>{{name}}</strong> 刪除了這個頁面。",
+      "byYou": "你在另一個分頁或工作階段中刪除了這個頁面。",
+      "withByName": "<strong>{{name}}</strong> 刪除了「{{title}}」，這個頁面也一併刪除了。",
+      "withByYou": "你在另一個分頁或工作階段中刪除了「{{title}}」，這個頁面也一併刪除了。",
+      "unknown": "這個頁面已被刪除。",
+      "inTrash": "它在垃圾桶裡。",
+      "unsaved": "你最新的變更尚未儲存：還原頁面後就會儲存。",
+      "unsavedLost": "你最新的變更尚未儲存，而且已經無法儲存：離開前請先複製下來。",
+      "restore": "還原"
+    },
+    "problem": {
+      "tooLong": "這份文件有 {{length}} 個字元，上限為 {{max}}。請縮短內容才能儲存：在此之前，你的變更不會儲存。",
+      "retrying": "無法儲存你最新的變更。{{reason}}系統會自動重試。",
+      "refused": "無法儲存你最新的變更。{{reason}}",
+      "retry": "重試"
+    },
+    "leave": {
+      "title": "不儲存就離開？",
+      "body": "你對這個頁面最新的變更尚未儲存，離開後就會遺失。",
+      "confirm": "不儲存並離開"
+    },
+    "subpage": {
+      "title": "新頁面",
+      "label": "頁面名稱",
+      "placeholder": "例如：筆記",
+      "confirm": "建立頁面"
+    }
+  },
+  "editor": {
+    "placeholder": "開始撰寫，或按「/」插入內容…",
+    "lineHint": "按「/」插入內容…",
+    "headingPlaceholder": "標題",
+    "label": "內容",
+    "uploading": "正在上傳 {{name}}…",
+    "uploaded": "已附加檔案",
+    "noBlocks": "沒有符合的區塊",
+    "mentionHint": "輸入文字即可搜尋任務和頁面",
+    "groups": {
+      "blocks": "區塊",
+      "lists": "清單",
+      "insert": "插入",
+      "tasks": "任務",
+      "pages": "頁面",
+      "suggested": "建議",
+      "recent": "最近",
+      "emoji": "表情符號"
+    },
+    "slash": {
+      "p": {
+        "title": "文字",
+        "subtitle": "一般段落",
+        "keywords": "文字 段落 內文 本文 text paragraph body",
+        "hint": "純文字。直接開始輸入即可。"
+      },
+      "h1": {
+        "title": "標題 1",
+        "subtitle": "大標題",
+        "keywords": "標題 大標題 heading title h1",
+        "hint": "最大的標題，用於頁面的主要段落。"
+      },
+      "h2": {
+        "title": "標題 2",
+        "subtitle": "章節標題",
+        "keywords": "標題 中標題 章節 heading title h2",
+        "hint": "章節用的標題。"
+      },
+      "h3": {
+        "title": "標題 3",
+        "subtitle": "小節",
+        "keywords": "標題 小標題 小節 heading title h3",
+        "hint": "小節用的標題。"
+      },
+      "h4": {
+        "title": "標題 4",
+        "subtitle": "小標題",
+        "keywords": "標題 小標題 heading title h4",
+        "hint": "小節之內的小標題。"
+      },
+      "h5": {
+        "title": "標題 5",
+        "subtitle": "更小的標題",
+        "keywords": "標題 小標題 heading title h5",
+        "hint": "再小一級的標題。"
+      },
+      "h6": {
+        "title": "標題 6",
+        "subtitle": "最小的標題",
+        "keywords": "標題 小標題 heading title h6",
+        "hint": "最小的標題。"
+      },
+      "ul": {
+        "title": "清單",
+        "subtitle": "項目符號清單",
+        "keywords": "清單 列表 項目符號 list bullet bulleted ul",
+        "hint": "逐點列出，每一點前面有項目符號。"
+      },
+      "ol": {
+        "title": "編號清單",
+        "subtitle": "1、2、3…",
+        "keywords": "清單 列表 編號 數字 list numbered ordered ol",
+        "hint": "依序編號的步驟清單。"
+      },
+      "todo": {
+        "title": "待辦清單",
+        "subtitle": "可打勾的核取方塊",
+        "keywords": "待辦 任務 清單 核取方塊 勾選 todo task checklist check",
+        "hint": "任務清單，每項前面有方塊，完成時打勾。"
+      },
+      "quote": {
+        "title": "引言",
+        "subtitle": "讓一段文字更醒目",
+        "keywords": "引言 引用 引述 quote blockquote",
+        "hint": "以引言形式把一段文字區隔出來。"
+      },
+      "callout": {
+        "title": "提示框",
+        "subtitle": "醒目方框：附註、提示、警告…",
+        "keywords": "提示框 附註 提示 重要 警告 注意 callout alert admonition note tip important warning caution",
+        "hint": "用彩色方框凸顯附註、提示或警告。"
+      },
+      "toggle": {
+        "title": "摺疊區塊",
+        "subtitle": "可顯示或隱藏下方內容的標題",
+        "keywords": "摺疊 折疊 展開 收合 隱藏 顯示 toggle details collapse expand fold hide show accordion",
+        "hint": "展開前會隱藏下方內容的標題。"
+      },
+      "toggleH1": {
+        "title": "摺疊標題 1",
+        "subtitle": "可收合下方內容的大標題",
+        "keywords": "摺疊 折疊 標題 展開 收合 toggle heading h1 details collapse expand fold",
+        "hint": "頁面主要段落的標題，可顯示或隱藏下方內容。"
+      },
+      "toggleH2": {
+        "title": "摺疊標題 2",
+        "subtitle": "可收合下方內容的中標題",
+        "keywords": "摺疊 折疊 標題 展開 收合 toggle heading h2 details collapse expand fold",
+        "hint": "章節的標題，可顯示或隱藏下方內容。"
+      },
+      "toggleH3": {
+        "title": "摺疊標題 3",
+        "subtitle": "可收合下方內容的小標題",
+        "keywords": "摺疊 折疊 標題 展開 收合 toggle heading h3 details collapse expand fold",
+        "hint": "可顯示或隱藏下方內容的小標題。"
+      },
+      "code": {
+        "title": "程式碼",
+        "subtitle": "程式碼區塊",
+        "keywords": "程式碼 代碼 code snippet",
+        "hint": "以等寬字型顯示的程式碼，依語言上色。"
+      },
+      "mermaid": {
+        "title": "Mermaid 圖表",
+        "subtitle": "由程式碼繪製的圖表",
+        "keywords": "圖表 流程圖 循序圖 甘特圖 diagram mermaid flowchart chart sequence gantt graph",
+        "hint": "以 Mermaid 撰寫的圖表，畫法與 GitHub 相同：儲存的是程式碼，顯示的是圖。"
+      },
+      "math": {
+        "title": "方程式",
+        "subtitle": "獨立成行的 LaTeX 方程式",
+        "keywords": "方程式 公式 數學 equation formula math maths latex katex tex block",
+        "hint": "在獨立一行置中顯示方程式。以 LaTeX 撰寫。"
+      },
+      "inlineMath": {
+        "title": "行內方程式",
+        "subtitle": "文字中的 LaTeX 方程式",
+        "keywords": "行內 方程式 公式 數學 equation formula math maths latex katex tex inline text",
+        "hint": "放在文字行內的方程式，以 LaTeX 撰寫。"
+      },
+      "table": {
+        "title": "表格",
+        "subtitle": "3 × 3，含標題列",
+        "keywords": "表格 table grid",
+        "hint": "由列和欄組成，含標題列。"
+      },
+      "hr": {
+        "title": "分隔線",
+        "subtitle": "水平線",
+        "keywords": "分隔線 分割線 水平線 divider separator hr line rule",
+        "hint": "分隔頁面兩個部分的線。"
+      },
+      "mention": {
+        "title": "連結任務或頁面",
+        "subtitle": "輸入 @ 後搜尋",
+        "keywords": "提及 連結 任務 頁面 mention link task page",
+        "hint": "連到任務或頁面的連結：輸入 @ 和它的名稱。"
+      },
+      "emoji": {
+        "title": "表情符號",
+        "subtitle": "輸入 : 和名稱",
+        "keywords": "表情符號 表情 圖示 emoji emoticon smiley icon face",
+        "hint": "在文字中插入表情符號。也可以輸入 : 加上名稱，或完整代碼，例如 :rocket:。"
+      },
+      "date": {
+        "title": "日期",
+        "subtitle": "今天或其他日期，以文字呈現",
+        "keywords": "日期 今天 明天 昨天 日曆 date today tomorrow yesterday day calendar",
+        "hint": "以應用程式的語言寫成文字的日期：今天、明天、昨天或你挑選的那一天。"
+      },
+      "page": {
+        "title": "頁面",
+        "subtitle": "這個頁面裡的子頁面",
+        "keywords": "頁面 子頁面 文件 新增 page subpage document child new",
+        "hint": "在這個頁面裡建立頁面，並在這裡放上連結。"
+      },
+      "image": {
+        "title": "圖片",
+        "subtitle": "上傳 PNG、JPG、GIF、WebP 或 AVIF",
+        "keywords": "圖片 照片 影像 image photo picture",
+        "hint": "從裝置上傳圖片，顯示在頁面中。"
+      },
+      "video": {
+        "title": "影片",
+        "subtitle": "上傳 MP4、WebM 或 MOV",
+        "keywords": "影片 視訊 錄影 video movie recording clip mp4 webm mov",
+        "hint": "從裝置上傳影片，在頁面中播放。Markdown 會保留它的連結。"
+      },
+      "audio": {
+        "title": "音訊",
+        "subtitle": "上傳 MP3、M4A、WAV、Ogg 或 FLAC",
+        "keywords": "音訊 聲音 音樂 錄音 audio sound music recording voice podcast mp3",
+        "hint": "從裝置上傳聲音檔，在頁面中播放。Markdown 會保留它的連結。"
+      },
+      "file": {
+        "title": "檔案",
+        "subtitle": "附加任何檔案",
+        "keywords": "檔案 附件 上傳 file attachment upload",
+        "hint": "任何檔案皆可，附加後在頁面中放上連結。"
+      }
+    },
+    "mention": {
+      "card": "任務 · {{board}} · {{column}}",
+      "page": "頁面 · {{project}}"
+    },
+    "menu": {
+      "slash": "插入區塊",
+      "mention": "連結任務或頁面",
+      "emoji": "插入表情符號",
+      "searching": "搜尋中…",
+      "noMatches": "沒有符合的項目",
+      "shortcut": "Markdown 快速鍵：{{keys}}",
+      "close": "關閉選單"
+    },
+    "format": {
+      "linkPlaceholder": "https://… 或 /doc/…",
+      "linkLabel": "連結網址",
+      "openLink": "開啟連結",
+      "editLink": "編輯連結",
+      "removeLink": "移除連結",
+      "bold": "粗體",
+      "italic": "斜體",
+      "strike": "刪除線",
+      "code": "程式碼",
+      "link": "連結",
+      "math": "方程式"
+    },
+    "table": {
+      "toolbar": "表格",
+      "hint": "表格。按 Alt+F10 編輯列和欄。",
+      "rowAbove": "在上方插入列",
+      "rowBelow": "在下方插入列",
+      "columnLeft": "在左側插入欄",
+      "columnRight": "在右側插入欄",
+      "alignLeft": "欄靠左對齊",
+      "alignCenter": "欄置中對齊",
+      "alignRight": "欄靠右對齊",
+      "more": "更多表格選項",
+      "moveRowUp": "將列上移",
+      "moveRowDown": "將列下移",
+      "moveColumnLeft": "將欄左移",
+      "moveColumnRight": "將欄右移",
+      "deleteRows_other": "刪除 {{count}} 列",
+      "deleteColumns_other": "刪除 {{count}} 欄",
+      "deleteTable": "刪除表格",
+      "rowMenu": "列選項",
+      "columnMenu": "欄選項",
+      "addRow": "新增一列",
+      "addColumn": "新增一欄",
+      "totals": {
+        "sum": "加總",
+        "average": "平均",
+        "count": "計數",
+        "none": "無",
+        "calculate": "計算",
+        "label": "「{{column}}」的計算：{{shown}}",
+        "menu": "「{{column}}」的計算",
+        "column": "第 {{n}} 欄"
+      },
+      "view": {
+        "open": "檢視、排序與篩選",
+        "title": "檢視表格",
+        "description": "只改變檢視方式：頁面內容維持原樣。",
+        "as": "檢視方式",
+        "rows": "資料列",
+        "months": "依月份",
+        "calendar": "月曆",
+        "search": "篩選列…",
+        "dateColumn": "日期欄",
+        "month": "月份",
+        "allMonths": "所有月份",
+        "noDate": "無日期",
+        "sortBy": "依「{{column}}」排序",
+        "empty": "沒有符合的列。",
+        "previousMonth": "上個月",
+        "nextMonth": "下個月",
+        "shown_other": "{{count}} 列中的 {{shown}} 列",
+        "day_other": "{{day}}：{{count}} 列"
+      }
+    },
+    "block": {
+      "handle": "區塊選項",
+      "handleHint": "拖曳即可移動。按一下或按 {{key}} 開啟選項。",
+      "insertBelow": "在下方插入",
+      "insertHint": "按一下即可在下方插入區塊。",
+      "turnInto": "轉換為",
+      "duplicate": "建立副本",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "language": "語言…",
+      "delete": "刪除"
+    },
+    "callout": {
+      "note": "附註",
+      "tip": "提示",
+      "important": "重要",
+      "warning": "警告",
+      "caution": "注意",
+      "typeOf": "提示框類型：{{type}}",
+      "menu": "提示框類型",
+      "remove": "移除提示框"
+    },
+    "toggle": {
+      "expand": "顯示內容",
+      "collapse": "隱藏內容",
+      "title": "摺疊區塊標題"
+    },
+    "image": {
+      "toolbar": "圖片",
+      "hint": "圖片。按 Alt+F10 變更寬度或圖說。",
+      "width": "寬度：{{size}}",
+      "original": "原始大小",
+      "caption": "圖說",
+      "captionPlaceholder": "撰寫圖說",
+      "resize": "拖曳以變更寬度"
+    },
+    "math": {
+      "field": "LaTeX 方程式",
+      "placeholder": "例如：E = mc^2",
+      "done": "完成",
+      "keysInline": "Enter 儲存 · Esc 取消",
+      "keysBlock": "Enter 儲存 · Shift+Enter 換行 · Esc 取消",
+      "empty": "空白方程式",
+      "error": "方程式有誤",
+      "hint": "方程式。按 Enter 編輯。",
+      "dialog": "編輯方程式",
+      "preview": "預覽"
+    },
+    "code": {
+      "plain": "純文字",
+      "language": "語言：{{name}}",
+      "copy": "複製程式碼",
+      "copied": "已複製程式碼",
+      "search": "搜尋語言…",
+      "picker": "程式碼區塊語言",
+      "noResults": "沒有符合的語言",
+      "use": "使用「{{name}}」"
+    },
+    "diagram": {
+      "views": "圖表顯示方式",
+      "diagram": "圖表",
+      "code": "程式碼",
+      "both": "兩者",
+      "empty": "用 Mermaid 撰寫圖表。",
+      "error": "無法繪製圖表：",
+      "slow": "繪製圖表耗時過久。"
+    },
+    "media": {
+      "video": "影片：{{name}}",
+      "audio": "音訊：{{name}}",
+      "pdf": "PDF：{{name}}"
+    },
+    "date": {
+      "title": "插入日期"
+    },
+    "taskCheckbox": "待辦事項：{{text}}",
+    "taskCheckboxEmpty": "空白待辦事項"
+  },
+  "icon": {
+    "change": "變更圖示",
+    "add": "新增圖示",
+    "use": "使用 {{icon}}",
+    "remove": "移除圖示"
+  },
+  "move": {
+    "title": "移動頁面",
+    "description": "選擇要放在哪裡，可以是這個專案或其他專案。子頁面會一起移動。",
+    "root": "專案最上層",
+    "moved": "已移動頁面",
+    "movedToProject": "頁面已移至「{{project}}」"
+  }
+}

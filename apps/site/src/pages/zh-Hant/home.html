@@ -1,0 +1,96 @@
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">你的工作區，就在你自己的站台</span>
+        <h1>整理。<br />記錄。<br /><em>守護。</em></h1>
+        <p class="lead">任務、文件與端對端加密的保險庫，集中在一個站台，部署在你的 Cloudflare 帳號或你的伺服器上。你的 AI 代理程式透過 MCP 在其中作業，權限由你決定。</p>
+        <div class="actions">
+          <a class="button primary" href="{{base}}/install/">安裝你的站台</a>
+          <a class="button secondary" href="https://github.com/hsylabs/orqevio">查看原始碼</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+        <p class="caption">一個指令、幾分鐘：登入 Cloudflare、取個名稱，就能拿到站台的網址。個人使用的話，Cloudflare 的免費方案就夠了。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">四個部分，協同運作</h2>
+      <p class="lead">經營專案所需的一切都在同一處，變更即時呈現。</p>
+      <div class="grid two">
+        <article class="card">
+          <span class="tag">01 · 任務</span>
+          <h3>持續推進的看板</h3>
+          <p>專案搭配看板、標籤、到期日、檢查清單、附件，以及你和代理程式的留言。用滑鼠或鍵盤拖曳，在看板之間移動卡片、在專案之間移動看板，用不到的就封存起來。</p>
+        </article>
+        <article class="card">
+          <span class="tag">02 · 文件</span>
+          <h3>彼此串連的知識</h3>
+          <p>巢狀 Markdown 頁面搭配區塊編輯器：表格、程式碼、提示框、摺疊區塊、方程式、圖表、表情符號、圖片、影片和音訊，每個區塊都有拖曳把手和「+」。可以從文件連結任務，搜尋所有內容時不必在意重音符號或大小寫。頁面可以下載為 Markdown、列印或存成 PDF。</p>
+        </article>
+        <article class="card">
+          <span class="tag">03 · 保險庫</span>
+          <h3>只有你讀得到的密碼</h3>
+          <p>登入資訊和筆記在離開瀏覽器之前就已加密，附有密碼產生器、兩步驟驗證碼和自動鎖定。可以從瀏覽器或 Bitwarden 匯入。</p>
+        </article>
+        <article class="card agent">
+          <span class="tag">04 · 代理程式</span>
+          <h3>你的代理程式，權限清清楚楚</h3>
+          <p>透過 MCP 伺服器，Claude 和其他助理可以讀取文件、建立任務、重新安排看板。它們做了什麼，你都能即時看到，而保險庫永遠在它們碰不到的地方。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="copy">
+    <div class="wrap">
+      <h2 id="copy">一人一個站台。資料留在自己家。</h2>
+      <p class="lead">Orqevio 不是別人的雲端服務：每個人安裝自己的站台，orqevio.com 不保存任何人的資料。</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>你的站台在哪裡</h3>
+          <div class="copies">
+            <div class="copy-row"><span class="dot"></span><div><strong>在你的 Cloudflare 帳號中</strong><span>一個 Worker、一個 SQLite 資料庫，以及存放附件和備份的儲存貯體。</span></div></div>
+            <div class="copy-row"><span class="dot"></span><div><strong>或用 Docker 架在你的伺服器上</strong><span>一個容器和一個 SQLite 檔案。</span></div></div>
+            <div class="copy-row agent"><span class="dot"></span><div><strong>你的代理程式連接到它</strong><span>透過 MCP，使用 OAuth 或每個工作區各自的權杖。</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>不用帳號，也不用密碼</h3>
+          <p>不用註冊，也不用電子郵件。你只要用設定碼認領站台一次，之後用只有你持有的 160 位元隨機金鑰登入。如果遺失，可以從你的 Cloudflare 帳號或伺服器產生新的。</p>
+          <ul>
+            <li>更新只要一個指令，或合併一個 pull request。</li>
+            <li>有新版本時，你的站台會告訴你。</li>
+            <li>你的資料、金鑰和保險庫一定會保留。</li>
+            <li>它每天自動備份，還能把所有內容匯出成 ZIP，在任何地方都能閱讀。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="security">
+    <div class="wrap">
+      <h2 id="security">安全性，不藏但書</h2>
+      <ul class="checks">
+        <li><strong>零知識保險庫。</strong>在你的瀏覽器中使用 Argon2id 和 AES-256-GCM：伺服器只儲存加密過的資料，連標題也是。</li>
+        <li><strong>代理程式有界線。</strong>每個連線只屬於一個工作區，並依範圍分別設定權限。它們刪除的內容會進垃圾桶，只有你能清空。</li>
+        <li><strong>一切都有紀錄。</strong>每項變更都會顯示是誰做的（人或代理程式），你可以立即撤銷存取權。任何變更在 30 天內都能復原，可以逐項復原，或一次復原某個代理程式從某個時間點起所做的一切；刪除的內容也會回到原本的位置。</li>
+        <li><strong>預設就安全。</strong>安全的 Cookie、CSRF 防護、嚴格的內容安全政策和速率限制。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="license">
+    <div class="wrap">
+      <h2 id="license">原始碼公開，免費使用</h2>
+      <p class="lead">Orqevio 以 <a href="https://github.com/hsylabs/orqevio/blob/main/LICENSE.md">FSL-1.1-ALv2</a> 授權條款發布。你可以使用它、修改它、架設自己的站台，工作上使用也行。唯一不允許的，是把它當成與 Orqevio 競爭的商業產品或服務提供給他人。每個版本在發布兩年後會轉為 Apache 2.0。</p>
+      <p>Orqevio 依現狀提供，不附任何形式的擔保。你的站台和其中的資料由你自己照管：備份也請另外存放一份，並不時匯出你的保險庫。</p>
+      <div class="actions">
+        <a class="button primary" href="{{base}}/install/">安裝你的站台</a>
+      </div>
+    </div>
+  </section>

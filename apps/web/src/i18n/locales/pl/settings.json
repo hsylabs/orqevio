@@ -1,0 +1,160 @@
+{
+  "title": "Ustawienia",
+  "profile": {
+    "title": "Profil",
+    "description": "Twoje imię pojawia się w aktywności przestrzeni roboczej.",
+    "name": "Imię",
+    "saved": "Zaktualizowano profil"
+  },
+  "appearance": {
+    "title": "Wygląd",
+    "description": "Zapisywany w Twojej instancji i stosowany na wszystkich urządzeniach.",
+    "theme": "Motyw",
+    "themes": {
+      "system": "Systemowy",
+      "light": "Jasny",
+      "dark": "Ciemny"
+    }
+  },
+  "language": {
+    "title": "Język",
+    "description": "Aplikacja używa go na wszystkich Twoich urządzeniach, a nowe tablice dostają w nim domyślne kolumny."
+  },
+  "accessKey": {
+    "title": "Klucz dostępu",
+    "description": "Służy do logowania w tej instancji. Wygenerowanie nowego wylogowuje pozostałe sesje. Nie ma wpływu na hasło główne sejfu.",
+    "current": "Obecny klucz",
+    "generate": "Wygeneruj nowy klucz",
+    "newTitle": "Twój nowy klucz dostępu",
+    "newDescription": "Stary klucz już nie działa, a pozostałe sesje zostały wylogowane. Jest wyświetlany tylko raz.",
+    "done": "Gotowe",
+    "updated": "Zaktualizowano klucz dostępu"
+  },
+  "workspace": {
+    "title": "Przestrzeń robocza",
+    "description": "Tokeny agentów i projekty należą do konkretnej przestrzeni roboczej.",
+    "name": "Nazwa przestrzeni roboczej",
+    "saved": "Zaktualizowano przestrzeń roboczą",
+    "delete": "Usuń przestrzeń roboczą",
+    "deleteTitle": "Usunąć przestrzeń roboczą „{{name}}”?",
+    "deleteDescription": "Jej projekty, tablice, dokumenty, załączniki, kosz i tokeny zostaną usunięte. Tego nie da się cofnąć.",
+    "deleted": "Usunięto przestrzeń roboczą"
+  },
+  "copy": {
+    "title": "Ta instancja",
+    "description": "Wersja Orqevio, której używasz. Instancja sprawdza nowe wersje najwyżej co 12 godzin."
+  },
+  "version": {
+    "upToDate": "Masz najnowszą wersję.",
+    "available": "Dostępna jest nowa wersja: {{version}}",
+    "how": {
+      "cli": "Uruchom na swoim komputerze:",
+      "button": "Scal pull request od Dependabota w repozytorium swojej instancji, a wdroży się sama. Jeśli go nie widzisz, podnieś wersję create-orqevio w pliku package.json tego repozytorium.",
+      "docker": "W folderze swojej instancji:",
+      "source": "W repozytorium, a potem uruchom serwer ponownie:"
+    },
+    "copy": "Kopiuj polecenie",
+    "copied": "Skopiowano polecenie",
+    "kept": "Dane, klucz dostępu i sejf zostają zachowane.",
+    "releaseNotes": "Zobacz, co nowego"
+  },
+  "backups": {
+    "title": "Kopie zapasowe",
+    "description": "Ta instancja codziennie tworzy własną kopię zapasową: wszystko w obecnym stanie, z zaszyfrowanym sejfem, koszem, historią i załącznikami. Kopie są trzymane oddzielnie od jej danych.",
+    "whereFolder": "Są w folderze serwera <code>{{name}}</code>. Aby trzymać je na innym dysku lub wolumenie, ustaw BACKUP_DIR.",
+    "whereBucket": "Są w buckecie R2 <code>{{name}}</code> na Twoim koncie Cloudflare, oddzielnie od załączników.",
+    "off": "Ta instancja nie tworzy kopii zapasowych (BACKUPS=off).",
+    "now": "Utwórz kopię teraz",
+    "made": "Utworzono kopię zapasową",
+    "none": "Nie ma jeszcze kopii zapasowych: pierwsza powstanie w ciągu godziny.",
+    "list": "Przechowywane kopie zapasowe",
+    "kind": {
+      "daily": "Automatyczna",
+      "manual": "Utworzona przez Ciebie",
+      "before-restore": "Utworzona przed przywracaniem"
+    },
+    "contents": "Karty: {{cards}} · Dokumenty: {{pages}} · Załączniki: {{files}}",
+    "missingFiles_one": "Nie udało się do niej skopiować {{count}} załącznika.",
+    "missingFiles_few": "Nie udało się do niej skopiować {{count}} załączników.",
+    "missingFiles_many": "Nie udało się do niej skopiować {{count}} załączników.",
+    "missingFiles_other": "Nie udało się do niej skopiować {{count}} załącznika.",
+    "newer": "Utworzona w Orqevio {{version}}: zaktualizuj tę instancję, aby ją przywrócić.",
+    "restore": "Przywróć…",
+    "keep_one": "Przechowywana jest ostatnia kopia dzienna, ostatnia utworzona przez Ciebie oraz ta sprzed ostatniego przywracania.",
+    "keep_few": "Przechowywane są {{count}} ostatnie kopie dzienne, {{count}} ostatnie utworzone przez Ciebie oraz ta sprzed ostatniego przywracania.",
+    "keep_many": "Przechowywanych jest {{count}} ostatnich kopii dziennych, {{count}} ostatnich utworzonych przez Ciebie oraz ta sprzed ostatniego przywracania.",
+    "keep_other": "Przechowywanych jest {{count}} ostatnich kopii dziennych, {{count}} ostatnich utworzonych przez Ciebie oraz ta sprzed ostatniego przywracania.",
+    "restoreTitle": "Przywrócić tę kopię zapasową?",
+    "restoreDescription": "Ta instancja wróci do stanu z dnia {{date}}.",
+    "restoreLoses": "Wraca wszystko: przestrzenie robocze, dokumenty, karty, sejf, agenci, kosz i historia. Późniejsze zmiany przepadną.",
+    "restoreSafety": "Najpierw powstanie kopia zapasowa obecnego stanu instancji, przechowywana osobno, więc będzie można do niego wrócić.",
+    "restoreSessions": "Wszystkie sesje się kończą. Ta tutaj pozostaje aktywna, a klucz dostępu to ten, którego używasz teraz.",
+    "restoreAgents": "Agenci, którym od tamtej pory odebrano dostęp, nie odzyskają go.",
+    "accessKey": "Klucz dostępu",
+    "typeName": "Wpisz „{{name}}”, aby potwierdzić",
+    "restoreConfirm": "Przywróć",
+    "problem": {
+      "title": "Nie można tam tworzyć kopii zapasowych",
+      "access": "Orqevio (użytkownik serwera <code>{{user}}</code>) nie może odczytać ani zapisać <code>{{path}}</code>. Przywróć mu dostęp do folderu kopii zapasowych: jeśli jest zamontowany z serwera, uruchom na nim <code>sudo chown -R {{user}}</code>; jeśli jest wewnątrz wolumenu (to, co kopiuje tam <code>docker compose cp</code>, należy do roota), uruchom <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code>.",
+      "readonly": "<code>{{path}}</code> jest tylko do odczytu.",
+      "full": "Dysk, na którym jest <code>{{path}}</code>, jest pełny.",
+      "other": "Nie można użyć <code>{{path}}</code>: {{detail}}"
+    },
+    "damaged": {
+      "title_one": "{{count}} załącznik tej kopii jest uszkodzony lub zaginął:",
+      "title_few": "{{count}} załączniki tej kopii są uszkodzone lub zaginęły:",
+      "title_many": "{{count}} załączników tej kopii jest uszkodzonych lub zaginęło:",
+      "title_other": "{{count}} załącznika tej kopii jest uszkodzone lub zaginęło:",
+      "list": "Uszkodzone załączniki",
+      "reason": {
+        "missing": "brak pliku",
+        "size": "ucięty",
+        "changed": "zmieniony"
+      },
+      "body": "Ta instancja pozostaje bez zmian. Jeśli przywrócisz bez nich, ich karty i dokumenty wrócą, ale te pliki nie.",
+      "confirm": "Przywróć bez tych plików"
+    }
+  },
+  "export": {
+    "title": "Eksport danych",
+    "description": "Plik ZIP, dzięki któremu przeczytasz swoje dane lub przeniesiesz je gdzie indziej: zadania każdej przestrzeni roboczej w JSON, jej dokumenty w Markdown i załączniki. Bez sejfu, który ma własny zaszyfrowany eksport, oraz bez historii i kosza.",
+    "action": "Pobierz ZIP"
+  },
+  "erase": {
+    "title": "Wymaż tę instancję",
+    "description": "Trwale wymazuje Twoje przestrzenie robocze, sejf i tokeny. Instancja ponownie poprosi o kod konfiguracyjny.",
+    "action": "Wymaż wszystkie moje dane",
+    "confirmDescription": "Tego nie da się cofnąć. Wpisz klucz dostępu, aby potwierdzić.",
+    "accessKey": "Klucz dostępu",
+    "confirm": "Wymaż na zawsze",
+    "done": "Dane wymazane"
+  },
+  "uninstall": {
+    "title": "Odinstaluj Orqevio",
+    "description": "Usuwa wszystko na zawsze, z załącznikami włącznie, i sprawia, że tej instancji nie da się już używać. Potem pokazuje, jak usunąć samą instancję z konta Cloudflare lub z serwera.",
+    "action": "Odinstaluj Orqevio…",
+    "confirmDescription": "Tego nie da się cofnąć. Stracisz:",
+    "loses": {
+      "data": "Przestrzenie robocze, projekty, tablice i dokumenty.",
+      "files": "Wszystkie załączniki.",
+      "vault": "Sejf. Aby go zachować, najpierw wykonaj z niego zaszyfrowany eksport.",
+      "agents": "Dostęp Twoich agentów i wszystkie sesje."
+    },
+    "afterwards": "To krok 1 z 2. W kroku 2 zobaczysz, jak usunąć samą instancję z konta Cloudflare lub z serwera.",
+    "oneCommand": "Instalacja była poleceniem? Na swoim komputerze <code>{{command}}</code> wykona oba kroki naraz.",
+    "accessKey": "Klucz dostępu",
+    "typeName": "Wpisz „{{name}}”, aby potwierdzić",
+    "confirm": "Odinstaluj na zawsze",
+    "backups": {
+      "legend": "Kopie zapasowe instancji",
+      "keep": {
+        "label": "Zachowaj je",
+        "hint": "Instancja zainstalowana ponownie pod tą samą nazwą lub z tym samym folderem kopii zapasowych może je przywrócić. Gdy nie będą już potrzebne, usuń je ręcznie."
+      },
+      "delete": {
+        "label": "Też je usuń",
+        "hint": "Potem niczego z tej instancji nie da się już przywrócić."
+      }
+    }
+  }
+}

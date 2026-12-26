@@ -1,0 +1,151 @@
+{
+  "title": "設定",
+  "profile": {
+    "title": "個人資料",
+    "description": "你的名字會顯示在工作區的動態中。",
+    "name": "名稱",
+    "saved": "已更新個人資料"
+  },
+  "appearance": {
+    "title": "外觀",
+    "description": "儲存在你的站台，套用到你的所有裝置。",
+    "theme": "主題",
+    "themes": {
+      "system": "跟隨系統",
+      "light": "淺色",
+      "dark": "深色"
+    }
+  },
+  "language": {
+    "title": "語言",
+    "description": "應用程式在你的所有裝置上都使用這個語言，新看板的預設欄位也會用它命名。"
+  },
+  "accessKey": {
+    "title": "存取金鑰",
+    "description": "你用它登入這個站台。產生新金鑰會登出你的其他工作階段。不影響保險庫的主密碼。",
+    "current": "目前的金鑰",
+    "generate": "產生新金鑰",
+    "newTitle": "你的新存取金鑰",
+    "newDescription": "舊金鑰已失效，你的其他工作階段都已登出。新金鑰只會顯示一次。",
+    "done": "完成",
+    "updated": "已更新存取金鑰"
+  },
+  "workspace": {
+    "title": "工作區",
+    "description": "代理程式權杖和專案都屬於特定的工作區。",
+    "name": "工作區名稱",
+    "saved": "已更新工作區",
+    "delete": "刪除工作區",
+    "deleteTitle": "要刪除工作區「{{name}}」嗎？",
+    "deleteDescription": "其中的專案、看板、文件、附件、垃圾桶和權杖都會被刪除。此操作無法復原。",
+    "deleted": "已刪除工作區"
+  },
+  "copy": {
+    "title": "此站台",
+    "description": "你目前執行的 Orqevio 版本。你的站台最多每 12 小時檢查一次新版本。"
+  },
+  "version": {
+    "upToDate": "你使用的是最新版本。",
+    "available": "有新版本可用：{{version}}",
+    "how": {
+      "cli": "在你的電腦上執行：",
+      "button": "在站台的儲存庫中合併 Dependabot 的 pull request，它就會自動部署。如果沒看到，請在 package.json 中調高 create-orqevio 的版本。",
+      "docker": "在站台的資料夾中：",
+      "source": "在儲存庫中執行，然後重新啟動伺服器："
+    },
+    "copy": "複製指令",
+    "copied": "已複製指令",
+    "kept": "你的資料、存取金鑰和保險庫都會保留。",
+    "releaseNotes": "查看新功能"
+  },
+  "backups": {
+    "title": "備份",
+    "description": "這個站台每天自行備份：完整保留原貌，包括加密的保險庫、垃圾桶、歷史紀錄和附件。備份與站台資料分開存放。",
+    "whereFolder": "備份放在伺服器的資料夾 <code>{{name}}</code>。若要存到另一個磁碟或磁碟區，請設定 BACKUP_DIR。",
+    "whereBucket": "備份放在你 Cloudflare 帳號的 R2 儲存貯體 <code>{{name}}</code>，與附件分開存放。",
+    "off": "這個站台不會建立備份（BACKUPS=off）。",
+    "now": "立即備份",
+    "made": "已建立備份",
+    "none": "還沒有備份：第一份備份會在一小時內建立。",
+    "list": "保留的備份",
+    "kind": {
+      "daily": "自動",
+      "manual": "手動建立",
+      "before-restore": "還原前建立"
+    },
+    "contents": "卡片：{{cards}} · 文件：{{pages}} · 附件：{{files}}",
+    "missingFiles_other": "有 {{count}} 個附件無法複製到這份備份中。",
+    "newer": "由 Orqevio {{version}} 建立：請更新這個站台後再還原。",
+    "restore": "還原…",
+    "keep_other": "保留最近 {{count}} 份每日備份、最近 {{count}} 份手動備份，以及上次還原前建立的那一份。",
+    "restoreTitle": "要還原這份備份嗎？",
+    "restoreDescription": "這個站台會回到 {{date}} 時的狀態。",
+    "restoreLoses": "一切都會回到當時：工作區、文件、卡片、保險庫、代理程式、垃圾桶和歷史紀錄。之後的變更都會遺失。",
+    "restoreSafety": "還原前，會先為站台目前的狀態建立一份備份並另外保存，讓你可以回到現在。",
+    "restoreSessions": "所有工作階段都會結束。你在這裡仍保持登入，存取金鑰仍是你現在用的這一組。",
+    "restoreAgents": "在那之後被你撤銷存取權的代理程式，不會重新取得存取權。",
+    "accessKey": "存取金鑰",
+    "typeName": "輸入「{{name}}」以確認",
+    "restoreConfirm": "還原",
+    "problem": {
+      "title": "無法在那裡建立備份",
+      "access": "Orqevio（伺服器使用者 <code>{{user}}</code>）無法讀取或寫入 <code>{{path}}</code>。請把備份資料夾的擁有權交還給它：如果是從伺服器掛載的資料夾，請對它執行 <code>sudo chown -R {{user}}</code>；如果位於磁碟區內（用 <code>docker compose cp</code> 複製進去的內容，擁有者會是 root），請執行 <code>docker compose run --rm --user root app chown -R orqevio:orqevio {{root}}</code>。",
+      "readonly": "<code>{{path}}</code> 是唯讀的。",
+      "full": "<code>{{path}}</code> 所在的磁碟已滿。",
+      "other": "無法使用 <code>{{path}}</code>：{{detail}}"
+    },
+    "damaged": {
+      "title_other": "這份備份有 {{count}} 個附件損毀或遺失：",
+      "list": "損毀的附件",
+      "reason": {
+        "missing": "遺失",
+        "size": "不完整",
+        "changed": "已被更動"
+      },
+      "body": "站台目前維持原狀。如果略過這些附件進行還原，相關的卡片和文件會回來，但這些檔案不會。",
+      "confirm": "略過這些檔案並還原"
+    }
+  },
+  "export": {
+    "title": "匯出你的資料",
+    "description": "一個 ZIP 檔，方便你閱讀資料或帶到別處：各工作區的任務（JSON）、文件（Markdown）和附件。不含保險庫（它有自己的加密匯出功能），也不含歷史紀錄和垃圾桶。",
+    "action": "下載 ZIP"
+  },
+  "erase": {
+    "title": "清除此站台",
+    "description": "永久清除你的工作區、保險庫和權杖。站台會再次要求輸入設定碼。",
+    "action": "清除我的所有資料",
+    "confirmDescription": "此操作無法復原。請輸入存取金鑰以確認。",
+    "accessKey": "存取金鑰",
+    "confirm": "永久清除",
+    "done": "已清除資料"
+  },
+  "uninstall": {
+    "title": "解除安裝 Orqevio",
+    "description": "永久刪除所有內容（包括附件），讓這個站台無法再使用。接著會說明如何從你的 Cloudflare 帳號或伺服器移除站台本身。",
+    "action": "解除安裝 Orqevio…",
+    "confirmDescription": "此操作無法復原。你將失去：",
+    "loses": {
+      "data": "你的工作區、專案、看板和文件。",
+      "files": "所有附件。",
+      "vault": "你的保險庫。若要保留，請先從保險庫匯出加密檔案。",
+      "agents": "代理程式的存取權和所有工作階段。"
+    },
+    "afterwards": "這是兩個步驟中的第 1 步。第 2 步會說明如何從你的 Cloudflare 帳號或伺服器移除站台本身。",
+    "oneCommand": "是用指令安裝的嗎？在你的電腦上執行 <code>{{command}}</code>，可以一次完成兩個步驟。",
+    "accessKey": "存取金鑰",
+    "typeName": "輸入「{{name}}」以確認",
+    "confirm": "永久解除安裝",
+    "backups": {
+      "legend": "它的備份",
+      "keep": {
+        "label": "保留備份",
+        "hint": "以相同名稱或相同備份資料夾重新安裝的站台，可以還原這些備份。不再需要時請手動刪除。"
+      },
+      "delete": {
+        "label": "一併刪除",
+        "hint": "之後就無法救回這個站台的任何內容。"
+      }
+    }
+  }
+}

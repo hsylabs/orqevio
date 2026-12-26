@@ -1,0 +1,39 @@
+{
+  "name": "简体中文",
+  "skip": "跳到正文",
+  "newTab": "（在新标签页中打开）",
+  "home": "Orqevio 首页",
+  "nav": {
+    "main": "主导航",
+    "footer": "页脚导航",
+    "languages": "语言",
+    "install": "安装",
+    "privacy": "隐私",
+    "license": "许可证"
+  },
+  "copy": {
+    "button": "复制",
+    "label": "复制命令",
+    "done": "已复制",
+    "failed": "复制失败"
+  },
+  "pages": {
+    "home": {
+      "title": "Orqevio · 任务、文档和保险库，装在只属于你的实例里",
+      "description": "Orqevio 把任务、文档和端到端加密的保险库整合在一个实例中，运行在你的 Cloudflare 账户或服务器上。你的 AI 智能体按你设定的权限，通过 MCP 在其中工作。",
+      "share": "任务、文档和加密保险库，装在只属于你的实例里，并通过 MCP 向你的 AI 智能体开放。"
+    },
+    "install": {
+      "title": "安装 Orqevio · 在 Cloudflare 或 Docker 上部署你的实例",
+      "description": "用一条命令安装到你的 Cloudflare 账户，使用“Deploy to Cloudflare”按钮，或用 Docker 安装到你的服务器。分步指南、首次登录和更新方法。"
+    },
+    "privacy": {
+      "title": "隐私 · Orqevio",
+      "description": "orqevio.com 不保存任何人的数据：没有 Cookie，没有访问分析，也没有表单。每个 Orqevio 实例都归其所有者，运行在所有者的 Cloudflare 账户或服务器上。"
+    },
+    "404": {
+      "title": "页面未找到 · Orqevio",
+      "description": "orqevio.com 上没有你要找的页面。请返回首页，或查看 Orqevio 安装指南。"
+    }
+  }
+}

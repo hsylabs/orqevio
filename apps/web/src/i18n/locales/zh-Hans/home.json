@@ -1,0 +1,38 @@
+{
+  "title": "首页",
+  "greeting": "{{greeting}}，<name>{{name}}</name>。",
+  "onboarding": {
+    "title": "快速上手",
+    "dismiss": "隐藏快速上手",
+    "progress": "已完成 {{done}}/{{total}}",
+    "project": {
+      "title": "创建项目",
+      "body": "把看板和文档归到一起。"
+    },
+    "page": {
+      "title": "写一个页面",
+      "body": "用 Markdown 写文档，支持“/”和“@”。"
+    },
+    "vault": {
+      "title": "设置保险库",
+      "body": "端到端加密。"
+    },
+    "agent": {
+      "title": "连接智能体",
+      "body": "Claude、Cursor 或 VS Code，通过 MCP 连接。"
+    }
+  },
+  "due": {
+    "title": "即将到期",
+    "empty": "未来 7 天内没有到期的任务。"
+  },
+  "recent": {
+    "title": "最近的文档",
+    "empty": "还没有文档。"
+  },
+  "activity": {
+    "title": "动态",
+    "agents": "智能体动态",
+    "empty": "你和智能体的操作会显示在这里。"
+  }
+}

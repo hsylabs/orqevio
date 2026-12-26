@@ -1,0 +1,150 @@
+  <div class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">安裝指南</span>
+      <h1>安裝你的站台</h1>
+      <p class="lead">選擇站台要放在哪裡：用指令或按鈕部署到你的 Cloudflare 帳號，或用 Docker 架在你的伺服器上。三種方式裝出來的站台都屬於你，運作方式也相同。</p>
+      <nav class="toc" aria-label="本頁內容">
+        <a href="#command">用指令安裝</a>
+        <a href="#button">用按鈕安裝</a>
+        <a href="#docker">用 Docker 安裝</a>
+        <a href="#access">首次登入</a>
+        <a href="#app">當應用程式使用</a>
+        <a href="#backups">備份與匯出</a>
+        <a href="#agents">連接代理程式</a>
+        <a href="#update">更新</a>
+        <a href="#uninstall">解除安裝</a>
+        <a href="#costs">費用</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap prose">
+    <h2 id="command">用指令安裝 <span class="badge">推薦</span></h2>
+    <p>站台會安裝在你自己的 Cloudflare 帳號中：一個包含網頁應用程式、API 和 MCP 的 Worker、一個 SQLite 資料庫，以及存放附件和備份的 R2 儲存貯體。</p>
+    <p><strong>你需要</strong>一個 Cloudflare 帳號（免費方案就夠用）和 Node.js 22.12 以上版本。</p>
+    <p class="note"><strong>開始之前，請先啟用 R2</strong>：在 Cloudflare 儀表板的 <a href="https://dash.cloudflare.com/?to=/:account/r2/overview">R2 → Overview</a>。內含的用量免費（每月 10 GB 儲存空間），不過 Cloudflare 可能會要求提供付款方式。在 Cloudflare 上安裝的兩種方式（指令和按鈕）都需要它。</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>npx create-orqevio</code></pre></div>
+    <ol>
+      <li>瀏覽器會開啟，讓你登入 Cloudflare。</li>
+      <li>替站台取一個名稱（預設為 <code>orqevio</code>），它會成為網址的一部分。</li>
+      <li>安裝程式部署站台，並建立附件和備份用的儲存貯體。</li>
+      <li>接著顯示網址（<code>https://orqevio.&lt;你的子網域&gt;.workers.dev</code>）和一次性的<strong>設定碼</strong>。</li>
+    </ol>
+    <p>開啟網址，接著完成<a href="#access">首次登入</a>。</p>
+    <ul>
+      <li><strong>多個站台：</strong>在任何指令後面加上 <code>--name &lt;名稱&gt;</code>。</li>
+      <li><strong>多個 Cloudflare 帳號：</strong>安裝程式會詢問要用哪一個，也可以用 <code>--account &lt;id&gt;</code> 指定。</li>
+      <li><strong>如果瀏覽器沒有開啟</strong>讓你登入，請開啟安裝程式顯示的連結。如果還是不行，請用 <code>npx wrangler login --browser=false</code> 單獨登入，再重新執行安裝程式。</li>
+      <li><strong>語言：</strong>安裝程式使用你終端機的語言；可以用 <code>--lang &lt;代碼&gt;</code> 指定其他語言。</li>
+      <li><strong>隱私：</strong>安裝程式會關閉 Wrangler 的遙測（除非是你自己開啟的），並在暫存資料夾中作業，完成後就刪除。</li>
+    </ul>
+
+    <h2 id="button">用按鈕安裝</h2>
+    <p>如果你想把站台放在自己的 GitHub 或 GitLab 儲存庫裡：</p>
+    <a class="deploy" href="https://deploy.workers.cloudflare.com/?url=https://github.com/hsylabs/orqevio/tree/main/templates/cloudflare">Deploy to Cloudflare</a>
+    <p>Cloudflare 會在你的 GitHub 或 GitLab 帳號中建立一個小型儲存庫，請你輸入自己選定的設定碼（<code>SETUP_CODE</code>），然後部署站台。之後：</p>
+    <ul>
+      <li>該儲存庫的每項變更都會自動部署。</li>
+      <li>Dependabot 會用 pull request 提出 Orqevio 的新版本；合併後站台就會更新。</li>
+      <li>如果遺失金鑰，請在 Cloudflare 儀表板中變更 <code>SETUP_CODE</code> 機密，再使用登入畫面上的「遺失金鑰了嗎？」。</li>
+    </ul>
+
+    <h2 id="docker">用 Docker 架在你的伺服器上</h2>
+    <p>單一容器（支援 amd64 和 arm64），SQLite 資料庫和附件存放在磁碟區中。下載設定檔：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSLO https://raw.githubusercontent.com/hsylabs/orqevio/main/docker-compose.yml</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>curl -fsSL -o .env https://raw.githubusercontent.com/hsylabs/orqevio/main/.env.example</code></pre></div>
+    <p>編輯 <code>.env</code>：將 <code>APP_URL</code> 設為站台的公開網址（例如 <code>https://orqevio.your-domain.com</code>），也可以自訂一組至少含 12 個英文字母或數字的 <code>SETUP_CODE</code>。然後執行：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose up -d</code></pre></div>
+    <p>站台會在 3000 連接埠接聽。請把它放在提供 HTTPS 的反向代理（Caddy、Nginx 或 Traefik）後方，並在 <code>.env</code> 中加入 <code>TRUST_PROXY=true</code>。</p>
+    <p><strong>備份：</strong>站台每天自行備份到磁碟區的 <code>backups</code> 資料夾，保留最新的 7 份每日備份、最新的 7 份手動備份，以及上次還原前建立的那一份（見<a href="#backups">備份與匯出</a>）。如果也想在伺服器以外保存一份，請不時把它們複製出來：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backups ./orqevio-backups</code></pre></div>
+    <p>若要手動備份，請在站台執行中時對資料庫做一次線上備份，再連同 <code>uploads</code> 資料夾中的附件一起從容器複製出來：</p>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose exec app node dist/cli.js backup /data/backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/backup.db ./orqevio-backup.db</code></pre></div>
+    <div class="command"><pre><code><span class="prompt">$ </span>docker compose cp app:/data/uploads ./orqevio-uploads</code></pre></div>
+    <p>若要還原，請停止站台，並依照 <a href="https://github.com/hsylabs/orqevio#with-docker-recommended-for-production" target="_blank" rel="noopener">README<span class="visually-hidden"> （在新分頁中開啟）</span></a> 中的步驟操作。你也可以在站台停止時複製整個 <code>orqevio-data</code> 磁碟區。</p>
+
+    <h2 id="access">首次登入</h2>
+    <ol>
+      <li><strong>認領你的站台。</strong>開啟它的網址，輸入設定碼和你的名字。在 Cloudflare 上，設定碼由安裝程式提供；使用 Docker 時，則是 <code>.env</code> 中的 <code>SETUP_CODE</code>，如果沒有設定，就是容器記錄中的那一組（<code>docker compose logs app</code>）。</li>
+      <li><strong>儲存你的存取金鑰。</strong>Orqevio 會產生一組 160 位元的隨機金鑰，而且只顯示一次。請存進密碼管理工具：在任何裝置上登入都只需要它。</li>
+      <li><strong>如果遺失金鑰，</strong>請用 <code>npx create-orqevio@latest recover</code>（Cloudflare）或 <code>docker compose exec app node dist/cli.js reset-access</code>（Docker）產生新的設定碼，並在「遺失金鑰了嗎？」中使用。保險庫不受影響：伺服器從來不知道它的主密碼。</li>
+    </ol>
+    <p>認領站台時，站台會採用你瀏覽器的語言：英文、西班牙文、法文、葡萄牙文、義大利文、德文、荷蘭文、波蘭文、日文、韓文或中文（簡體或繁體）。你隨時可以在<strong>設定</strong>中變更。</p>
+    <p class="note"><strong>你的資料，由你負責。</strong>Orqevio 依現狀提供，不附任何擔保。請妥善保管存取金鑰和保險庫的復原金鑰，備份也另外存放一份，並不時匯出你的保險庫。</p>
+
+    <h2 id="app">在手機和電腦上當應用程式使用</h2>
+    <p>站台可以安裝成應用程式，有自己的圖示和視窗。它仍然需要連得到你的站台，並隨站台一起更新。你的站台必須透過 HTTPS 提供服務。</p>
+    <ul>
+      <li><strong>iPhone 和 iPad：</strong>用 Safari 開啟站台，點一下<strong>分享</strong>，再選擇<strong>加入主畫面</strong>。</li>
+      <li><strong>Android：</strong>用 Chrome 開啟站台，打開 ⋮ 選單，選擇<strong>安裝並建立捷徑</strong> → <strong>安裝</strong>（或<strong>加到主畫面</strong>）。</li>
+      <li><strong>電腦：</strong>在 Chrome 或 Edge 中，使用網址列上的安裝圖示；在 Mac 的 Safari 中，選擇<strong>檔案 → 加入 Dock</strong>。</li>
+    </ul>
+    <p>第一次開啟時，可能會再次要求輸入存取金鑰。</p>
+
+    <h2 id="backups">備份與匯出</h2>
+    <p>站台每天自行備份，包含保險庫、垃圾桶、歷史紀錄和附件，並保留最新的 7 份每日備份、最新的 7 份手動備份，以及上次還原前建立的那一份：使用 Docker 時，放在磁碟區的 <code>backups</code> 資料夾；在 Cloudflare 上，放在你帳號的 R2 儲存貯體 <code>&lt;名稱&gt;-backups</code>。在<strong>設定 → 備份</strong>中可以查看備份、用<strong>立即備份</strong>建立一份，並在輸入存取金鑰後還原任何一份。還原之前，站台會先備份目前的狀態，讓你可以回到原狀。</p>
+    <p><strong>設定 → 匯出你的資料</strong>會下載一個不需要 Orqevio 就能閱讀的 ZIP 檔：各工作區的任務（JSON）、文件（Markdown）和附件。保險庫有自己的加密匯出功能。</p>
+    <p>在 1.2.0 版之前安裝於 Cloudflare 的站台，會在下次更新時取得備份用的儲存貯體。</p>
+
+    <h2 id="agents">連接代理程式</h2>
+    <p>你站台的 MCP 網址是 <code>https://&lt;你的站台&gt;/mcp</code>。</p>
+    <ul>
+      <li><strong>網頁版、桌面版和行動版的 Claude：</strong>用該網址新增自訂連接器。站台會在一個畫面上向你請求授權，你在那裡選擇工作區和它能做的事。站台必須能透過 HTTPS 從網際網路連到；部署在 Cloudflare 上的站台本來就可以。</li>
+      <li><strong>Claude Code、Cursor、VS Code 等：</strong>在<strong>代理程式 → 連接代理程式</strong>中建立權杖，應用程式會提供可直接貼上的設定。</li>
+    </ul>
+    <p class="note agent">任何代理程式都讀不到保險庫，連加密內容也讀不到。代理程式刪除的內容會進垃圾桶，只有你能清空或救回。</p>
+
+    <h2 id="update">更新</h2>
+    <p>有新版本時，站台會在<strong>設定 → 此站台</strong>中通知你，並列出適用於你安裝方式的確切步驟。你的資料、金鑰和保險庫一定會保留。</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">安裝方式</th><th scope="col">更新方法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>用指令安裝</td><td><code>npx create-orqevio@latest update</code></td></tr>
+          <tr><td>用按鈕安裝</td><td>在你的儲存庫中合併 Dependabot 的 pull request</td></tr>
+          <tr><td>用 Docker 安裝</td><td><code>docker compose pull</code> 和 <code>docker compose up -d</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="uninstall">解除安裝</h2>
+    <p><strong>設定 → 解除安裝 Orqevio</strong> 會永久刪除所有內容：工作區、文件、附件、保險庫和代理程式的存取權。你需要用存取金鑰確認，並輸入站台名稱。之後，站台會說明如何移除剩下的部分。</p>
+    <p class="note"><strong>請先帶走你想保留的內容。</strong><strong>設定 → 匯出你的資料</strong>會下載 ZIP 檔；保險庫有自己的加密匯出功能。</p>
+    <h3>用指令安裝的站台</h3>
+    <p>在你的電腦上執行 <code>npx create-orqevio@latest uninstall</code> 就能一次完成，不必經過「設定」：它會詢問是否連備份一起刪除、請你輸入站台名稱；如果儲存貯體中還有檔案，會詢問站台網址，以便先清空它們。如果你的站台名稱不是 <code>orqevio</code>，請加上 <code>--name &lt;名稱&gt;</code>。</p>
+    <h3>用按鈕安裝的站台</h3>
+    <p>請依照這個順序：</p>
+    <ol>
+      <li>在你的站台中，前往<strong>設定 → 解除安裝 Orqevio</strong>：它會刪除你的資料和附件，並讓你選擇保留或刪除備份。接著會顯示還剩下什麼，以及它的 Worker 和儲存貯體名稱。</li>
+      <li>在 Cloudflare 中刪除 Worker：<strong>Workers &amp; Pages → 你的 Worker → Settings → Delete</strong>。</li>
+      <li>刪除該畫面列出的兩個 R2 儲存貯體（附件用和備份用）：<strong>R2 → 儲存貯體 → Settings → Delete Bucket</strong>。儲存貯體必須先清空（同一處的 <strong>Empty Bucket</strong>）。如果日後可能再安裝站台並還原備份，請保留備份用的那一個。</li>
+      <li>在 GitHub 或 GitLab 中，刪除按鈕建立的儲存庫。</li>
+      <li>在 Cloudflare 的 <strong>My Profile → API Tokens</strong> 中，如果沒有其他用途，刪除它的建置權杖。</li>
+    </ol>
+    <h3>使用 Docker 的站台</h3>
+    <ol>
+      <li>若要保留備份，請先從安裝所在的資料夾把它們複製出來：<code>docker compose cp app:/data/backups ../orqevio-backups</code>。如果你改過 <code>BACKUP_DIR</code>，請改為複製那個資料夾。如果它是你掛載到容器中的伺服器資料夾，就不需要複製：備份會留在那裡。</li>
+      <li><code>docker compose down -v</code> 會刪除容器和磁碟區，連同其中的所有內容。</li>
+      <li>刪除你下載的檔案 <code>docker-compose.yml</code> 和 <code>.env</code>。</li>
+    </ol>
+
+    <h2 id="costs">費用</h2>
+    <p>Orqevio 本身不收費。使用 Docker 時，你支付的是自己伺服器的費用。在 Cloudflare 上，個人使用的話免費方案就夠了：</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">資源</th><th scope="col">免費方案</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>請求</td><td>每天 100,000 次</td></tr>
+          <tr><td>CPU</td><td>每個請求 10 毫秒；一般使用維持在 1–5 毫秒</td></tr>
+          <tr><td>資料庫</td><td>每個站台 1 GB</td></tr>
+          <tr><td>附件（R2）</td><td>每月 10 GB 和 100 萬次寫入</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>以上為 2026 年 11 月時的限制。最新數值請查閱 Cloudflare 的說明文件。</p>
+  </div>

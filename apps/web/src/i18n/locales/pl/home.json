@@ -1,0 +1,38 @@
+{
+  "title": "Start",
+  "greeting": "{{greeting}}, <name>{{name}}</name>.",
+  "onboarding": {
+    "title": "Pierwsze kroki",
+    "dismiss": "Ukryj pierwsze kroki",
+    "progress": "Ukończono {{done}} z {{total}}",
+    "project": {
+      "title": "Utwórz projekt",
+      "body": "Zbierz razem tablice i dokumenty."
+    },
+    "page": {
+      "title": "Napisz stronę",
+      "body": "Dokumentuj w Markdown z „/” i „@”."
+    },
+    "vault": {
+      "title": "Skonfiguruj sejf",
+      "body": "Szyfrowany end-to-end."
+    },
+    "agent": {
+      "title": "Podłącz agenta",
+      "body": "Claude, Cursor lub VS Code, przez MCP."
+    }
+  },
+  "due": {
+    "title": "Zbliżające się terminy",
+    "empty": "W ciągu najbliższych 7 dni nie mija żaden termin."
+  },
+  "recent": {
+    "title": "Ostatnie dokumenty",
+    "empty": "Nie ma jeszcze dokumentów."
+  },
+  "activity": {
+    "title": "Aktywność",
+    "agents": "Aktywność agentów",
+    "empty": "Tu pojawią się działania Twoje i Twoich agentów."
+  }
+}
